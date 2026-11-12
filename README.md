@@ -1,0 +1,52 @@
+# Lagecheck
+
+Score any German street address for a small business, from free open data.
+
+- **Check my address:** enter an address and a business type, get a score from 0 to 100, a verdict, the reasons and a map.
+- **Match my empty shop:** enter the address of an empty shop, get all business types ranked.
+
+University project, Digital Product Development, TH Deggendorf, winter semester 2026/27.
+Team: Aziz (backend, data), Derrick (frontend), Sammy and Isabel (business).
+
+## How the score works
+
+Five factors, each from 0 to 100: residents, magnets (offices, schools, shops), transit, competition and local context. Each business type has its own weights:
+
+    Score = w1 × residents + w2 × magnets + w3 × transit + w4 × (100 − competition) + w5 × local
+
+70 or more is good, 50 to 69 average, below 50 risky.
+
+## Run it
+
+    cp .env.example .env
+    docker compose up --build
+
+API docs: http://localhost:8000/docs
+
+Without Docker:
+
+    cd backend
+    pip install -r requirements.txt
+    uvicorn app.main:app --reload --port 8000
+
+Try: http://localhost:8000/score?address=Leopoldstraße%2050&type=cafe
+
+Tests: `cd backend && pytest -q`
+
+## Status
+
+- Prototype: scoring engine and API with saved demo data for Leopoldstraße 50, München.
+- Next: PostGIS with OpenStreetMap, Zensus 2022 and GTFS for all of Munich, React frontend, weights from interviews.
+- Later: opportunity model (ML), PDF report, deployment on AWS Frankfurt.
+
+## Repository
+
+    backend/     FastAPI, scoring, data import
+    frontend/    React app
+    ml/          opportunity model (later)
+    docs/        API contract, interviews
+    data/        downloaded raw data (not in git)
+
+## Data and licences
+
+© OpenStreetMap contributors (ODbL). Zensus 2022: Statistisches Bundesamt (Destatis), Datenlizenz Deutschland. Results are estimates based on public data, with no guarantee of business success.

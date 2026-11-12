@@ -1,0 +1,406 @@
+{
+ "address": "Leopoldstraße 50, 80802 München",
+ "lat": 48.1578048,
+ "lon": 11.5853266,
+ "residents_estimate": 12252,
+ "residents_note": "Estimate: 500 m circle x 156 residents/ha (Schwabing-West density, Statistisches Amt München 2023). Replace with Zensus 2022 grid.",
+ "source": "OpenStreetMap via Nominatim search, 11 Nov 2026",
+ "places": [
+  {
+   "name": "Segafredo",
+   "category": "cafe",
+   "lat": 48.1617394,
+   "lon": 11.5865736
+  },
+  {
+   "name": "letcha organic tea room",
+   "category": "cafe",
+   "lat": 48.1618411,
+   "lon": 11.5855768
+  },
+  {
+   "name": "Daily Matcha",
+   "category": "cafe",
+   "lat": 48.1540654,
+   "lon": 11.5834544
+  },
+  {
+   "name": "Mamma Lucia",
+   "category": "cafe",
+   "lat": 48.1541547,
+   "lon": 11.5842867
+  },
+  {
+   "name": "Coffee Break",
+   "category": "cafe",
+   "lat": 48.1538275,
+   "lon": 11.5849149
+  },
+  {
+   "name": "Dinatale",
+   "category": "cafe",
+   "lat": 48.1548317,
+   "lon": 11.5795111
+  },
+  {
+   "name": "Gelateria Espresso",
+   "category": "cafe",
+   "lat": 48.1577826,
+   "lon": 11.5825709
+  },
+  {
+   "name": "Llama vs Alpaca",
+   "category": "cafe",
+   "lat": 48.1622181,
+   "lon": 11.5882173
+  },
+  {
+   "name": "Mackbear Coffee CO",
+   "category": "cafe",
+   "lat": 48.1570593,
+   "lon": 11.5848953
+  },
+  {
+   "name": "Gita's Café & Co",
+   "category": "cafe",
+   "lat": 48.1579761,
+   "lon": 11.5793764
+  },
+  {
+   "name": "Lap (Hohenzollernstr.)",
+   "category": "cafe",
+   "lat": 48.1595253,
+   "lon": 11.5845813
+  },
+  {
+   "name": "BOU",
+   "category": "cafe",
+   "lat": 48.158311,
+   "lon": 11.5852684
+  },
+  {
+   "name": "ORA Tagesbar",
+   "category": "cafe",
+   "lat": 48.1601641,
+   "lon": 11.5804918
+  },
+  {
+   "name": "Espressini",
+   "category": "cafe",
+   "lat": 48.1580479,
+   "lon": 11.5856357
+  },
+  {
+   "name": "Lap (Occamstr.)",
+   "category": "cafe",
+   "lat": 48.1614698,
+   "lon": 11.5890504
+  },
+  {
+   "name": "Studentencafé Leo 11",
+   "category": "cafe",
+   "lat": 48.1550093,
+   "lon": 11.5823606
+  },
+  {
+   "name": "Caffe Conte",
+   "category": "cafe",
+   "lat": 48.1586619,
+   "lon": 11.5831118
+  },
+  {
+   "name": "Lisboa & Nata",
+   "category": "cafe",
+   "lat": 48.1597338,
+   "lon": 11.5823024
+  },
+  {
+   "name": "Café LUUMA",
+   "category": "cafe",
+   "lat": 48.1613578,
+   "lon": 11.5866616
+  },
+  {
+   "name": "Simba's Coffee & Juicery",
+   "category": "cafe",
+   "lat": 48.1549377,
+   "lon": 11.5854024
+  },
+  {
+   "name": "Butterbrot",
+   "category": "cafe",
+   "lat": 48.1608586,
+   "lon": 11.5914521
+  },
+  {
+   "name": "StuLounge Leopoldstraße",
+   "category": "cafe",
+   "lat": 48.1563955,
+   "lon": 11.5818751
+  },
+  {
+   "name": "Francesca",
+   "category": "cafe",
+   "lat": 48.1579764,
+   "lon": 11.5786787
+  },
+  {
+   "name": "Coffee Fellows",
+   "category": "cafe",
+   "lat": 48.1601028,
+   "lon": 11.5860831
+  },
+  {
+   "name": "Ohana",
+   "category": "cafe",
+   "lat": 48.1600022,
+   "lon": 11.5807985
+  },
+  {
+   "name": "StuCafé Leopoldstraße",
+   "category": "cafe",
+   "lat": 48.1565592,
+   "lon": 11.5819648
+  },
+  {
+   "name": "I love Leo",
+   "category": "cafe",
+   "lat": 48.1608194,
+   "lon": 11.5865113
+  },
+  {
+   "name": "Victoria Bakery",
+   "category": "bakery",
+   "lat": 48.1615551,
+   "lon": 11.5835843
+  },
+  {
+   "name": "Wimmer (Leopoldstr.)",
+   "category": "bakery",
+   "lat": 48.1617707,
+   "lon": 11.5862661
+  },
+  {
+   "name": "Wimmer (Friedrichstr.)",
+   "category": "bakery",
+   "lat": 48.1600294,
+   "lon": 11.5804751
+  },
+  {
+   "name": "Brotraum",
+   "category": "bakery",
+   "lat": 48.1622117,
+   "lon": 11.5847279
+  },
+  {
+   "name": "Backspielhaus",
+   "category": "bakery",
+   "lat": 48.1552865,
+   "lon": 11.585821
+  },
+  {
+   "name": "Bäckerei Wimmer",
+   "category": "bakery",
+   "lat": 48.1594114,
+   "lon": 11.5851516
+  },
+  {
+   "name": "Rischart",
+   "category": "bakery",
+   "lat": 48.1595772,
+   "lon": 11.5858453
+  },
+  {
+   "name": "Gürtner",
+   "category": "bakery",
+   "lat": 48.1617862,
+   "lon": 11.5908176
+  },
+  {
+   "name": "Florentiner",
+   "category": "bakery",
+   "lat": 48.161033,
+   "lon": 11.5826563
+  },
+  {
+   "name": "Bäckerei Ziegler",
+   "category": "bakery",
+   "lat": 48.1575152,
+   "lon": 11.5842771
+  },
+  {
+   "name": "Bakery Leopoldstr. 82",
+   "category": "bakery",
+   "lat": 48.1614084,
+   "lon": 11.5867242
+  },
+  {
+   "name": "U3/U6 Giselastraße",
+   "category": "station",
+   "lat": 48.1565588,
+   "lon": 11.5840476
+  },
+  {
+   "name": "U3/U6 Münchner Freiheit",
+   "category": "station",
+   "lat": 48.161985,
+   "lon": 11.5865312
+  },
+  {
+   "name": "Münchner Freiheit",
+   "category": "bus_stop",
+   "lat": 48.1622866,
+   "lon": 11.5866235
+  },
+  {
+   "name": "Georgenstraße",
+   "category": "bus_stop",
+   "lat": 48.1550143,
+   "lon": 11.583246
+  },
+  {
+   "name": "Hohenzollernstraße",
+   "category": "bus_stop",
+   "lat": 48.1590118,
+   "lon": 11.5854056
+  },
+  {
+   "name": "Münchner Freiheit",
+   "category": "bus_stop",
+   "lat": 48.1621619,
+   "lon": 11.5864176
+  },
+  {
+   "name": "Giselastraße",
+   "category": "bus_stop",
+   "lat": 48.1572161,
+   "lon": 11.5848691
+  },
+  {
+   "name": "Thiemestraße",
+   "category": "bus_stop",
+   "lat": 48.1565715,
+   "lon": 11.5887328
+  },
+  {
+   "name": "Münchner Freiheit",
+   "category": "bus_stop",
+   "lat": 48.1618696,
+   "lon": 11.5856815
+  },
+  {
+   "name": "Hohenzollernstraße",
+   "category": "bus_stop",
+   "lat": 48.1594211,
+   "lon": 11.5848705
+  },
+  {
+   "name": "Friedrichstraße",
+   "category": "bus_stop",
+   "lat": 48.1599677,
+   "lon": 11.5805677
+  },
+  {
+   "name": "Rudolf-Steiner-Schule",
+   "category": "school",
+   "lat": 48.1569747,
+   "lon": 11.5830387
+  },
+  {
+   "name": "Ricarda-Huch-Realschule and Grundschule",
+   "category": "school",
+   "lat": 48.1615872,
+   "lon": 11.5826724
+  },
+  {
+   "name": "Wilhelm-Grundschule",
+   "category": "school",
+   "lat": 48.1617911,
+   "lon": 11.5827047
+  },
+  {
+   "name": "Center for Advanced Studies LMU",
+   "category": "university",
+   "lat": 48.1587879,
+   "lon": 11.5903674
+  },
+  {
+   "name": "Hochschule für Musik und Theater, Wilhelmstraße",
+   "category": "university",
+   "lat": 48.1604539,
+   "lon": 11.5821232
+  },
+  {
+   "name": "Rachel Carson Center (LMU)",
+   "category": "university",
+   "lat": 48.1550515,
+   "lon": 11.5828079
+  },
+  {
+   "name": "Asia Feinkost",
+   "category": "supermarket",
+   "lat": 48.1599885,
+   "lon": 11.5814891
+  },
+  {
+   "name": "Lidl",
+   "category": "supermarket",
+   "lat": 48.1574288,
+   "lon": 11.5842336
+  },
+  {
+   "name": "Rewe Hohenzollernstr.",
+   "category": "supermarket",
+   "lat": 48.1599347,
+   "lon": 11.5817913
+  },
+  {
+   "name": "Shanghai Markt",
+   "category": "supermarket",
+   "lat": 48.1621619,
+   "lon": 11.5850237
+  },
+  {
+   "name": "Alnatura",
+   "category": "supermarket",
+   "lat": 48.1597318,
+   "lon": 11.585928
+  },
+  {
+   "name": "Denns (Feilitzschstr.)",
+   "category": "supermarket",
+   "lat": 48.1616792,
+   "lon": 11.587827
+  },
+  {
+   "name": "Denns (Hohenzollernstr.)",
+   "category": "supermarket",
+   "lat": 48.1593869,
+   "lon": 11.5843593
+  },
+  {
+   "name": "Edeka",
+   "category": "supermarket",
+   "lat": 48.1614658,
+   "lon": 11.5878121
+  },
+  {
+   "name": "Go Asia",
+   "category": "supermarket",
+   "lat": 48.1593622,
+   "lon": 11.584478
+  },
+  {
+   "name": "REWE Leo 53",
+   "category": "supermarket",
+   "lat": 48.1609293,
+   "lon": 11.5858574
+  },
+  {
+   "name": "Rewe Leopoldstr. 41",
+   "category": "supermarket",
+   "lat": 48.159707,
+   "lon": 11.5852816
+  }
+ ]
+}
