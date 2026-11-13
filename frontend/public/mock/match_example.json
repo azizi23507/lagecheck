@@ -4,18 +4,32 @@
   "lon": 11.5853266,
   "ranking": [
     {
-      "type": "bakery",
-      "label": "Bakery",
-      "score": 74,
-      "verdict": "good",
-      "main_reason": "U3/U6 Giselastraße is 168 m away"
-    },
-    {
       "type": "cafe",
       "label": "Café",
-      "score": 71,
+      "score": 79,
       "verdict": "good",
-      "main_reason": "U3/U6 Giselastraße is 168 m away. 8 cafés within 300 m, 3 of them closer than 100 m"
+      "main_reason": "U-Bahn Giselastraße is a 2 min walk (168 m)"
+    },
+    {
+      "type": "hair_salon",
+      "label": "Hair salon",
+      "score": 78,
+      "verdict": "good",
+      "main_reason": "U-Bahn Giselastraße is a 2 min walk (168 m)"
+    },
+    {
+      "type": "fast_food",
+      "label": "Fast food",
+      "score": 75,
+      "verdict": "good",
+      "main_reason": "U-Bahn Giselastraße is a 2 min walk (168 m). 8 fast food places within 300 m, 1 of them closer than 100 m"
+    },
+    {
+      "type": "bakery",
+      "label": "Bakery",
+      "score": 70,
+      "verdict": "good",
+      "main_reason": "U-Bahn Giselastraße is a 2 min walk (168 m). 4 bakeries within 300 m, 1 of them closer than 100 m"
     }
   ]
 }

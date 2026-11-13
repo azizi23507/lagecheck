@@ -1,0 +1,1164 @@
+{
+  "type": "cafe",
+  "results": [
+    {
+      "address": "Leopoldstraße 50, 80802 München",
+      "lat": 48.1578048,
+      "lon": 11.5853266,
+      "type": "cafe",
+      "label": "Café",
+      "radius_m": 500,
+      "score": 79,
+      "verdict": "good",
+      "factors": {
+        "residents": 82,
+        "magnets": 88,
+        "transit": 93,
+        "competition": 52,
+        "local": 50
+      },
+      "counts": {
+        "magnets": 21,
+        "competitors": 8,
+        "bus_stops": 4,
+        "stations": 2
+      },
+      "reasons": {
+        "good": [
+          "U-Bahn Giselastraße is a 2 min walk (168 m)",
+          "4 bus stops within 300 m",
+          "21 schools, universities and supermarkets within 500 m",
+          "Many residents nearby"
+        ],
+        "risk": [],
+        "tip": null
+      },
+      "places": [
+        {
+          "name": "Espressini",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1580479,
+          "lon": 11.5856357,
+          "distance_m": 35,
+          "walk_min": 1
+        },
+        {
+          "name": "BOU",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.158311,
+          "lon": 11.5852684,
+          "distance_m": 56,
+          "walk_min": 1
+        },
+        {
+          "name": "Giselastraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1572265,
+          "lon": 11.5848283,
+          "distance_m": 74,
+          "walk_min": 1
+        },
+        {
+          "name": "Mackbear Coffee CO",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1570593,
+          "lon": 11.5848953,
+          "distance_m": 89,
+          "walk_min": 1
+        },
+        {
+          "name": "Lidl",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1574288,
+          "lon": 11.5842336,
+          "distance_m": 91,
+          "walk_min": 1
+        },
+        {
+          "name": "Hohenzollernstraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1590265,
+          "lon": 11.5854093,
+          "distance_m": 136,
+          "walk_min": 2
+        },
+        {
+          "name": "Giselastraße",
+          "kind": "transit",
+          "category": "station",
+          "lat": 48.1565588,
+          "lon": 11.5840476,
+          "distance_m": 168,
+          "walk_min": 2
+        },
+        {
+          "name": "Münchner Volkshochschule Seidlvilla Schwabing",
+          "kind": "magnet",
+          "category": "university",
+          "lat": 48.1583824,
+          "lon": 11.5875304,
+          "distance_m": 176,
+          "walk_min": 2
+        },
+        {
+          "name": "Hohenzollernstraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1594256,
+          "lon": 11.5848563,
+          "distance_m": 184,
+          "walk_min": 2
+        },
+        {
+          "name": "Go Asia",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1593622,
+          "lon": 11.584478,
+          "distance_m": 184,
+          "walk_min": 2
+        },
+        {
+          "name": "Caffe Conte",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1586619,
+          "lon": 11.5831118,
+          "distance_m": 190,
+          "walk_min": 2
+        },
+        {
+          "name": "Denns BioMarkt",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1593869,
+          "lon": 11.5843593,
+          "distance_m": 190,
+          "walk_min": 2
+        },
+        {
+          "name": "Lap",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1595253,
+          "lon": 11.5845813,
+          "distance_m": 199,
+          "walk_min": 2
+        },
+        {
+          "name": "Rudolf-Steiner-Schule",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1569703,
+          "lon": 11.5829171,
+          "distance_m": 201,
+          "walk_min": 3
+        },
+        {
+          "name": "Gelateria Espresso",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1577826,
+          "lon": 11.5825709,
+          "distance_m": 204,
+          "walk_min": 3
+        },
+        {
+          "name": "Rewe",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.159707,
+          "lon": 11.5852816,
+          "distance_m": 212,
+          "walk_min": 3
+        },
+        {
+          "name": "Alnatura Super Natur Markt",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1597318,
+          "lon": 11.585928,
+          "distance_m": 219,
+          "walk_min": 3
+        },
+        {
+          "name": "Serlo Education e.V. – Hochschulgruppe der LMU",
+          "kind": "magnet",
+          "category": "university",
+          "lat": 48.1566081,
+          "lon": 11.5829267,
+          "distance_m": 222,
+          "walk_min": 3
+        },
+        {
+          "name": "Coffee Fellows",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1601028,
+          "lon": 11.5860831,
+          "distance_m": 262,
+          "walk_min": 3
+        },
+        {
+          "name": "StuCafé Leopoldstraße",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1565592,
+          "lon": 11.5819648,
+          "distance_m": 285,
+          "walk_min": 4
+        },
+        {
+          "name": "Thiemestraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1565671,
+          "lon": 11.5887772,
+          "distance_m": 291,
+          "walk_min": 4
+        },
+        {
+          "name": "StuLounge Leopoldstraße",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1563955,
+          "lon": 11.5818751,
+          "distance_m": 300,
+          "walk_min": 4
+        },
+        {
+          "name": "Lisboa & Nata",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1597338,
+          "lon": 11.5823024,
+          "distance_m": 310,
+          "walk_min": 4
+        },
+        {
+          "name": "Simba's Coffee & Juicery",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1549377,
+          "lon": 11.5854024,
+          "distance_m": 319,
+          "walk_min": 4
+        },
+        {
+          "name": "I love Leo",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1608194,
+          "lon": 11.5865113,
+          "distance_m": 347,
+          "walk_min": 4
+        },
+        {
+          "name": "Georgenstraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1550065,
+          "lon": 11.583248,
+          "distance_m": 347,
+          "walk_min": 4
+        },
+        {
+          "name": "REWE Leo 53",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1609293,
+          "lon": 11.5858574,
+          "distance_m": 350,
+          "walk_min": 4
+        },
+        {
+          "name": "Rewe",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1599347,
+          "lon": 11.5817913,
+          "distance_m": 353,
+          "walk_min": 4
+        },
+        {
+          "name": "Rachel Carson Center for Environment and Society",
+          "kind": "magnet",
+          "category": "university",
+          "lat": 48.1550515,
+          "lon": 11.5828079,
+          "distance_m": 359,
+          "walk_min": 4
+        },
+        {
+          "name": "Asia Feinkost",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1599885,
+          "lon": 11.5814891,
+          "distance_m": 374,
+          "walk_min": 5
+        },
+        {
+          "name": "Hochschule für Musik und Theater — Standort Wilhelmstraße",
+          "kind": "magnet",
+          "category": "university",
+          "lat": 48.1604539,
+          "lon": 11.5821232,
+          "distance_m": 378,
+          "walk_min": 5
+        },
+        {
+          "name": "Studentencafé Leo 11",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1550093,
+          "lon": 11.5823606,
+          "distance_m": 381,
+          "walk_min": 5
+        },
+        {
+          "name": "Center for Advanced Studies LMU",
+          "kind": "magnet",
+          "category": "university",
+          "lat": 48.15877,
+          "lon": 11.5903788,
+          "distance_m": 390,
+          "walk_min": 5
+        },
+        {
+          "name": "Münchner Freiheit",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1612966,
+          "lon": 11.5864154,
+          "distance_m": 397,
+          "walk_min": 5
+        },
+        {
+          "name": "Café LUUMA",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1613578,
+          "lon": 11.5866616,
+          "distance_m": 407,
+          "walk_min": 5
+        },
+        {
+          "name": "Mamma Lucia",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1541547,
+          "lon": 11.5842867,
+          "distance_m": 413,
+          "walk_min": 5
+        },
+        {
+          "name": "Ohana",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1600022,
+          "lon": 11.5807985,
+          "distance_m": 415,
+          "walk_min": 5
+        },
+        {
+          "name": "Friedrichstraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1599715,
+          "lon": 11.5805474,
+          "distance_m": 429,
+          "walk_min": 5
+        },
+        {
+          "name": "Daily Matcha",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1540654,
+          "lon": 11.5834544,
+          "distance_m": 438,
+          "walk_min": 5
+        },
+        {
+          "name": "Gita's Café & Co",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1579761,
+          "lon": 11.5793764,
+          "distance_m": 442,
+          "walk_min": 6
+        },
+        {
+          "name": "Coffee Break",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1538275,
+          "lon": 11.5849149,
+          "distance_m": 443,
+          "walk_min": 6
+        },
+        {
+          "name": "ORA Tagesbar",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1601641,
+          "lon": 11.5804918,
+          "distance_m": 444,
+          "walk_min": 6
+        },
+        {
+          "name": "Edeka",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1614658,
+          "lon": 11.5878121,
+          "distance_m": 447,
+          "walk_min": 6
+        },
+        {
+          "name": "Segafredo",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.161741,
+          "lon": 11.5865845,
+          "distance_m": 448,
+          "walk_min": 6
+        },
+        {
+          "name": "letcha organic tea room",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1618411,
+          "lon": 11.5855768,
+          "distance_m": 449,
+          "walk_min": 6
+        },
+        {
+          "name": "Münchner Freiheit",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1618635,
+          "lon": 11.5857168,
+          "distance_m": 452,
+          "walk_min": 6
+        },
+        {
+          "name": "Priesterseminar St. Johannes der Täufer",
+          "kind": "magnet",
+          "category": "university",
+          "lat": 48.1551084,
+          "lon": 11.580739,
+          "distance_m": 454,
+          "walk_min": 6
+        },
+        {
+          "name": "Städtische Ricarda-Huch-Realschule, Grundschule, Kindertagestätte",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1615551,
+          "lon": 11.5827942,
+          "distance_m": 457,
+          "walk_min": 6
+        },
+        {
+          "name": "Denns BioMarkt",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1616792,
+          "lon": 11.587827,
+          "distance_m": 469,
+          "walk_min": 6
+        },
+        {
+          "name": "Münchner Freiheit",
+          "kind": "transit",
+          "category": "station",
+          "lat": 48.161985,
+          "lon": 11.5865312,
+          "distance_m": 473,
+          "walk_min": 6
+        },
+        {
+          "name": "Wilhelm-Grundschule",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1617649,
+          "lon": 11.5827264,
+          "distance_m": 481,
+          "walk_min": 6
+        },
+        {
+          "name": "Shanghai Markt",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1621619,
+          "lon": 11.5850237,
+          "distance_m": 485,
+          "walk_min": 6
+        },
+        {
+          "name": "",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1618331,
+          "lon": 11.5827987,
+          "distance_m": 486,
+          "walk_min": 6
+        },
+        {
+          "name": "Münchner Freiheit",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1621619,
+          "lon": 11.5864176,
+          "distance_m": 491,
+          "walk_min": 6
+        },
+        {
+          "name": "Lap",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1614698,
+          "lon": 11.5890504,
+          "distance_m": 492,
+          "walk_min": 6
+        },
+        {
+          "name": "Francesca",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1579764,
+          "lon": 11.5786787,
+          "distance_m": 493,
+          "walk_min": 6
+        },
+        {
+          "name": "Palmi",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1576611,
+          "lon": 11.578408,
+          "distance_m": 513,
+          "walk_min": 6
+        },
+        {
+          "name": "",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1622181,
+          "lon": 11.5882173,
+          "distance_m": 536,
+          "walk_min": 7
+        },
+        {
+          "name": "Dinatale",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1548317,
+          "lon": 11.5795111,
+          "distance_m": 543,
+          "walk_min": 7
+        },
+        {
+          "name": "Alnatura Super Natur Markt",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1626621,
+          "lon": 11.5865281,
+          "distance_m": 547,
+          "walk_min": 7
+        },
+        {
+          "name": "New Era",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1626752,
+          "lon": 11.5873006,
+          "distance_m": 561,
+          "walk_min": 7
+        },
+        {
+          "name": "Münchner Freiheit",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1628211,
+          "lon": 11.5862182,
+          "distance_m": 562,
+          "walk_min": 7
+        },
+        {
+          "name": "Bismarckstraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1624309,
+          "lon": 11.5821768,
+          "distance_m": 565,
+          "walk_min": 7
+        },
+        {
+          "name": "Penny",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1601697,
+          "lon": 11.578554,
+          "distance_m": 567,
+          "walk_min": 7
+        },
+        {
+          "name": "Butterbrot",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1608586,
+          "lon": 11.5914521,
+          "distance_m": 567,
+          "walk_min": 7
+        },
+        {
+          "name": "Lavy",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1601884,
+          "lon": 11.5783199,
+          "distance_m": 583,
+          "walk_min": 7
+        },
+        {
+          "name": "Café Berta",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.162443,
+          "lon": 11.5894119,
+          "distance_m": 598,
+          "walk_min": 7
+        }
+      ],
+      "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
+      "disclaimer": "Estimate based on public data, no guarantee of business success.",
+      "note": "Prototype: demo area Munich Schwabing. Residents are an estimate until the Zensus grid is loaded."
+    },
+    {
+      "address": "Herzogstraße 61, 80803 München",
+      "lat": 48.162454,
+      "lon": 11.5759519,
+      "type": "cafe",
+      "label": "Café",
+      "radius_m": 500,
+      "score": 33,
+      "verdict": "risky",
+      "factors": {
+        "residents": 82,
+        "magnets": 13,
+        "transit": 30,
+        "competition": 74,
+        "local": 50
+      },
+      "counts": {
+        "magnets": 7,
+        "competitors": 11,
+        "bus_stops": 2,
+        "stations": 2
+      },
+      "reasons": {
+        "good": [
+          "2 bus stops within 300 m",
+          "Many residents nearby"
+        ],
+        "risk": [
+          "U-Bahn Bonner Platz is a 6 min walk (500 m)",
+          "Only 7 schools, universities and supermarkets within 500 m",
+          "11 cafés within 300 m, 1 of them closer than 100 m"
+        ],
+        "tip": "Offer something the street does not have yet, for example breakfast or a quick lunch."
+      },
+      "places": [
+        {
+          "name": "Pündterplatz",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.162616,
+          "lon": 11.5769146,
+          "distance_m": 74,
+          "walk_min": 1
+        },
+        {
+          "name": "Black Bean",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1627926,
+          "lon": 11.5769863,
+          "distance_m": 85,
+          "walk_min": 1
+        },
+        {
+          "name": "Nazari",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1631866,
+          "lon": 11.5747785,
+          "distance_m": 119,
+          "walk_min": 1
+        },
+        {
+          "name": "Coffee Lulu",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1613451,
+          "lon": 11.574686,
+          "distance_m": 155,
+          "walk_min": 2
+        },
+        {
+          "name": "Neosociety",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1624655,
+          "lon": 11.5737209,
+          "distance_m": 165,
+          "walk_min": 2
+        },
+        {
+          "name": "Two in One",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1636105,
+          "lon": 11.5776222,
+          "distance_m": 179,
+          "walk_min": 2
+        },
+        {
+          "name": "EDEKA Schlieker",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1626418,
+          "lon": 11.5785444,
+          "distance_m": 193,
+          "walk_min": 2
+        },
+        {
+          "name": "Suuapinga",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1625835,
+          "lon": 11.5727985,
+          "distance_m": 234,
+          "walk_min": 3
+        },
+        {
+          "name": "Tante Emma",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1644223,
+          "lon": 11.5741678,
+          "distance_m": 256,
+          "walk_min": 3
+        },
+        {
+          "name": "Venezia",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1601624,
+          "lon": 11.5753741,
+          "distance_m": 258,
+          "walk_min": 3
+        },
+        {
+          "name": "Kurfürstenplatz",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1604426,
+          "lon": 11.5740658,
+          "distance_m": 264,
+          "walk_min": 3
+        },
+        {
+          "name": "The Spirited Goat",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1603544,
+          "lon": 11.5741097,
+          "distance_m": 271,
+          "walk_min": 3
+        },
+        {
+          "name": "Die Kuchenwerkstatt",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1629126,
+          "lon": 11.5722741,
+          "distance_m": 278,
+          "walk_min": 3
+        },
+        {
+          "name": "Diatonic",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1603821,
+          "lon": 11.573416,
+          "distance_m": 297,
+          "walk_min": 4
+        },
+        {
+          "name": "Lavy",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1601884,
+          "lon": 11.5783199,
+          "distance_m": 307,
+          "walk_min": 4
+        },
+        {
+          "name": "Al Bacio",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.160021,
+          "lon": 11.5779186,
+          "distance_m": 307,
+          "walk_min": 4
+        },
+        {
+          "name": "Florentinermann",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1604124,
+          "lon": 11.5730417,
+          "distance_m": 313,
+          "walk_min": 4
+        },
+        {
+          "name": "Penny",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1601697,
+          "lon": 11.578554,
+          "distance_m": 319,
+          "walk_min": 4
+        },
+        {
+          "name": "Clemens",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1639409,
+          "lon": 11.5715534,
+          "distance_m": 366,
+          "walk_min": 5
+        },
+        {
+          "name": "Edeka",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.159129,
+          "lon": 11.5750665,
+          "distance_m": 376,
+          "walk_min": 5
+        },
+        {
+          "name": "ORA Tagesbar",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1601641,
+          "lon": 11.5804918,
+          "distance_m": 422,
+          "walk_min": 5
+        },
+        {
+          "name": "Münchner Boulangerie",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1587071,
+          "lon": 11.5746346,
+          "distance_m": 428,
+          "walk_min": 5
+        },
+        {
+          "name": "Friedrichstraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1599715,
+          "lon": 11.5805474,
+          "distance_m": 439,
+          "walk_min": 5
+        },
+        {
+          "name": "Ohana",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1600022,
+          "lon": 11.5807985,
+          "distance_m": 451,
+          "walk_min": 6
+        },
+        {
+          "name": "Isabella Atelier",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1592252,
+          "lon": 11.5721601,
+          "distance_m": 456,
+          "walk_min": 6
+        },
+        {
+          "name": "Bismarckstraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1624309,
+          "lon": 11.5821768,
+          "distance_m": 462,
+          "walk_min": 6
+        },
+        {
+          "name": "Asia Center",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1659872,
+          "lon": 11.5724267,
+          "distance_m": 472,
+          "walk_min": 6
+        },
+        {
+          "name": "Netto City",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1666252,
+          "lon": 11.577467,
+          "distance_m": 477,
+          "walk_min": 6
+        },
+        {
+          "name": "Asia Feinkost",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1599885,
+          "lon": 11.5814891,
+          "distance_m": 494,
+          "walk_min": 6
+        },
+        {
+          "name": "Fela",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1580167,
+          "lon": 11.5750984,
+          "distance_m": 497,
+          "walk_min": 6
+        },
+        {
+          "name": "Bonner Platz",
+          "kind": "transit",
+          "category": "station",
+          "lat": 48.1666668,
+          "lon": 11.5782902,
+          "distance_m": 500,
+          "walk_min": 6
+        },
+        {
+          "name": "Karl-Theodor-Straße (SEV)",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1667997,
+          "lon": 11.5742211,
+          "distance_m": 500,
+          "walk_min": 6
+        },
+        {
+          "name": "Wilhelm-Grundschule",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1617649,
+          "lon": 11.5827264,
+          "distance_m": 508,
+          "walk_min": 6
+        },
+        {
+          "name": "Hochschule für Musik und Theater — Standort Wilhelmstraße",
+          "kind": "magnet",
+          "category": "university",
+          "lat": 48.1604539,
+          "lon": 11.5821232,
+          "distance_m": 509,
+          "walk_min": 6
+        },
+        {
+          "name": "",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1618331,
+          "lon": 11.5827987,
+          "distance_m": 512,
+          "walk_min": 6
+        },
+        {
+          "name": "Rewe",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1599347,
+          "lon": 11.5817913,
+          "distance_m": 516,
+          "walk_min": 6
+        },
+        {
+          "name": "Rewe City",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1668885,
+          "lon": 11.5780319,
+          "distance_m": 517,
+          "walk_min": 6
+        },
+        {
+          "name": "Städtische Ricarda-Huch-Realschule, Grundschule, Kindertagestätte",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1615551,
+          "lon": 11.5827942,
+          "distance_m": 517,
+          "walk_min": 6
+        },
+        {
+          "name": "Rewe City",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1661958,
+          "lon": 11.5717016,
+          "distance_m": 522,
+          "walk_min": 7
+        },
+        {
+          "name": "Dailys",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1619836,
+          "lon": 11.5688707,
+          "distance_m": 528,
+          "walk_min": 7
+        },
+        {
+          "name": "Dinatale",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1578872,
+          "lon": 11.5738068,
+          "distance_m": 532,
+          "walk_min": 7
+        },
+        {
+          "name": "Hohenzollernplatz",
+          "kind": "transit",
+          "category": "station",
+          "lat": 48.1623677,
+          "lon": 11.5687654,
+          "distance_m": 533,
+          "walk_min": 7
+        },
+        {
+          "name": "Francesca",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1579764,
+          "lon": 11.5786787,
+          "distance_m": 537,
+          "walk_min": 7
+        },
+        {
+          "name": "Netto City",
+          "kind": "magnet",
+          "category": "supermarket",
+          "lat": 48.1616898,
+          "lon": 11.568765,
+          "distance_m": 540,
+          "walk_min": 7
+        },
+        {
+          "name": "Gita's Café & Co",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1579761,
+          "lon": 11.5793764,
+          "distance_m": 559,
+          "walk_min": 7
+        },
+        {
+          "name": "Lisboa & Nata",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1597338,
+          "lon": 11.5823024,
+          "distance_m": 560,
+          "walk_min": 7
+        },
+        {
+          "name": "cuppa",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1634673,
+          "lon": 11.5833509,
+          "distance_m": 560,
+          "walk_min": 7
+        },
+        {
+          "name": "Palmi",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1576611,
+          "lon": 11.578408,
+          "distance_m": 563,
+          "walk_min": 7
+        },
+        {
+          "name": "Morso Cafe",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1580118,
+          "lon": 11.5719025,
+          "distance_m": 578,
+          "walk_min": 7
+        },
+        {
+          "name": "Orfanõs Croissanterie",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1664419,
+          "lon": 11.5809712,
+          "distance_m": 579,
+          "walk_min": 7
+        },
+        {
+          "name": "Städtische Berufsschule für Kfz-Technik",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1574454,
+          "lon": 11.5736892,
+          "distance_m": 582,
+          "walk_min": 7
+        },
+        {
+          "name": "Hohenzollernplatz",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1611733,
+          "lon": 11.5682634,
+          "distance_m": 588,
+          "walk_min": 7
+        },
+        {
+          "name": "Berufliches Schulzentrum",
+          "kind": "magnet",
+          "category": "school",
+          "lat": 48.1574091,
+          "lon": 11.5735066,
+          "distance_m": 590,
+          "walk_min": 7
+        }
+      ],
+      "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
+      "disclaimer": "Estimate based on public data, no guarantee of business success.",
+      "note": "Prototype: demo area Munich Schwabing. Residents are an estimate until the Zensus grid is loaded."
+    }
+  ],
+  "best": "Leopoldstraße 50, 80802 München"
+}

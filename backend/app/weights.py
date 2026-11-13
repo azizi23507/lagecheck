@@ -18,7 +18,21 @@ BUSINESS_TYPES = {
         "label_plural": "bakeries",
         "competitors": ["bakery"],
         "weights": {"residents": 0.40, "magnets": 0.10, "transit": 0.15, "competition": 0.25, "local": 0.10},
-        "tip": "Stand out with longer opening hours or a small café corner.",
+        "tip": "Stand out with longer opening hours or a small seating corner.",
+    },
+    "fast_food": {
+        "label": "Fast food",
+        "label_plural": "fast food places",
+        "competitors": ["fast_food"],
+        "weights": {"residents": 0.15, "magnets": 0.30, "transit": 0.30, "competition": 0.15, "local": 0.10},
+        "tip": "Late opening hours and a clear lunch offer for students work well here.",
+    },
+    "hair_salon": {
+        "label": "Hair salon",
+        "label_plural": "hair salons",
+        "competitors": ["hairdresser"],
+        "weights": {"residents": 0.45, "magnets": 0.05, "transit": 0.10, "competition": 0.30, "local": 0.10},
+        "tip": "Focus on a niche, for example short appointments or a specific style.",
     },
 }
 
