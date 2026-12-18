@@ -1,125 +1,124 @@
-"""Lagecheck scoring engine.
+"""Lagecheck scoring engine: pure functions, no data loading.
 
-Turns the places and residents around a point into five factors (0 to 100),
-applies the weights of a business type and returns score and reasons.
+Service 1, the area score for one business type:
 
-    Score = w1*P + w2*M + w3*T + w4*(100 - C) + w5*L
+    Score = 100 * (wR*R + wP*P + wM*M + wT*T + wD*(1 - D))      (+ wL*L, weight 0 for now)
 
-P residents, M magnets, T transit, C competition, L local context.
+Each factor is a percentile from 0 to 1 against all Munich reference squares
+(200 m grid, ties count half). In the API the factors are shown from 0 to 100.
 
-Factors are percentiles: a value of 80 means the point is better (or, for
-competition, more crowded) than 80 % of reference points in the same area.
+    R  shops and gastronomy within 200 m, without the same type
+    P  residents within 500 m (Zensus 2022, 100 m grid)
+    M  schools, universities, supermarkets and offices within 500 m
+    T  rail stations within 600 m and bus stops within 300 m
+    D  same type within 300 m (high = many competitors, counts as a minus)
+
+Ported from the test scripts location_test.py, model_analysis.py and
+fit_all_types.py (same radii, OSM tags and percentile rule).
 """
 from __future__ import annotations
 
 from bisect import bisect_left, bisect_right
-from dataclasses import dataclass
-from math import asin, cos, pi, radians, sin, sqrt
 
-from .weights import BUSINESS_TYPES
+from .weights import BUSINESS_TYPES, FACTORS
 
-COMPETITION_RADIUS_M = 300
-MAGNET_RADIUS_M = 500
-BUS_RADIUS_M = 300
-STATION_RADIUS_M = 600
+SHOP_RADIUS_M = 200
 RESIDENT_RADIUS_M = 500
+MAGNET_RADIUS_M = 500
+STATION_RADIUS_M = 600
+BUS_RADIUS_M = 300
+COMPETITION_RADIUS_M = 300
 WALK_M_PER_MIN = 80
 
-MAGNET_CATEGORIES = {"school", "university", "supermarket", "office"}
+GASTRO = ("restaurant", "cafe", "fast_food", "bar", "pub", "ice_cream")
 
 
-def distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    """Great circle distance in metres (haversine)."""
-    la1, lo1, la2, lo2 = map(radians, (lat1, lon1, lat2, lon2))
-    h = sin((la2 - la1) / 2) ** 2 + cos(la1) * cos(la2) * sin((lo2 - lo1) / 2) ** 2
-    return 2 * 6_371_000 * asin(sqrt(h))
+# ---------- OpenStreetMap tags (as in location_test.py and landlord_test.py) ----------
+
+def business_type(tags: dict) -> str | None:
+    """One of the 22 business types, or None."""
+    for t, info in BUSINESS_TYPES.items():
+        k, v = info["osm"]
+        if tags.get(k) == v:
+            return t
+    return None
 
 
-def walk_min(metres: float) -> int:
-    return max(1, round(metres / WALK_M_PER_MIN))
+def place_category(tags: dict) -> str | None:
+    """'shop' for shops and gastronomy (the R count); parking and tourism are not used."""
+    if tags.get("amenity") == "parking":
+        return "parking"
+    if "tourism" in tags:
+        return "tourism"
+    if "shop" in tags or tags.get("amenity") in GASTRO:
+        return "shop"
+    return None
 
 
-def clamp(x: float) -> float:
-    return max(0.0, min(100.0, x))
+def context_category(tags: dict) -> str | None:
+    if tags.get("railway") == "station":
+        return "station"
+    if tags.get("highway") == "bus_stop":
+        return "bus_stop"
+    if tags.get("amenity") in ("school", "university") or tags.get("shop") == "supermarket" or "office" in tags:
+        return "magnet"
+    return None
 
 
-@dataclass
-class Place:
-    name: str
-    category: str
-    lat: float
-    lon: float
-    distance_m: float = 0.0
+def counted_as_shop(business: str) -> bool:
+    """Is this type part of the shop count? (pharmacy is not: amenity=pharmacy)"""
+    k, v = BUSINESS_TYPES[business]["osm"]
+    return place_category({k: v}) == "shop"
 
 
-def with_distances(lat: float, lon: float, places: list[dict], max_m: float = 800) -> list[Place]:
-    out = []
-    for p in places:
-        d = distance_m(lat, lon, p["lat"], p["lon"])
-        if d <= max_m:
-            out.append(Place(p["name"], p["category"], p["lat"], p["lon"], d))
-    return sorted(out, key=lambda p: p.distance_m)
+# ---------- raw values ----------
+
+def shops_value(n_shops: int, n_same_200: int, business: str) -> int:
+    """R: shops and gastronomy within 200 m, minus the same type if that type is in the shop count."""
+    same = n_same_200 if counted_as_shop(business) else 0
+    return max(n_shops - same, 0)
 
 
-def within(places: list[Place], categories: set[str], radius: float) -> list[Place]:
-    return [p for p in places if p.category in categories and p.distance_m <= radius]
+def transit_value(station_m: float | None, n_bus: int) -> float:
+    """T: nearest rail station (100 m or closer = 100, 600 m or more = 0) and bus stops within 300 m."""
+    station = 0.0
+    if station_m is not None and station_m < STATION_RADIUS_M:
+        station = min(100.0, max(0.0, 100 - (station_m - 100) / 5))
+    return 0.6 * station + 0.4 * min(100.0, max(0.0, n_bus / 5 * 100))
 
 
-def raw_metrics(places: list[Place], residents_per_ha: float, business_type: str) -> dict:
-    """Raw counts around a point, before they are compared with the area."""
-    competitor_cats = set(BUSINESS_TYPES[business_type]["competitors"])
-    competitors = within(places, competitor_cats, COMPETITION_RADIUS_M)
-    magnets = within(places, MAGNET_CATEGORIES, MAGNET_RADIUS_M)
-    stations = within(places, {"station"}, STATION_RADIUS_M)
-    bus = within(places, {"bus_stop"}, BUS_RADIUS_M)
-    # transit: nearest station (100 m = best, 600 m = nothing) plus bus stops
-    station_part = clamp(100 - (stations[0].distance_m - 100) / 5) if stations else 0
-    transit = 0.6 * station_part + 0.4 * clamp(len(bus) / 5 * 100)
-    residents = residents_per_ha * pi * (RESIDENT_RADIUS_M / 100) ** 2
-    return {
-        "residents": residents,
-        "magnets": len(magnets),
-        "transit": transit,
-        "competition": len(competitors),
-        "lists": {"competitors": competitors, "magnets": magnets, "stations": stations, "bus": bus},
-    }
-
-
-def percentile(sorted_values: list[float], x: float) -> float:
-    """Share of reference values below x (ties count half), 0 to 100."""
-    if not sorted_values:
+def percentile(sorted_values, x: float) -> float:
+    """Share of reference values below x (ties count half), from 0 to 100."""
+    if len(sorted_values) == 0:
         return 50.0
     lo = bisect_left(sorted_values, x)
     hi = bisect_right(sorted_values, x)
     return 100.0 * (lo + 0.5 * (hi - lo)) / len(sorted_values)
 
 
-def factors(raw: dict, reference: dict, local: float = 50) -> dict:
-    """Turn raw counts into five factors from 0 to 100.
-
-    reference: sorted raw values of the same business type at reference
-    points in the area (see data_source.reference()).
-    Residents use a fixed scale for now, because the resident estimate is the
-    same density everywhere until the Zensus grid is loaded.
-    """
-    return {
-        "residents": clamp(raw["residents"] / 15_000 * 100),
-        "magnets": percentile(reference["magnets"], raw["magnets"]),
-        "transit": percentile(reference["transit"], raw["transit"]),
-        "competition": percentile(reference["competition"], raw["competition"]),
-        "local": clamp(local),
-    }
+def factor_values(raw: dict, reference: dict) -> dict:
+    """Raw values -> factors from 0 to 100. reference: sorted raw values at the reference squares."""
+    values = {k: percentile(reference[k], raw[k]) for k in ("shops", "residents", "magnets", "transit", "competition")}
+    values["local"] = None          # not loaded yet, weight 0
+    return values
 
 
-def score(values: dict, business_type: str) -> float:
-    w = BUSINESS_TYPES[business_type]["weights"]
-    return (
-        w["residents"] * values["residents"]
-        + w["magnets"] * values["magnets"]
-        + w["transit"] * values["transit"]
-        + w["competition"] * (100 - values["competition"])
-        + w["local"] * values["local"]
-    )
+# ---------- score ----------
+
+def points(values: dict, business: str) -> dict:
+    """What each factor adds to the score. Competition adds w * (100 - D)."""
+    w = BUSINESS_TYPES[business]["weights"]
+    out = {}
+    for k in FACTORS:
+        if values.get(k) is None:
+            continue
+        v = 100 - values[k] if k == "competition" else values[k]
+        out[k] = w[k] * v
+    return out
+
+
+def score(values: dict, business: str) -> float:
+    return sum(points(values, business).values())
 
 
 def verdict(s: float) -> str:
@@ -131,39 +130,45 @@ def verdict(s: float) -> str:
     return "risky"
 
 
-def reasons(raw: dict, values: dict, business_type: str) -> dict:
-    """Plain language reasons built from fixed rules over the numbers."""
-    lists = raw["lists"]
-    label = BUSINESS_TYPES[business_type]["label_plural"]
-    good, risk = [], []
+def walk_min(metres: float) -> int:
+    return max(1, round(metres / WALK_M_PER_MIN))
 
-    if lists["stations"]:
-        s = lists["stations"][0]
-        msg = f"U-Bahn {s.name} is a {walk_min(s.distance_m)} min walk ({round(s.distance_m)} m)"
-        (good if values["transit"] >= 50 else risk).append(msg)
-    else:
-        risk.append(f"No U-Bahn station within {STATION_RADIUS_M} m")
-    if lists["bus"]:
-        good.append(f"{len(lists['bus'])} bus stops within {BUS_RADIUS_M} m")
 
-    n_mag = len(lists["magnets"])
-    if values["magnets"] >= 60:
-        good.append(f"{n_mag} schools, universities and supermarkets within {MAGNET_RADIUS_M} m")
-    elif values["magnets"] < 35:
-        risk.append(f"Only {n_mag} schools, universities and supermarkets within {MAGNET_RADIUS_M} m")
+# ---------- reasons ----------
 
-    if values["residents"] >= 75:
-        good.append("Many residents nearby")
-    elif values["residents"] < 40:
-        risk.append("Few residents nearby")
-
-    n = len(lists["competitors"])
-    close = sum(1 for p in lists["competitors"] if p.distance_m < 100)
-    if values["competition"] >= 60:
+def _factor_text(k: str, raw: dict, business: str) -> str:
+    plural = BUSINESS_TYPES[business]["label_plural"]
+    if k == "shops":
+        return f"{raw['shops']} shops and restaurants within {SHOP_RADIUS_M} m"
+    if k == "residents":
+        return f"About {round(raw['residents'], -2):,.0f} residents within {RESIDENT_RADIUS_M} m"
+    if k == "magnets":
+        return f"{raw['magnets']} schools, universities, supermarkets and offices within {MAGNET_RADIUS_M} m"
+    if k == "transit":
+        bus = f"{raw['bus_stops']} bus stops within {BUS_RADIUS_M} m"
+        s = raw.get("nearest_station")
+        if s is None:
+            return f"No rail station within {STATION_RADIUS_M} m, {bus}"
+        return f"Station {s['name']} is a {walk_min(s['distance_m'])} min walk ({round(s['distance_m'])} m), {bus}"
+    if k == "competition":
+        n, close = raw["competition"], raw["competitors_within_100m"]
         extra = f", {close} of them closer than 100 m" if close else ""
-        risk.append(f"{n} {label} within {COMPETITION_RADIUS_M} m{extra}")
-    elif values["competition"] <= 35:
-        good.append(f"Only {n} {label} within {COMPETITION_RADIUS_M} m")
+        return f"{n} {plural} within {COMPETITION_RADIUS_M} m{extra}"
+    raise KeyError(k)
 
-    tip = BUSINESS_TYPES[business_type]["tip"] if values["competition"] >= 60 else None
+
+def reasons(raw: dict, values: dict, business: str) -> dict:
+    """good: the factors with the most points (and at least average). risk: weak factors, most important first."""
+    w = BUSINESS_TYPES[business]["weights"]
+    pts = points(values, business)
+
+    def strength(k):                 # 0 to 100, high is good for the business
+        return 100 - values[k] if k == "competition" else values[k]
+
+    ranked = sorted(pts, key=lambda k: -pts[k])
+    good = [f"{_factor_text(k, raw, business)} (+{round(pts[k])} points)"
+            for k in ranked if strength(k) >= 50][:3]
+    weak = sorted((k for k in pts if w[k] > 0 and strength(k) < 35), key=lambda k: -w[k])
+    risk = [_factor_text(k, raw, business) for k in weak]
+    tip = BUSINESS_TYPES[business]["tip"] if values["competition"] >= 60 else None
     return {"good": good, "risk": risk, "tip": tip}
