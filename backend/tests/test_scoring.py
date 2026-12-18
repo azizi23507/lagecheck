@@ -1,4 +1,4 @@
-"""API and scoring tests on the Munich data (map as of 1 Jan 2020)."""
+"""API and scoring tests on the Munich data (current map, as of 17 Dec 2026)."""
 import pytest
 from fastapi.testclient import TestClient
 
@@ -12,10 +12,10 @@ LEO = "Leopoldstraße 50, München"
 
 # Leopoldstraße 50, area score per type (service 1). Change only together with CLAUDE.md.
 LEO_SCORES = {
-    "cafe": 88, "bakery": 87, "fast_food": 89, "hair_salon": 86, "restaurant": 87, "bar": 87, "pub": 88,
-    "ice_cream": 87, "pharmacy": 89, "supermarket": 88, "kiosk": 88, "convenience": 93, "clothes": 87,
-    "beauty": 87, "florist": 88, "optician": 87, "bicycle": 88, "car_repair": 93, "butcher": 87,
-    "chemist": 88, "mobile_phone": 87, "books": 88,
+    "cafe": 87, "bakery": 86, "fast_food": 87, "hair_salon": 86, "restaurant": 87, "bar": 87, "pub": 87,
+    "ice_cream": 87, "pharmacy": 88, "supermarket": 87, "kiosk": 87, "convenience": 87, "clothes": 87,
+    "beauty": 87, "florist": 92, "optician": 87, "bicycle": 88, "car_repair": 92, "butcher": 87,
+    "chemist": 87, "mobile_phone": 87, "books": 87,
 }
 
 
@@ -80,7 +80,7 @@ def test_score_shape():
     assert body["verdict"] in ("good", "average", "risky")
     assert all("walk_min" in p for p in body["places"])
     assert body["reasons"]["good"]
-    assert body["note"] == "Map data as of 1 Jan 2020."
+    assert body["note"] == "Map data as of 17 Dec 2026."
 
 
 def test_reasons_name_the_factors_with_most_points():
@@ -103,7 +103,7 @@ def test_percentile_against_reference_squares():
     assert len(squares) == 6108
     lower = sum(1 for s in squares if s < ev["score"]) + 0.5 * sum(1 for s in squares if s == ev["score"])
     assert body["percentile"] == round(100 * lower / 6108, 1)
-    assert body["percentile"] == 99.6
+    assert body["percentile"] == 99.0
     # a better score never has a lower percentile
     other = client.get("/score", params={"address": "Herzogstraße 61, München", "type": "cafe"}).json()
     assert other["score"] < body["score"] and other["percentile"] < body["percentile"]

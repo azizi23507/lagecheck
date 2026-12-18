@@ -39,7 +39,7 @@ The API shows each factor's points rounded to 0.1 and the score as the rounded s
 - The UI shows no good/risky verdict (team decision); the API still sends `verdict`. Reasons name the factors with the most points.
 - `reliability`: "low" for car_repair (AUC 0.60, "this type is hard to predict from location"), "normal" for all others.
 - 22 business types (OSM tags as in `download_more.py`): cafe, bakery, fast_food, hair_salon, restaurant, bar, pub, ice_cream, pharmacy, supermarket, kiosk, convenience, clothes, beauty, florist, optician, bicycle, car_repair, butcher, chemist, mobile_phone, books.
-- Reference result (tests depend on it), Leopoldstraße 50, München: convenience, car_repair 93; fast_food, pharmacy 89; cafe, pub, kiosk, supermarket, florist, bicycle, chemist, books 88; bakery, restaurant, bar, ice_cream, clothes, beauty, optician, butcher, mobile_phone 87; hair_salon 86. Café percentile 99.6.
+- Reference result (tests depend on it), Leopoldstraße 50, München, current map: florist, car_repair 92; pharmacy, bicycle 88; cafe, fast_food, restaurant, bar, pub, ice_cream, supermarket, kiosk, convenience, clothes, beauty, optician, butcher, chemist, mobile_phone, books 87; bakery, hair_salon 86. Café percentile 99.0.
 
 ## Empty-shop ranking (service 2, `/match`)
 Final model of `final_landlord_test_v2.py`: the average of a multinomial logistic regression (L2, C = 0.003) and a random forest (500 trees, min_samples_leaf 8, max_features 0.3).
@@ -50,8 +50,9 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - The API only loads the model; it never trains. Without it, `/match` and `/previous-uses` return 503 `model_not_built`.
 
 ## Data
-- Munich, OpenStreetMap map as of 1 Jan 2020 (the API says "Map data as of 1 Jan 2020"), Zensus 2022 100 m grid, OSM building outlines. Source folder: `Lagecheck_data` (files of our tests).
-- Derived files in `backend/app/data/`: `munich_points.csv.gz` (1.0 MB), `munich_population.csv.gz` (0.1 MB), `munich_grid.json.gz` (0.4 MB) are in git. `munich_buildings.csv.gz` (11.8 MB) and `backend/app/models/landlord.joblib` (13.1 MB) are not: rebuild them (see How to run and `data/README.md`). Service 2 tests are skipped without them (as in CI).
+- The app: Munich, OpenStreetMap from a Geofabrik extract as of 17 Dec 2026 (the API says "Map data as of 17 Dec 2026"), Zensus 2022 100 m grid, OSM building outlines. Bus stops count as `highway=bus_stop` on nodes and ways (mappers moved most stops onto platform ways since 2020).
+- Our tests and the service 2 training: the map of 1 Jan 2020 (`Lagecheck_data`, files of our tests) in `backend/app/data/osm_2020/`. The 6,108 reference squares, the weights and the trained model come from it and do not change with a new map.
+- Derived files in `backend/app/data/` (current) and `backend/app/data/osm_2020/` (2020): `munich_points.csv.gz` (1.3 / 1.0 MB), `munich_population.csv.gz` (0.1 MB), `munich_grid.json.gz` (0.4 MB) are in git. `munich_buildings.csv.gz` (12.0 / 11.8 MB) and `backend/app/models/landlord.joblib` (13.1 MB) are not: rebuild them (see How to run and `data/README.md`). Service 2 tests are skipped without them (as in CI).
 - scikit-learn is pinned to 1.10.0 in `backend/requirements.txt`: the saved model only loads with that version. Train again after changing it.
 - `backend/app/demo_data/addresses.json`: saved demo addresses (Leopoldstraße 50, Siegfriedstraße 11, Herzogstraße 61).
 - Next: PostGIS with OpenStreetMap (Geofabrik Oberbayern), Zensus 2022, GTFS (MVV / gtfs.de), Munich open data, behind `data_source.py` with the same return format. Only geocoding (Nominatim, cached, max 1 request/s) and the address suggestions (Photon, public server for the demo only, cached, 3 s timeout) are live.
@@ -84,7 +85,8 @@ or without Docker:
     cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload --port 8000
     cd frontend && npm install && npm run dev       # http://localhost:5173
 
-Build the files that are not in git (service 2), from `backend/`:
+Build the files that are not in git (service 2), from `backend/` (current map: download and convert first, see `data/README.md`):
     pip install -r scripts/requirements.txt
-    python scripts/build_munich_data.py <path to Lagecheck_data>
+    python scripts/build_munich_data.py <path to Lagecheck_data> 2020
+    python scripts/build_munich_data.py <path to Lagecheck_data> current
     python scripts/train_landlord.py <path to Lagecheck_data>

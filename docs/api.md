@@ -3,7 +3,7 @@
 Base URL (local): `http://localhost:8000`. Interactive docs: `http://localhost:8000/docs`.
 If the format changes, update the mock files in `frontend/public/mock/` in the same pull request.
 
-Data: Munich, OpenStreetMap map as of 1 Jan 2020 and Zensus 2022. Addresses must be within 150 m of a Munich reference square (200 m grid over the built-up city); others return 404 `outside`.
+Data: Munich, OpenStreetMap map as of 17 Dec 2026 (Geofabrik extract; `note` gives the date) and Zensus 2022. Addresses must be within 150 m of a Munich reference square (200 m grid over the built-up city); others return 404 `outside`.
 
 ## Errors
 Every error from our code has the same shape, with a fixed `code` the frontend can rely on (the `message` text may change):
@@ -81,7 +81,7 @@ One address, one business type: the area score (service 1). Mock with all places
   `local` is `null` for now (weight 0 until Munich open data is loaded).
 - `points`: what each factor adds to the score, rounded to 0.1. `reasons.good` names the factors with the most points.
 - `score`: the rounded sum of `points`, so the parts shown add up to the score.
-- `percentile`: share of the 6,108 Munich reference squares with a lower score for this type, from 0 to 100 (ties count half; compared with the exact, unrounded scores). 99.6 = higher than 99.6 % of Munich.
+- `percentile`: share of the 6,108 Munich reference squares with a lower score for this type, from 0 to 100 (ties count half; compared with the exact, unrounded scores). 99.0 = higher than 99.0 % of Munich.
 - `counts`: raw numbers.
 - `verdict` is still sent but the UI does not show it.
 - `reliability`: `"low"` for types whose area score is hard to trust, with `reliability_note` `"this type is hard to predict from location"`; for now only car repair (in our Munich test the score separates its locations from others only weakly, AUC 0.60). All other types: `"normal"`, `reliability_note` `null`.
@@ -95,48 +95,48 @@ One address, one business type: the area score (service 1). Mock with all places
   "type": "cafe",
   "label": "Café",
   "radius_m": 500,
-  "score": 88,
-  "percentile": 99.6,
+  "score": 87,
+  "percentile": 99.0,
   "verdict": "good",
   "reliability": "normal",
   "reliability_note": null,
   "factors": {
-    "shops": 99,
+    "shops": 98,
     "residents": 86,
-    "magnets": 99,
+    "magnets": 97,
     "transit": 98,
     "competition": 98,
     "local": null
   },
   "points": {
-    "shops": 49.4,
+    "shops": 49.1,
     "residents": 6.0,
-    "magnets": 17.8,
-    "transit": 14.7,
+    "magnets": 17.4,
+    "transit": 14.6,
     "competition": 0.2
   },
   "counts": {
-    "shops": 74,
+    "shops": 67,
     "residents": 7710,
-    "magnets": 53,
+    "magnets": 65,
     "bus_stops": 8,
     "stations": 2,
     "competitors": 9
   },
   "reasons": {
     "good": [
-      "74 shops and restaurants within 200 m (+49 points)",
-      "53 schools, universities, supermarkets and offices within 500 m (+18 points)",
+      "67 shops and restaurants within 200 m (+49 points)",
+      "65 schools, universities, supermarkets and offices within 500 m (+17 points)",
       "Station Giselastraße is a 2 min walk (168 m), 8 bus stops within 300 m (+15 points)"
     ],
     "risk": [
-      "9 cafés within 300 m, 1 of them closer than 100 m"
+      "9 cafés within 300 m, 3 of them closer than 100 m"
     ],
     "tip": "Offer something the street does not have yet, for example breakfast or a quick lunch."
   },
   "places": [
     {
-      "name": "Bachmaier Hofbräu",
+      "name": "Papa Benz",
       "kind": "shop",
       "category": "shop",
       "lat": 48.1579472,
@@ -147,7 +147,7 @@ One address, one business type: the area score (service 1). Mock with all places
   ],
   "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
   "disclaimer": "Estimate based on public data, no guarantee of business success.",
-  "note": "Map data as of 1 Jan 2020."
+  "note": "Map data as of 17 Dec 2026."
 }
 ```
 
@@ -213,7 +213,7 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
   ],
   "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
   "disclaimer": "Estimate based on public data, no guarantee of business success.",
-  "note": "Map data as of 1 Jan 2020."
+  "note": "Map data as of 17 Dec 2026."
 }
 ```
 

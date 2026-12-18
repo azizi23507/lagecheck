@@ -161,7 +161,7 @@ const S = {
   sources: {
     osm: "© OpenStreetMap contributors",
     zensus: "Zensus 2022: Destatis",
-    mapDate: "Map data as of 1 Jan 2020",
+    mapDate: "Map data as of 17 Dec 2026",
     disclaimer: "Estimate based on public data, no guarantee of business success.",
   },
 

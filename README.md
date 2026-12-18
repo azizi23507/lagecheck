@@ -35,7 +35,7 @@ Tests: `cd backend && pytest -q`
 
 ## Status
 
-- Now: area score for 22 business types (service 1) and empty-shop ranking (service 2) on Munich data (OpenStreetMap as of 1 Jan 2020, Zensus 2022). Rebuilding the data and the model: `data/README.md`.
+- Now: area score for 22 business types (service 1) and empty-shop ranking (service 2) on Munich data (OpenStreetMap as of 17 Dec 2026, Zensus 2022; our tests and the service 2 training use the map of 1 Jan 2020). Rebuilding the data and the model: `data/README.md`.
 - Next: PostGIS with OpenStreetMap, Zensus 2022 and GTFS for all of Munich, React frontend, weights from interviews.
 - Later: opportunity model (ML), PDF report, deployment on AWS Frankfurt.
 
