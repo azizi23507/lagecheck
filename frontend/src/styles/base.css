@@ -222,6 +222,7 @@ thead th.num { text-align: right; }
   border-radius: 50%; border: 1.5px solid #fff; box-sizing: border-box;
 }
 .marker svg { width: 12px; height: 12px; }
+.marker-letter { color: #fff; font-weight: 600; font-size: 13px; line-height: 1; }
 .marker.competitor { width: 24px; height: 24px; border-width: 2.5px; box-shadow: 0 0 0 1px var(--competitor-map); margin: 0 -2px; }
 .marker.competitor svg { width: 13px; height: 13px; }
 .legend-pin { width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--brand); box-shadow: inset 0 0 0 3px var(--brand), inset 0 0 0 6px #fff; margin-left: 20px; }

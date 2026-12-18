@@ -26,6 +26,8 @@ const SHOTS = [
   ["check-leopold-cafe-zoom16", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 16 }],
   ["check-leopold-cafe-zoom18", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 18 }],
   ["check-leopold-cafe-popup", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 17, popup: true }],
+  // U-Bahn and S-Bahn markers (a picked point, so no address lookup)
+  ["check-marienplatz-cafe-zoom16", "/check" + q({ address: "Marienplatz, München", point: "48.13743,11.57549", type: "cafe" }), { zoom: 16 }],
   ["check-maria-nindl-cafe", "/check" + q({ address: "Maria-Nindl-Platz 2, München", type: "cafe" })],
   ["check-geissblatt-cafe", "/check" + q({ address: "Geißblattstraße 4, München", type: "cafe" })],
   ["check-herzog-cafe", "/check" + q({ address: HERZOG, type: "cafe" })],

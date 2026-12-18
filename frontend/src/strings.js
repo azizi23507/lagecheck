@@ -101,7 +101,8 @@ const S = {
     food: "Food and drink, within 200 m",
     shops: "Other shops and services, within 200 m",
     competitors: (plural) => `${capitalise(plural)}, within 300 m`,
-    stations: "Rail stations, within 600 m",
+    ubahn: "U-Bahn stations, within 600 m",
+    sbahn: "S-Bahn stations, within 600 m",
     busStops: "Bus stops, within 300 m",
     magnets: "Schools, universities, supermarkets, offices, within 500 m",
     ring200: "200 m: shops",
@@ -178,7 +179,7 @@ const S = {
     kiosk: "Kiosk", convenience: "Convenience store", clothes: "Clothes shop", beauty: "Beauty salon",
     florist: "Florist", optician: "Optician", bicycle: "Bicycle shop", car_repair: "Car repair", butcher: "Butcher",
     chemist: "Drugstore", mobile_phone: "Mobile phone shop", books: "Bookshop",
-    station: "Rail station", bus_stop: "Bus stop", school: "School", university: "University", office: "Office",
+    ubahn: "U-Bahn station", sbahn: "S-Bahn station", bus_stop: "Bus stop", school: "School", university: "University", office: "Office",
   },
 
   placePopup: {

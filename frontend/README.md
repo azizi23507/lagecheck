@@ -56,7 +56,8 @@ Both are read at build time. See `.env.example`.
     src/screens/          Check, Compare, Match, Report
 
 Map tiles: OpenFreeMap (no key). Fonts: Barlow and Barlow Semi Condensed, self-hosted through @fontsource.
-Map icons: Maki (`@mapbox/maki`, CC0); butcher and drugstore from Temaki (`@rapideditor/temaki`, CC0). Below
+Map icons: Maki (`@mapbox/maki`, CC0); butcher and drugstore from Temaki (`@rapideditor/temaki`, CC0); U-Bahn
+and S-Bahn stations as our own white U (blue circle) and S (green circle), not the official signs. Below
 zoom 15 places are small dots, from 15 coloured circles with a white icon, from 17 with the name below.
 
 ## Screenshots

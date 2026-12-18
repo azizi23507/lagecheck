@@ -8,9 +8,10 @@ export const COLOURS = {
   food: "#b8770f",        // food and drink: ochre
   shops: "#6b4708",       // other shops and services: darker ochre
   competitors: "#c0392b", // competitors of the chosen type: brick red, larger, white ring
-  stations: "#3a4a63",    // transit: slate
-  busStops: "#3a4a63",
-  magnets: "#6e7d45",     // schools, universities, supermarkets, offices: sage
+  ubahn: "#1f5fad",       // U-Bahn: blue, white U
+  sbahn: "#3a8a3e",       // S-Bahn: green, white S
+  busStops: "#3a4a63",    // bus stops: slate (transit)
+  magnets: "#7a6a8a",     // schools, universities, supermarkets, offices: grey-violet
 };
 
 // Legend lines and map layers, in legend order. "on": shown at the start (magnets are off until switched on).
@@ -19,26 +20,27 @@ export const GROUPS = [
   { id: "food", on: true, icon: "restaurant" },
   { id: "shops", on: true, icon: "shop" },
   { id: "competitors", on: true, icon: null },
-  { id: "stations", on: true, icon: "rail" },
+  { id: "ubahn", on: true, icon: "letter-U" },
+  { id: "sbahn", on: true, icon: "letter-S" },
   { id: "busStops", on: true, icon: "bus" },
   { id: "magnets", on: false, icon: "school" },
 ];
 
 // Drawing order, bottom to top: competitors always on top.
-export const DRAW_ORDER = ["magnets", "busStops", "shops", "food", "stations", "competitors"];
+export const DRAW_ORDER = ["magnets", "busStops", "shops", "food", "sbahn", "ubahn", "competitors"];
 
 export const ICON_ZOOM = 15;   // from here: icons in circles (below: small dots)
 export const NAME_ZOOM = 17;   // from here: the place name under the icon
 
 // circle radius below ICON_ZOOM and from ICON_ZOOM
 const RADIUS = {
-  food: [3, 9], shops: [3, 9], busStops: [3.5, 9], magnets: [3.5, 9], stations: [5, 9], competitors: [6, 11],
+  food: [3, 9], shops: [3, 9], busStops: [3.5, 9], magnets: [3.5, 9], ubahn: [5, 9], sbahn: [5, 9], competitors: [6, 11],
 };
 
 export function groupOf(place) {
   if (place.kind === "competitor") return "competitors";
   if (place.kind === "magnet") return "magnets";
-  if (place.kind === "transit") return place.type === "station" ? "stations" : "busStops";
+  if (place.kind === "transit") return place.type === "ubahn" || place.type === "sbahn" ? place.type : "busStops";
   return place.group === "food" ? "food" : "shops";
 }
 

@@ -20,14 +20,16 @@
   --shops: #d9921c;
   --shops-edge: #8a5a0b;  /* outline for shop dots: ochre alone is too light on the map paper */
   --residents: #8c6d5a;
-  --magnets: #8a9a5b;
+  --magnets: #8a7a9a;         /* grey-violet: green is the S-Bahn on the map */
   --transit: #3a4a63;
   --competition: #6f3b3a;     /* factor bar: muted, so it does not read as a warning */
   --competitor-map: #c0392b;  /* competitor markers on the map only */
   /* map markers (white icon inside, at least 3:1; colour-blind checked). MapLibre needs them as hex: src/map/markers.js */
   --marker-food: #b8770f;     /* food and drink */
   --marker-shop: #6b4708;     /* other shops and services */
-  --marker-magnet: #6e7d45;   /* schools, universities, supermarkets, offices */
+  --marker-magnet: #7a6a8a;   /* schools, universities, supermarkets, offices */
+  --marker-ubahn: #1f5fad;    /* U-Bahn, white U */
+  --marker-sbahn: #3a8a3e;    /* S-Bahn, white S */
   --error-rule: #c0392b;
 
   /* type */

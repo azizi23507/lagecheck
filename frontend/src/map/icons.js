@@ -41,8 +41,11 @@ const ICON_OF = {
   kiosk: "convenience", convenience: "convenience", clothes: "clothing-store", beauty: "hairdresser",
   florist: "florist", optician: "optician", bicycle: "bicycle", car_repair: "car-repair",
   butcher: "meat", chemist: "detergent_bottle", mobile_phone: "mobile-phone", books: "library",
-  station: "rail", bus_stop: "bus", school: "school", university: "college", office: "building",
+  ubahn: "letter-U", sbahn: "letter-S", bus_stop: "bus", school: "school", university: "college", office: "building",
 };
+
+// U-Bahn and S-Bahn: our own white letter in the circle (not the official signs)
+const LETTERS = ["U", "S"];
 
 export function iconOf(type) {
   return ICON_OF[type] || "shop";
@@ -54,6 +57,7 @@ export const mapIcon = (name) => `lc-${name}`;
 
 // The icon as inline SVG markup in white (for the legend).
 export function iconMarkup(name) {
+  if (name.startsWith("letter-")) return `<span class="marker-letter" aria-hidden="true">${name.slice(7)}</span>`;
   return SVG[name].replace(/<\?xml[^>]*>/, "").replace("<svg", '<svg fill="#fff" aria-hidden="true" focusable="false"');
 }
 
@@ -73,16 +77,31 @@ function loadImage(svgText) {
   });
 }
 
+function addImage(map, name, draw) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = PX * RATIO;
+  const ctx = canvas.getContext("2d");
+  draw(ctx, PX * RATIO);
+  const data = ctx.getImageData(0, 0, PX * RATIO, PX * RATIO);
+  if (!map.hasImage(mapIcon(name))) map.addImage(mapIcon(name), data, { sdf: true, pixelRatio: RATIO });
+}
+
 // Adds every icon to the map as an SDF image (one colour, set by icon-color in the layer).
 export async function addIcons(map) {
+  // the letters in Barlow (self-hosted), like the rest of the app
+  await document.fonts.load(`600 ${PX * RATIO}px Barlow`).catch(() => {});
+  for (const letter of LETTERS) {
+    addImage(map, `letter-${letter}`, (ctx, size) => {
+      ctx.font = `600 ${Math.round(size * 1.05)}px Barlow, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#000";
+      ctx.fillText(letter, size / 2, size * 0.54);
+    });
+  }
   await Promise.all(Object.entries(SVG).map(async ([name, text]) => {
     if (map.hasImage(mapIcon(name))) return;
     const img = await loadImage(text);
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = PX * RATIO;
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, PX * RATIO, PX * RATIO);
-    const data = ctx.getImageData(0, 0, PX * RATIO, PX * RATIO);
-    if (!map.hasImage(mapIcon(name))) map.addImage(mapIcon(name), data, { sdf: true, pixelRatio: RATIO });
+    addImage(map, name, (ctx, size) => ctx.drawImage(img, 0, 0, size, size));
   }));
 }
