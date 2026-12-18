@@ -1,0 +1,71 @@
+// Screenshots of every screen and state at 1440 px and 375 px, for checking the design.
+// Needs the app (npm run dev) and the backend running. Saves to frontend/screenshots/ (not in git).
+//   npm run screenshots                 BASE_URL=http://localhost:5173 by default
+import { chromium } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+
+const BASE = process.env.BASE_URL || "http://localhost:5173";
+const OUT = new URL("../screenshots/", import.meta.url);
+mkdirSync(OUT, { recursive: true });
+
+const LEO = "Leopoldstraße 50, München";
+const HERZOG = "Herzogstraße 61, München";
+const SIEGFRIED = "Siegfriedstraße 11, München";
+const q = (params) => "?" + new URLSearchParams(params);
+
+// [name, path, options]  options.route: fake an API answer; options.wait: text to wait for
+const SHOTS = [
+  ["check-start", "/check"],
+  ["check-leopold-cafe", "/check" + q({ address: LEO, type: "cafe" })],
+  ["check-herzog-cafe", "/check" + q({ address: HERZOG, type: "cafe" })],
+  ["check-siegfried-hair-salon", "/check" + q({ address: SIEGFRIED, type: "hair_salon" })],
+  ["check-leopold-car-repair", "/check" + q({ address: LEO, type: "car_repair" })],
+  ["check-loading", "/check" + q({ address: LEO, type: "cafe" }), { route: { path: "**/api/score**", hang: true } }],
+  ["check-outside-munich", "/check" + q({ address: "Marienplatz 1, Hamburg", type: "cafe" })],
+  ["check-not-found", "/check" + q({ address: "Qwertzweg 9999, Nirgendwo", type: "cafe" })],
+  ["check-network-error", "/check" + q({ address: LEO, type: "cafe" }), { route: { path: "**/api/**", abort: true } }],
+  ["compare-start", "/compare"],
+  ["compare-three", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" })],
+  ["match-start", "/match"],
+  ["match-leopold", "/match" + q({ address: LEO, previous_use: "none" })],
+  ["match-herzog-previous-cafe", "/match" + q({ address: HERZOG, previous_use: "cafe" })],
+  ["match-unavailable", "/match" + q({ address: LEO, previous_use: "none" }), { route: { path: "**/api/{match,previous-uses}**", status: 503 } }],
+  ["report-leopold-cafe", "/report" + q({ address: LEO, type: "cafe" })],
+];
+
+const WIDTHS = [[1440, 900], [375, 812]];
+
+const browser = await chromium.launch();
+for (const [width, height] of WIDTHS) {
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+  for (const [name, path, opt = {}] of SHOTS) {
+    const page = await context.newPage();
+    page.on("console", (m) => { if (m.type() === "error") console.log(`  console (${name}): ${m.text()}`); });
+    if (opt.route) {
+      await page.route(opt.route.path, (route) => {
+        if (opt.route.hang) return;                      // never answers: loading state
+        if (opt.route.abort) return route.abort();
+        return route.fulfill({ status: opt.route.status, contentType: "application/json", body: '{"detail":"model not built yet"}' });
+      });
+    }
+    await page.goto(BASE + path);
+    if (opt.route?.hang) await page.waitForTimeout(1500);
+    else {
+      await page.waitForLoadState("networkidle").catch(() => {});
+      await page.waitForTimeout(1200);
+    }
+    const file = new URL(`${name}-${width}.png`, OUT);
+    await page.screenshot({ path: file, fullPage: width < 800 });
+    console.log("saved", file.pathname);
+
+    if (name.startsWith("report") && width > 800) {
+      await page.emulateMedia({ media: "print" });
+      await page.screenshot({ path: new URL(`${name}-print-preview.png`, OUT), fullPage: true });
+      await page.pdf({ path: new URL(`${name}.pdf`, OUT), format: "A4", printBackground: true });
+      console.log("saved print preview and PDF");
+    }
+    await page.close();
+  }
+  await context.close();
+}
+await browser.close();

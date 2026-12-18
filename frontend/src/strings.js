@@ -1,0 +1,182 @@
+// All text the user sees. English now; a German version can replace this file later.
+
+const S = {
+  appName: "Lagecheck",
+  skip: "Skip to content",
+
+  modes: {
+    check: "Check address",
+    compare: "Compare",
+    match: "Match empty shop",
+  },
+
+  form: {
+    address: "Address in Munich",
+    addressPlaceholder: "Street and number, e.g. Leopoldstraße 50",
+    type: "Business type",
+    lessReliable: "less reliable",
+    previousUse: "Previous use",
+    checkButton: "Check address",
+    compareButton: "Compare addresses",
+    matchButton: "Rank business types",
+    addAddress: "Add a third address",
+    removeAddress: "Remove this address",
+    clear: "Clear address",
+    compareLabel: (letter) => `Address ${letter}`,
+  },
+
+  // Example addresses the backend knows (also usable without internet look-up).
+  examples: ["Leopoldstraße 50, München", "Herzogstraße 61, München", "Siegfriedstraße 11, München"],
+  exampleShort: (a) => a.replace(", München", ""),
+
+  start: {
+    checkTitle: "Check an address",
+    checkText: "Enter a Munich address and a business type. Lagecheck shows how the area scores for it and what the score is based on.",
+    compareTitle: "Compare addresses",
+    compareText: "Enter two or three Munich addresses and one business type to see their scores side by side.",
+    matchTitle: "Match an empty shop",
+    matchText: "Enter the address of an empty shop. Lagecheck ranks the business types that opened most often in places like it.",
+    tryExample: "Try an example:",
+  },
+
+  factors: {
+    shops: "Shops",
+    residents: "Residents",
+    magnets: "Magnets",
+    transit: "Transit",
+    competition: "Competition",
+  },
+  factorHelp: {
+    shops: "Shops and restaurants within 200 m",
+    residents: "Residents within 500 m",
+    magnets: "Schools, universities, supermarkets and offices within 500 m",
+    transit: "Rail stations within 600 m and bus stops within 300 m",
+    competition: "Same type within 300 m (fewer gives more points)",
+  },
+
+  score: {
+    outOf: (label) => `Area score for ${article(label)} ${label.toLowerCase()}, out of 100`,
+    barLabel: "Points per factor",
+    pointsUnit: "points",
+    reliabilityNote: (note) => capitalise(note) + ".",
+  },
+
+  reasons: {
+    good: "What helps",
+    risk: "What to watch",
+    tip: "Tip",
+  },
+
+  counts: {
+    title: "Counted around the address",
+    shops: "Shops and restaurants within 200 m",
+    residents: "Residents within 500 m",
+    magnets: "Schools, universities, supermarkets and offices within 500 m",
+    busStops: "Bus stops within 300 m",
+    stations: "Rail stations within 600 m",
+    competitors: (plural) => `${capitalise(plural)} within 300 m`,
+  },
+
+  better: {
+    title: "Better spots nearby",
+    intro: (here) => `Squares of 200 m within 600 m that score higher than this address (${here}).`,
+    none: "No square within 600 m scores higher than this address.",
+    row: (score, distance, direction) => `${score} points, ${distance} m ${direction}`,
+    show: "Show on map",
+  },
+
+  legend: {
+    title: "On the map",
+    address: "Address",
+    shops: "Shops and restaurants, within 200 m",
+    competitors: (plural) => `${capitalise(plural)}, within 300 m`,
+    stations: "Rail stations, within 600 m",
+    busStops: "Bus stops, within 300 m",
+    magnets: "Schools, universities, supermarkets, offices, within 500 m",
+    ring200: "200 m: shops",
+    ring500: "500 m: residents and magnets",
+    better: "Squares that score higher",
+  },
+
+  report: {
+    open: "Open report",
+    print: "Print or save as PDF",
+    title: "Location report",
+    back: "Back to the map",
+    printed: (date) => `Created ${date}`,
+    mapAlt: (address) => `Map of the area around ${address}`,
+  },
+
+  compare: {
+    title: (label) => `${label}: scores side by side`,
+    score: "Area score",
+    mainReason: "Main reason",
+    highest: (letter, score) => `${letter} has the highest score (${score}).`,
+    tie: (letters, score) => `${letters.join(" and ")} share the highest score (${score}).`,
+  },
+
+  match: {
+    building: "Building",
+    buildingText: (b) => {
+      if (b.kind === "none") return "No building outline found at this address.";
+      const parts = [`${capitalise(b.kind)} building`];
+      if (b.area_m2) parts.push(`${b.area_m2.toLocaleString("en")} m² outline`);
+      if (b.levels) parts.push(`${b.levels} ${b.levels === 1 ? "level" : "levels"}`);
+      return parts.join(", ");
+    },
+    previousUse: (label) => `Previous use: ${label}`,
+    rankingTitle: "Business types ranked by chance of opening here",
+    rankingNote: "Based on what opened in similar places in Munich since 2020. Chances add up to 100 %.",
+    col: { type: "Type", chance: "Chance", vsAverage: "vs. average", fit: "Fit", areaScore: "Area score", reasons: "Reasons" },
+    rareTitle: "Too few openings to learn",
+    rareNote: "These types opened too rarely in Munich since 2020 to rank them. Their area score still applies.",
+    rareCol: { type: "Type", areaScore: "Area score" },
+    fit: { strong: "Strong", good: "Good", medium: "Medium", weak: "Weak" },
+    fitScale: (word) => `Fit: ${word}`,
+    noReasons: "No single factor stands out",
+  },
+
+  states: {
+    loading: "Loading",
+    notFound: "We could not find this address. Check the spelling and the house number.",
+    outside: "This address is outside Munich. Lagecheck covers Munich for now.",
+    compareFailed: "One of the addresses could not be checked. Check that each one is a Munich address with a house number.",
+    unavailable: "The empty-shop ranking isn't available right now. Please try again later.",
+    network: "Lagecheck can't reach its server. Check your connection and try again.",
+    server: "Something went wrong on our side. Please try again.",
+    retry: "Try again",
+    needTwo: "Enter at least two addresses.",
+  },
+
+  sources: {
+    osm: "© OpenStreetMap contributors",
+    zensus: "Zensus 2022: Destatis",
+    mapDate: "Map data as of 1 Jan 2020",
+    disclaimer: "Estimate based on public data, no guarantee of business success.",
+  },
+
+  directions: {
+    north: "north", "north-east": "north-east", east: "east", "south-east": "south-east",
+    south: "south", "south-west": "south-west", west: "west", "north-west": "north-west",
+  },
+};
+
+// Plural names for the competitor lines (the API sends the singular label only).
+export const PLURALS = {
+  cafe: "cafés", bakery: "bakeries", fast_food: "fast food places", hair_salon: "hair salons",
+  restaurant: "restaurants", bar: "bars", pub: "pubs", ice_cream: "ice cream shops",
+  pharmacy: "pharmacies", supermarket: "supermarkets", kiosk: "kiosks", convenience: "convenience stores",
+  clothes: "clothes shops", beauty: "beauty salons", florist: "florists", optician: "opticians",
+  bicycle: "bicycle shops", car_repair: "car repair shops", butcher: "butchers", chemist: "drugstores",
+  mobile_phone: "mobile phone shops", books: "bookshops",
+};
+
+function capitalise(s) {
+  return s ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+function article(label) {
+  return /^[aeiou]/i.test(label) ? "an" : "a";
+}
+
+export default S;

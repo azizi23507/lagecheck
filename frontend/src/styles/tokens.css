@@ -1,0 +1,51 @@
+/* Design tokens. Colours were checked for colour blindness (Machado simulation):
+   the factor colours stay at least delta E 17 apart in all four views. */
+:root {
+  /* surfaces and text */
+  --paper: #f1f2ef;
+  --panel: #ffffff;
+  --ink: #1d2430;
+  --muted: #5f6875;
+  --line: #d8dbe0;
+  --skeleton: #e6e8e4;
+
+  /* Lagecheck (from the logo) */
+  --brand: #1a8c8c;       /* pin, score number, focus ring, active mode: large or non-text use only */
+  --brand-dark: #0f4c5c;  /* links and small brand text (9.5:1 on white) */
+
+  /* factors: same colour on the map, in the bar and in the legend */
+  --shops: #d9921c;
+  --shops-edge: #8a5a0b;  /* outline for shop dots: ochre alone is too light on the map paper */
+  --residents: #8c6d5a;
+  --magnets: #8a9a5b;
+  --transit: #3a4a63;
+  --competition: #6f3b3a;     /* factor bar: muted, so it does not read as a warning */
+  --competitor-map: #c0392b;  /* competitor markers on the map only */
+  --error-rule: #c0392b;
+
+  /* type */
+  --font: "Barlow", system-ui, sans-serif;
+  --font-condensed: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  --text-map: 12px;   /* map labels and attribution only */
+  --text-s: 14px;
+  --text-m: 16px;
+  --text-l: 20px;
+  --text-xl: 28px;
+  --text-score: 56px;
+
+  /* spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  /* layout */
+  --bar-height: 56px;
+  --panel-width: 420px;
+  --panel-wide: 640px;
+  --radius: 4px;
+  --search-shadow: 0 1px 3px rgba(29, 36, 48, 0.18);
+}
