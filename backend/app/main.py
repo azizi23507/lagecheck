@@ -48,9 +48,15 @@ def _check_type(t: str) -> None:
         raise _error(422, "unknown_type", f"Unknown type. Use one of: {', '.join(BUSINESS_TYPES)}")
 
 
-def _locate(address: str) -> dict:
-    """Geocode an address; 404 not_found or outside, naming the address that failed."""
-    loc = geocode(address)
+def _locate(address: str, lat: float | None = None, lon: float | None = None) -> dict:
+    """The point of an address: lat and lon if sent (a picked suggestion), else geocoded.
+    422 invalid_point, 404 not_found or outside, naming the address that failed."""
+    if (lat is None) != (lon is None):
+        raise _error(422, "invalid_point", "Send both lat and lon, or neither.", address=address)
+    if lat is not None:
+        loc = {"address": address, "lat": lat, "lon": lon}
+    else:
+        loc = geocode(address)
     if loc is None:
         raise _error(404, "not_found", "We could not find this address. Check the spelling, or try one of the suggestions.",
                      address=address)
@@ -111,14 +117,20 @@ def business_types() -> list[dict]:
 
 @app.get("/suggest")
 def suggest_addresses(q: str = "") -> list[dict]:
-    """Address suggestions while typing (prototype: saved demo addresses)."""
+    """Address suggestions while typing (Photon, Munich only; the demo addresses if Photon fails)."""
     return suggest(q)
 
 
+# lat and lon (optional, both or neither): the point of a picked suggestion, so the address is not looked up again
+LAT = Query(None, ge=-90, le=90)
+LON = Query(None, ge=-180, le=180)
+
+
 @app.get("/score")
-def score(address: str = Query(..., min_length=3), type: str = Query(...)) -> dict:
+def score(address: str = Query(..., min_length=3), type: str = Query(...),
+          lat: float | None = LAT, lon: float | None = LON) -> dict:
     _check_type(type)
-    return _result(_locate(address), type)
+    return _result(_locate(address, lat, lon), type)
 
 
 @app.get("/previous-uses")
@@ -129,13 +141,14 @@ def previous_uses() -> list[dict]:
 
 
 @app.get("/match")
-def match(address: str = Query(..., min_length=3), previous_use: str = Query("none")) -> dict:
+def match(address: str = Query(..., min_length=3), previous_use: str = Query("none"),
+          lat: float | None = LAT, lon: float | None = LON) -> dict:
     """Empty-shop ranking: the learned types ranked by their chance at this spot, plus the rare types."""
     m = _model()
     cats = {scoring.previous_use_key(c): c for c in m["prev_categories"]}
     if previous_use not in cats:
         raise _error(422, "unknown_previous_use", f"Unknown previous_use. Use one of: {', '.join(cats)}")
-    loc = _locate(address)
+    loc = _locate(address, lat, lon)
     try:
         res = ds.match(loc["lat"], loc["lon"], cats[previous_use])
     except ds.NotBuilt:
@@ -160,8 +173,15 @@ def match(address: str = Query(..., min_length=3), previous_use: str = Query("no
             "sources": SOURCES, "disclaimer": DISCLAIMER, "note": NOTE}
 
 
+class PointIn(BaseModel):
+    """An address with the point of a picked suggestion."""
+    address: str = Field(..., min_length=3)
+    lat: float = Field(..., ge=-90, le=90)
+    lon: float = Field(..., ge=-180, le=180)
+
+
 class CompareIn(BaseModel):
-    addresses: list[str] = Field(..., min_length=2, max_length=3)
+    addresses: list[str | PointIn] = Field(..., min_length=2, max_length=3)
     type: str
 
 
@@ -169,17 +189,18 @@ class CompareIn(BaseModel):
 def compare(body: CompareIn) -> dict:
     """2 or 3 addresses side by side for one business type."""
     _check_type(body.type)
-    results = [_result(_locate(a), body.type) for a in body.addresses]
+    locs = [_locate(a) if isinstance(a, str) else _locate(a.address, a.lat, a.lon) for a in body.addresses]
+    results = [_result(loc, body.type) for loc in locs]
     best = max(results, key=lambda r: r["score"])
     return {"type": body.type, "results": results, "best": best["address"]}
 
 
 @app.get("/heatmap")
 def heatmap(address: str = Query(..., min_length=3), type: str = Query(...),
-            radius_m: int = Query(600, ge=200, le=1000)) -> dict:
+            radius_m: int = Query(600, ge=200, le=1000), lat: float | None = LAT, lon: float | None = LON) -> dict:
     """Area score of the reference squares (200 m) around the address, to show better spots nearby."""
     _check_type(type)
-    loc = _locate(address)
+    loc = _locate(address, lat, lon)
     here = ds.evaluate(loc["lat"], loc["lon"], type)["shown_score"]
     scores = ds.shown_square_scores(type)
     cells = [{"lat": c["lat"], "lon": c["lon"], "dx": c["dx"], "dy": c["dy"], "score": scores[c["index"]]}

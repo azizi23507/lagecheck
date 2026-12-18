@@ -14,9 +14,12 @@ const HERZOG = "Herzogstraße 61, München";
 const SIEGFRIED = "Siegfriedstraße 11, München";
 const q = (params) => "?" + new URLSearchParams(params);
 
-// [name, path, options]  options.route: fake an API answer; options.wait: text to wait for
+// [name, path, options]  options.route: fake an API answer; options.type: text to type into the
+// address field (suggestions); options.keys: keys to press after that
 const SHOTS = [
   ["check-start", "/check"],
+  ["check-suggest-leopoldstr", "/check", { type: "Leopoldstr" }],
+  ["check-suggest-leopoldstrasse-50", "/check", { type: "Leopoldstraße 50", keys: ["ArrowDown", "ArrowDown"] }],
   ["check-leopold-cafe", "/check" + q({ address: LEO, type: "cafe" })],
   ["check-herzog-cafe", "/check" + q({ address: HERZOG, type: "cafe" })],
   ["check-siegfried-hair-salon", "/check" + q({ address: SIEGFRIED, type: "hair_salon" })],
@@ -48,7 +51,7 @@ for (const [width, height] of WIDTHS) {
       await page.route(opt.route.path, (route) => {
         if (opt.route.hang) return;                      // never answers: loading state
         if (opt.route.abort) return route.abort();
-        return route.fulfill({ status: opt.route.status, contentType: "application/json", body: '{"detail":"model not built yet"}' });
+        return route.fulfill({ status: opt.route.status, contentType: "application/json", body: '{"detail":{"code":"model_not_built","message":"model not built yet"}}' });
       });
     }
     await page.goto(BASE + path);
@@ -56,6 +59,13 @@ for (const [width, height] of WIDTHS) {
     else {
       await page.waitForLoadState("networkidle").catch(() => {});
       await page.waitForTimeout(3000);
+    }
+    if (opt.type) {
+      await page.locator("#address").pressSequentially(opt.type, { delay: 60 });
+      await page.locator('[role="listbox"]:not([hidden])').first().waitFor({ timeout: 8000 })
+        .catch(() => console.log(`  no suggestions shown (${name})`));
+      for (const key of opt.keys || []) await page.keyboard.press(key);
+      await page.waitForTimeout(400);
     }
     const file = `${OUT}${name}-${width}.png`;
     await page.screenshot({ path: file, fullPage: width < 800 });

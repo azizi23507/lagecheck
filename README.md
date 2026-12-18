@@ -47,6 +47,10 @@ Tests: `cd backend && pytest -q`
     docs/        API contract, interviews
     data/        downloaded raw data (not in git)
 
+## Address suggestions
+
+While typing, the app suggests Munich addresses from Photon (photon.komoot.io, OpenStreetMap data); a picked suggestion sends its point, so the address is not looked up again. **The public Photon server is for the demo only:** a real launch needs our own Photon server or a paid plan. Without Photon the demo addresses are suggested.
+
 ## Data and licences
 
 © OpenStreetMap contributors (ODbL). Zensus 2022: Statistisches Bundesamt (Destatis), Datenlizenz Deutschland. Results are estimates based on public data, with no guarantee of business success.

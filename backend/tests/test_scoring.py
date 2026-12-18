@@ -144,7 +144,8 @@ def test_heatmap_on_reference_squares():
 
 
 def test_suggest():
-    assert client.get("/suggest", params={"q": "herzog"}).json()[0]["address"].startswith("Herzogstraße")
+    # Photon is unreachable in tests (conftest.py), so the demo addresses are suggested
+    assert client.get("/suggest", params={"q": "herzog"}).json()[0]["label"].startswith("Herzogstraße")
 
 
 def test_unknown_type_422():

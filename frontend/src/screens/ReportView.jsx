@@ -1,7 +1,7 @@
 import { useState } from "react";
 import S, { PLURALS } from "../strings.js";
 import { api } from "../api.js";
-import { navigate, useLoad } from "../url.js";
+import { navigate, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
 import ScoreBlock from "../components/ScoreBlock.jsx";
 import Reasons from "../components/Reasons.jsx";
@@ -13,8 +13,8 @@ import { ErrorBlock, Skeleton } from "../components/StateBlock.jsx";
 // kept as an image, because a live WebGL map does not print reliably.
 export default function ReportView({ params }) {
   const type = params.type || "cafe";
-  const key = params.address ? `${params.address}|${type}` : null;
-  const score = useLoad(() => api.score(params.address, type), key);
+  const key = params.address ? `${params.address}|${params.point || ""}|${type}` : null;
+  const score = useLoad(() => api.score(params.address, type, readPoint(params.point)), key);
   const [image, setImage] = useState(null);
   const r = score.data;
   const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -22,7 +22,7 @@ export default function ReportView({ params }) {
   return (
     <main className="report-page">
       <div className="report-actions">
-        <button type="button" className="secondary" onClick={() => navigate("check", { address: params.address, type })}>
+        <button type="button" className="secondary" onClick={() => navigate("check", { address: params.address, point: params.point, type })}>
           {S.report.back}
         </button>
         <button type="button" className="primary" onClick={() => window.print()} disabled={!r}>

@@ -53,6 +53,15 @@ input::placeholder { color: var(--placeholder); }
 .address-input input { padding-left: 36px; padding-right: 36px; }
 .address-input .icon-button { position: absolute; right: 4px; }
 
+/* suggestions under the address field: straight edges and a thin line, like the panels */
+.suggestions {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 5; margin: 2px 0 0; padding: 0; list-style: none;
+  background: var(--panel); border: 1px solid var(--control-edge); max-height: 280px; overflow-y: auto;
+}
+.suggestions li { padding: var(--s2) var(--s3); cursor: pointer; border-top: 1px solid var(--line); }
+.suggestions li:first-child { border-top: 0; }
+.suggestions li:hover, .suggestions li.active { background: var(--paper); box-shadow: inset 3px 0 0 var(--brand); }
+
 button { font: inherit; cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.55; }
 

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "check:map": "node scripts/check-map.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
