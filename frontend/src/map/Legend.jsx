@@ -3,8 +3,8 @@ import S from "../strings.js";
 
 // Point layers on the map. "on": shown at the start (magnets are off until switched on).
 export const LAYERS = [
-  { id: "shops", colour: "var(--shops)", edge: "var(--shops-edge)", on: true, short: "Shop" },
-  { id: "competitors", colour: "var(--competitor-map)", on: true, short: "Competitor" },
+  { id: "shops", colour: "var(--shops)", edge: "var(--shops-edge)", on: true, short: "Shop", size: 8 },
+  { id: "competitors", colour: "var(--competitor-map)", on: true, short: "Competitor", size: 12 },
   { id: "stations", colour: "var(--transit)", on: true, short: "Rail station", size: 12 },
   { id: "busStops", colour: "var(--transit)", on: true, short: "Bus stop", size: 8 },
   { id: "magnets", colour: "var(--magnets)", on: false, short: "School, university, supermarket or office", size: 8 },

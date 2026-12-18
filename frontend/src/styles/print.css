@@ -14,7 +14,7 @@
   .report-map-image { display: block; }
 
   .report-grid { grid-template-columns: 1fr 1fr; margin-top: 16px; }
-  .report .bar-labels { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .report .bar-labels { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .report h3 { margin: 12px 0 4px; }
   .reasons li { padding: 2px 0; }
   .counts th, .counts td { padding-top: 4px; padding-bottom: 4px; }

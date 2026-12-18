@@ -9,6 +9,7 @@ export default function ScoreBlock({ result }) {
         <span className="score-number">{result.score}</span>
         <span className="score-caption">{S.score.outOf(result.label)}</span>
       </p>
+      <p className="score-context">{S.score.context}</p>
       {result.reliability_note && (
         <p className="note">{S.score.reliabilityNote(result.reliability_note)}</p>
       )}

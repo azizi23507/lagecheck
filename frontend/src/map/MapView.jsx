@@ -113,9 +113,9 @@ function addLayers(map) {
   map.addLayer({ id: "busStops", type: "circle", source: "points", filter: filter("busStops"),
     paint: { "circle-radius": 3.5, "circle-color": "#3a4a63", "circle-stroke-color": white, "circle-stroke-width": 1 } });
   map.addLayer({ id: "shops", type: "circle", source: "points", filter: filter("shops"),
-    paint: { "circle-radius": 4, "circle-color": "#d9921c", "circle-stroke-color": "#8a5a0b", "circle-stroke-width": 1 } });
+    paint: { "circle-radius": 3, "circle-color": "#d9921c", "circle-stroke-color": "#8a5a0b", "circle-stroke-width": 1 } });
   map.addLayer({ id: "competitors", type: "circle", source: "points", filter: filter("competitors"),
-    paint: { "circle-radius": 5, "circle-color": "#c0392b", "circle-stroke-color": white, "circle-stroke-width": 1.5 } });
+    paint: { "circle-radius": 6, "circle-color": "#c0392b", "circle-stroke-color": white, "circle-stroke-width": 1.5 } });
   map.addLayer({ id: "stations", type: "circle", source: "points", filter: filter("stations"),
     paint: { "circle-radius": 6, "circle-color": "#3a4a63", "circle-stroke-color": white, "circle-stroke-width": 2 } });
 }

@@ -57,6 +57,9 @@ const S = {
   score: {
     outOf: (label) => `Area score for ${article(label)} ${label.toLowerCase()}, out of 100`,
     barLabel: "Points per factor",
+    // shown under every score: what the number means and what it does not
+    context: "Compared with all areas of Munich. Not a chance of success.",
+    rest: "Not reached",
     pointsUnit: "points",
     reliabilityNote: (note) => capitalise(note) + ".",
   },

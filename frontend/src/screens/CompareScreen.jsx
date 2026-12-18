@@ -107,6 +107,7 @@ export default function CompareScreen({ params, types }) {
           <div className="result" key={key}>
             <h2>{S.compare.title(label)}</h2>
             <p className="summary">{summary(results)}</p>
+            <p className="score-context">{S.score.context}</p>
             <div className="table-scroll">
               <table className="compare-table">
                 <thead>
