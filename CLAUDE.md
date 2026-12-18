@@ -11,8 +11,7 @@ Two modes on one platform:
 University project, Digital Product Development, THD, winter semester 2026/27. Start with Munich.
 
 ## Team
-- Aziz: backend, data, scoring, ML, Docker, AWS
-- Derrick: frontend (React)
+- Aziz: backend, frontend, data, scoring, ML, Docker, AWS
 - Sammy, Isabel: business (interviews, pricing, competition)
 
 ## The score (service 1, `/score`)
@@ -65,8 +64,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - `backend/app/data_source.py` where the data comes from (Munich tables now, PostGIS later, same return format) and the service 2 model
 - `backend/scripts/build_munich_data.py` builds the Munich tables; `train_landlord.py` trains service 2; `make_test_values.py` writes the expected values from the original test scripts
 - `backend/tests/` pytest; run `cd backend && pytest -q`. `test_against_scripts.py` checks the backend against the test scripts.
-- `frontend/` React (Vite), mock data in `frontend/public/mock/`
-- `frontend/prototype/` clickable HTML prototype (single file, older API output for the 3 demo addresses). Design reference for the React app.
+- `frontend/` React (Vite) app: Check, Compare, Match and Report screens, map with MapLibre (OpenFreeMap tiles). All UI text in `src/strings.js`, design tokens in `src/styles/tokens.css`, mock data in `public/mock/`. See `frontend/README.md`.
 - `docs/api.md` the API contract between backend and frontend. Change it only together with Derrick.
 
 ## Rules
@@ -79,8 +77,10 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 ## How to run
     cp .env.example .env
     docker compose up --build        # backend on http://localhost:8000/docs
+Docker also serves the frontend on http://localhost:5173 (nginx, `/api/` forwarded to the backend).
 or without Docker:
     cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload --port 8000
+    cd frontend && npm install && npm run dev       # http://localhost:5173
 
 Build the files that are not in git (service 2), from `backend/`:
     pip install -r scripts/requirements.txt
