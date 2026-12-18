@@ -165,6 +165,22 @@ def square_scores(business: str) -> np.ndarray:
                      for i in range(len(g["xy"]))])
 
 
+@lru_cache
+def sorted_square_scores(business: str) -> list[float]:
+    """Exact scores of all reference squares, sorted (for the percentile)."""
+    return sorted(float(s) for s in square_scores(business))
+
+
+@lru_cache
+def shown_square_scores(business: str) -> list[int]:
+    """Scores of all reference squares as the API shows them (for the heatmap)."""
+    g, ref = grid(), reference(business)
+    raw = {"shops": g["R"][business], "residents": g["P"], "magnets": g["M"], "transit": g["T"],
+           "competition": g["D"][business]}
+    return [scoring.shown_score(scoring.factor_values({k: v[i] for k, v in raw.items()}, ref), business)
+            for i in range(len(g["xy"]))]
+
+
 def squares_near(lat: float, lon: float, radius_m: float) -> list[dict]:
     x, y = to_xy(lat, lon)
     g = grid()
@@ -197,8 +213,12 @@ def evaluate(lat: float, lon: float, business: str) -> dict:
               + [{**p, "kind": "transit", "category": "station"} for p in stations]
               + [{**p, "kind": "transit", "category": "bus_stop"} for p in L["bus_stop"].within(x, y, BUS_RADIUS_M)])
     places.sort(key=lambda p: p["distance_m"])
+    exact = scoring.score(values, business)
     return {"raw": raw, "values": values, "points": scoring.points(values, business),
-            "score": scoring.score(values, business), "places": places}
+            "score": exact, "shown_score": scoring.shown_score(values, business),
+            # share of the Munich reference squares with a lower score for this type (ties count half)
+            "percentile": scoring.percentile(sorted_square_scores(business), exact),
+            "places": places}
 
 
 # ---------- service 2: empty-shop ranking ----------
@@ -273,3 +293,4 @@ def warm_up() -> None:
     layers(), population(), grid()
     for t in BUSINESS_TYPES:
         reference(t)
+        sorted_square_scores(t)

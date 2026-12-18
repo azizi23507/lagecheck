@@ -15,12 +15,19 @@ const MOCK_FILES = {
 
 // kind: "notFound" | "outside" | "unavailable" | "invalid" | "network" | "server" | "mockOnly"
 export class ApiError extends Error {
-  constructor(kind, status, detail) {
-    super(detail || kind);
+  constructor(kind, status, message, address) {
+    super(message || kind);
     this.kind = kind;
     this.status = status;
+    this.address = address;       // the address that failed (404), so Compare can name it
   }
 }
+
+// The backend's fixed error codes -> what the UI shows.
+const KINDS = {
+  not_found: "notFound", outside: "outside", model_not_built: "unavailable",
+  unknown_type: "invalid", unknown_previous_use: "invalid",
+};
 
 // "Leopoldstraße 50, München" and "Leopoldstraße 50, 80802 München" are the same example.
 function sameAddress(a, b) {
@@ -60,22 +67,19 @@ async function request(path, { params, body } = {}) {
   }
   if (res.ok) return res.json();
 
-  let detail = "";
+  // Our errors: {"detail": {"code", "message", "address"?}}. FastAPI's own 422 has a list instead.
+  let detail = {};
   try {
-    detail = (await res.json()).detail || "";
+    const body = await res.json();
+    if (body.detail && typeof body.detail === "object" && !Array.isArray(body.detail)) detail = body.detail;
   } catch {
     // no JSON body
   }
-  if (res.status === 404) {
-    // The backend uses 404 both for "not found" and "outside the Munich data area".
-    throw new ApiError(/outside/i.test(detail) ? "outside" : "notFound", 404, detail);
-  }
   if (res.status === 503) {
-    console.error(`Lagecheck backend: ${path} returned 503 (${detail}). The service 2 model is missing: run backend/scripts/train_landlord.py.`);
-    throw new ApiError("unavailable", 503, detail);
+    console.error(`Lagecheck backend: ${path} returned 503 (${detail.code}). The service 2 model is missing: run backend/scripts/train_landlord.py.`);
   }
-  if (res.status === 422) throw new ApiError("invalid", 422, typeof detail === "string" ? detail : "");
-  throw new ApiError("server", res.status, detail);
+  const kind = KINDS[detail.code] || (res.status === 422 ? "invalid" : res.status === 503 ? "unavailable" : "server");
+  throw new ApiError(kind, res.status, detail.message, detail.address);
 }
 
 export const api = {

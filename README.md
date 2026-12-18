@@ -6,7 +6,7 @@ Score any German street address for a small business, from free open data.
 - **Match my empty shop:** enter the address of an empty shop, get all business types ranked.
 
 University project, Digital Product Development, TH Deggendorf, winter semester 2026/27.
-Team: Aziz (backend, data), Derrick (frontend), Sammy and Isabel (business).
+Team: Aziz (backend, frontend, data), Sammy and Isabel (business).
 
 ## How the score works
 

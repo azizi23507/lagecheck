@@ -102,7 +102,9 @@ export default function CompareScreen({ params, types }) {
           />
         )}
         {cmp.loading && <Skeleton />}
-        {cmp.error && <ErrorBlock error={cmp.error} onRetry={cmp.retry} compare />}
+        {cmp.error && (
+          <ErrorBlock error={cmp.error} onRetry={cmp.retry} letterOf={(a) => LETTERS[asked.indexOf(a)] || null} />
+        )}
         {results && (
           <div className="result" key={key}>
             <h2>{S.compare.title(label)}</h2>
@@ -124,7 +126,12 @@ export default function CompareScreen({ params, types }) {
                 <tbody>
                   <tr className="score-row">
                     <th scope="row">{S.compare.score}</th>
-                    {results.map((r, i) => <td key={i} className="num">{r.score}</td>)}
+                    {results.map((r, i) => (
+                      <td key={i} className="num">
+                        {r.score}
+                        <span className="cell-note">{S.score.higherThan(r.percentile)}</span>
+                      </td>
+                    ))}
                   </tr>
                   {FACTORS.map((f) => (
                     <tr key={f}>

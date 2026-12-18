@@ -13,10 +13,14 @@ export function Skeleton() {
   );
 }
 
-export function ErrorBlock({ error, onRetry, compare }) {
+// letterOf (Compare only): the letter of an address the user entered, to name the one that failed
+export function ErrorBlock({ error, onRetry, letterOf }) {
+  const letter = letterOf && error.address ? letterOf(error.address) : null;
   let text = S.states.server;
-  if (error.kind === "outside") text = S.states.outside;
-  else if (error.kind === "notFound") text = compare ? S.states.compareFailed : S.states.notFound;
+  if (error.kind === "outside") text = letter ? S.states.compareOutside(letter, error.address) : S.states.outside;
+  else if (error.kind === "notFound") {
+    text = letter ? S.states.compareNotFound(letter, error.address) : letterOf ? S.states.compareFailed : S.states.notFound;
+  }
   else if (error.kind === "unavailable") text = S.states.unavailable;
   else if (error.kind === "network") text = S.states.network;
   else if (error.kind === "mockOnly") text = S.states.mockOnly;
