@@ -1,0 +1,102 @@
+[
+  {
+    "value": "bakery",
+    "label": "Bakery"
+  },
+  {
+    "value": "bar",
+    "label": "Bar"
+  },
+  {
+    "value": "beauty",
+    "label": "Beauty salon"
+  },
+  {
+    "value": "bicycle",
+    "label": "Bicycle shop"
+  },
+  {
+    "value": "books",
+    "label": "Bookshop"
+  },
+  {
+    "value": "butcher",
+    "label": "Butcher"
+  },
+  {
+    "value": "cafe",
+    "label": "Café"
+  },
+  {
+    "value": "car_repair",
+    "label": "Car repair"
+  },
+  {
+    "value": "chemist",
+    "label": "Drugstore"
+  },
+  {
+    "value": "clothes",
+    "label": "Clothes shop"
+  },
+  {
+    "value": "convenience",
+    "label": "Convenience store"
+  },
+  {
+    "value": "fast_food",
+    "label": "Fast food"
+  },
+  {
+    "value": "florist",
+    "label": "Florist"
+  },
+  {
+    "value": "hair_salon",
+    "label": "Hair salon"
+  },
+  {
+    "value": "ice_cream",
+    "label": "Ice cream"
+  },
+  {
+    "value": "kiosk",
+    "label": "Kiosk"
+  },
+  {
+    "value": "mobile_phone",
+    "label": "Mobile phone shop"
+  },
+  {
+    "value": "none",
+    "label": "No known previous use"
+  },
+  {
+    "value": "optician",
+    "label": "Optician"
+  },
+  {
+    "value": "other_shop",
+    "label": "Other shop"
+  },
+  {
+    "value": "pharmacy",
+    "label": "Pharmacy"
+  },
+  {
+    "value": "pub",
+    "label": "Pub"
+  },
+  {
+    "value": "restaurant",
+    "label": "Restaurant"
+  },
+  {
+    "value": "supermarket",
+    "label": "Supermarket"
+  },
+  {
+    "value": "vacant_shop",
+    "label": "Vacant shop"
+  }
+]

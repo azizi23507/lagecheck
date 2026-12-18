@@ -1,0 +1,112 @@
+[
+  {
+    "type": "cafe",
+    "label": "Café",
+    "reliability": "normal"
+  },
+  {
+    "type": "bakery",
+    "label": "Bakery",
+    "reliability": "normal"
+  },
+  {
+    "type": "fast_food",
+    "label": "Fast food",
+    "reliability": "normal"
+  },
+  {
+    "type": "hair_salon",
+    "label": "Hair salon",
+    "reliability": "normal"
+  },
+  {
+    "type": "restaurant",
+    "label": "Restaurant",
+    "reliability": "normal"
+  },
+  {
+    "type": "bar",
+    "label": "Bar",
+    "reliability": "normal"
+  },
+  {
+    "type": "pub",
+    "label": "Pub",
+    "reliability": "normal"
+  },
+  {
+    "type": "ice_cream",
+    "label": "Ice cream",
+    "reliability": "normal"
+  },
+  {
+    "type": "pharmacy",
+    "label": "Pharmacy",
+    "reliability": "normal"
+  },
+  {
+    "type": "supermarket",
+    "label": "Supermarket",
+    "reliability": "normal"
+  },
+  {
+    "type": "kiosk",
+    "label": "Kiosk",
+    "reliability": "normal"
+  },
+  {
+    "type": "convenience",
+    "label": "Convenience store",
+    "reliability": "normal"
+  },
+  {
+    "type": "clothes",
+    "label": "Clothes shop",
+    "reliability": "normal"
+  },
+  {
+    "type": "beauty",
+    "label": "Beauty salon",
+    "reliability": "normal"
+  },
+  {
+    "type": "florist",
+    "label": "Florist",
+    "reliability": "normal"
+  },
+  {
+    "type": "optician",
+    "label": "Optician",
+    "reliability": "normal"
+  },
+  {
+    "type": "bicycle",
+    "label": "Bicycle shop",
+    "reliability": "normal"
+  },
+  {
+    "type": "car_repair",
+    "label": "Car repair",
+    "reliability": "low"
+  },
+  {
+    "type": "butcher",
+    "label": "Butcher",
+    "reliability": "normal"
+  },
+  {
+    "type": "chemist",
+    "label": "Drugstore",
+    "reliability": "normal"
+  },
+  {
+    "type": "mobile_phone",
+    "label": "Mobile phone shop",
+    "reliability": "normal"
+  },
+  {
+    "type": "books",
+    "label": "Bookshop",
+    "reliability": "normal"
+  }
+]

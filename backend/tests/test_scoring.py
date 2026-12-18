@@ -1,46 +1,90 @@
-"""API and scoring tests on the demo area (Munich Schwabing)."""
+"""API and scoring tests on the Munich data (map as of 1 Jan 2020)."""
+import pytest
 from fastapi.testclient import TestClient
 
+from app import data_source as ds
 from app import scoring
 from app.main import app
-from app.weights import BUSINESS_TYPES
+from app.weights import BUSINESS_TYPES, FACTORS
 
 client = TestClient(app)
 LEO = "Leopoldstraße 50, München"
 
+# Leopoldstraße 50, area score per type (service 1). Change only together with CLAUDE.md.
+LEO_SCORES = {
+    "cafe": 88, "bakery": 87, "fast_food": 89, "hair_salon": 86, "restaurant": 87, "bar": 87, "pub": 88,
+    "ice_cream": 87, "pharmacy": 89, "supermarket": 87, "kiosk": 88, "convenience": 93, "clothes": 87,
+    "beauty": 87, "florist": 88, "optician": 87, "bicycle": 88, "car_repair": 93, "butcher": 87,
+    "chemist": 88, "mobile_phone": 87, "books": 88,
+}
 
-def test_weights_add_up_to_one():
+
+def test_22_types_and_weights_add_up_to_one():
+    assert len(BUSINESS_TYPES) == 22
     for t in BUSINESS_TYPES.values():
+        assert list(t["weights"]) == FACTORS
         assert round(sum(t["weights"].values()), 6) == 1
+        assert t["weights"]["local"] == 0
 
 
-def test_percentile():
+def test_percentile_ties_count_half():
     assert scoring.percentile([1, 2, 3, 4], 0) == 0
     assert scoring.percentile([1, 2, 3, 4], 5) == 100
     assert scoring.percentile([1, 2, 3, 4], 2) == 37.5
+    assert scoring.percentile([1, 2, 2, 4], 2) == 50
+
+
+def test_transit_value():
+    assert scoring.transit_value(None, 0) == 0
+    assert scoring.transit_value(100, 5) == 100
+    assert scoring.transit_value(350, 0) == 0.6 * 50
+    assert scoring.transit_value(600, 10) == 40         # 600 m is too far for the station part
+
+
+def test_shops_value_subtracts_same_type_only_if_counted():
+    assert scoring.shops_value(10, 3, "cafe") == 7
+    assert scoring.shops_value(10, 3, "pharmacy") == 10   # amenity=pharmacy is not in the shop count
+    assert scoring.shops_value(2, 3, "bakery") == 0
+
+
+def test_score_formula():
+    values = {"shops": 80, "residents": 60, "magnets": 40, "transit": 20, "competition": 30, "local": None}
+    w = BUSINESS_TYPES["cafe"]["weights"]
+    expected = 80 * w["shops"] + 60 * w["residents"] + 40 * w["magnets"] + 20 * w["transit"] + 70 * w["competition"]
+    assert abs(scoring.score(values, "cafe") - expected) < 1e-9
+    assert abs(sum(scoring.points(values, "cafe").values()) - expected) < 1e-9
 
 
 def test_reference_scores_leopoldstrasse_50():
-    expected = {"cafe": 79, "bakery": 70, "fast_food": 75, "hair_salon": 78}
-    for t, s in expected.items():
+    for t, s in LEO_SCORES.items():
         r = client.get("/score", params={"address": LEO, "type": t})
         assert r.status_code == 200, r.text
-        assert r.json()["score"] == s
+        assert r.json()["score"] == s, t
 
 
 def test_score_shape():
     body = client.get("/score", params={"address": "Leopoldstrasse 50", "type": "cafe"}).json()
-    assert set(body["factors"]) == {"residents", "magnets", "transit", "competition", "local"}
-    assert body["counts"]["competitors"] == 8
+    assert list(body["factors"]) == FACTORS
+    assert body["factors"]["local"] is None
+    assert set(body["points"]) == set(FACTORS) - {"local"}
+    assert abs(sum(body["points"].values()) - body["score"]) < 1
+    assert body["counts"]["competitors"] == 9
+    assert body["verdict"] in ("good", "average", "risky")
     assert all("walk_min" in p for p in body["places"])
     assert body["reasons"]["good"]
+    assert body["note"] == "Map data as of 1 Jan 2020."
 
 
-def test_match_ranked():
-    ranking = client.get("/match", params={"address": LEO}).json()["ranking"]
-    scores = [x["score"] for x in ranking]
-    assert scores == sorted(scores, reverse=True)
-    assert len(ranking) == len(BUSINESS_TYPES)
+def test_reasons_name_the_factors_with_most_points():
+    body = client.get("/score", params={"address": LEO, "type": "cafe"}).json()
+    top = max(body["points"], key=body["points"].get)
+    assert top == "shops"
+    assert "shops and restaurants" in body["reasons"]["good"][0]
+
+
+def test_business_types_endpoint():
+    types = client.get("/business-types").json()
+    assert [t["type"] for t in types] == list(BUSINESS_TYPES)
 
 
 def test_compare_picks_best():
@@ -48,10 +92,11 @@ def test_compare_picks_best():
     assert r["best"].startswith("Leopoldstraße 50")
 
 
-def test_heatmap():
-    r = client.get("/heatmap", params={"address": LEO, "type": "cafe", "step_m": 100}).json()
-    assert r["score_here"] == 79
-    assert len(r["cells"]) > 30
+def test_heatmap_on_reference_squares():
+    r = client.get("/heatmap", params={"address": LEO, "type": "cafe"}).json()
+    assert r["score_here"] == LEO_SCORES["cafe"]
+    assert r["step_m"] == 200
+    assert len(r["cells"]) > 20
 
 
 def test_suggest():
@@ -60,3 +105,89 @@ def test_suggest():
 
 def test_unknown_type_422():
     assert client.get("/score", params={"address": LEO, "type": "zoo"}).status_code == 422
+
+
+
+# ---------- service 2 (needs the model and the building table, which are not in git: skipped in CI) ----------
+
+needs_model = pytest.mark.skipif(not (ds.MODEL_FILE.exists() and ds.BUILDINGS_FILE.exists()),
+                                 reason="service 2 model not built (scripts/train_landlord.py)")
+
+
+@needs_model
+def test_match_ranking():
+    body = client.get("/match", params={"address": LEO}).json()
+    ranking = body["ranking"]
+    assert len(ranking) == 18                     # trained on case set (b): pub has enough openings
+    chances = [x["chance"] for x in ranking]
+    assert chances == sorted(chances, reverse=True)
+    assert abs(sum(chances) - 1) < 0.01
+    for x in ranking:
+        assert x["fit"] == scoring.fit_label(x["vs_average"])
+        assert len(x["reasons"]) <= 3
+        assert not any("within 300 m" in r for r in x["reasons"])     # never the 22 single-type counts
+        assert not any(r.startswith(("Few", "Little", "Small")) for r in x["reasons"])
+        assert x["area_score"] == LEO_SCORES[x["type"]]
+    assert [x["type"] for x in body["rare"]] == ["pharmacy", "butcher", "chemist", "books"]
+    assert all(x["note"] == "too few openings to learn" for x in body["rare"])
+    assert body["building"]["kind"] in scoring.BUILDING_KINDS
+
+
+@needs_model
+def test_match_previous_use():
+    uses = [u["value"] for u in client.get("/previous-uses").json()]
+    assert len(uses) == 25 and "vacant_shop" in uses and "none" in uses
+    assert client.get("/match", params={"address": LEO, "previous_use": "vacant_shop"}).status_code == 200
+    assert client.get("/match", params={"address": LEO, "previous_use": "zoo"}).status_code == 422
+
+
+@needs_model
+def test_previous_cafe_makes_cafe_more_likely():
+    def cafe(previous_use):
+        r = client.get("/match", params={"address": LEO, "previous_use": previous_use}).json()
+        return next(x for x in r["ranking"] if x["type"] == "cafe")
+    before, after = cafe("none"), cafe("cafe")
+    assert after["chance"] > before["chance"]
+    assert after["reasons"][0] == "Previous use: Café"
+
+
+def test_service2_reasons_only_understandable_factors():
+    assert scoring.factor_reason("n_cafe", 2.0) is None
+    assert scoring.factor_reason("levels", 2.0) is None
+    assert scoring.factor_reason("near_uni", 1.0) == "Many university buildings within 500 m"
+    assert scoring.factor_reason("prev_cafe", 1.0) == "Previous use: Café"
+    assert scoring.factor_reason("mix_cars", -1.0) is None        # no "Few ..." reasons
+    assert scoring.factor_reason("T", -1.0) is None
+    assert scoring.factor_reason("log_area", -1.0) is None
+    names = ["n_cafe", "mix_cars", "P", "T", "R"]
+    z = [3.0, -2.0, 1.0, -1.0, 1.0]
+    contributions = [9.0, 4.0, 2.0, -0.5, 0.0]  # n_cafe never a reason; mix_cars pushes up only by being low
+    assert scoring.main_reasons(names, contributions, z) == ["Many residents nearby"]
+
+
+def test_reliability():
+    car = client.get("/score", params={"address": LEO, "type": "car_repair"}).json()
+    assert car["reliability"] == "low"
+    assert car["reliability_note"] == "this type is hard to predict from location"
+    cafe = client.get("/score", params={"address": LEO, "type": "cafe"}).json()
+    assert cafe["reliability"] == "normal" and cafe["reliability_note"] is None
+    low = [x["type"] for x in client.get("/business-types").json() if x["reliability"] == "low"]
+    assert low == ["car_repair"]
+
+
+def test_match_503_without_model(monkeypatch, tmp_path):
+    monkeypatch.setattr(ds, "MODEL_FILE", tmp_path / "missing.joblib")
+    ds.landlord_model.cache_clear()
+    try:
+        r = client.get("/match", params={"address": LEO})
+        assert r.status_code == 503
+        assert r.json()["detail"] == "model not built yet"
+    finally:
+        ds.landlord_model.cache_clear()
+
+
+def test_fit_label():
+    assert scoring.fit_label(2.5) == "strong"
+    assert scoring.fit_label(1.5) == "good"
+    assert scoring.fit_label(0.75) == "medium"
+    assert scoring.fit_label(0.74) == "weak"

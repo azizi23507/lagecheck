@@ -1,0 +1,4381 @@
+{
+ "service1": {
+  "grid_squares": 6108,
+  "points": [
+   {
+    "name": "Leopoldstra\u00dfe 50",
+    "lat": 48.1578048,
+    "lon": 11.5853266,
+    "square_m": 93.41641310001992,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 74.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 9.0
+      },
+      "factors": {
+       "shops": 98.87033398821218,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 97.896201702685
+      },
+      "score": 88.17829076620825
+     },
+     "bakery": {
+      "raw": {
+       "shops": 74.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 5.0
+      },
+      "factors": {
+       "shops": 98.79666011787819,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 97.41322855271774
+      },
+      "score": 86.56810740013098
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 78.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 98.9358218729535,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 88.79338572364112
+      },
+      "score": 89.10166994106089
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 74.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 98.88670595939752,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 94.35985592665357
+      },
+      "score": 86.09299279633268
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 60.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 26.0
+      },
+      "factors": {
+       "shops": 98.60019646365423,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 98.97675180091683
+      },
+      "score": 87.18745907007205
+     },
+     "bar": {
+      "raw": {
+       "shops": 74.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 8.0
+      },
+      "factors": {
+       "shops": 98.76391617550753,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 99.39423706614276
+      },
+      "score": 87.22757039947611
+     },
+     "pub": {
+      "raw": {
+       "shops": 77.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 98.83759004584152,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 96.48821218074656
+      },
+      "score": 87.55500982318271
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 75.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 98.7475442043222,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 99.77897838899804
+      },
+      "score": 87.18091028159792
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 78.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 98.79666011787819,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 81.06581532416503
+      },
+      "score": 89.0767845448592
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 76.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 98.81303208906353,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 97.42960052390308
+      },
+      "score": 87.44859201047807
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 78.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 98.84577603143418,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 88.43320235756386
+      },
+      "score": 88.36460379829732
+     },
+     "convenience": {
+      "raw": {
+       "shops": 78.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 98.82940406024885,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 44.13883431565161
+      },
+      "score": 92.78585461689588
+     },
+     "clothes": {
+      "raw": {
+       "shops": 66.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 20.0
+      },
+      "factors": {
+       "shops": 98.65749836280288,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 99.07498362802882
+      },
+      "score": 87.20628683693518
+     },
+     "beauty": {
+      "raw": {
+       "shops": 76.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 98.80484610347085,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 98.05173542894565
+      },
+      "score": 87.38228552717747
+     },
+     "florist": {
+      "raw": {
+       "shops": 77.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 98.82121807465619,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 91.14276358873609
+      },
+      "score": 88.0813686967911
+     },
+     "optician": {
+      "raw": {
+       "shops": 73.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 8.0
+      },
+      "factors": {
+       "shops": 98.69024230517354,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 99.92632612966601
+      },
+      "score": 87.13752455795678
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 77.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 98.81303208906353,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 91.69122462344467
+      },
+      "score": 88.0224296005239
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 78.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 98.80484610347085,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 42.665356908971845
+      },
+      "score": 92.92092337917485
+     },
+     "butcher": {
+      "raw": {
+       "shops": 76.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 98.7721021611002,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 98.1335952848723
+      },
+      "score": 87.35772757039948
+     },
+     "chemist": {
+      "raw": {
+       "shops": 77.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 98.78847413228553,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 93.5003274394237
+      },
+      "score": 87.82924034053701
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 75.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 6.0
+      },
+      "factors": {
+       "shops": 98.76391617550753,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 99.60707269155206
+      },
+      "score": 87.20628683693518
+     },
+     "books": {
+      "raw": {
+       "shops": 78.0,
+       "residents": 7710.0,
+       "magnets": 53.0,
+       "transit": 91.8289944792624,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 98.87851997380484,
+       "residents": 86.28028814669287,
+       "magnets": 98.90307793058284,
+       "transit": 97.93713163064834,
+       "competition": 94.7773411918795
+      },
+      "score": 87.74656188605108
+     }
+    }
+   },
+   {
+    "name": "Siegfriedstra\u00dfe 11",
+    "lat": 48.1631897,
+    "lon": 11.5840622,
+    "square_m": 113.329243390115,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 38.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 96.94662737393583,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 97.09397511460381
+      },
+      "score": 87.49148657498363
+     },
+     "bakery": {
+      "raw": {
+       "shops": 40.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 6.0
+      },
+      "factors": {
+       "shops": 97.11853307138179,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 98.39554682383759
+      },
+      "score": 87.50573018991487
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 97.19220694171578,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 97.97806155861166
+      },
+      "score": 87.50695808775376
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 36.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 96.72560576293385,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 97.86345776031435
+      },
+      "score": 87.44204322200393
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 16.0
+      },
+      "factors": {
+       "shops": 96.90569744597249,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 97.35592665356909
+      },
+      "score": 87.47249508840865
+     },
+     "bar": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.05304518664047,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 43.94237066142764
+      },
+      "score": 92.8875245579568
+     },
+     "pub": {
+      "raw": {
+       "shops": 39.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 96.92206941715783,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 96.48821218074656
+      },
+      "score": 87.56745252128357
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 96.9957432874918,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 46.6683038637852
+      },
+      "score": 92.5862802881467
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 96.97118533071382,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 99.00130975769483
+      },
+      "score": 87.34070072036673
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 39.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 96.94662737393583,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 94.4253438113949
+      },
+      "score": 87.78601833660773
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 97.02848722986246,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 96.89751146037983
+      },
+      "score": 87.57973149967256
+     },
+     "convenience": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.01211525867714,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 44.13883431565161
+      },
+      "score": 92.84741322855272
+     },
+     "clothes": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 97.29862475442044,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 96.2426326129666
+      },
+      "score": 87.78028814669287
+     },
+     "beauty": {
+      "raw": {
+       "shops": 40.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.98755730189916,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 90.15225933202358
+      },
+      "score": 88.23379174852653
+     },
+     "florist": {
+      "raw": {
+       "shops": 40.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 96.93025540275049,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 99.20595939751145
+      },
+      "score": 87.2997707924034
+     },
+     "optician": {
+      "raw": {
+       "shops": 39.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.84020956123118,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 97.35592665356909
+      },
+      "score": 87.43975114603798
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 40.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.90569744597249,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 98.09266535690897
+      },
+      "score": 87.39882121807466
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.01211525867714,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 42.665356908971845
+      },
+      "score": 92.9947609692207
+     },
+     "butcher": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.00392927308448,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 91.01178781925344
+      },
+      "score": 88.1560248853962
+     },
+     "chemist": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.9957432874918,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 98.5592665356909
+      },
+      "score": 87.39718402095612
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 40.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.91388343156517,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 96.14440078585463
+      },
+      "score": 87.59774066797644
+     },
+     "books": {
+      "raw": {
+       "shops": 40.0,
+       "residents": 13078.0,
+       "magnets": 39.0,
+       "transit": 84.72366871107462,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.94662737393583,
+       "residents": 97.41322855271774,
+       "magnets": 97.10216110019645,
+       "transit": 96.20170268500328,
+       "competition": 98.17452521283563
+      },
+      "score": 87.41110019646364
+     }
+    }
+   },
+   {
+    "name": "Herzogstra\u00dfe 61",
+    "lat": 48.162454,
+    "lon": 11.5759519,
+    "square_m": 73.11450583304564,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 44.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 8.0
+      },
+      "factors": {
+       "shops": 97.5687622789784,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 97.60150622134906
+      },
+      "score": 82.29977079240341
+     },
+     "bakery": {
+      "raw": {
+       "shops": 44.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 97.50327439423707,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 93.3120497707924
+      },
+      "score": 84.19327111984283
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 43.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 5.0
+      },
+      "factors": {
+       "shops": 97.4705304518664,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 96.61918795022922
+      },
+      "score": 81.71823837590046
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 38.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 16.0
+      },
+      "factors": {
+       "shops": 96.94662737393583,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 99.88539620170268
+      },
+      "score": 85.46447282252782
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 37.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 15.0
+      },
+      "factors": {
+       "shops": 97.20039292730844,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 97.05304518664047
+      },
+      "score": 82.88400458415192
+     },
+     "bar": {
+      "raw": {
+       "shops": 45.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.48690242305173,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 91.38834315651604
+      },
+      "score": 83.59372953503602
+     },
+     "pub": {
+      "raw": {
+       "shops": 45.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 97.5196463654224,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 93.94237066142763
+      },
+      "score": 83.3546987557302
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.52783235101506,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 46.6683038637852
+      },
+      "score": 88.08619842829077
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 97.51146037982973,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 93.96692861820564
+      },
+      "score": 83.34814996725606
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 97.57694826457104,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 87.53274394237066
+      },
+      "score": 84.02431237721022
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.58513425016372,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 88.43320235756386
+      },
+      "score": 83.93835952848724
+     },
+     "convenience": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.54420432220039,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 92.84544859201048
+      },
+      "score": 83.4766699410609
+     },
+     "clothes": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 10.0
+      },
+      "factors": {
+       "shops": 97.36411263916176,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 98.45284872298625
+      },
+      "score": 82.825884086444
+     },
+     "beauty": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.61787819253438,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 42.6981008513425
+      },
+      "score": 88.52824165029469
+     },
+     "florist": {
+      "raw": {
+       "shops": 45.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 97.44597249508841,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 97.7570399476097
+      },
+      "score": 82.936394891945
+     },
+     "optician": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.52783235101506,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 44.76096922069417
+      },
+      "score": 88.27693189259988
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 45.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 97.46234446627375,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 98.09266535690897
+      },
+      "score": 82.91101833660774
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.52783235101506,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 42.665356908971845
+      },
+      "score": 88.48649312377212
+     },
+     "butcher": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.52783235101506,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 42.43614931237721
+      },
+      "score": 88.50941388343158
+     },
+     "chemist": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.52783235101506,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 93.5003274394237
+      },
+      "score": 83.40299607072691
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.52783235101506,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 47.2822527832351
+      },
+      "score": 88.02480353634579
+     },
+     "books": {
+      "raw": {
+       "shops": 46.0,
+       "residents": 18388.0,
+       "magnets": 25.0,
+       "transit": 36.04760837658689,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.53601833660774,
+       "residents": 99.950884086444,
+       "magnets": 92.9354944335298,
+       "transit": 63.67059593975115,
+       "competition": 46.08709888670596
+      },
+      "score": 88.14841191879503
+     }
+    }
+   },
+   {
+    "name": "Marienplatz",
+    "lat": 48.13743,
+    "lon": 11.57549,
+    "square_m": 59.06564662297736,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 207.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 29.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.950884086444
+      },
+      "score": 87.26162409954159
+     },
+     "bakery": {
+      "raw": {
+       "shops": 218.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 9.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.65618860510806
+      },
+      "score": 83.42657170923378
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 219.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 13.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.21414538310412
+      },
+      "score": 87.35388015717092
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 224.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 6.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 96.98755730189916
+      },
+      "score": 81.48207269155206
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 200.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 62.0
+      },
+      "factors": {
+       "shops": 99.950884086444,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.90176817288801
+      },
+      "score": 85.47306810740012
+     },
+     "bar": {
+      "raw": {
+       "shops": 222.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 5.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 98.76391617550753
+      },
+      "score": 85.59503929273085
+     },
+     "pub": {
+      "raw": {
+       "shops": 222.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 5.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 98.68205631958088
+      },
+      "score": 85.60322527832352
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 225.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 46.6683038637852
+      },
+      "score": 90.80460052390308
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 225.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 5.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.54977079240341
+      },
+      "score": 85.51645383104126
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 225.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 31.50785854616896
+      },
+      "score": 92.32064505566471
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 223.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.75442043222003
+      },
+      "score": 85.4959888670596
+     },
+     "convenience": {
+      "raw": {
+       "shops": 223.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.25507531106746
+      },
+      "score": 85.54592337917485
+     },
+     "clothes": {
+      "raw": {
+       "shops": 178.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 97.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.96725605762934
+      },
+      "score": 85.47470530451866
+     },
+     "beauty": {
+      "raw": {
+       "shops": 224.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 90.15225933202358
+      },
+      "score": 86.45620497707924
+     },
+     "florist": {
+      "raw": {
+       "shops": 224.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 5.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.96725605762934
+      },
+      "score": 85.47470530451866
+     },
+     "optician": {
+      "raw": {
+       "shops": 221.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 6.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.72986247544205
+      },
+      "score": 85.4984446627374
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 225.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 43.164702030124424
+      },
+      "score": 91.15496070726917
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 225.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 42.665356908971845
+      },
+      "score": 91.20489521938441
+     },
+     "butcher": {
+      "raw": {
+       "shops": 214.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 18.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.95907007203667
+      },
+      "score": 85.47552390307793
+     },
+     "chemist": {
+      "raw": {
+       "shops": 224.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 93.5003274394237
+      },
+      "score": 86.12139816633922
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 221.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.22233136869679
+      },
+      "score": 85.54919777341192
+     },
+     "books": {
+      "raw": {
+       "shops": 223.0,
+       "residents": 5081.0,
+       "magnets": 42.0,
+       "transit": 100.0,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 99.96725605762934,
+       "residents": 68.1237721021611,
+       "magnets": 97.5196463654224,
+       "transit": 99.67256057629339,
+       "competition": 99.86902423051735
+      },
+      "score": 85.48452848722987
+     }
+    }
+   },
+   {
+    "name": "Hauptbahnhof",
+    "lat": 48.14036,
+    "lon": 11.55875,
+    "square_m": 119.31940141679401,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 120.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 16.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 99.41060903732809
+      },
+      "score": 85.54444990176817
+     },
+     "bakery": {
+      "raw": {
+       "shops": 114.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 17.0
+      },
+      "factors": {
+       "shops": 99.58251473477407,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 99.99181401440734
+      },
+      "score": 77.86100196463654
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 108.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 33.0
+      },
+      "factors": {
+       "shops": 99.53339882121807,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 99.950884086444
+      },
+      "score": 85.4050425671251
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 126.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 99.67256057629339,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 94.35985592665357
+      },
+      "score": 74.45407662082516
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 117.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 19.0
+      },
+      "factors": {
+       "shops": 99.70530451866405,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 97.87982973149967
+      },
+      "score": 82.22077603143418
+     },
+     "bar": {
+      "raw": {
+       "shops": 126.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 99.68893254747871,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 98.28912901113294
+      },
+      "score": 82.17166011787819
+     },
+     "pub": {
+      "raw": {
+       "shops": 128.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 99.66437459070072,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 93.94237066142763
+      },
+      "score": 82.59405697445972
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 128.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 46.6683038637852
+      },
+      "score": 87.31737066142763
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 128.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 5.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 99.54977079240341
+      },
+      "score": 82.02922396856582
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 125.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 6.0
+      },
+      "factors": {
+       "shops": 99.64800261951538,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 99.50884086444007
+      },
+      "score": 82.02922396856582
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 126.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 96.89751146037983
+      },
+      "score": 82.29444990176816
+     },
+     "convenience": {
+      "raw": {
+       "shops": 123.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 99.63981663392273,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 99.90176817288801
+      },
+      "score": 81.98583824492471
+     },
+     "clothes": {
+      "raw": {
+       "shops": 124.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 8.0
+      },
+      "factors": {
+       "shops": 99.7871643745907,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 98.09266535690897
+      },
+      "score": 82.24042239685657
+     },
+     "beauty": {
+      "raw": {
+       "shops": 127.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 99.00130975769483
+      },
+      "score": 82.08407007203667
+     },
+     "florist": {
+      "raw": {
+       "shops": 127.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 91.14276358873609
+      },
+      "score": 82.86992468893254
+     },
+     "optician": {
+      "raw": {
+       "shops": 128.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 44.76096922069417
+      },
+      "score": 87.50810412573674
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 128.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 91.69122462344467
+      },
+      "score": 82.81507858546169
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 128.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 42.665356908971845
+      },
+      "score": 87.71766535690897
+     },
+     "butcher": {
+      "raw": {
+       "shops": 126.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 99.64800261951538,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 98.1335952848723
+      },
+      "score": 82.16674852652258
+     },
+     "chemist": {
+      "raw": {
+       "shops": 127.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 98.5592665356909
+      },
+      "score": 82.12827439423705
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 123.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 9.0
+      },
+      "factors": {
+       "shops": 99.63981663392273,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 99.85265225933202
+      },
+      "score": 81.9907498362803
+     },
+     "books": {
+      "raw": {
+       "shops": 125.0,
+       "residents": 3130.0,
+       "magnets": 70.0,
+       "transit": 94.05533263590843,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 99.65618860510806,
+       "residents": 41.33104125736738,
+       "magnets": 99.91814014407335,
+       "transit": 98.52652259332024,
+       "competition": 99.22233136869679
+      },
+      "score": 82.06196791093647
+     }
+    }
+   },
+   {
+    "name": "Sendling",
+    "lat": 48.1182,
+    "lon": 11.5403,
+    "square_m": 48.89064974195919,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 32.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.12802881466929,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 88.60510805500982
+      },
+      "score": 86.70988867059594
+     },
+     "bakery": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.2180746561886,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 87.0988867059594
+      },
+      "score": 87.78470857891291
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 26.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 8.0
+      },
+      "factors": {
+       "shops": 94.95743287491814,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 98.44466273739359
+      },
+      "score": 85.21709233791749
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 32.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.12802881466929,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 86.42763588736085
+      },
+      "score": 87.91085461689589
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 32.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 96.58644400785855,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 92.47707924034053
+      },
+      "score": 86.95284872298625
+     },
+     "bar": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 95.98886705959397,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 91.38834315651604
+      },
+      "score": 86.76293385723642
+     },
+     "pub": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.16077275703995,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 87.27079240340537
+      },
+      "score": 87.26064178127046
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 95.89882121807466,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 96.02161100196463
+      },
+      "score": 86.2545841519319
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 96.02161100196463,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 97.65062213490503
+      },
+      "score": 86.15307793058284
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.08709888670596,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 72.84708578912901
+      },
+      "score": 88.6661755075311
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 96.1034708578913,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 40.75802226588081
+      },
+      "score": 91.88326784544859
+     },
+     "convenience": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 96.12802881466929,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 44.13883431565161
+      },
+      "score": 91.5574656188605
+     },
+     "clothes": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 96.29993451211526,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 41.363785199738054
+      },
+      "score": 91.92092337917485
+     },
+     "beauty": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.15258677144728,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 90.15225933202358
+      },
+      "score": 86.9684020956123
+     },
+     "florist": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 95.90700720366732,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 97.7570399476097
+      },
+      "score": 86.08513425016372
+     },
+     "optician": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 95.91519318925998,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 92.95186640471512
+      },
+      "score": 86.56974459724951
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.13621480026195,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 91.69122462344467
+      },
+      "score": 86.80631958087754
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 96.0543549443353,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 42.665356908971845
+      },
+      "score": 91.6679764243615
+     },
+     "butcher": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 96.09528487229862,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 42.43614931237721
+      },
+      "score": 91.71136214800262
+     },
+     "chemist": {
+      "raw": {
+       "shops": 32.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 95.75965946299935,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 98.5592665356909
+      },
+      "score": 85.9312377210216
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 32.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 95.77603143418467,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 98.2973149967256
+      },
+      "score": 85.9656188605108
+     },
+     "books": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 13447.0,
+       "magnets": 20.0,
+       "transit": 85.2908468443616,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 96.07072691552064,
+       "residents": 97.78978388998036,
+       "magnets": 90.06221349050426,
+       "transit": 96.33267845448592,
+       "competition": 46.08709888670596
+      },
+      "score": 91.33398821218076
+     }
+    }
+   },
+   {
+    "name": "Pasing",
+    "lat": 48.1499,
+    "lon": 11.4618,
+    "square_m": 77.01600410472658,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 80.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 6.0
+      },
+      "factors": {
+       "shops": 99.00130975769483,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 96.4309102815979
+      },
+      "score": 86.39505566470203
+     },
+     "bakery": {
+      "raw": {
+       "shops": 76.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 9.0
+      },
+      "factors": {
+       "shops": 98.8621480026195,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 99.65618860510806
+      },
+      "score": 82.15798952193845
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 73.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 18.0
+      },
+      "factors": {
+       "shops": 98.81303208906353,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 99.72167648984937
+      },
+      "score": 86.03315324165031
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 80.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 99.04223968565815,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 97.86345776031435
+      },
+      "score": 80.05099869024231
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 76.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 8.0
+      },
+      "factors": {
+       "shops": 99.11591355599214,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 93.5003274394237
+      },
+      "score": 84.96676489849378
+     },
+     "bar": {
+      "raw": {
+       "shops": 82.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 99.01768172888016,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 43.94237066142764
+      },
+      "score": 89.8734446627374
+     },
+     "pub": {
+      "raw": {
+       "shops": 81.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 98.96037982973151,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 87.27079240340537
+      },
+      "score": 85.51195153896529
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 78.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 98.84577603143418,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 99.92632612966601
+      },
+      "score": 84.18909626719056
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 82.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 98.95219384413883,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 99.90995415848069
+      },
+      "score": 84.24394237066143
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 81.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 98.96037982973151,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 72.84708578912901
+      },
+      "score": 86.95432220039294
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 81.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 98.91944990176817,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 96.89751146037983
+      },
+      "score": 84.52881466928619
+     },
+     "convenience": {
+      "raw": {
+       "shops": 82.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 98.96037982973151,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 98.22364112639161
+      },
+      "score": 84.41666666666667
+     },
+     "clothes": {
+      "raw": {
+       "shops": 70.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 42.0
+      },
+      "factors": {
+       "shops": 98.75573018991487,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 99.67256057629339
+      },
+      "score": 84.16944990176817
+     },
+     "beauty": {
+      "raw": {
+       "shops": 81.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 99.00130975769483,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 98.05173542894565
+      },
+      "score": 84.45432220039292
+     },
+     "florist": {
+      "raw": {
+       "shops": 82.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 98.96856581532415,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 91.14276358873609
+      },
+      "score": 85.12884741322854
+     },
+     "optician": {
+      "raw": {
+       "shops": 81.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 5.0
+      },
+      "factors": {
+       "shops": 98.97675180091683,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 99.42698100851342
+      },
+      "score": 84.30451866404715
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 82.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 98.97675180091683,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 43.164702030124424
+      },
+      "score": 89.93074656188604
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 82.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 98.95219384413883,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 42.665356908971845
+      },
+      "score": 89.96840209561232
+     },
+     "butcher": {
+      "raw": {
+       "shops": 81.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 98.92763588736085,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 99.72986247544205
+      },
+      "score": 84.2496725605763
+     },
+     "chemist": {
+      "raw": {
+       "shops": 80.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 98.90307793058284,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 98.5592665356909
+      },
+      "score": 84.35445317616241
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 78.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 8.0
+      },
+      "factors": {
+       "shops": 98.8621480026195,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 99.7871643745907
+      },
+      "score": 84.21119842829077
+     },
+     "books": {
+      "raw": {
+       "shops": 80.0,
+       "residents": 4882.0,
+       "magnets": 29.0,
+       "transit": 100.0,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 98.90307793058284,
+       "residents": 65.63523248199084,
+       "magnets": 94.4007858546169,
+       "transit": 99.67256057629339,
+       "competition": 98.17452521283563
+      },
+      "score": 84.39292730844794
+     }
+    }
+   },
+   {
+    "name": "Giesing",
+    "lat": 48.1103,
+    "lon": 11.588,
+    "square_m": 66.69185712520604,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 57.45743287491813,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 34.95415848068107
+      },
+      "score": 69.73903077930582
+     },
+     "bakery": {
+      "raw": {
+       "shops": 1.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 44.71185330713818,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 87.0988867059594
+      },
+      "score": 60.11845121152587
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 57.20366732154552,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 88.79338572364112
+      },
+      "score": 64.63089390962672
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 57.37557301899149,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 33.063195808775376
+      },
+      "score": 72.71365422396858
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 60.64178127046497,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 81.8516699410609
+      },
+      "score": 67.54248526522593
+     },
+     "bar": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.53241650294696,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 43.94237066142764
+      },
+      "score": 69.27873280943025
+     },
+     "pub": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.81892599869024,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 41.11820563195809
+      },
+      "score": 69.70440406024885
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.37688277668631,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 46.6683038637852
+      },
+      "score": 68.92837262606417
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.368696791093654,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 35.469875573018996
+      },
+      "score": 70.04412246234448
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 57.858546168958746,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 72.84708578912901
+      },
+      "score": 67.05132612966601
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 56.868041912246234,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 88.43320235756386
+      },
+      "score": 64.99746234446627
+     },
+     "convenience": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.63883431565161,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 44.13883431565161
+      },
+      "score": 69.31229535036019
+     },
+     "clothes": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.655206286836936,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 41.363785199738054
+      },
+      "score": 69.5979862475442
+     },
+     "beauty": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.565160445317616,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 42.6981008513425
+      },
+      "score": 69.4195317616241
+     },
+     "florist": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.663392272429604,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 42.80451866404715
+      },
+      "score": 69.45800589390963
+     },
+     "optician": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.43418467583498,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 44.76096922069417
+      },
+      "score": 69.1477570399476
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.64702030124427,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 43.164702030124424
+      },
+      "score": 69.41380157170923
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 57.326457105435495,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 42.665356908971845
+      },
+      "score": 69.8034544859201
+     },
+     "butcher": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 56.581532416502945,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 91.01178781925344
+      },
+      "score": 64.59634905042566
+     },
+     "chemist": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.475114603798296,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 44.621807465618865
+      },
+      "score": 69.1821381794368
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.393254747871644,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 47.2822527832351
+      },
+      "score": 68.87516371971185
+     },
+     "books": {
+      "raw": {
+       "shops": 2.0,
+       "residents": 12376.0,
+       "magnets": 12.0,
+       "transit": 65.07421926963997,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 56.40962671905697,
+       "residents": 96.5946299934512,
+       "magnets": 80.13261296660119,
+       "transit": 88.8015717092338,
+       "competition": 46.08709888670596
+      },
+      "score": 69.00286509495743
+     }
+    }
+   },
+   {
+    "name": "Neuperlach",
+    "lat": 48.101,
+    "lon": 11.646,
+    "square_m": 133.0570751931113,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 39.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 97.0448592010478,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 92.43614931237721
+      },
+      "score": 82.95415848068107
+     },
+     "bakery": {
+      "raw": {
+       "shops": 38.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 5.0
+      },
+      "factors": {
+       "shops": 96.86476751800916,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 97.41322855271774
+      },
+      "score": 81.34544859201048
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 38.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 96.88932547478717,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 95.21938441388343
+      },
+      "score": 82.8618205631958
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 97.24132285527178,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 86.42763588736085
+      },
+      "score": 80.7094793713163
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 97.64243614931237,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 81.8516699410609
+      },
+      "score": 83.82203667321546
+     },
+     "bar": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.13490504256713,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 43.94237066142764
+      },
+      "score": 87.35920104780615
+     },
+     "pub": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.24132285527178,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 41.11820563195809
+      },
+      "score": 87.69482645710544
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.08578912901113,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 46.6683038637852
+      },
+      "score": 87.06204977079241
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.06123117223314,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 81.06581532416503
+      },
+      "score": 83.61001964636543
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 97.08578912901113,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 87.53274394237066
+      },
+      "score": 82.97560576293387
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.15946299934512,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 40.75802226588081
+      },
+      "score": 87.68991486574984
+     },
+     "convenience": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.14309102815979,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 44.13883431565161
+      },
+      "score": 87.3436476751801
+     },
+     "clothes": {
+      "raw": {
+       "shops": 36.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 6.0
+      },
+      "factors": {
+       "shops": 96.62737393582186,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 97.2331368696791
+      },
+      "score": 81.77635887360839
+     },
+     "beauty": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.12671905697447,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 42.6981008513425
+      },
+      "score": 87.47953503601835
+     },
+     "florist": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.11034708578913,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 42.80451866404715
+      },
+      "score": 87.46070726915521
+     },
+     "optician": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.00392927308448,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 92.95186640471512
+      },
+      "score": 82.39276358873609
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.02030124426982,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 91.69122462344467
+      },
+      "score": 82.52701375245579
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.09397511460381,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 42.665356908971845
+      },
+      "score": 87.4664374590701
+     },
+     "butcher": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.00392927308448,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 91.01178781925344
+      },
+      "score": 82.58677144728225
+     },
+     "chemist": {
+      "raw": {
+       "shops": 40.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.91388343156517,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 98.5592665356909
+      },
+      "score": 81.78700065487885
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 42.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 97.09397511460381,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 47.2822527832351
+      },
+      "score": 87.00474787164376
+     },
+     "books": {
+      "raw": {
+       "shops": 41.0,
+       "residents": 5416.0,
+       "magnets": 10.0,
+       "transit": 100.0,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 97.02030124426982,
+       "residents": 71.85658153241651,
+       "magnets": 76.08055009823183,
+       "transit": 99.67256057629339,
+       "competition": 94.7773411918795
+      },
+      "score": 82.2184020956123
+     }
+    }
+   },
+   {
+    "name": "Moosach",
+    "lat": 48.1795,
+    "lon": 11.51,
+    "square_m": 18.145139459809126,
+    "types": {
+     "cafe": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.35723641126391,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 77.99607072691552
+      },
+      "score": 85.97757039947608
+     },
+     "bakery": {
+      "raw": {
+       "shops": 31.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 8.0
+      },
+      "factors": {
+       "shops": 95.91519318925998,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 99.3860510805501
+      },
+      "score": 84.38867059593976
+     },
+     "fast_food": {
+      "raw": {
+       "shops": 30.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 95.73510150622135,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 97.97806155861166
+      },
+      "score": 83.82129993451213
+     },
+     "hair_salon": {
+      "raw": {
+       "shops": 29.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 8.0
+      },
+      "factors": {
+       "shops": 95.53863785199738,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 98.38736083824492
+      },
+      "score": 83.87074328749182
+     },
+     "restaurant": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 7.0
+      },
+      "factors": {
+       "shops": 96.74197773411919,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 92.47707924034053
+      },
+      "score": 85.0666339227243
+     },
+     "bar": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 95.98886705959397,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 91.38834315651604
+      },
+      "score": 84.79895219384414
+     },
+     "pub": {
+      "raw": {
+       "shops": 30.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 95.6286836935167,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 97.88801571709233
+      },
+      "score": 83.96889325474788
+     },
+     "ice_cream": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.07072691552064,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 96.02161100196463
+      },
+      "score": 84.37655533726262
+     },
+     "pharmacy": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 96.02161100196463,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 99.00130975769483
+      },
+      "score": 84.05402750491159
+     },
+     "supermarket": {
+      "raw": {
+       "shops": 32.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 3.0
+      },
+      "factors": {
+       "shops": 95.92337917485266,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 94.4253438113949
+      },
+      "score": 84.4625081859856
+     },
+     "kiosk": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.1034708578913,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 96.89751146037983
+      },
+      "score": 84.30533726260641
+     },
+     "convenience": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.12802881466929,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 92.84544859201048
+      },
+      "score": 84.72282252783235
+     },
+     "clothes": {
+      "raw": {
+       "shops": 32.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.02161100196463,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 93.18107400130977
+      },
+      "score": 84.6360510805501
+     },
+     "beauty": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 4.0
+      },
+      "factors": {
+       "shops": 95.96430910281597,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 99.00130975769483
+      },
+      "score": 84.02537655533726
+     },
+     "florist": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 96.09528487229862,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 42.80451866404715
+      },
+      "score": 89.71054354944336
+     },
+     "optician": {
+      "raw": {
+       "shops": 32.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 95.77603143418467,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 97.35592665356909
+      },
+      "score": 84.09577603143418
+     },
+     "bicycle": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.13621480026195,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 91.69122462344467
+      },
+      "score": 84.84233791748528
+     },
+     "car_repair": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 95.88244924688932,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 91.19187950229207
+      },
+      "score": 84.76538965291421
+     },
+     "butcher": {
+      "raw": {
+       "shops": 33.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 95.98068107400131,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 91.01178781925344
+      },
+      "score": 84.83251473477407
+     },
+     "chemist": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 2.0
+      },
+      "factors": {
+       "shops": 96.11165684348396,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 98.5592665356909
+      },
+      "score": 84.14325474787164
+     },
+     "mobile_phone": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 1.0
+      },
+      "factors": {
+       "shops": 96.06254092992796,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 96.14440078585463
+      },
+      "score": 84.36018336607728
+     },
+     "books": {
+      "raw": {
+       "shops": 34.0,
+       "residents": 8821.0,
+       "magnets": 13.0,
+       "transit": 86.6066729916972,
+       "competition": 0.0
+      },
+      "factors": {
+       "shops": 96.07072691552064,
+       "residents": 90.30779305828422,
+       "magnets": 82.15455140798952,
+       "transit": 96.5946299934512,
+       "competition": 46.08709888670596
+      },
+      "score": 89.37000654878848
+     }
+    }
+   }
+  ],
+  "grid_sums": {
+   "cafe": {
+    "shops": 36403.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 5358.0
+   },
+   "bakery": {
+    "shops": 36650.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 4676.0
+   },
+   "fast_food": {
+    "shops": 36588.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 4829.0
+   },
+   "hair_salon": {
+    "shops": 36430.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 5214.0
+   },
+   "restaurant": {
+    "shops": 32555.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 13652.0
+   },
+   "bar": {
+    "shops": 38025.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 1772.0
+   },
+   "pub": {
+    "shops": 37792.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 2238.0
+   },
+   "ice_cream": {
+    "shops": 38582.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 515.0
+   },
+   "pharmacy": {
+    "shops": 38815.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 2666.0
+   },
+   "supermarket": {
+    "shops": 36944.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 4169.0
+   },
+   "kiosk": {
+    "shops": 38100.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 1538.0
+   },
+   "convenience": {
+    "shops": 38357.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 1007.0
+   },
+   "clothes": {
+    "shops": 36527.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 5066.0
+   },
+   "beauty": {
+    "shops": 38115.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 1544.0
+   },
+   "florist": {
+    "shops": 38266.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 1183.0
+   },
+   "optician": {
+    "shops": 38295.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 1120.0
+   },
+   "bicycle": {
+    "shops": 38311.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 1089.0
+   },
+   "car_repair": {
+    "shops": 38268.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 1162.0
+   },
+   "butcher": {
+    "shops": 38213.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 1274.0
+   },
+   "chemist": {
+    "shops": 38432.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 860.0
+   },
+   "mobile_phone": {
+    "shops": 38494.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 728.0
+   },
+   "books": {
+    "shops": 38456.0,
+    "residents": 26778468.0,
+    "magnets": 47942.0,
+    "transit": 184986.85132073928,
+    "competition": 799.0
+   }
+  }
+ },
+ "service2": {
+  "n_cases": 4449,
+  "types": [
+   "cafe",
+   "bakery",
+   "fast_food",
+   "hair_salon",
+   "restaurant",
+   "bar",
+   "pub",
+   "ice_cream",
+   "supermarket",
+   "kiosk",
+   "convenience",
+   "clothes",
+   "beauty",
+   "florist",
+   "optician",
+   "bicycle",
+   "car_repair",
+   "mobile_phone"
+  ],
+  "n_factors": 73,
+  "factor_sums": [
+   3411.216274,
+   3685.096676,
+   3334.689342,
+   3943.936231,
+   3481.561886,
+   3761.259414,
+   3636.034463,
+   3307.147675,
+   3852.944908,
+   3417.062787,
+   3230.734365,
+   2358.169204,
+   2578.141781,
+   2700.753684,
+   3289.518746,
+   3600.5537,
+   3233.916667,
+   3612.277096,
+   3655.073592,
+   3611.287737,
+   3576.523003,
+   3730.42518,
+   3209.71259,
+   3259.940979,
+   2876.82482,
+   3497.368779,
+   3473.674525,
+   3087.766126,
+   2938.399804,
+   3365.892436,
+   3140.832678,
+   3064.96832,
+   3142.806156,
+   3025.341437,
+   2298.292649,
+   3121.425262,
+   3061.34684,
+   2828.876883,
+   3146.976343,
+   166.0,
+   75.0,
+   53.0,
+   20.0,
+   10.0,
+   24.0,
+   235.0,
+   14.0,
+   3.0,
+   143.0,
+   36.0,
+   205.0,
+   29.0,
+   181.0,
+   18.0,
+   34.0,
+   25.0,
+   1891.0,
+   16.0,
+   501.0,
+   20.0,
+   81.0,
+   574.0,
+   71.0,
+   24.0,
+   30026.889354,
+   18656.0,
+   3301.0,
+   2650.0,
+   890.0,
+   48.0,
+   41.0,
+   693.0,
+   127.0
+  ],
+  "location_factor_sums": [
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5,
+   3054.5
+  ],
+  "shops": [
+   {
+    "key": "node/185543097",
+    "lat": 48.2245421,
+    "lon": 11.668317599999998,
+    "previous_use": "vacant shop",
+    "opened": "cafe",
+    "top3": [
+     "cafe",
+     "hair_salon",
+     "beauty"
+    ],
+    "chance": {
+     "cafe": 0.173301,
+     "bakery": 0.094517,
+     "fast_food": 0.054012,
+     "hair_salon": 0.150465,
+     "restaurant": 0.10099,
+     "bar": 0.01816,
+     "pub": 0.007414,
+     "ice_cream": 0.025844,
+     "supermarket": 0.028741,
+     "kiosk": 0.038023,
+     "convenience": 0.025203,
+     "clothes": 0.057522,
+     "beauty": 0.134456,
+     "florist": 0.019659,
+     "optician": 0.024474,
+     "bicycle": 0.022964,
+     "car_repair": 0.010655,
+     "mobile_phone": 0.013599
+    }
+   },
+   {
+    "key": "node/12813505615",
+    "lat": 48.1088544,
+    "lon": 11.472554999999996,
+    "previous_use": "none",
+    "opened": "bakery",
+    "top3": [
+     "bakery",
+     "fast_food",
+     "restaurant"
+    ],
+    "chance": {
+     "cafe": 0.107866,
+     "bakery": 0.182821,
+     "fast_food": 0.14118,
+     "hair_salon": 0.056215,
+     "restaurant": 0.12559,
+     "bar": 0.014355,
+     "pub": 0.006427,
+     "ice_cream": 0.015238,
+     "supermarket": 0.043596,
+     "kiosk": 0.066254,
+     "convenience": 0.045334,
+     "clothes": 0.021749,
+     "beauty": 0.058434,
+     "florist": 0.019781,
+     "optician": 0.008467,
+     "bicycle": 0.0232,
+     "car_repair": 0.056038,
+     "mobile_phone": 0.007455
+    }
+   },
+   {
+    "key": "node/4264132904",
+    "lat": 48.15439370000001,
+    "lon": 11.535517400000002,
+    "previous_use": "hair_salon",
+    "opened": "hair_salon",
+    "top3": [
+     "hair_salon",
+     "beauty",
+     "cafe"
+    ],
+    "chance": {
+     "cafe": 0.044281,
+     "bakery": 0.027884,
+     "fast_food": 0.023502,
+     "hair_salon": 0.618572,
+     "restaurant": 0.024961,
+     "bar": 0.007379,
+     "pub": 0.004142,
+     "ice_cream": 0.007725,
+     "supermarket": 0.041594,
+     "kiosk": 0.019345,
+     "convenience": 0.009985,
+     "clothes": 0.041426,
+     "beauty": 0.104128,
+     "florist": 0.004459,
+     "optician": 0.006567,
+     "bicycle": 0.003079,
+     "car_repair": 0.001236,
+     "mobile_phone": 0.009735
+    }
+   },
+   {
+    "key": "node/1209031852",
+    "lat": 48.1300815,
+    "lon": 11.567127300000005,
+    "previous_use": "cafe",
+    "opened": "restaurant",
+    "top3": [
+     "cafe",
+     "restaurant",
+     "hair_salon"
+    ],
+    "chance": {
+     "cafe": 0.401994,
+     "bakery": 0.032772,
+     "fast_food": 0.038143,
+     "hair_salon": 0.056262,
+     "restaurant": 0.260967,
+     "bar": 0.040465,
+     "pub": 0.007666,
+     "ice_cream": 0.017212,
+     "supermarket": 0.006544,
+     "kiosk": 0.021641,
+     "convenience": 0.005425,
+     "clothes": 0.04234,
+     "beauty": 0.047621,
+     "florist": 0.005088,
+     "optician": 0.005957,
+     "bicycle": 0.003476,
+     "car_repair": 0.001531,
+     "mobile_phone": 0.004896
+    }
+   },
+   {
+    "key": "node/13894643716",
+    "lat": 48.103339,
+    "lon": 11.420489599999994,
+    "previous_use": "vacant shop",
+    "opened": "restaurant",
+    "top3": [
+     "restaurant",
+     "hair_salon",
+     "cafe"
+    ],
+    "chance": {
+     "cafe": 0.128805,
+     "bakery": 0.06262,
+     "fast_food": 0.073787,
+     "hair_salon": 0.139107,
+     "restaurant": 0.185641,
+     "bar": 0.030293,
+     "pub": 0.008123,
+     "ice_cream": 0.023294,
+     "supermarket": 0.021944,
+     "kiosk": 0.026275,
+     "convenience": 0.018275,
+     "clothes": 0.076951,
+     "beauty": 0.116212,
+     "florist": 0.021172,
+     "optician": 0.022933,
+     "bicycle": 0.017643,
+     "car_repair": 0.005448,
+     "mobile_phone": 0.021476
+    }
+   },
+   {
+    "key": "node/13281276902",
+    "lat": 48.12917830000001,
+    "lon": 11.498621700000005,
+    "previous_use": "other shop",
+    "opened": "kiosk",
+    "top3": [
+     "kiosk",
+     "beauty",
+     "restaurant"
+    ],
+    "chance": {
+     "cafe": 0.087204,
+     "bakery": 0.050088,
+     "fast_food": 0.052915,
+     "hair_salon": 0.115848,
+     "restaurant": 0.123862,
+     "bar": 0.021926,
+     "pub": 0.013176,
+     "ice_cream": 0.012955,
+     "supermarket": 0.046803,
+     "kiosk": 0.127047,
+     "convenience": 0.081201,
+     "clothes": 0.017713,
+     "beauty": 0.124273,
+     "florist": 0.026633,
+     "optician": 0.017391,
+     "bicycle": 0.024011,
+     "car_repair": 0.050715,
+     "mobile_phone": 0.006239
+    }
+   },
+   {
+    "key": "node/4411945695",
+    "lat": 48.16260919999999,
+    "lon": 11.582075399999997,
+    "previous_use": "none",
+    "opened": "beauty",
+    "top3": [
+     "beauty",
+     "hair_salon",
+     "restaurant"
+    ],
+    "chance": {
+     "cafe": 0.108119,
+     "bakery": 0.044744,
+     "fast_food": 0.056525,
+     "hair_salon": 0.143713,
+     "restaurant": 0.110827,
+     "bar": 0.038012,
+     "pub": 0.012932,
+     "ice_cream": 0.008949,
+     "supermarket": 0.018061,
+     "kiosk": 0.051409,
+     "convenience": 0.014602,
+     "clothes": 0.086139,
+     "beauty": 0.241746,
+     "florist": 0.018524,
+     "optician": 0.013148,
+     "bicycle": 0.014365,
+     "car_repair": 0.005963,
+     "mobile_phone": 0.012221
+    }
+   },
+   {
+    "key": "way/1280341639",
+    "lat": 48.133295100000005,
+    "lon": 11.566470200000001,
+    "previous_use": "none",
+    "opened": "mobile_phone",
+    "top3": [
+     "car_repair",
+     "restaurant",
+     "bakery"
+    ],
+    "chance": {
+     "cafe": 0.079653,
+     "bakery": 0.109738,
+     "fast_food": 0.084885,
+     "hair_salon": 0.068229,
+     "restaurant": 0.11025,
+     "bar": 0.055656,
+     "pub": 0.009428,
+     "ice_cream": 0.023612,
+     "supermarket": 0.029952,
+     "kiosk": 0.054153,
+     "convenience": 0.019726,
+     "clothes": 0.062885,
+     "beauty": 0.04356,
+     "florist": 0.015992,
+     "optician": 0.011539,
+     "bicycle": 0.034947,
+     "car_repair": 0.136525,
+     "mobile_phone": 0.049269
+    }
+   }
+  ]
+ }
+}

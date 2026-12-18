@@ -1,88 +1,275 @@
 """Where the data around a point comes from.
 
-Prototype: one saved demo area (Munich Schwabing, about 3 x 3 km) in
-demo_data/schwabing.json with all relevant OpenStreetMap places and building
-centroids. No internet needed.
+Now: tables in app/data/, built from the Munich OpenStreetMap snapshot of
+1 Jan 2020 and the Zensus 2022 grid by scripts/build_munich_data.py
+(see data/README.md). Next: PostGIS, keeping the same return formats.
 
-Next step: replace these functions with spatial queries on PostGIS
-(OpenStreetMap, Zensus 2022 grid, GTFS), keeping the same return formats.
+All distances are in metres in EPSG:3035, as in the test scripts.
 """
 from __future__ import annotations
 
+import csv
+import gzip
 import json
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
+from pyproj import Transformer
+from scipy.spatial import cKDTree
+
 from . import scoring
+from .scoring import (BUS_RADIUS_M, COMPETITION_RADIUS_M, MAGNET_RADIUS_M, RESIDENT_RADIUS_M, SHOP_RADIUS_M,
+                      STATION_RADIUS_M)
 from .weights import BUSINESS_TYPES
 
-DEMO_FILE = Path(__file__).parent / "demo_data" / "schwabing.json"
-REFERENCE_STEP_M = 100     # grid spacing for the reference points
-REFERENCE_MARGIN_M = 600   # keep reference points away from the edge of the data
-M_PER_DEG_LAT = 111_320
-M_PER_DEG_LON = 74_300     # at about 48.15 degrees north
+DATA_DIR = Path(__file__).parent / "data"
+POINTS_FILE = DATA_DIR / "munich_points.csv.gz"
+POPULATION_FILE = DATA_DIR / "munich_population.csv.gz"
+GRID_FILE = DATA_DIR / "munich_grid.json.gz"
+BUILDINGS_FILE = DATA_DIR / "munich_buildings.csv.gz"                       # not in git, see data/README.md
+MODEL_FILE = Path(__file__).parent / "models" / "landlord.joblib"           # not in git, see data/README.md
+MAX_SQUARE_M = 150         # an address must be this close to a reference square
+MAP_DATE = "1 Jan 2020"
+
+_to_xy = Transformer.from_crs("EPSG:4326", "EPSG:3035", always_xy=True)
+
+
+def to_xy(lat: float, lon: float) -> tuple[float, float]:
+    x, y = _to_xy.transform(lon, lat)
+    return float(x), float(y)
+
+
+# ---------- point layers ----------
+
+@dataclass
+class Layer:
+    """Points of one kind (shops, magnets, stations, bus stops or one business type)."""
+    xy: np.ndarray
+    names: list
+    lat: np.ndarray
+    lon: np.ndarray
+
+    def __post_init__(self):
+        self.tree = cKDTree(self.xy) if len(self.xy) else None
+
+    def count(self, pts: np.ndarray, r: float) -> np.ndarray:
+        if self.tree is None:
+            return np.zeros(len(pts), int)
+        return self.tree.query_ball_point(pts, r, return_length=True)
+
+    def nearest(self, pts: np.ndarray, cap: float) -> np.ndarray:
+        """Distance to the nearest point, or cap if there is none closer."""
+        if self.tree is None:
+            return np.full(len(pts), cap)
+        d, _ = self.tree.query(pts, distance_upper_bound=cap)
+        return np.where(np.isfinite(d), d, cap)
+
+    def within(self, x: float, y: float, r: float) -> list[dict]:
+        if self.tree is None:
+            return []
+        out = []
+        for i in self.tree.query_ball_point((x, y), r):
+            d = float(np.hypot(*(self.xy[i] - (x, y))))
+            out.append({"name": self.names[i], "lat": float(self.lat[i]), "lon": float(self.lon[i]), "distance_m": d})
+        return sorted(out, key=lambda p: p["distance_m"])
+
+
+@dataclass
+class Population:
+    xy: np.ndarray
+    value: np.ndarray
+
+    def __post_init__(self):
+        self.tree = cKDTree(self.xy)
+
+    def residents(self, pts: np.ndarray, r: float = RESIDENT_RADIUS_M) -> np.ndarray:
+        return np.array([self.value[i].sum() for i in self.tree.query_ball_point(pts, r)], float)
+
+
+def raw_values(pts: np.ndarray, layers: dict, pop: Population, business: str) -> dict:
+    """Raw factor values at many points (arrays). Used for the reference squares and for single addresses."""
+    pts = np.atleast_2d(np.asarray(pts, float))
+    same = layers.get(business)
+    n_same_200 = same.count(pts, SHOP_RADIUS_M) if same else np.zeros(len(pts), int)
+    station_m = layers["station"].nearest(pts, STATION_RADIUS_M)
+    n_bus = layers["bus_stop"].count(pts, BUS_RADIUS_M)
+    return {
+        "shops": np.array([scoring.shops_value(int(s), int(o), business)
+                           for s, o in zip(layers["shop"].count(pts, SHOP_RADIUS_M), n_same_200)]),
+        "residents": pop.residents(pts),
+        "magnets": layers["magnet"].count(pts, MAGNET_RADIUS_M),
+        "transit": np.array([scoring.transit_value(s if s < STATION_RADIUS_M else None, int(b))
+                             for s, b in zip(station_m, n_bus)]),
+        "competition": same.count(pts, COMPETITION_RADIUS_M) if same else np.zeros(len(pts), int),
+    }
 
 
 @lru_cache
-def region() -> dict:
-    return json.loads(DEMO_FILE.read_text(encoding="utf-8"))
-
-
-def in_area(lat: float, lon: float, margin_m: float = REFERENCE_MARGIN_M) -> bool:
-    w, s, e, n = region()["bbox"]
-    return (s + margin_m / M_PER_DEG_LAT <= lat <= n - margin_m / M_PER_DEG_LAT
-            and w + margin_m / M_PER_DEG_LON <= lon <= e - margin_m / M_PER_DEG_LON)
-
-
-def places_near(lat: float, lon: float) -> list[scoring.Place]:
-    return scoring.with_distances(lat, lon, region()["places"])
-
-
-def near_building(lat: float, lon: float, metres: float = 40) -> bool:
-    """True if a building centroid is within about 40 m (so parks and squares don't count)."""
-    dlat, dlon = metres / M_PER_DEG_LAT, metres / M_PER_DEG_LON
-    return any(abs(b[0] - lat) < dlat and abs(b[1] - lon) < dlon for b in region()["buildings"])
+def layers() -> dict:
+    rows: dict[str, list] = {}
+    with gzip.open(POINTS_FILE, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            rows.setdefault(r["layer"], []).append(r)
+    out = {}
+    for name, rs in rows.items():
+        out[name] = Layer(np.array([[float(r["x"]), float(r["y"])] for r in rs]), [r["name"] for r in rs],
+                          np.array([float(r["lat"]) for r in rs]), np.array([float(r["lon"]) for r in rs]))
+    return out
 
 
 @lru_cache
-def reference_points() -> list[tuple[float, float]]:
-    """Grid points inside the area that are near buildings (so parks don't count)."""
-    w, s, e, n = region()["bbox"]
-    dlat = REFERENCE_STEP_M / M_PER_DEG_LAT
-    dlon = REFERENCE_STEP_M / M_PER_DEG_LON
-    pts = []
-    lat = s
-    while lat <= n:
-        lon = w
-        while lon <= e:
-            if in_area(lat, lon):
-                if near_building(lat, lon):
-                    pts.append((lat, lon))
-            lon += dlon
-        lat += dlat
-    return pts
+def population() -> Population:
+    with gzip.open(POPULATION_FILE, "rt", encoding="utf-8", newline="") as f:
+        rs = list(csv.DictReader(f))
+    return Population(np.array([[float(r["x"]), float(r["y"])] for r in rs]), np.array([float(r["value"]) for r in rs]))
+
+
+# ---------- reference squares ----------
+
+@lru_cache
+def grid() -> dict:
+    """The 6,108 reference squares (200 m) with their raw values per factor and type."""
+    with gzip.open(GRID_FILE, "rt", encoding="utf-8") as f:
+        g = json.load(f)
+    g["xy"] = np.array(g["xy"])
+    g["tree"] = cKDTree(g["xy"])
+    return g
 
 
 @lru_cache
-def reference(business_type: str) -> dict:
-    """Sorted raw values at all reference points, per business type."""
-    vals = {"magnets": [], "transit": [], "competition": []}
-    rph = region()["residents_per_ha"]
-    for lat, lon in reference_points():
-        raw = scoring.raw_metrics(places_near(lat, lon), rph, business_type)
-        for k in vals:
-            vals[k].append(raw[k])
-    return {k: sorted(v) for k, v in vals.items()}
+def reference(business: str) -> dict:
+    """Sorted raw values at all reference squares, per factor, for one business type."""
+    g = grid()
+    return {"shops": sorted(g["R"][business]), "residents": sorted(g["P"]), "magnets": sorted(g["M"]),
+            "transit": sorted(g["T"]), "competition": sorted(g["D"][business])}
 
 
-def evaluate(lat: float, lon: float, business_type: str) -> dict:
+def nearest_square(lat: float, lon: float) -> tuple[int, float]:
+    d, i = grid()["tree"].query(to_xy(lat, lon))
+    return int(i), float(d)
+
+
+def in_area(lat: float, lon: float) -> bool:
+    return nearest_square(lat, lon)[1] <= MAX_SQUARE_M
+
+
+@lru_cache
+def square_scores(business: str) -> np.ndarray:
+    """Area score of every reference square (for the heatmap)."""
+    g, ref = grid(), reference(business)
+    raw = {"shops": g["R"][business], "residents": g["P"], "magnets": g["M"], "transit": g["T"],
+           "competition": g["D"][business]}
+    return np.array([scoring.score(scoring.factor_values({k: v[i] for k, v in raw.items()}, ref), business)
+                     for i in range(len(g["xy"]))])
+
+
+def squares_near(lat: float, lon: float, radius_m: float) -> list[dict]:
+    x, y = to_xy(lat, lon)
+    g = grid()
+    out = []
+    for i in g["tree"].query_ball_point((x, y), radius_m):
+        dx, dy = g["xy"][i] - (x, y)
+        out.append({"index": int(i), "lat": g["lat"][i], "lon": g["lon"][i], "dx": round(float(dx)), "dy": round(float(dy))})
+    return sorted(out, key=lambda c: (c["dy"], c["dx"]))
+
+
+# ---------- one address ----------
+
+def evaluate(lat: float, lon: float, business: str) -> dict:
     """Everything the API needs for one point and one business type."""
-    places = places_near(lat, lon)
-    raw = scoring.raw_metrics(places, region()["residents_per_ha"], business_type)
-    values = scoring.factors(raw, reference(business_type))
-    return {"places": places, "raw": raw, "values": values, "score": scoring.score(values, business_type)}
+    x, y = to_xy(lat, lon)
+    L = layers()
+    raw = {k: v[0].item() for k, v in raw_values(np.array([[x, y]]), L, population(), business).items()}
+    stations = L["station"].within(x, y, STATION_RADIUS_M)
+    competitors = L[business].within(x, y, COMPETITION_RADIUS_M) if business in L else []
+    raw["bus_stops"] = int(L["bus_stop"].count(np.array([[x, y]]), BUS_RADIUS_M)[0])
+    raw["nearest_station"] = stations[0] if stations else None
+    raw["competitors_within_100m"] = sum(1 for p in competitors if p["distance_m"] < 100)
+    values = scoring.factor_values(raw, reference(business))
+    # places for the map; a shop that is also a competitor is shown once, as a competitor
+    same_spot = {(round(p["lat"], 6), round(p["lon"], 6)) for p in competitors}
+    shops = [p for p in L["shop"].within(x, y, SHOP_RADIUS_M) if (round(p["lat"], 6), round(p["lon"], 6)) not in same_spot]
+    places = ([{**p, "kind": "competitor", "category": business} for p in competitors]
+              + [{**p, "kind": "shop", "category": "shop"} for p in shops]
+              + [{**p, "kind": "magnet", "category": "magnet"} for p in L["magnet"].within(x, y, MAGNET_RADIUS_M)]
+              + [{**p, "kind": "transit", "category": "station"} for p in stations]
+              + [{**p, "kind": "transit", "category": "bus_stop"} for p in L["bus_stop"].within(x, y, BUS_RADIUS_M)])
+    places.sort(key=lambda p: p["distance_m"])
+    return {"raw": raw, "values": values, "points": scoring.points(values, business),
+            "score": scoring.score(values, business), "places": places}
+
+
+# ---------- service 2: empty-shop ranking ----------
+
+class NotBuilt(Exception):
+    """The model or the building table is missing: run scripts/build_munich_data.py and scripts/train_landlord.py."""
+
+
+@lru_cache
+def buildings() -> dict:
+    if not BUILDINGS_FILE.exists():
+        raise NotBuilt(BUILDINGS_FILE.name)
+    with gzip.open(BUILDINGS_FILE, "rt", encoding="utf-8", newline="") as f:
+        rs = list(csv.DictReader(f))
+    box = np.array([[float(r["x0"]), float(r["y0"]), float(r["x1"]), float(r["y1"])] for r in rs])
+    centre = np.column_stack([(box[:, 0] + box[:, 2]) / 2, (box[:, 1] + box[:, 3]) / 2])
+    return {"box": box, "area": np.array([float(r["area"]) for r in rs]),
+            "levels": np.array([float(r["levels"]) if r["levels"] else np.nan for r in rs]),
+            "kind": [r["kind"] for r in rs], "tree": cKDTree(centre)}
+
+
+def building_at(x: float, y: float) -> dict | None:
+    """Smallest building whose box contains the point; else the nearest within 30 m; else None
+    (as building_test.building_of)."""
+    b = buildings()
+    idx = np.array(b["tree"].query_ball_point((x, y), 300), int)
+    j = None
+    if len(idx):
+        box = b["box"][idx]
+        inside = idx[(box[:, 0] <= x) & (box[:, 2] >= x) & (box[:, 1] <= y) & (box[:, 3] >= y)]
+        if len(inside):
+            j = int(inside[np.argmin(b["area"][inside])])
+    if j is None:
+        dist, k = b["tree"].query((x, y))
+        if dist <= 30:
+            j = int(k)
+    if j is None:
+        return None
+    return {"area": float(b["area"][j]), "levels": float(b["levels"][j]), "kind": b["kind"][j]}
+
+
+@lru_cache
+def landlord_model() -> dict:
+    """The saved models of scripts/train_landlord.py (logistic regression and random forest)."""
+    if not MODEL_FILE.exists():
+        raise NotBuilt(MODEL_FILE.name)
+    import joblib                     # only needed for service 2
+    return joblib.load(MODEL_FILE)
+
+
+def match(lat: float, lon: float, previous_use: str = "none") -> dict:
+    """Chance of each learned type at this spot (average of both models), building and reasons."""
+    m = landlord_model()
+    square, _ = nearest_square(lat, lon)
+    x, y = to_xy(lat, lon)
+    building = building_at(x, y)
+    vec = scoring.landlord_vector(grid()["landlord_factors"]["values"][square], previous_use, m["prev_categories"],
+                                  building, m["area_median"], m["levels_median"])
+    X = np.array([vec])
+    lr, rf, types = m["logistic"], m["forest"], m["types"]
+    p_lr = lr.predict_proba(X)[0][[list(lr.classes_).index(t) for t in types]]
+    p_rf = rf.predict_proba(X)[0][[list(rf.classes_).index(t) for t in types]]
+    chance = (p_lr + p_rf) / 2
+    z = lr.named_steps["standardscaler"].transform(X)[0]
+    coef = lr.named_steps["logisticregression"].coef_
+    classes = list(lr.classes_)
+    reasons = {t: scoring.main_reasons(m["feature_names"], coef[classes.index(t)] * z, z) for t in types}
+    return {"types": types, "chance": chance.tolist(), "reasons": reasons, "building": building}
 
 
 def warm_up() -> None:
+    layers(), population(), grid()
     for t in BUSINESS_TYPES:
         reference(t)
