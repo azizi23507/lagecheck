@@ -54,7 +54,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - Our tests and the service 2 training: the map of 1 Jan 2020 (`Lagecheck_data`, files of our tests) in `backend/app/data/osm_2020/`. The 6,108 reference squares, the weights and the trained model come from it and do not change with a new map.
 - Derived files in `backend/app/data/` (current) and `backend/app/data/osm_2020/` (2020): `munich_points.csv.gz` (1.3 / 1.0 MB), `munich_population.csv.gz` (0.1 MB), `munich_grid.json.gz` (0.4 MB) are in git. `munich_buildings.csv.gz` (12.0 / 11.8 MB) and `backend/app/models/landlord.joblib` (13.1 MB) are not: rebuild them (see How to run and `data/README.md`). Service 2 tests are skipped without them (as in CI).
 - scikit-learn is pinned to 1.10.0 in `backend/requirements.txt`: the saved model only loads with that version. Train again after changing it.
-- `backend/app/demo_data/addresses.json`: saved demo addresses (Leopoldstraße 50, Siegfriedstraße 11, Herzogstraße 61).
+- `backend/app/demo_data/addresses.json`: saved demo addresses (Leopoldstraße 50, Siegfriedstraße 11, Herzogstraße 61; Maria-Nindl-Platz 2, a middle score; Geißblattstraße 4, a quiet area). Café on the current map: 87, 88, 83, 66, 47.
 - Next: PostGIS with OpenStreetMap (Geofabrik Oberbayern), Zensus 2022, GTFS (MVV / gtfs.de), Munich open data, behind `data_source.py` with the same return format. Only geocoding (Nominatim, cached, max 1 request/s) and the address suggestions (Photon, public server for the demo only, cached, 3 s timeout) are live.
 - Always show sources: "© OpenStreetMap contributors", Destatis. Always show the disclaimer.
 - No personal data in the score.

@@ -34,5 +34,23 @@
     "postcode": "80803",
     "lat": 48.1631897,
     "lon": 11.5840622
+  },
+  {
+    "label": "Maria-Nindl-Platz 2, 81927 München",
+    "kind": "address",
+    "street": "Maria-Nindl-Platz",
+    "housenumber": "2",
+    "postcode": "81927",
+    "lat": 48.1635963,
+    "lon": 11.6303126
+  },
+  {
+    "label": "Geißblattstraße 4, 80935 München",
+    "kind": "address",
+    "street": "Geißblattstraße",
+    "housenumber": "4",
+    "postcode": "80935",
+    "lat": 48.1961537,
+    "lon": 11.551592
   }
 ]

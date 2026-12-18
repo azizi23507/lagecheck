@@ -236,3 +236,19 @@ def test_fit_label():
     assert scoring.fit_label(1.5) == "good"
     assert scoring.fit_label(0.75) == "medium"
     assert scoring.fit_label(0.74) == "weak"
+
+# The two newer examples: a middle score and a quiet area (current map). Saved demo addresses,
+# so no look-up is needed.
+EXAMPLE_SCORES = {
+    "Maria-Nindl-Platz 2, München": {"cafe": 66, "bakery": 73, "hair_salon": 82},
+    "Geißblattstraße 4, München": {"cafe": 47, "bakery": 46, "hair_salon": 49},
+}
+
+
+@pytest.mark.parametrize("address", EXAMPLE_SCORES)
+def test_example_addresses(address, monkeypatch):
+    monkeypatch.setattr("app.geocode._nominatim", lambda a: pytest.fail("demo address looked up online"))
+    for t, s in EXAMPLE_SCORES[address].items():
+        r = client.get("/score", params={"address": address, "type": t})
+        assert r.status_code == 200, r.text
+        assert r.json()["score"] == s, t
