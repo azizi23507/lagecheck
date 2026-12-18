@@ -19,3 +19,14 @@ data/*
 # derived files over 5 MB (rebuild them, see data/README.md)
 backend/app/data/munich_buildings.csv.gz
 backend/app/models/*.joblib
+# test data and results in analysis/ (see analysis/README.md)
+analysis/*.json
+analysis/*.parquet
+analysis/factors.csv
+analysis/factors_full.csv
+analysis/types_*.json
+analysis/places_2020.json
+analysis/streets_2020.json
+analysis/location_test_summary.csv
+analysis/weights_munich.csv
+analysis/roc_points.csv
