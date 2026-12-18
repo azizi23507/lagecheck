@@ -38,17 +38,24 @@ def _warm() -> None:
 
 # ---------- helpers ----------
 
+def _error(status: int, code: str, message: str, **extra) -> HTTPException:
+    """Errors have a fixed code the frontend can rely on: {"detail": {"code", "message", ...}}."""
+    return HTTPException(status, {"code": code, "message": message, **extra})
+
+
 def _check_type(t: str) -> None:
     if t not in BUSINESS_TYPES:
-        raise HTTPException(422, f"Unknown type. Use one of: {', '.join(BUSINESS_TYPES)}")
+        raise _error(422, "unknown_type", f"Unknown type. Use one of: {', '.join(BUSINESS_TYPES)}")
 
 
 def _locate(address: str) -> dict:
+    """Geocode an address; 404 not_found or outside, naming the address that failed."""
     loc = geocode(address)
     if loc is None:
-        raise HTTPException(404, "We could not find this address. Check the spelling, or try one of the suggestions.")
+        raise _error(404, "not_found", "We could not find this address. Check the spelling, or try one of the suggestions.",
+                     address=address)
     if not ds.in_area(loc["lat"], loc["lon"]):
-        raise HTTPException(404, "This address is outside our Munich data area for now.")
+        raise _error(404, "outside", "This address is outside our Munich data area for now.", address=address)
     return loc
 
 
@@ -61,12 +68,13 @@ def _result(loc: dict, t: str) -> dict:
     return {
         "address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "type": t, "label": BUSINESS_TYPES[t]["label"],
         "radius_m": RADIUS_M,
-        "score": round(ev["score"]),
+        "score": ev["shown_score"],
+        "percentile": round(ev["percentile"], 1),
         "verdict": scoring.verdict(ev["score"]),
         "reliability": BUSINESS_TYPES[t]["reliability"],
         "reliability_note": BUSINESS_TYPES[t]["reliability_note"],
         "factors": {k: None if ev["values"][k] is None else round(ev["values"][k]) for k in FACTORS},
-        "points": {k: round(v, 1) for k, v in ev["points"].items()},
+        "points": scoring.rounded_points(ev["values"], t),
         "counts": {"shops": raw["shops"], "residents": round(raw["residents"]), "magnets": raw["magnets"],
                    "bus_stops": raw["bus_stops"], "stations": sum(1 for p in places if p["category"] == "station"),
                    "competitors": raw["competition"]},
@@ -80,7 +88,7 @@ def _model() -> dict:
     try:
         return ds.landlord_model()
     except ds.NotBuilt:
-        raise HTTPException(503, "model not built yet")
+        raise _error(503, "model_not_built", "model not built yet")
 
 
 def _direction(dx: float, dy: float) -> str:
@@ -97,7 +105,8 @@ def health() -> dict:
 
 @app.get("/business-types")
 def business_types() -> list[dict]:
-    return [{"type": k, "label": v["label"], "reliability": v["reliability"]} for k, v in BUSINESS_TYPES.items()]
+    return [{"type": k, "label": v["label"], "reliability": v["reliability"], "reliability_note": v["reliability_note"]}
+            for k, v in BUSINESS_TYPES.items()]
 
 
 @app.get("/suggest")
@@ -125,14 +134,14 @@ def match(address: str = Query(..., min_length=3), previous_use: str = Query("no
     m = _model()
     cats = {scoring.previous_use_key(c): c for c in m["prev_categories"]}
     if previous_use not in cats:
-        raise HTTPException(422, f"Unknown previous_use. Use one of: {', '.join(cats)}")
+        raise _error(422, "unknown_previous_use", f"Unknown previous_use. Use one of: {', '.join(cats)}")
     loc = _locate(address)
     try:
         res = ds.match(loc["lat"], loc["lon"], cats[previous_use])
     except ds.NotBuilt:
-        raise HTTPException(503, "model not built yet")
+        raise _error(503, "model_not_built", "model not built yet")
     n = len(res["types"])
-    area = {t: round(ds.evaluate(loc["lat"], loc["lon"], t)["score"]) for t in BUSINESS_TYPES}
+    area = {t: ds.evaluate(loc["lat"], loc["lon"], t)["shown_score"] for t in BUSINESS_TYPES}
     ranking = []
     for t, chance in zip(res["types"], res["chance"]):
         vs = chance * n                                   # chance / (1 / number of learned types)
@@ -171,9 +180,9 @@ def heatmap(address: str = Query(..., min_length=3), type: str = Query(...),
     """Area score of the reference squares (200 m) around the address, to show better spots nearby."""
     _check_type(type)
     loc = _locate(address)
-    here = round(ds.evaluate(loc["lat"], loc["lon"], type)["score"])
-    scores = ds.square_scores(type)
-    cells = [{"lat": c["lat"], "lon": c["lon"], "dx": c["dx"], "dy": c["dy"], "score": round(float(scores[c["index"]]))}
+    here = ds.evaluate(loc["lat"], loc["lon"], type)["shown_score"]
+    scores = ds.shown_square_scores(type)
+    cells = [{"lat": c["lat"], "lon": c["lon"], "dx": c["dx"], "dy": c["dy"], "score": scores[c["index"]]}
              for c in ds.squares_near(loc["lat"], loc["lon"], radius_m)]
     better = None
     if cells:

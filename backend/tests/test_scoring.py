@@ -3,7 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import data_source as ds
-from app import scoring
+from app import main, scoring
 from app.main import app
 from app.weights import BUSINESS_TYPES, FACTORS
 
@@ -13,7 +13,7 @@ LEO = "Leopoldstraße 50, München"
 # Leopoldstraße 50, area score per type (service 1). Change only together with CLAUDE.md.
 LEO_SCORES = {
     "cafe": 88, "bakery": 87, "fast_food": 89, "hair_salon": 86, "restaurant": 87, "bar": 87, "pub": 88,
-    "ice_cream": 87, "pharmacy": 89, "supermarket": 87, "kiosk": 88, "convenience": 93, "clothes": 87,
+    "ice_cream": 87, "pharmacy": 89, "supermarket": 88, "kiosk": 88, "convenience": 93, "clothes": 87,
     "beauty": 87, "florist": 88, "optician": 87, "bicycle": 88, "car_repair": 93, "butcher": 87,
     "chemist": 88, "mobile_phone": 87, "books": 88,
 }
@@ -55,6 +55,13 @@ def test_score_formula():
     assert abs(sum(scoring.points(values, "cafe").values()) - expected) < 1e-9
 
 
+def test_shown_score_is_rounded_sum_of_shown_points():
+    values = {"shops": 80, "residents": 60, "magnets": 40, "transit": 20, "competition": 30, "local": None}
+    shown = scoring.rounded_points(values, "cafe")
+    assert all(v == round(v, 1) for v in shown.values())
+    assert scoring.shown_score(values, "cafe") == round(sum(shown.values()))
+
+
 def test_reference_scores_leopoldstrasse_50():
     for t, s in LEO_SCORES.items():
         r = client.get("/score", params={"address": LEO, "type": t})
@@ -67,7 +74,8 @@ def test_score_shape():
     assert list(body["factors"]) == FACTORS
     assert body["factors"]["local"] is None
     assert set(body["points"]) == set(FACTORS) - {"local"}
-    assert abs(sum(body["points"].values()) - body["score"]) < 1
+    assert body["score"] == round(sum(body["points"].values()))      # the parts add up to the score
+    assert 0 <= body["percentile"] <= 100
     assert body["counts"]["competitors"] == 9
     assert body["verdict"] in ("good", "average", "risky")
     assert all("walk_min" in p for p in body["places"])
@@ -85,6 +93,20 @@ def test_reasons_name_the_factors_with_most_points():
 def test_business_types_endpoint():
     types = client.get("/business-types").json()
     assert [t["type"] for t in types] == list(BUSINESS_TYPES)
+    assert all("reliability_note" in t for t in types)
+
+
+def test_percentile_against_reference_squares():
+    body = client.get("/score", params={"address": LEO, "type": "cafe"}).json()
+    ev = ds.evaluate(body["lat"], body["lon"], "cafe")
+    squares = ds.sorted_square_scores("cafe")
+    assert len(squares) == 6108
+    lower = sum(1 for s in squares if s < ev["score"]) + 0.5 * sum(1 for s in squares if s == ev["score"])
+    assert body["percentile"] == round(100 * lower / 6108, 1)
+    assert body["percentile"] == 99.6
+    # a better score never has a lower percentile
+    other = client.get("/score", params={"address": "Herzogstraße 61, München", "type": "cafe"}).json()
+    assert other["score"] < body["score"] and other["percentile"] < body["percentile"]
 
 
 def test_compare_picks_best():
@@ -92,9 +114,31 @@ def test_compare_picks_best():
     assert r["best"].startswith("Leopoldstraße 50")
 
 
+def test_error_codes(monkeypatch):
+    monkeypatch.setattr(main, "geocode", lambda a: None)
+    r = client.get("/score", params={"address": "Nowhere 1", "type": "cafe"})
+    assert r.status_code == 404
+    assert r.json()["detail"]["code"] == "not_found" and r.json()["detail"]["address"] == "Nowhere 1"
+    monkeypatch.setattr(main, "geocode", lambda a: {"address": a, "lat": 48.3705, "lon": 10.8978})   # Augsburg
+    r = client.get("/score", params={"address": "Rathausplatz 1, Augsburg", "type": "cafe"})
+    assert r.status_code == 404 and r.json()["detail"]["code"] == "outside"
+    r = client.get("/score", params={"address": LEO, "type": "zoo"})
+    assert r.json()["detail"]["code"] == "unknown_type"
+
+
+def test_compare_names_the_failing_address(monkeypatch):
+    real = main.geocode
+    monkeypatch.setattr(main, "geocode", lambda a: None if a.startswith("Nowhere") else real(a))
+    r = client.post("/compare", json={"addresses": [LEO, "Nowhere 1"], "type": "cafe"})
+    assert r.status_code == 404
+    assert r.json()["detail"] == {"code": "not_found", "address": "Nowhere 1",
+                                  "message": r.json()["detail"]["message"]}
+
+
 def test_heatmap_on_reference_squares():
     r = client.get("/heatmap", params={"address": LEO, "type": "cafe"}).json()
     assert r["score_here"] == LEO_SCORES["cafe"]
+    assert all(isinstance(c["score"], int) for c in r["cells"])
     assert r["step_m"] == 200
     assert len(r["cells"]) > 20
 
@@ -181,7 +225,7 @@ def test_match_503_without_model(monkeypatch, tmp_path):
     try:
         r = client.get("/match", params={"address": LEO})
         assert r.status_code == 503
-        assert r.json()["detail"] == "model not built yet"
+        assert r.json()["detail"]["code"] == "model_not_built"
     finally:
         ds.landlord_model.cache_clear()
 

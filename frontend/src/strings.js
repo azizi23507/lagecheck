@@ -60,6 +60,8 @@ const S = {
     // shown under every score: what the number means and what it does not
     context: "Compared with all areas of Munich. Not a chance of success.",
     rest: "Not reached",
+    // share of Munich reference squares with a lower score; never "100%"
+    higherThan: (p) => `Higher than ${Math.min(99, Math.floor(p))}% of Munich`,
     pointsUnit: "points",
     reliabilityNote: (note) => capitalise(note) + ".",
   },
@@ -144,6 +146,8 @@ const S = {
     notFound: "We could not find this address. Check the spelling and the house number.",
     outside: "This address is outside Munich. Lagecheck covers Munich for now.",
     compareFailed: "One of the addresses could not be checked. Check that each one is a Munich address with a house number.",
+    compareNotFound: (letter, address) => `We could not find address ${letter} (${address}). Check the spelling and the house number.`,
+    compareOutside: (letter, address) => `Address ${letter} (${address}) is outside Munich. Lagecheck covers Munich for now.`,
     unavailable: "The empty-shop ranking isn't available right now. Please try again later.",
     mockOnly: "This is the demo without a server. It only has the saved examples: Leopoldstraße 50 as a café in Check and Match, and Leopoldstraße 50 with Herzogstraße 61 in Compare.",
     network: "Lagecheck can't reach its server. Check your connection and try again.",

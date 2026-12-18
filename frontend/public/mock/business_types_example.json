@@ -2,111 +2,133 @@
   {
     "type": "cafe",
     "label": "Café",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "bakery",
     "label": "Bakery",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "fast_food",
     "label": "Fast food",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "hair_salon",
     "label": "Hair salon",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "restaurant",
     "label": "Restaurant",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "bar",
     "label": "Bar",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "pub",
     "label": "Pub",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "ice_cream",
     "label": "Ice cream",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "pharmacy",
     "label": "Pharmacy",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "supermarket",
     "label": "Supermarket",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "kiosk",
     "label": "Kiosk",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "convenience",
     "label": "Convenience store",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "clothes",
     "label": "Clothes shop",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "beauty",
     "label": "Beauty salon",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "florist",
     "label": "Florist",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "optician",
     "label": "Optician",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "bicycle",
     "label": "Bicycle shop",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "car_repair",
     "label": "Car repair",
-    "reliability": "low"
+    "reliability": "low",
+    "reliability_note": "this type is hard to predict from location"
   },
   {
     "type": "butcher",
     "label": "Butcher",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "chemist",
     "label": "Drugstore",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "mobile_phone",
     "label": "Mobile phone shop",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   },
   {
     "type": "books",
     "label": "Bookshop",
-    "reliability": "normal"
+    "reliability": "normal",
+    "reliability_note": null
   }
 ]

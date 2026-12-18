@@ -24,6 +24,8 @@ Five factors, each a percentile from 0 to 1 against the 6,108 Munich reference s
 
     Score = 100 × (wR·R + wP·P + wM·M + wT·T + wD·(1 − D))     weights per business type, sum = 1
 
+The API shows each factor's points rounded to 0.1 and the score as the rounded sum of those points, so the parts add up to the score. `percentile`: share of the 6,108 reference squares with a lower (exact) score for this type, ties count half; the UI shows it as "Higher than 92% of Munich".
+
 | Type | R | P | M | T | D |
 |---|---|---|---|---|---|
 | cafe | 0.50 | 0.07 | 0.18 | 0.15 | 0.10 |
@@ -37,7 +39,7 @@ Five factors, each a percentile from 0 to 1 against the 6,108 Munich reference s
 - The UI shows no good/risky verdict (team decision); the API still sends `verdict`. Reasons name the factors with the most points.
 - `reliability`: "low" for car_repair (AUC 0.60, "this type is hard to predict from location"), "normal" for all others.
 - 22 business types (OSM tags as in `download_more.py`): cafe, bakery, fast_food, hair_salon, restaurant, bar, pub, ice_cream, pharmacy, supermarket, kiosk, convenience, clothes, beauty, florist, optician, bicycle, car_repair, butcher, chemist, mobile_phone, books.
-- Reference result (tests depend on it), Leopoldstraße 50, München: convenience, car_repair 93; fast_food, pharmacy 89; cafe, pub, kiosk, florist, bicycle, chemist, books 88; bakery, restaurant, bar, ice_cream, supermarket, clothes, beauty, optician, butcher, mobile_phone 87; hair_salon 86.
+- Reference result (tests depend on it), Leopoldstraße 50, München: convenience, car_repair 93; fast_food, pharmacy 89; cafe, pub, kiosk, supermarket, florist, bicycle, chemist, books 88; bakery, restaurant, bar, ice_cream, clothes, beauty, optician, butcher, mobile_phone 87; hair_salon 86. Café percentile 99.6.
 
 ## Empty-shop ranking (service 2, `/match`)
 Final model of `final_landlord_test_v2.py`: the average of a multinomial logistic regression (L2, C = 0.003) and a random forest (500 trees, min_samples_leaf 8, max_features 0.3).
@@ -45,7 +47,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - The app model is trained on all 4,449 Munich openings since 1 Jan 2020, including same-type takeovers (case set b), so a previous café makes a café more likely. The fair test stays case set (a) in the test scripts.
 - Output: 18 learned types ranked by chance, with vs. average (chance ÷ 1/18), fit (strong ≥ 2.5×, good ≥ 1.5×, medium ≥ 0.75×, weak), the service 1 area score and up to 3 reasons. The 4 rare types (pharmacy, butcher, chemist, books) are listed with their area score only.
 - Reasons: only factors that push the type up (weight × value in the logistic regression) and that people understand: residents, magnets, transit, shops within 200 m, the 9 shop-mix groups, university/school/office/station within 500 m, previous use, building kind and size. Only above-average values ("Many ...", previous use, building), never "Few ...". Never the single-type counts within 300 m.
-- The API only loads the model; it never trains. Without it, `/match` and `/previous-uses` return 503 "model not built yet".
+- The API only loads the model; it never trains. Without it, `/match` and `/previous-uses` return 503 `model_not_built`.
 
 ## Data
 - Munich, OpenStreetMap map as of 1 Jan 2020 (the API says "Map data as of 1 Jan 2020"), Zensus 2022 100 m grid, OSM building outlines. Source folder: `Lagecheck_data` (files of our tests).
@@ -65,7 +67,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - `backend/scripts/build_munich_data.py` builds the Munich tables; `train_landlord.py` trains service 2; `make_test_values.py` writes the expected values from the original test scripts
 - `backend/tests/` pytest; run `cd backend && pytest -q`. `test_against_scripts.py` checks the backend against the test scripts.
 - `frontend/` React (Vite) app: Check, Compare, Match and Report screens, map with MapLibre (OpenFreeMap tiles). All UI text in `src/strings.js`, design tokens in `src/styles/tokens.css`, mock data in `public/mock/`. See `frontend/README.md`.
-- `docs/api.md` the API contract between backend and frontend. Change it only together with Derrick.
+- `docs/api.md` the API contract between backend and frontend, including the error codes (`not_found`, `outside`, `unknown_type`, `unknown_previous_use`, `model_not_built`).
 
 ## Rules
 - No Claude or AI attribution lines (Co-Authored-By etc.) in commits or pull requests.

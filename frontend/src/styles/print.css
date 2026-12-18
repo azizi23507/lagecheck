@@ -13,7 +13,11 @@
   .report-map-live { display: none; }
   .report-map-image { display: block; }
 
-  .report-grid { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+  /* tighter head so the report with the percentile line stays on one A4 page */
+  .report-head { margin-bottom: 14px; }
+  .report h1 + .muted { margin: 2px 0 8px; }
+  .report .score-percentile { margin-top: 2px; }
+  .report-grid { grid-template-columns: 1fr 1fr; margin-top: 12px; }
   .report .bar-labels { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .report h3 { margin: 12px 0 4px; }
   .reasons li { padding: 2px 0; }

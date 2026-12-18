@@ -119,7 +119,18 @@ def points(values: dict, business: str) -> dict:
 
 
 def score(values: dict, business: str) -> float:
+    """The exact score (used for percentiles and comparisons)."""
     return sum(points(values, business).values())
+
+
+def rounded_points(values: dict, business: str) -> dict:
+    """Points as the API shows them, rounded to 0.1."""
+    return {k: round(v, 1) for k, v in points(values, business).items()}
+
+
+def shown_score(values: dict, business: str) -> int:
+    """The score the API shows: the rounded sum of the shown points, so the parts add up to it."""
+    return round(sum(rounded_points(values, business).values()))
 
 
 def verdict(s: float) -> str:
