@@ -109,6 +109,29 @@ def test_percentile_against_reference_squares():
     assert other["score"] < body["score"] and other["percentile"] < body["percentile"]
 
 
+def test_place_type_and_group():
+    assert scoring.place_type({"amenity": "cafe"}, "shop") == "cafe"
+    assert scoring.place_type({"shop": "hairdresser"}, "shop") == "hair_salon"
+    assert scoring.place_type({"shop": "shoes"}, "shop") == "shoes"
+    assert scoring.place_type({"amenity": "university", "office": "yes"}, "magnet") == "university"
+    assert scoring.place_type({"shop": "supermarket"}, "magnet") == "supermarket"
+    assert scoring.place_type({"office": "company"}, "magnet") == "office"
+    assert scoring.place_type({"railway": "station"}, "station") == "station"
+    assert scoring.place_group("shop", "pub") == "food"
+    assert scoring.place_group("shop", "bakery") == "shop"
+    assert scoring.place_group("magnet", "school") == "magnet"
+
+
+def test_places_have_name_type_and_group():
+    places = client.get("/score", params={"address": LEO, "type": "cafe"}).json()["places"]
+    assert all(set(p) >= {"name", "type", "group"} and p["type"] for p in places)
+    assert {p["type"] for p in places if p["kind"] == "competitor"} == {"cafe"}
+    assert {p["type"] for p in places if p["kind"] == "transit"} == {"station", "bus_stop"}
+    assert {p["type"] for p in places if p["kind"] == "magnet"} <= {"school", "university", "supermarket", "office"}
+    assert all(p["group"] == ("food" if p["type"] in scoring.GASTRO else "shop") for p in places if p["kind"] == "shop")
+    assert any(p["name"] == "Papa Benz" and p["type"] == "restaurant" for p in places)
+
+
 def test_area_places_are_the_score_places_without_competitors():
     """/match shows these on its map (runs without the model, so also in CI)."""
     cafe = client.get("/score", params={"address": LEO, "type": "cafe"}).json()

@@ -107,8 +107,9 @@ def load_points(path: Path, classify) -> pd.DataFrame:
         cat = classify(tags)
         if lat is None or cat is None:
             continue
-        rows.append({"key": f"{e['type']}/{e['id']}", "lat": lat, "lon": lon, "cat": cat, "name": tags.get("name", "")})
-    d = pd.DataFrame(rows, columns=["key", "lat", "lon", "cat", "name"]).drop_duplicates(["key", "cat"])
+        rows.append({"key": f"{e['type']}/{e['id']}", "lat": lat, "lon": lon, "cat": cat, "name": tags.get("name", ""),
+                     "type": scoring.place_type(tags, cat)})
+    d = pd.DataFrame(rows, columns=["key", "lat", "lon", "cat", "name", "type"]).drop_duplicates(["key", "cat"])
     x, y = ds._to_xy.transform(d.lon.values, d.lat.values)
     return d.assign(x=x, y=y).reset_index(drop=True)
 
@@ -227,8 +228,8 @@ def main(src: Path, osm: str) -> None:
     names, values = landlord_factors(grid, layers, pop, groups, parts)
     g["landlord_factors"] = {"names": names, "values": values.tolist()}
 
-    write_csv(ds.POINTS_FILE, ["layer", "name", "lat", "lon", "x", "y"],
-              ([r.layer, r.name, r.lat, r.lon, r.x, r.y] for r in points.itertuples()))
+    write_csv(ds.POINTS_FILE, ["layer", "name", "type", "lat", "lon", "x", "y"],
+              ([r.layer, r.name, r.type, r.lat, r.lon, r.x, r.y] for r in points.itertuples()))
     write_csv(ds.POPULATION_FILE, ["x", "y", "value"], zip(pop_df.x, pop_df.y, pop_df["value"]))
     with gzip_text(ds.GRID_FILE) as f:
         json.dump(g, f)

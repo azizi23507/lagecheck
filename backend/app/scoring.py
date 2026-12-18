@@ -66,6 +66,25 @@ def context_category(tags: dict) -> str | None:
     return None
 
 
+def place_type(tags: dict, category: str) -> str:
+    """The type of a place on the map (its icon): one of the 22 business types; school, university,
+    supermarket or office for magnets; station or bus_stop; else the OSM shop or amenity value."""
+    if category in ("station", "bus_stop"):
+        return category
+    if category == "magnet":
+        if tags.get("amenity") in ("school", "university"):
+            return tags["amenity"]
+        return "supermarket" if tags.get("shop") == "supermarket" else "office"
+    return business_type(tags) or tags.get("shop") or tags.get("amenity") or ""
+
+
+def place_group(kind: str, type_: str) -> str:
+    """Colour group on the map: food (places to eat and drink), shop (other shops and services), magnet, transit."""
+    if kind in ("magnet", "transit"):
+        return kind
+    return "food" if type_ in GASTRO else "shop"
+
+
 def counted_as_shop(business: str) -> bool:
     """Is this type part of the shop count? (pharmacy is not: amenity=pharmacy)"""
     k, v = BUSINESS_TYPES[business]["osm"]

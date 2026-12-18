@@ -70,7 +70,8 @@ def _locate(address: str, lat: float | None = None, lon: float | None = None) ->
 
 
 def _places(places: list[dict]) -> list[dict]:
-    return [{"name": p["name"], "kind": p["kind"], "category": p["category"], "lat": p["lat"], "lon": p["lon"],
+    return [{"name": p["name"], "kind": p["kind"], "category": p["category"], "type": p["type"],
+             "group": scoring.place_group(p["kind"], p["type"]), "lat": p["lat"], "lon": p["lon"],
              "distance_m": round(p["distance_m"]), "walk_min": scoring.walk_min(p["distance_m"])}
             for p in places]
 
