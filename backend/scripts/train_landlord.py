@@ -19,7 +19,10 @@ Model, settings fixed in the tests (no tuning here):
 
 The API only loads the saved file and never trains at request time.
 
-Run from backend/ after scripts/build_munich_data.py (needs pandas, see scripts/requirements.txt):
+Trained on the 2020 tables in app/data/osm_2020/ (the data of our tests), also when the
+app runs on a current map: the model stays the one we tested.
+
+Run from backend/ after scripts/build_munich_data.py ... 2020 (needs pandas, see scripts/requirements.txt):
     python scripts/train_landlord.py C:/Users/.../Documents/Lagecheck_data
 Writes app/models/landlord.joblib (about 10 MB, not in git).
 """
@@ -144,6 +147,7 @@ def features(cases: pd.DataFrame) -> tuple[np.ndarray, list[str], list[str], flo
 
 
 def main(src: Path) -> None:
+    ds.use_data_dir(ds.DATA_2020_DIR)                          # train on the map of our tests
     cases, types = munich_cases(src)
     X, names, prev_categories, area_median, levels_median = features(cases)
     y = cases.cat.to_numpy(object)
@@ -153,7 +157,7 @@ def main(src: Path) -> None:
     forest = RandomForestClassifier(500, min_samples_leaf=8, max_features=0.3, n_jobs=-1, random_state=0).fit(X, y)
     bundle = {"logistic": logistic, "forest": forest, "types": types, "feature_names": names,
               "prev_categories": prev_categories, "area_median": area_median, "levels_median": levels_median,
-              "n_cases": int(len(cases)), "map_date": ds.MAP_DATE, "sklearn_version": sklearn.__version__}
+              "n_cases": int(len(cases)), "map_date": ds.map_date(), "sklearn_version": sklearn.__version__}
     ds.MODEL_FILE.parent.mkdir(exist_ok=True)
     joblib.dump(bundle, ds.MODEL_FILE, compress=3)
     print(f"saved {ds.MODEL_FILE} ({ds.MODEL_FILE.stat().st_size / 1e6:.1f} MB)")

@@ -8,48 +8,48 @@
       "type": "cafe",
       "label": "Café",
       "radius_m": 500,
-      "score": 88,
-      "percentile": 99.6,
+      "score": 87,
+      "percentile": 99.0,
       "verdict": "good",
       "reliability": "normal",
       "reliability_note": null,
       "factors": {
-        "shops": 99,
+        "shops": 98,
         "residents": 86,
-        "magnets": 99,
+        "magnets": 97,
         "transit": 98,
         "competition": 98,
         "local": null
       },
       "points": {
-        "shops": 49.4,
+        "shops": 49.1,
         "residents": 6.0,
-        "magnets": 17.8,
-        "transit": 14.7,
+        "magnets": 17.4,
+        "transit": 14.6,
         "competition": 0.2
       },
       "counts": {
-        "shops": 74,
+        "shops": 67,
         "residents": 7710,
-        "magnets": 53,
+        "magnets": 65,
         "bus_stops": 8,
         "stations": 2,
         "competitors": 9
       },
       "reasons": {
         "good": [
-          "74 shops and restaurants within 200 m (+49 points)",
-          "53 schools, universities, supermarkets and offices within 500 m (+18 points)",
+          "67 shops and restaurants within 200 m (+49 points)",
+          "65 schools, universities, supermarkets and offices within 500 m (+17 points)",
           "Station Giselastraße is a 2 min walk (168 m), 8 bus stops within 300 m (+15 points)"
         ],
         "risk": [
-          "9 cafés within 300 m, 1 of them closer than 100 m"
+          "9 cafés within 300 m, 3 of them closer than 100 m"
         ],
         "tip": "Offer something the street does not have yet, for example breakfast or a quick lunch."
       },
       "places": [
         {
-          "name": "Bachmaier Hofbräu",
+          "name": "Papa Benz",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1579472,
@@ -58,16 +58,16 @@
           "walk_min": 1
         },
         {
-          "name": "Cafe & Bar 48",
+          "name": "Bel Air Lounge",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1577772,
-          "lon": 11.5850157,
+          "lat": 48.1577548,
+          "lon": 11.585023,
           "distance_m": 23,
           "walk_min": 1
         },
         {
-          "name": "Leihhaus Pfandkredit",
+          "name": "Augusten Leihhaus",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1578387,
@@ -79,18 +79,18 @@
           "name": "The Keg",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1581145,
-          "lon": 11.5853957,
-          "distance_m": 35,
+          "lat": 48.1580882,
+          "lon": 11.5854853,
+          "distance_m": 34,
           "walk_min": 1
         },
         {
-          "name": "Vodafone Mobilfunk",
+          "name": "Cha Yee",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1576211,
-          "lon": 11.5849449,
-          "distance_m": 35,
+          "lat": 48.1576279,
+          "lon": 11.5849588,
+          "distance_m": 34,
           "walk_min": 1
         },
         {
@@ -103,7 +103,7 @@
           "walk_min": 1
         },
         {
-          "name": "HQ-Wok foodstyle",
+          "name": "HQ-WOK foodstyle.",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1581364,
@@ -112,21 +112,12 @@
           "walk_min": 1
         },
         {
-          "name": "Douglas",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1575948,
-          "lon": 11.5849269,
-          "distance_m": 38,
-          "walk_min": 1
-        },
-        {
           "name": "Kunst und Spiel",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1575723,
-          "lon": 11.5849227,
-          "distance_m": 40,
+          "lat": 48.1575785,
+          "lon": 11.5849388,
+          "distance_m": 38,
           "walk_min": 1
         },
         {
@@ -139,7 +130,7 @@
           "walk_min": 1
         },
         {
-          "name": "Dean & David",
+          "name": "dean&david",
           "kind": "shop",
           "category": "shop",
           "lat": 48.15824,
@@ -157,12 +148,21 @@
           "walk_min": 1
         },
         {
-          "name": "Leo's hairstyling",
-          "kind": "shop",
-          "category": "shop",
+          "name": "BOU",
+          "kind": "competitor",
+          "category": "cafe",
           "lat": 48.158311,
           "lon": 11.5852684,
           "distance_m": 56,
+          "walk_min": 1
+        },
+        {
+          "name": "Interwerbung GmbH",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1572793,
+          "lon": 11.5851506,
+          "distance_m": 60,
           "walk_min": 1
         },
         {
@@ -175,21 +175,12 @@
           "walk_min": 1
         },
         {
-          "name": "Favara's Cafe Bar Gelaterie",
+          "name": "",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1583597,
           "lon": 11.5852927,
           "distance_m": 62,
-          "walk_min": 1
-        },
-        {
-          "name": "more and more",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.157984,
-          "lon": 11.5845043,
-          "distance_m": 64,
           "walk_min": 1
         },
         {
@@ -202,74 +193,38 @@
           "walk_min": 1
         },
         {
-          "name": "Flying Tiger",
+          "name": "Flying Tiger Copenhagen",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1579174,
-          "lon": 11.5844646,
+          "lat": 48.1579543,
+          "lon": 11.5844761,
           "distance_m": 65,
           "walk_min": 1
         },
         {
-          "name": "Hartogs UV",
+          "name": "MORE & MORE",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1580317,
-          "lon": 11.5845032,
-          "distance_m": 66,
-          "walk_min": 1
-        },
-        {
-          "name": "Optik Hartogs",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1580576,
-          "lon": 11.5845135,
+          "lat": 48.1580733,
+          "lon": 11.5845181,
           "distance_m": 67,
           "walk_min": 1
         },
         {
-          "name": "Deluxe Munich",
+          "name": "freenet",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1580851,
-          "lon": 11.5845272,
-          "distance_m": 67,
-          "walk_min": 1
-        },
-        {
-          "name": "Fielmann",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1572991,
-          "lon": 11.584819,
+          "lat": 48.1584145,
+          "lon": 11.5853179,
           "distance_m": 68,
           "walk_min": 1
         },
         {
-          "name": "Debitel mobilfunk",
+          "name": "Geers",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1584183,
-          "lon": 11.5853197,
-          "distance_m": 68,
-          "walk_min": 1
-        },
-        {
-          "name": "Oriental Night",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1581747,
-          "lon": 11.5845674,
-          "distance_m": 70,
-          "walk_min": 1
-        },
-        {
-          "name": "Hallhuber",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1577783,
-          "lon": 11.5843863,
+          "lat": 48.1572822,
+          "lon": 11.5848106,
           "distance_m": 70,
           "walk_min": 1
         },
@@ -277,71 +232,62 @@
           "name": "dm",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1577273,
-          "lon": 11.5843634,
-          "distance_m": 72,
+          "lat": 48.1577404,
+          "lon": 11.584383,
+          "distance_m": 71,
+          "walk_min": 1
+        },
+        {
+          "name": "Optik Hartogs",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1581861,
+          "lon": 11.5845671,
+          "distance_m": 71,
+          "walk_min": 1
+        },
+        {
+          "name": "Giselastraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1572161,
+          "lon": 11.5848691,
+          "distance_m": 74,
           "walk_min": 1
         },
         {
           "name": "Tamaris",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1576763,
-          "lon": 11.5843405,
-          "distance_m": 75,
+          "lat": 48.1576705,
+          "lon": 11.5843484,
+          "distance_m": 74,
           "walk_min": 1
         },
         {
-          "name": "E-Plus Telefonshop",
+          "name": "Orient Garden",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1583337,
-          "lon": 11.5846477,
-          "distance_m": 77,
+          "lat": 48.1582083,
+          "lon": 11.5845085,
+          "distance_m": 76,
+          "walk_min": 1
+        },
+        {
+          "name": "Fielmann",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1583547,
+          "lon": 11.584669,
+          "distance_m": 78,
           "walk_min": 1
         },
         {
           "name": "Giselastraße",
           "kind": "transit",
           "category": "bus_stop",
-          "lat": 48.1571128,
-          "lon": 11.5851021,
-          "distance_m": 79,
-          "walk_min": 1
-        },
-        {
-          "name": "Tapa Tapa",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1583668,
-          "lon": 11.5846659,
-          "distance_m": 79,
-          "walk_min": 1
-        },
-        {
-          "name": "Running Sushi Fresh Food & Drink",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1582193,
-          "lon": 11.5844523,
-          "distance_m": 80,
-          "walk_min": 1
-        },
-        {
-          "name": "Giselastraße",
-          "kind": "transit",
-          "category": "bus_stop",
-          "lat": 48.1571969,
-          "lon": 11.5847513,
-          "distance_m": 80,
-          "walk_min": 1
-        },
-        {
-          "name": "Hallhuber",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1584148,
-          "lon": 11.5846992,
+          "lat": 48.1570996,
+          "lon": 11.5849963,
           "distance_m": 82,
           "walk_min": 1
         },
@@ -358,31 +304,40 @@
           "name": "Bäckerei Ziegler",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1575129,
-          "lon": 11.5842829,
-          "distance_m": 84,
+          "lat": 48.1575152,
+          "lon": 11.5842771,
+          "distance_m": 85,
           "walk_min": 1
         },
         {
-          "name": "Ruby Nails Beauty & Spa",
+          "name": "Molotow",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1582423,
-          "lon": 11.5843586,
+          "lat": 48.1571223,
+          "lon": 11.5858909,
           "distance_m": 87,
           "walk_min": 1
         },
         {
-          "name": "Cantina Mexicana Don Luca",
-          "kind": "shop",
-          "category": "shop",
+          "name": "Mackbear Coffee CO",
+          "kind": "competitor",
+          "category": "cafe",
           "lat": 48.1570593,
           "lon": 11.5848953,
           "distance_m": 89,
           "walk_min": 1
         },
         {
-          "name": "GiBi",
+          "name": "Asahi Running Sushi",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1582443,
+          "lon": 11.5843134,
+          "distance_m": 90,
+          "walk_min": 1
+        },
+        {
+          "name": "We do Nails",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1583761,
@@ -403,8 +358,8 @@
           "name": "Lidl",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.157425,
-          "lon": 11.5842463,
+          "lat": 48.1574288,
+          "lon": 11.5842336,
           "distance_m": 91,
           "walk_min": 1
         },
@@ -412,22 +367,13 @@
           "name": "Lidl",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.157425,
-          "lon": 11.5842463,
+          "lat": 48.1574288,
+          "lon": 11.5842336,
           "distance_m": 91,
           "walk_min": 1
         },
         {
-          "name": "Calzedonia",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1585646,
-          "lon": 11.5847631,
-          "distance_m": 94,
-          "walk_min": 1
-        },
-        {
-          "name": "Bike Sport",
+          "name": "bikesport münchen",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1586537,
@@ -436,65 +382,92 @@
           "walk_min": 1
         },
         {
-          "name": "Bami House 1976",
+          "name": "Kiosk",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.157009,
-          "lon": 11.5848735,
-          "distance_m": 95,
+          "lat": 48.1572207,
+          "lon": 11.5843696,
+          "distance_m": 96,
           "walk_min": 1
         },
         {
-          "name": "Intimissimi",
+          "name": "Nara",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1586199,
-          "lon": 11.5847758,
+          "lon": 11.5847816,
           "distance_m": 99,
           "walk_min": 1
         },
         {
-          "name": "Chico's Cocktailbar",
+          "name": "Unique Burger",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1569555,
-          "lon": 11.5848497,
+          "lat": 48.1569511,
+          "lon": 11.5848558,
           "distance_m": 101,
           "walk_min": 1
         },
         {
-          "name": "Sisleys",
+          "name": "Toxtox",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1584057,
-          "lon": 11.5842833,
+          "lat": 48.1582759,
+          "lon": 11.5841508,
           "distance_m": 102,
           "walk_min": 1
         },
         {
-          "name": "Ref. VII.7 (Finanzreferat, Zahlstelle), UnterrichtsMitschau",
+          "name": "Diashop",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1584149,
+          "lon": 11.584281,
+          "distance_m": 103,
+          "walk_min": 1
+        },
+        {
+          "name": "UnterrichtsMitschau",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1568432,
-          "lon": 11.5854375,
-          "distance_m": 107,
+          "lat": 48.1568724,
+          "lon": 11.5854163,
+          "distance_m": 104,
+          "walk_min": 1
+        },
+        {
+          "name": "XOII Foods",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1586341,
+          "lon": 11.5846358,
+          "distance_m": 106,
           "walk_min": 1
         },
         {
           "name": "New Hair",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1568963,
-          "lon": 11.584811,
+          "lat": 48.1568943,
+          "lon": 11.5848208,
           "distance_m": 108,
           "walk_min": 1
         },
         {
-          "name": "Mumbai",
+          "name": "Piatsa",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1568321,
-          "lon": 11.5848039,
+          "lat": 48.1587873,
+          "lon": 11.5848727,
+          "distance_m": 114,
+          "walk_min": 1
+        },
+        {
+          "name": "yā | The Mandarin Room",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1568342,
+          "lon": 11.5847937,
           "distance_m": 115,
           "walk_min": 1
         },
@@ -502,89 +475,89 @@
           "name": "Starbucks",
           "kind": "competitor",
           "category": "cafe",
-          "lat": 48.1588383,
-          "lon": 11.5855426,
-          "distance_m": 116,
+          "lat": 48.1588552,
+          "lon": 11.5855462,
+          "distance_m": 118,
           "walk_min": 1
         },
         {
-          "name": "Piatsa",
+          "name": "Leopolder Kiosk",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1588304,
-          "lon": 11.5848623,
-          "distance_m": 119,
+          "lat": 48.1588282,
+          "lon": 11.5848958,
+          "distance_m": 118,
           "walk_min": 1
         },
         {
           "name": "Nörr Optik",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1588496,
-          "lon": 11.5849185,
-          "distance_m": 120,
+          "lat": 48.1588584,
+          "lon": 11.5849101,
+          "distance_m": 121,
           "walk_min": 2
         },
         {
-          "name": "Bento Box",
+          "name": "Goldies",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1567761,
+          "lat": 48.156779,
           "lon": 11.5847688,
-          "distance_m": 122,
+          "distance_m": 121,
           "walk_min": 2
         },
         {
-          "name": "O2",
+          "name": "New Nails",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.15889,
-          "lon": 11.5849192,
+          "lat": 48.1588896,
+          "lon": 11.5849238,
           "distance_m": 124,
           "walk_min": 2
         },
         {
-          "name": "Emanuel Berg Hemden",
+          "name": "Masquerade",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1572264,
-          "lon": 11.5838785,
-          "distance_m": 126,
-          "walk_min": 2
-        },
-        {
-          "name": "ICEGUERRILA",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1571749,
-          "lon": 11.5839073,
-          "distance_m": 127,
+          "lat": 48.1571907,
+          "lon": 11.5839176,
+          "distance_m": 125,
           "walk_min": 2
         },
         {
           "name": "Pony & Kleid",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1583407,
-          "lon": 11.5837879,
-          "distance_m": 129,
+          "lat": 48.1583207,
+          "lon": 11.5838156,
+          "distance_m": 126,
+          "walk_min": 2
+        },
+        {
+          "name": "Hair Cut",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1572288,
+          "lon": 11.5838403,
+          "distance_m": 128,
+          "walk_min": 2
+        },
+        {
+          "name": "Uniqlo",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1589727,
+          "lon": 11.5849595,
+          "distance_m": 133,
           "walk_min": 2
         },
         {
           "name": "Hohenzollernstraße",
           "kind": "transit",
           "category": "bus_stop",
-          "lat": 48.1589818,
-          "lon": 11.5852137,
-          "distance_m": 131,
-          "walk_min": 2
-        },
-        {
-          "name": "Baci Cafe und Eis",
-          "kind": "competitor",
-          "category": "cafe",
-          "lat": 48.1589793,
-          "lon": 11.5849298,
+          "lat": 48.1590118,
+          "lon": 11.5854056,
           "distance_m": 134,
           "walk_min": 2
         },
@@ -598,34 +571,16 @@
           "walk_min": 2
         },
         {
-          "name": "Sprachschule Berlitz",
-          "kind": "magnet",
-          "category": "magnet",
-          "lat": 48.159005,
-          "lon": 11.5856624,
-          "distance_m": 136,
-          "walk_min": 2
-        },
-        {
-          "name": "Zara",
+          "name": "COCO nails",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1590129,
-          "lon": 11.5849658,
+          "lat": 48.1572618,
+          "lon": 11.5836755,
           "distance_m": 137,
           "walk_min": 2
         },
         {
-          "name": "Blütenraum",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1572521,
-          "lon": 11.58367,
-          "distance_m": 138,
-          "walk_min": 2
-        },
-        {
-          "name": "Bapas - Bayrische Tapas",
+          "name": "Pizza Pilgrims",
           "kind": "shop",
           "category": "shop",
           "lat": 48.15904,
@@ -637,18 +592,18 @@
           "name": "Hohenzollernstraße",
           "kind": "transit",
           "category": "bus_stop",
-          "lat": 48.1590732,
-          "lon": 11.5853463,
-          "distance_m": 141,
+          "lat": 48.1590559,
+          "lon": 11.5851809,
+          "distance_m": 139,
           "walk_min": 2
         },
         {
-          "name": "Alles Wurst",
+          "name": "Alles Wurscht",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1585514,
-          "lon": 11.5868871,
-          "distance_m": 143,
+          "lat": 48.1585342,
+          "lon": 11.586865,
+          "distance_m": 140,
           "walk_min": 2
         },
         {
@@ -661,43 +616,25 @@
           "walk_min": 2
         },
         {
-          "name": "Sisha Time",
+          "name": "GYM COOK",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1590594,
-          "lon": 11.5845633,
-          "distance_m": 151,
+          "lat": 48.1569301,
+          "lon": 11.5838013,
+          "distance_m": 150,
           "walk_min": 2
         },
         {
-          "name": "Efficiente Architektur",
-          "kind": "magnet",
-          "category": "magnet",
+          "name": "",
+          "kind": "shop",
+          "category": "shop",
           "lat": 48.1585967,
           "lon": 11.5869712,
           "distance_m": 151,
           "walk_min": 2
         },
         {
-          "name": "Penny Markt Leopoldstraße",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1592529,
-          "lon": 11.5849208,
-          "distance_m": 164,
-          "walk_min": 2
-        },
-        {
-          "name": "Penny Markt Leopoldstraße",
-          "kind": "magnet",
-          "category": "magnet",
-          "lat": 48.1592529,
-          "lon": 11.5849208,
-          "distance_m": 164,
-          "walk_min": 2
-        },
-        {
-          "name": "The Cave",
+          "name": "Indian Cave Munich",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1590196,
@@ -706,12 +643,21 @@
           "walk_min": 2
         },
         {
-          "name": "Kind Hörgeräte",
+          "name": "KIND Hörgeräte",
           "kind": "shop",
           "category": "shop",
           "lat": 48.15922,
           "lon": 11.586,
           "distance_m": 165,
+          "walk_min": 2
+        },
+        {
+          "name": "CK-Immo-Finanz",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1592725,
+          "lon": 11.5849108,
+          "distance_m": 166,
           "walk_min": 2
         },
         {
@@ -733,39 +679,57 @@
           "walk_min": 2
         },
         {
-          "name": "Trauring",
+          "name": "C'est la vie",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.15671,
-          "lon": 11.58372,
-          "distance_m": 171,
+          "lat": 48.1592897,
+          "lon": 11.5848269,
+          "distance_m": 169,
           "walk_min": 2
         },
         {
-          "name": "KARTELL Designermöbel",
+          "name": "Trauring",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.15895,
-          "lon": 11.58688,
+          "lat": 48.1567209,
+          "lon": 11.5837127,
+          "distance_m": 170,
+          "walk_min": 2
+        },
+        {
+          "name": "Rituals",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1593066,
+          "lon": 11.5847587,
           "distance_m": 172,
           "walk_min": 2
         },
         {
-          "name": "Caffe Conte",
-          "kind": "competitor",
-          "category": "cafe",
-          "lat": 48.1586265,
-          "lon": 11.5833379,
-          "distance_m": 174,
+          "name": "#Lukumades",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1593233,
+          "lon": 11.5846645,
+          "distance_m": 176,
           "walk_min": 2
         },
         {
           "name": "Bäckerei Wimmer",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1594045,
-          "lon": 11.5851547,
-          "distance_m": 178,
+          "lat": 48.1594114,
+          "lon": 11.5851516,
+          "distance_m": 179,
+          "walk_min": 2
+        },
+        {
+          "name": "Noyes",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1593403,
+          "lon": 11.5845832,
+          "distance_m": 179,
           "walk_min": 2
         },
         {
@@ -778,34 +742,52 @@
           "walk_min": 2
         },
         {
-          "name": "Münchner Volkshochschule",
-          "kind": "magnet",
-          "category": "magnet",
-          "lat": 48.1584352,
-          "lon": 11.5875721,
-          "distance_m": 181,
+          "name": "Goldschmiede Carolin Amersdorffer",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1594287,
+          "lon": 11.5850468,
+          "distance_m": 182,
           "walk_min": 2
         },
         {
           "name": "Hohenzollernstraße",
           "kind": "transit",
           "category": "bus_stop",
-          "lat": 48.1593976,
-          "lon": 11.5847611,
-          "distance_m": 182,
-          "walk_min": 2
-        },
-        {
-          "name": "C'est La Vie Nagelstudio",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1594394,
-          "lon": 11.5849893,
+          "lat": 48.159421,
+          "lon": 11.5848705,
           "distance_m": 183,
           "walk_min": 2
         },
         {
-          "name": "Honghong Noodels",
+          "name": "Pizza & Go",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1594389,
+          "lon": 11.5849927,
+          "distance_m": 183,
+          "walk_min": 2
+        },
+        {
+          "name": "Go Asia",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1593622,
+          "lon": 11.584478,
+          "distance_m": 184,
+          "walk_min": 2
+        },
+        {
+          "name": "Go Asia",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1593622,
+          "lon": 11.584478,
+          "distance_m": 184,
+          "walk_min": 2
+        },
+        {
+          "name": "Honghong Noodles",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1594372,
@@ -817,121 +799,130 @@
           "name": "Vinzenzmurr",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1594624,
-          "lon": 11.5848799,
+          "lat": 48.1594634,
+          "lon": 11.5848846,
           "distance_m": 187,
           "walk_min": 2
         },
         {
-          "name": "Rischart",
+          "name": "Denns BioMarkt",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1594781,
-          "lon": 11.5857785,
-          "distance_m": 189,
+          "lat": 48.1593869,
+          "lon": 11.5843593,
+          "distance_m": 190,
+          "walk_min": 2
+        },
+        {
+          "name": "Denns BioMarkt",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1593869,
+          "lon": 11.5843593,
+          "distance_m": 190,
           "walk_min": 2
         },
         {
           "name": "FreudenHaus",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1594755,
-          "lon": 11.5848179,
-          "distance_m": 189,
+          "lat": 48.1594811,
+          "lon": 11.5848027,
+          "distance_m": 190,
           "walk_min": 2
         },
         {
-          "name": "Zentgraf Boutique",
+          "name": "Caffe Conte",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1586619,
+          "lon": 11.5831118,
+          "distance_m": 190,
+          "walk_min": 2
+        },
+        {
+          "name": "Philis e.K.",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1586728,
-          "lon": 11.5830868,
-          "distance_m": 193,
+          "lat": 48.1595065,
+          "lon": 11.584682,
+          "distance_m": 195,
           "walk_min": 2
         },
         {
-          "name": "Serlo Education e.V. – Hochschulgruppe der LMU",
+          "name": "Rudolf-Steiner-Schule",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1564964,
-          "lon": 11.5835639,
-          "distance_m": 196,
-          "walk_min": 2
-        },
-        {
-          "name": "Uno Moda Damenmode",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.159402,
-          "lon": 11.5841996,
-          "distance_m": 196,
-          "walk_min": 2
-        },
-        {
-          "name": "Rischard",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1595427,
-          "lon": 11.5858314,
+          "lat": 48.1569822,
+          "lon": 11.582979,
           "distance_m": 197,
           "walk_min": 2
         },
         {
-          "name": "Grotta Verde",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1587134,
-          "lon": 11.5875995,
-          "distance_m": 197,
-          "walk_min": 2
-        },
-        {
-          "name": "Juwelier Weissberg",
-          "kind": "shop",
-          "category": "shop",
+          "name": "Lap",
+          "kind": "competitor",
+          "category": "cafe",
           "lat": 48.1595253,
           "lon": 11.5845813,
           "distance_m": 199,
           "walk_min": 2
         },
         {
-          "name": "",
+          "name": "Forever Living Productions",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1578601,
-          "lon": 11.5880721,
-          "distance_m": 204,
+          "lat": 48.1578277,
+          "lon": 11.5880237,
+          "distance_m": 201,
           "walk_min": 3
         },
         {
-          "name": "Studentenwerk München",
+          "name": "Gelateria Espresso",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1577826,
+          "lon": 11.5825709,
+          "distance_m": 205,
+          "walk_min": 3
+        },
+        {
+          "name": "Studierendenwerk München Oberbayern",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.156566,
-          "lon": 11.5832508,
+          "lat": 48.1565661,
+          "lon": 11.5832512,
           "distance_m": 207,
           "walk_min": 3
         },
         {
-          "name": "Edeka",
+          "name": "Studierendenvertretung LMU",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1596784,
-          "lon": 11.5852683,
-          "distance_m": 208,
+          "lat": 48.1565199,
+          "lon": 11.5832816,
+          "distance_m": 209,
+          "walk_min": 3
+        },
+        {
+          "name": "Rewe",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.159707,
+          "lon": 11.5852816,
+          "distance_m": 211,
           "walk_min": 3
         },
         {
           "name": "Munich Re",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1558873,
-          "lon": 11.5857684,
-          "distance_m": 216,
+          "lat": 48.1558976,
+          "lon": 11.5858327,
+          "distance_m": 215,
           "walk_min": 3
         },
         {
-          "name": "Alnatura",
+          "name": "Alnatura Super Natur Markt",
           "kind": "magnet",
           "category": "magnet",
           "lat": 48.1597318,
@@ -940,12 +931,12 @@
           "walk_min": 3
         },
         {
-          "name": "Reed",
-          "kind": "competitor",
-          "category": "cafe",
-          "lat": 48.1596182,
-          "lon": 11.5841404,
-          "distance_m": 220,
+          "name": "Serlo Education e.V. – Hochschulgruppe der LMU",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1566081,
+          "lon": 11.5829267,
+          "distance_m": 223,
           "walk_min": 3
         },
         {
@@ -953,30 +944,12 @@
           "kind": "magnet",
           "category": "magnet",
           "lat": 48.1590238,
-          "lon": 11.5827221,
-          "distance_m": 236,
+          "lon": 11.582718,
+          "distance_m": 237,
           "walk_min": 3
         },
         {
-          "name": "Il Barista",
-          "kind": "competitor",
-          "category": "cafe",
-          "lat": 48.1599736,
-          "lon": 11.5860193,
-          "distance_m": 247,
-          "walk_min": 3
-        },
-        {
-          "name": "Cotidiano",
-          "kind": "competitor",
-          "category": "cafe",
-          "lat": 48.159618,
-          "lon": 11.5832468,
-          "distance_m": 254,
-          "walk_min": 3
-        },
-        {
-          "name": "Coffee Fellows / Dulce Caffe + Eis",
+          "name": "Coffee Fellows",
           "kind": "competitor",
           "category": "cafe",
           "lat": 48.1601028,
@@ -988,108 +961,90 @@
           "name": "Munich Re",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1557803,
-          "lon": 11.5871452,
-          "distance_m": 263,
+          "lat": 48.1567405,
+          "lon": 11.5884993,
+          "distance_m": 264,
           "walk_min": 3
         },
         {
-          "name": "Munich Re",
+          "name": "BCS BUS",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1563022,
-          "lon": 11.5881016,
-          "distance_m": 266,
-          "walk_min": 3
-        },
-        {
-          "name": "",
-          "kind": "magnet",
-          "category": "magnet",
-          "lat": 48.1579627,
-          "lon": 11.5889328,
-          "distance_m": 269,
-          "walk_min": 3
-        },
-        {
-          "name": "Radio Gong 96,3",
-          "kind": "magnet",
-          "category": "magnet",
-          "lat": 48.1578632,
-          "lon": 11.581665,
-          "distance_m": 273,
+          "lat": 48.1575226,
+          "lon": 11.5817078,
+          "distance_m": 271,
           "walk_min": 3
         },
         {
           "name": "Thiemestraße",
           "kind": "transit",
           "category": "bus_stop",
-          "lat": 48.1566478,
-          "lon": 11.5886433,
-          "distance_m": 278,
-          "walk_min": 3
+          "lat": 48.1566971,
+          "lon": 11.5887704,
+          "distance_m": 284,
+          "walk_min": 4
+        },
+        {
+          "name": "StuCafé Leopoldstraße",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1565592,
+          "lon": 11.5819648,
+          "distance_m": 286,
+          "walk_min": 4
+        },
+        {
+          "name": "Thiemestraße",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1565715,
+          "lon": 11.5887328,
+          "distance_m": 288,
+          "walk_min": 4
+        },
+        {
+          "name": "Taipeh Vertretung",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.155244,
+          "lon": 11.5843248,
+          "distance_m": 294,
+          "walk_min": 4
         },
         {
           "name": "Georgenstraße",
           "kind": "transit",
           "category": "bus_stop",
-          "lat": 48.1554281,
-          "lon": 11.583598,
-          "distance_m": 294,
+          "lat": 48.1553653,
+          "lon": 11.583691,
+          "distance_m": 297,
           "walk_min": 4
         },
         {
-          "name": "Thiemestraße",
-          "kind": "transit",
-          "category": "bus_stop",
-          "lat": 48.1566148,
-          "lon": 11.5888602,
-          "distance_m": 294,
-          "walk_min": 4
-        },
-        {
-          "name": "La Tazza d'Oro",
-          "kind": "competitor",
-          "category": "cafe",
-          "lat": 48.1597183,
-          "lon": 11.5825296,
-          "distance_m": 298,
-          "walk_min": 4
-        },
-        {
-          "name": "Munich Re",
+          "name": "Graduate Center of the LMU",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1582156,
-          "lon": 11.5893259,
-          "distance_m": 301,
+          "lat": 48.1550234,
+          "lon": 11.5858127,
+          "distance_m": 311,
           "walk_min": 4
         },
         {
-          "name": "Munich Re",
+          "name": "",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1555512,
-          "lon": 11.5879958,
-          "distance_m": 320,
-          "walk_min": 4
-        },
-        {
-          "name": "Munich Re",
-          "kind": "magnet",
-          "category": "magnet",
-          "lat": 48.1551656,
-          "lon": 11.5870857,
+          "lat": 48.1555467,
+          "lon": 11.5880146,
           "distance_m": 321,
           "walk_min": 4
         },
         {
-          "name": "Rewe",
+          "name": "",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.160818,
-          "lon": 11.5857593,
-          "distance_m": 336,
+          "lat": 48.1598986,
+          "lon": 11.5821963,
+          "distance_m": 329,
           "walk_min": 4
         },
         {
@@ -1111,12 +1066,30 @@
           "walk_min": 4
         },
         {
+          "name": "REWE",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1609293,
+          "lon": 11.5858574,
+          "distance_m": 350,
+          "walk_min": 4
+        },
+        {
           "name": "Rewe",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1599289,
-          "lon": 11.5818259,
-          "distance_m": 352,
+          "lat": 48.1599347,
+          "lon": 11.5817913,
+          "distance_m": 354,
+          "walk_min": 4
+        },
+        {
+          "name": "Contensys",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1550658,
+          "lon": 11.5828974,
+          "distance_m": 354,
           "walk_min": 4
         },
         {
@@ -1138,30 +1111,30 @@
           "walk_min": 4
         },
         {
-          "name": "Rachel Carson Center for Environment and Society",
+          "name": "Riedel",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1550564,
-          "lon": 11.5828372,
+          "lat": 48.1597703,
+          "lon": 11.5815274,
           "distance_m": 357,
           "walk_min": 4
         },
         {
-          "name": "Munich Re",
+          "name": "Rachel Carson Center for Environment and Society",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1580684,
-          "lon": 11.5901323,
+          "lat": 48.1550515,
+          "lon": 11.5828079,
           "distance_m": 359,
           "walk_min": 4
         },
         {
-          "name": "Munich Re",
+          "name": "",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1559726,
-          "lon": 11.5893727,
-          "distance_m": 363,
+          "lat": 48.1559577,
+          "lon": 11.5893627,
+          "distance_m": 364,
           "walk_min": 5
         },
         {
@@ -1183,7 +1156,16 @@
           "walk_min": 5
         },
         {
-          "name": "Ballett-Akademie der Hochschule für Musik und Theater",
+          "name": "Asia Feinkost",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1599885,
+          "lon": 11.5814891,
+          "distance_m": 375,
+          "walk_min": 5
+        },
+        {
+          "name": "Hochschule für Musik und Theater — Standort Wilhelmstraße",
           "kind": "magnet",
           "category": "magnet",
           "lat": 48.1604539,
@@ -1195,7 +1177,7 @@
           "name": "Center for Advanced Studies LMU",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1587879,
+          "lat": 48.1587878,
           "lon": 11.5903674,
           "distance_m": 391,
           "walk_min": 5
@@ -1210,19 +1192,28 @@
           "walk_min": 5
         },
         {
-          "name": "Universitäts-Reitschule",
+          "name": "Heinrich Bossert Inmobilien",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1553787,
-          "lon": 11.5893823,
-          "distance_m": 405,
+          "lat": 48.1546878,
+          "lon": 11.5827462,
+          "distance_m": 396,
           "walk_min": 5
         },
         {
-          "name": "",
+          "name": "H25",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1547959,
+          "lat": 48.1597739,
+          "lon": 11.5807765,
+          "distance_m": 403,
+          "walk_min": 5
+        },
+        {
+          "name": "Allianz 4 U",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.154796,
           "lon": 11.5886316,
           "distance_m": 415,
           "walk_min": 5
@@ -1240,9 +1231,18 @@
           "name": "Standesamt Mandlstraße",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1582658,
+          "lat": 48.1582657,
           "lon": 11.59101,
           "distance_m": 426,
+          "walk_min": 5
+        },
+        {
+          "name": "Arnhard und Eck",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1589534,
+          "lon": 11.5798291,
+          "distance_m": 429,
           "walk_min": 5
         },
         {
@@ -1255,25 +1255,70 @@
           "walk_min": 5
         },
         {
-          "name": "Ricarda-Huch-Realschule, Grundschule, Kindertagestätte",
+          "name": "Kaiser X Labs",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1615692,
-          "lon": 11.582676,
+          "lat": 48.161127,
+          "lon": 11.5821067,
+          "distance_m": 440,
+          "walk_min": 6
+        },
+        {
+          "name": "BBF",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1589648,
+          "lon": 11.5796482,
+          "distance_m": 442,
+          "walk_min": 6
+        },
+        {
+          "name": "Edeka",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1614658,
+          "lon": 11.5878121,
+          "distance_m": 447,
+          "walk_min": 6
+        },
+        {
+          "name": "Evangelische Studentinnen- und Studentengemeinde an der LMU in München",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1596367,
+          "lon": 11.5798734,
+          "distance_m": 454,
+          "walk_min": 6
+        },
+        {
+          "name": "Katholische Akademie in Bayern",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1606039,
+          "lon": 11.58992,
           "distance_m": 462,
+          "walk_min": 6
+        },
+        {
+          "name": "Städtische Ricarda-Huch-Realschule, Grundschule, Kindertagesstätte",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1615682,
+          "lon": 11.5826702,
+          "distance_m": 463,
           "walk_min": 6
         },
         {
           "name": "Munich Re",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1589343,
-          "lon": 11.5913424,
-          "distance_m": 465,
+          "lat": 48.1589312,
+          "lon": 11.5913774,
+          "distance_m": 468,
           "walk_min": 6
         },
         {
-          "name": "denn's Biomarkt",
+          "name": "Denns BioMarkt",
           "kind": "magnet",
           "category": "magnet",
           "lat": 48.1616792,
@@ -1285,8 +1330,8 @@
           "name": "Allianz S.E.",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1542903,
-          "lon": 11.5888567,
+          "lat": 48.1542885,
+          "lon": 11.5888505,
           "distance_m": 471,
           "walk_min": 6
         },
@@ -1300,11 +1345,20 @@
           "walk_min": 6
         },
         {
+          "name": "Honorarkonsul der Republik Moldau",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1535209,
+          "lon": 11.5861125,
+          "distance_m": 480,
+          "walk_min": 6
+        },
+        {
           "name": "Wilhelm-Grundschule",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1617955,
-          "lon": 11.5827052,
+          "lat": 48.1617914,
+          "lon": 11.5827042,
           "distance_m": 484,
           "walk_min": 6
         },
@@ -1312,18 +1366,18 @@
           "name": "Shanghai Markt",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1621814,
-          "lon": 11.5850467,
-          "distance_m": 487,
+          "lat": 48.1621619,
+          "lon": 11.5850237,
+          "distance_m": 485,
           "walk_min": 6
         },
         {
-          "name": "Druckerei Rottmüller + Partner",
+          "name": "",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1595615,
-          "lon": 11.5793001,
-          "distance_m": 489,
+          "lat": 48.1618286,
+          "lon": 11.5826329,
+          "distance_m": 490,
           "walk_min": 6
         },
         {
@@ -1332,15 +1386,6 @@
           "category": "magnet",
           "lat": 48.1598843,
           "lon": 11.5911438,
-          "distance_m": 491,
-          "walk_min": 6
-        },
-        {
-          "name": "",
-          "kind": "magnet",
-          "category": "magnet",
-          "lat": 48.16184,
-          "lon": 11.582638,
           "distance_m": 491,
           "walk_min": 6
         },
@@ -1365,7 +1410,7 @@
       ],
       "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
       "disclaimer": "Estimate based on public data, no guarantee of business success.",
-      "note": "Map data as of 1 Jan 2020."
+      "note": "Map data as of 17 Dec 2026."
     },
     {
       "address": "Herzogstraße 61, 80803 München",
@@ -1374,57 +1419,93 @@
       "type": "cafe",
       "label": "Café",
       "radius_m": 500,
-      "score": 82,
-      "percentile": 93.8,
+      "score": 83,
+      "percentile": 95.0,
       "verdict": "good",
       "reliability": "normal",
       "reliability_note": null,
       "factors": {
         "shops": 98,
         "residents": 100,
-        "magnets": 93,
-        "transit": 64,
-        "competition": 98,
+        "magnets": 99,
+        "transit": 63,
+        "competition": 99,
         "local": null
       },
       "points": {
-        "shops": 48.8,
+        "shops": 49.0,
         "residents": 7.0,
-        "magnets": 16.7,
-        "transit": 9.6,
-        "competition": 0.2
+        "magnets": 17.9,
+        "transit": 9.4,
+        "competition": 0.1
       },
       "counts": {
-        "shops": 44,
+        "shops": 62,
         "residents": 18388,
-        "magnets": 25,
+        "magnets": 86,
         "bus_stops": 3,
         "stations": 2,
-        "competitors": 8
+        "competitors": 12
       },
       "reasons": {
         "good": [
-          "44 shops and restaurants within 200 m (+49 points)",
-          "25 schools, universities, supermarkets and offices within 500 m (+17 points)",
-          "Station Bonner Platz is a 6 min walk (500 m), 3 bus stops within 300 m (+10 points)"
+          "62 shops and restaurants within 200 m (+49 points)",
+          "86 schools, universities, supermarkets and offices within 500 m (+18 points)",
+          "Station Bonner Platz is a 6 min walk (500 m), 3 bus stops within 300 m (+9 points)"
         ],
         "risk": [
-          "8 cafés within 300 m, 1 of them closer than 100 m"
+          "12 cafés within 300 m, 1 of them closer than 100 m"
         ],
         "tip": "Offer something the street does not have yet, for example breakfast or a quick lunch."
       },
       "places": [
         {
-          "name": "Flöter Steuerberatung",
+          "name": "Kühne & Dr. Raith",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1623878,
-          "lon": 11.5757186,
-          "distance_m": 19,
+          "lat": 48.1626776,
+          "lon": 11.576245,
+          "distance_m": 33,
           "walk_min": 1
         },
         {
-          "name": "Bua Siam Thai Massage",
+          "name": "contentkueche GmbH",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1626816,
+          "lon": 11.5754923,
+          "distance_m": 43,
+          "walk_min": 1
+        },
+        {
+          "name": "Lehmann Hueber",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1627627,
+          "lon": 11.5765173,
+          "distance_m": 54,
+          "walk_min": 1
+        },
+        {
+          "name": "Stagnitta",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1626446,
+          "lon": 11.5752768,
+          "distance_m": 55,
+          "walk_min": 1
+        },
+        {
+          "name": "Pündterplatz",
+          "kind": "transit",
+          "category": "bus_stop",
+          "lat": 48.1626122,
+          "lon": 11.5768911,
+          "distance_m": 72,
+          "walk_min": 1
+        },
+        {
+          "name": "Bua Siam",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1623743,
@@ -1433,38 +1514,20 @@
           "walk_min": 1
         },
         {
-          "name": "Pündterplatz",
-          "kind": "transit",
-          "category": "bus_stop",
-          "lat": 48.1626594,
-          "lon": 11.576961,
-          "distance_m": 79,
+          "name": "Dhaba",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1626208,
+          "lon": 11.5749057,
+          "distance_m": 80,
           "walk_min": 1
         },
         {
           "name": "Black Bean",
           "kind": "competitor",
           "category": "cafe",
-          "lat": 48.1627849,
-          "lon": 11.5769109,
-          "distance_m": 80,
-          "walk_min": 1
-        },
-        {
-          "name": "Dhaba",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1626208,
-          "lon": 11.5748903,
-          "distance_m": 81,
-          "walk_min": 1
-        },
-        {
-          "name": "Urbanes Wohnen",
-          "kind": "magnet",
-          "category": "magnet",
-          "lat": 48.1628556,
-          "lon": 11.5769354,
+          "lat": 48.1627926,
+          "lon": 11.5769863,
           "distance_m": 86,
           "walk_min": 1
         },
@@ -1478,34 +1541,43 @@
           "walk_min": 1
         },
         {
-          "name": "Schnitt und Stil",
+          "name": "4F",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1628584,
-          "lon": 11.5748331,
-          "distance_m": 95,
+          "lat": 48.1628292,
+          "lon": 11.5748537,
+          "distance_m": 92,
+          "walk_min": 1
+        },
+        {
+          "name": "Enani",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1628981,
+          "lon": 11.5748463,
+          "distance_m": 96,
+          "walk_min": 1
+        },
+        {
+          "name": "",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1626178,
+          "lon": 11.574549,
+          "distance_m": 106,
           "walk_min": 1
         },
         {
           "name": "Eco-Express",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1630107,
-          "lon": 11.5748363,
-          "distance_m": 104,
+          "lat": 48.1630263,
+          "lon": 11.5748101,
+          "distance_m": 106,
           "walk_min": 1
         },
         {
-          "name": "Alpenrausch",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1623699,
-          "lon": 11.5745257,
-          "distance_m": 107,
-          "walk_min": 1
-        },
-        {
-          "name": "Lemar",
+          "name": "Danbam",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1616973,
@@ -1514,43 +1586,79 @@
           "walk_min": 1
         },
         {
-          "name": "Viet Bistro",
+          "name": "Vallone",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1622615,
-          "lon": 11.5745288,
+          "lat": 48.1623713,
+          "lon": 11.5745069,
           "distance_m": 108,
           "walk_min": 1
         },
         {
-          "name": "dressler Salon Munich",
+          "name": "Group.ua",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1622167,
+          "lon": 11.57453,
+          "distance_m": 109,
+          "walk_min": 1
+        },
+        {
+          "name": "dressler Salon",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1620985,
-          "lon": 11.5745666,
+          "lat": 48.1621488,
+          "lon": 11.5745483,
           "distance_m": 110,
           "walk_min": 1
         },
         {
-          "name": "SPD Bürgerbüro Schwabing",
+          "name": "Burke Studio",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1619886,
-          "lon": 11.5745812,
-          "distance_m": 114,
+          "lat": 48.1625832,
+          "lon": 11.5774394,
+          "distance_m": 112,
           "walk_min": 1
         },
         {
-          "name": "Fotobuchgalerie",
+          "name": "",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1634479,
-          "lon": 11.5754769,
-          "distance_m": 116,
+          "lat": 48.1625025,
+          "lon": 11.5774514,
+          "distance_m": 112,
           "walk_min": 1
         },
         {
-          "name": "Frisör",
+          "name": "Burke Café",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1626016,
+          "lon": 11.5774438,
+          "distance_m": 112,
+          "walk_min": 1
+        },
+        {
+          "name": "SPD Schwabing",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1620303,
+          "lon": 11.5745825,
+          "distance_m": 112,
+          "walk_min": 1
+        },
+        {
+          "name": "Schwabylon",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1619656,
+          "lon": 11.5745906,
+          "distance_m": 115,
+          "walk_min": 1
+        },
+        {
+          "name": "Salon Bella",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1634888,
@@ -1559,7 +1667,7 @@
           "walk_min": 1
         },
         {
-          "name": "Frisör",
+          "name": "",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1634022,
@@ -1568,7 +1676,34 @@
           "walk_min": 1
         },
         {
-          "name": "Linaris",
+          "name": "Nazari",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1631866,
+          "lon": 11.5747785,
+          "distance_m": 119,
+          "walk_min": 1
+        },
+        {
+          "name": "Geiger Immobilien GmbH",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1633161,
+          "lon": 11.5769263,
+          "distance_m": 120,
+          "walk_min": 2
+        },
+        {
+          "name": "Horst Hubka",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1618555,
+          "lon": 11.5746,
+          "distance_m": 121,
+          "walk_min": 2
+        },
+        {
+          "name": "Laser Lux",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1615336,
@@ -1580,63 +1715,144 @@
           "name": "Metatron",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1617514,
-          "lon": 11.5746251,
+          "lat": 48.1617917,
+          "lon": 11.574613,
+          "distance_m": 124,
+          "walk_min": 2
+        },
+        {
+          "name": "Fux",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1632524,
+          "lon": 11.5747656,
+          "distance_m": 125,
+          "walk_min": 2
+        },
+        {
+          "name": "Raymond Weil",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1619098,
+          "lon": 11.5774406,
           "distance_m": 126,
           "walk_min": 2
         },
         {
-          "name": "Mt.Sapola and more... e.K. Kosmetik und Wellness",
+          "name": "Arts & Watches",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1626874,
-          "lon": 11.5741614,
-          "distance_m": 136,
+          "lat": 48.1616848,
+          "lon": 11.5746146,
+          "distance_m": 131,
+          "walk_min": 2
+        },
+        {
+          "name": "Baan Thai",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1630847,
+          "lon": 11.5744582,
+          "distance_m": 131,
+          "walk_min": 2
+        },
+        {
+          "name": "feel good studio",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1613949,
+          "lon": 11.5750895,
+          "distance_m": 134,
+          "walk_min": 2
+        },
+        {
+          "name": "Kiosk 2",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1616285,
+          "lon": 11.574621,
+          "distance_m": 135,
           "walk_min": 2
         },
         {
           "name": "Calzone Pizza",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1633728,
-          "lon": 11.5747298,
-          "distance_m": 137,
-          "walk_min": 2
-        },
-        {
-          "name": "",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1613668,
-          "lon": 11.5750869,
-          "distance_m": 137,
+          "lat": 48.1633702,
+          "lon": 11.5747424,
+          "distance_m": 136,
           "walk_min": 2
         },
         {
           "name": "Atelier Malika",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1612785,
-          "lon": 11.5753426,
+          "lat": 48.1612851,
+          "lon": 11.5753393,
           "distance_m": 138,
           "walk_min": 2
         },
         {
-          "name": "Internet",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1615595,
-          "lon": 11.5746419,
+          "name": "",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1615673,
+          "lon": 11.574645,
           "distance_m": 139,
           "walk_min": 2
         },
         {
-          "name": "Spielplatzk!nd",
+          "name": "",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1628604,
-          "lon": 11.5777775,
-          "distance_m": 143,
+          "lat": 48.1613455,
+          "lon": 11.5750923,
+          "distance_m": 139,
+          "walk_min": 2
+        },
+        {
+          "name": "Markus Widmann Lichtplanung",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1632081,
+          "lon": 11.5744529,
+          "distance_m": 140,
+          "walk_min": 2
+        },
+        {
+          "name": "Jan Wagner",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1629605,
+          "lon": 11.5776679,
+          "distance_m": 140,
+          "walk_min": 2
+        },
+        {
+          "name": "OKR Experten",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1624022,
+          "lon": 11.5778418,
+          "distance_m": 141,
+          "walk_min": 2
+        },
+        {
+          "name": "Die Hautfee",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1626525,
+          "lon": 11.5740836,
+          "distance_m": 141,
+          "walk_min": 2
+        },
+        {
+          "name": "",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.161518,
+          "lon": 11.5746552,
+          "distance_m": 142,
           "walk_min": 2
         },
         {
@@ -1649,52 +1865,97 @@
           "walk_min": 2
         },
         {
-          "name": "Friesische Teestube",
-          "kind": "competitor",
-          "category": "cafe",
-          "lat": 48.1630169,
-          "lon": 11.5777259,
-          "distance_m": 146,
+          "name": "POOLSIDE",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1630503,
+          "lon": 11.5777089,
+          "distance_m": 147,
           "walk_min": 2
         },
         {
-          "name": "Arts 'n' boards",
+          "name": "The Indian Room",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1614183,
-          "lon": 11.574671,
+          "lat": 48.1614317,
+          "lon": 11.5746672,
+          "distance_m": 149,
+          "walk_min": 2
+        },
+        {
+          "name": "Spunk",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.163332,
+          "lon": 11.5744347,
+          "distance_m": 149,
+          "walk_min": 2
+        },
+        {
+          "name": "Oh La La",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1611051,
+          "lon": 11.5759602,
           "distance_m": 150,
           "walk_min": 2
         },
         {
-          "name": "Ola Kala",
+          "name": "Wood and Fire",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1610999,
-          "lon": 11.5759658,
-          "distance_m": 151,
-          "walk_min": 2
-        },
-        {
-          "name": "Garbo Bar Pizzeria",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1610957,
-          "lon": 11.5757757,
+          "lat": 48.1610939,
+          "lon": 11.575765,
           "distance_m": 152,
           "walk_min": 2
         },
         {
-          "name": "Goldschmiede im Kurfürstenhof",
+          "name": "Ofen Dahoam",
           "kind": "shop",
           "category": "shop",
+          "lat": 48.1626702,
+          "lon": 11.5739258,
+          "distance_m": 153,
+          "walk_min": 2
+        },
+        {
+          "name": "Georgis",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1613715,
+          "lon": 11.5746857,
+          "distance_m": 153,
+          "walk_min": 2
+        },
+        {
+          "name": "Cremebar",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1611208,
+          "lon": 11.5765054,
+          "distance_m": 154,
+          "walk_min": 2
+        },
+        {
+          "name": "Coffee Lulu",
+          "kind": "competitor",
+          "category": "cafe",
           "lat": 48.1613451,
           "lon": 11.574686,
           "distance_m": 155,
           "walk_min": 2
         },
         {
-          "name": "PS:Papier",
+          "name": "farbenfachhandel horst hubka",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1635881,
+          "lon": 11.5747041,
+          "distance_m": 157,
+          "walk_min": 2
+        },
+        {
+          "name": "Papeterie Papu",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1614264,
@@ -1703,21 +1964,21 @@
           "walk_min": 2
         },
         {
-          "name": "Zum Jennerwein",
+          "name": "Kaiserin",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1632817,
-          "lon": 11.5742087,
-          "distance_m": 159,
+          "lat": 48.1610671,
+          "lon": 11.5752909,
+          "distance_m": 162,
           "walk_min": 2
         },
         {
-          "name": "Meli-Sa",
+          "name": "Parkett Galerie München",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1612897,
-          "lon": 11.5746974,
-          "distance_m": 160,
+          "lat": 48.1612368,
+          "lon": 11.5747018,
+          "distance_m": 164,
           "walk_min": 2
         },
         {
@@ -1730,16 +1991,61 @@
           "walk_min": 2
         },
         {
-          "name": "Miran-da",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.161208,
-          "lon": 11.5747142,
+          "name": "Neosociety",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1624655,
+          "lon": 11.5737209,
           "distance_m": 166,
           "walk_min": 2
         },
         {
-          "name": "Umud",
+          "name": "Sugar Company",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.161207,
+          "lon": 11.5747069,
+          "distance_m": 167,
+          "walk_min": 2
+        },
+        {
+          "name": "Rumy Hair",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1610488,
+          "lon": 11.5751572,
+          "distance_m": 167,
+          "walk_min": 2
+        },
+        {
+          "name": "Zum Jennerwein",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1633252,
+          "lon": 11.5741207,
+          "distance_m": 167,
+          "walk_min": 2
+        },
+        {
+          "name": "Fame",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.162715,
+          "lon": 11.5737152,
+          "distance_m": 169,
+          "walk_min": 2
+        },
+        {
+          "name": "Schönheitsatelier",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1611748,
+          "lon": 11.5746979,
+          "distance_m": 170,
+          "walk_min": 2
+        },
+        {
+          "name": "Kebap Haus",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1637396,
@@ -1748,70 +2054,97 @@
           "walk_min": 2
         },
         {
-          "name": "Freestyle",
+          "name": "San Jie Mei",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1609928,
-          "lon": 11.5752104,
+          "lat": 48.1635892,
+          "lon": 11.5743828,
           "distance_m": 172,
           "walk_min": 2
         },
         {
-          "name": "Restaurant Taj",
+          "name": "Goldschmiede Gobitz-Pfeifer",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1635874,
-          "lon": 11.5743823,
-          "distance_m": 172,
+          "lat": 48.1609649,
+          "lon": 11.5751693,
+          "distance_m": 175,
           "walk_min": 2
         },
         {
-          "name": "Hostaria Rò e Bunì",
+          "name": "arts & wine",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1611429,
-          "lon": 11.5772115,
-          "distance_m": 173,
-          "walk_min": 2
-        },
-        {
-          "name": "Des artistes",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1635606,
-          "lon": 11.5776607,
+          "lat": 48.1624854,
+          "lon": 11.5735709,
           "distance_m": 177,
           "walk_min": 2
         },
         {
-          "name": "",
+          "name": "Via Aurelia",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1624977,
-          "lon": 11.5735573,
+          "lat": 48.1611672,
+          "lon": 11.5773658,
           "distance_m": 178,
           "walk_min": 2
         },
         {
-          "name": "Frisör Peter",
+          "name": "Two in One",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1636105,
+          "lon": 11.5776222,
+          "distance_m": 179,
+          "walk_min": 2
+        },
+        {
+          "name": "Hammerschnitt",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1636728,
-          "lon": 11.5743903,
-          "distance_m": 178,
+          "lat": 48.1636739,
+          "lon": 11.5743796,
+          "distance_m": 179,
+          "walk_min": 2
+        },
+        {
+          "name": "The Brows",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1638272,
+          "lon": 11.574662,
+          "distance_m": 180,
+          "walk_min": 2
+        },
+        {
+          "name": "The Net Key",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1624963,
+          "lon": 11.5734857,
+          "distance_m": 184,
+          "walk_min": 2
+        },
+        {
+          "name": "Fancy Aesthetics",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1608815,
+          "lon": 11.5751812,
+          "distance_m": 184,
           "walk_min": 2
         },
         {
           "name": "Backspielhaus",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1610188,
-          "lon": 11.5747532,
-          "distance_m": 183,
+          "lat": 48.1610067,
+          "lon": 11.5747416,
+          "distance_m": 184,
           "walk_min": 2
         },
         {
-          "name": "Wild Munich",
+          "name": "Nusser Aktionshaus",
           "kind": "shop",
           "category": "shop",
           "lat": 48.1609229,
@@ -1820,39 +2153,48 @@
           "walk_min": 2
         },
         {
-          "name": "Milch und honig",
+          "name": "Pfeifen & Tabakstube",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1608159,
-          "lon": 11.5751882,
-          "distance_m": 191,
-          "walk_min": 2
-        },
-        {
-          "name": "Keyyf Lounge",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1637976,
-          "lon": 11.5743403,
-          "distance_m": 191,
-          "walk_min": 2
-        },
-        {
-          "name": "Ö Eins",
-          "kind": "shop",
-          "category": "shop",
-          "lat": 48.1624989,
-          "lon": 11.5733675,
-          "distance_m": 192,
+          "lat": 48.1608184,
+          "lon": 11.5751903,
+          "distance_m": 190,
           "walk_min": 2
         },
         {
           "name": "Backstube Wünsche",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1626288,
-          "lon": 11.5785327,
-          "distance_m": 193,
+          "lat": 48.162591,
+          "lon": 11.5785103,
+          "distance_m": 191,
+          "walk_min": 2
+        },
+        {
+          "name": "Bamyan Aron",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1625103,
+          "lon": 11.5733708,
+          "distance_m": 192,
+          "walk_min": 2
+        },
+        {
+          "name": "EDEKA Schlieker",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1626418,
+          "lon": 11.5785444,
+          "distance_m": 194,
+          "walk_min": 2
+        },
+        {
+          "name": "EDEKA Schlieker",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1626418,
+          "lon": 11.5785444,
+          "distance_m": 194,
           "walk_min": 2
         },
         {
@@ -1865,92 +2207,182 @@
           "walk_min": 2
         },
         {
-          "name": "l'amie",
+          "name": "EmmaLuis Schuhe",
           "kind": "shop",
           "category": "shop",
-          "lat": 48.1608383,
-          "lon": 11.5748459,
-          "distance_m": 198,
+          "lat": 48.1607682,
+          "lon": 11.5751975,
+          "distance_m": 196,
           "walk_min": 2
         },
         {
-          "name": "Edeka Schlieker",
+          "name": "l'amie",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1608389,
+          "lon": 11.5748545,
+          "distance_m": 197,
+          "walk_min": 2
+        },
+        {
+          "name": "Hair Lounge",
+          "kind": "shop",
+          "category": "shop",
+          "lat": 48.1607347,
+          "lon": 11.5752023,
+          "distance_m": 199,
+          "walk_min": 2
+        },
+        {
+          "name": "ISC",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1625688,
-          "lon": 11.5786557,
-          "distance_m": 202,
+          "lat": 48.1639511,
+          "lon": 11.5743002,
+          "distance_m": 207,
           "walk_min": 3
         },
         {
           "name": "Haberl",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1641438,
-          "lon": 11.5746785,
-          "distance_m": 210,
+          "lat": 48.1641485,
+          "lon": 11.5747368,
+          "distance_m": 209,
+          "walk_min": 3
+        },
+        {
+          "name": "Hegerich Immobilien",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.160669,
+          "lon": 11.5748806,
+          "distance_m": 214,
           "walk_min": 3
         },
         {
           "name": "KS Konzept-Studio",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1641946,
-          "lon": 11.5746694,
-          "distance_m": 216,
+          "lat": 48.1641958,
+          "lon": 11.5747277,
+          "distance_m": 214,
           "walk_min": 3
         },
         {
-          "name": "",
+          "name": "Bildergut",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1611216,
-          "lon": 11.5784828,
-          "distance_m": 240,
+          "lat": 48.162892,
+          "lon": 11.5789574,
+          "distance_m": 229,
+          "walk_min": 3
+        },
+        {
+          "name": "Asböck",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1644917,
+          "lon": 11.5751494,
+          "distance_m": 234,
+          "walk_min": 3
+        },
+        {
+          "name": "Suuapinga",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1625835,
+          "lon": 11.5727985,
+          "distance_m": 235,
+          "walk_min": 3
+        },
+        {
+          "name": "Mapicor",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1628956,
+          "lon": 11.5790824,
+          "distance_m": 238,
+          "walk_min": 3
+        },
+        {
+          "name": "Koppenleitner",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1611132,
+          "lon": 11.5784571,
+          "distance_m": 239,
+          "walk_min": 3
+        },
+        {
+          "name": "Schübel",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1644545,
+          "lon": 11.5747718,
+          "distance_m": 239,
+          "walk_min": 3
+        },
+        {
+          "name": "DKV",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.164444,
+          "lon": 11.5746493,
+          "distance_m": 241,
+          "walk_min": 3
+        },
+        {
+          "name": "Aigner",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.160186,
+          "lon": 11.5757371,
+          "distance_m": 253,
           "walk_min": 3
         },
         {
           "name": "Tante Emma",
           "kind": "competitor",
           "category": "cafe",
-          "lat": 48.1644062,
-          "lon": 11.5741716,
-          "distance_m": 254,
+          "lat": 48.1644223,
+          "lon": 11.5741678,
+          "distance_m": 256,
           "walk_min": 3
         },
         {
-          "name": "Venezia Eisdiele und Cafe",
-          "kind": "competitor",
-          "category": "cafe",
-          "lat": 48.160165,
-          "lon": 11.5754823,
-          "distance_m": 257,
-          "walk_min": 3
-        },
-        {
-          "name": "Minga #089 Coffee Bar",
-          "kind": "competitor",
-          "category": "cafe",
-          "lat": 48.1605674,
-          "lon": 11.5739138,
-          "distance_m": 259,
-          "walk_min": 3
-        },
-        {
-          "name": "Diäko",
+          "name": "Krulich",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1629085,
-          "lon": 11.5794562,
-          "distance_m": 266,
+          "lat": 48.1626673,
+          "lon": 11.5793759,
+          "distance_m": 256,
+          "walk_min": 3
+        },
+        {
+          "name": "Venezia",
+          "kind": "competitor",
+          "category": "cafe",
+          "lat": 48.1601624,
+          "lon": 11.5753741,
+          "distance_m": 258,
           "walk_min": 3
         },
         {
           "name": "Kurfürstenplatz",
           "kind": "transit",
           "category": "bus_stop",
-          "lat": 48.1604259,
-          "lon": 11.5740513,
+          "lat": 48.1604426,
+          "lon": 11.5740658,
+          "distance_m": 264,
+          "walk_min": 3
+        },
+        {
+          "name": "Roithmaier",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.16308,
+          "lon": 11.5724965,
           "distance_m": 266,
           "walk_min": 3
         },
@@ -1964,39 +2396,66 @@
           "walk_min": 3
         },
         {
-          "name": "Krulich Immobilien",
+          "name": "Orbex Germany",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1627058,
-          "lon": 11.5795735,
-          "distance_m": 271,
+          "lat": 48.1647295,
+          "lon": 11.5746627,
+          "distance_m": 270,
           "walk_min": 3
         },
         {
-          "name": "tagescafé schwabing",
+          "name": "The Spirited Goat",
           "kind": "competitor",
           "category": "cafe",
-          "lat": 48.1600917,
-          "lon": 11.5770363,
-          "distance_m": 275,
+          "lat": 48.1603544,
+          "lon": 11.5741097,
+          "distance_m": 271,
           "walk_min": 3
         },
         {
           "name": "Die Kuchenwerkstatt",
           "kind": "competitor",
           "category": "cafe",
-          "lat": 48.1629107,
-          "lon": 11.5722799,
+          "lat": 48.1629126,
+          "lon": 11.5722741,
           "distance_m": 278,
           "walk_min": 3
         },
         {
-          "name": "Necado Kaffeeladen",
+          "name": "brüderl",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1598848,
+          "lon": 11.5761031,
+          "distance_m": 286,
+          "walk_min": 4
+        },
+        {
+          "name": "Blum & Dickerboom",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1613474,
+          "lon": 11.5794607,
+          "distance_m": 289,
+          "walk_min": 4
+        },
+        {
+          "name": "Diatonic",
           "kind": "competitor",
           "category": "cafe",
-          "lat": 48.1603717,
-          "lon": 11.5734241,
+          "lat": 48.1603821,
+          "lon": 11.573416,
           "distance_m": 298,
+          "walk_min": 4
+        },
+        {
+          "name": "mhomes",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1600126,
+          "lon": 11.5780366,
+          "distance_m": 312,
           "walk_min": 4
         },
         {
@@ -2009,12 +2468,30 @@
           "walk_min": 4
         },
         {
-          "name": "Ohrwurm ( Musikschule )",
+          "name": "Dr. Kloster-Harz & Dr. Harz",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1628557,
-          "lon": 11.5803692,
-          "distance_m": 332,
+          "lat": 48.1649899,
+          "lon": 11.5737795,
+          "distance_m": 325,
+          "walk_min": 4
+        },
+        {
+          "name": "Cephei",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1626223,
+          "lon": 11.5803457,
+          "distance_m": 328,
+          "walk_min": 4
+        },
+        {
+          "name": "Phoenix Taxi",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1651211,
+          "lon": 11.573846,
+          "distance_m": 335,
           "walk_min": 4
         },
         {
@@ -2030,17 +2507,44 @@
           "name": "Heimerl Michael - Möbelspedition",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1594935,
-          "lon": 11.5774866,
-          "distance_m": 348,
+          "lat": 48.159519,
+          "lon": 11.5775173,
+          "distance_m": 346,
           "walk_min": 4
         },
         {
-          "name": "Senioren Volkshochschule Schwabing",
+          "name": "YCCP GmbH",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1595142,
-          "lon": 11.5778141,
+          "lat": 48.1595757,
+          "lon": 11.5777749,
+          "distance_m": 347,
+          "walk_min": 4
+        },
+        {
+          "name": "Hutz",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1625908,
+          "lon": 11.5806669,
+          "distance_m": 351,
+          "walk_min": 4
+        },
+        {
+          "name": "CGAP",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1604393,
+          "lon": 11.5722878,
+          "distance_m": 353,
+          "walk_min": 4
+        },
+        {
+          "name": "BPL Immobilien",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1599491,
+          "lon": 11.5789142,
           "distance_m": 355,
           "walk_min": 4
         },
@@ -2054,15 +2558,6 @@
           "walk_min": 5
         },
         {
-          "name": "Edeka",
-          "kind": "magnet",
-          "category": "magnet",
-          "lat": 48.1591961,
-          "lon": 11.5751225,
-          "distance_m": 367,
-          "walk_min": 5
-        },
-        {
           "name": "isarpatent",
           "kind": "magnet",
           "category": "magnet",
@@ -2072,12 +2567,48 @@
           "walk_min": 5
         },
         {
-          "name": "Hochschule München - Fakultät für Architektur",
+          "name": "saz-architektur",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1637078,
-          "lon": 11.58074,
-          "distance_m": 383,
+          "lat": 48.1635418,
+          "lon": 11.5712403,
+          "distance_m": 371,
+          "walk_min": 5
+        },
+        {
+          "name": "Dr. Anton Fischer",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1654448,
+          "lon": 11.5736941,
+          "distance_m": 372,
+          "walk_min": 5
+        },
+        {
+          "name": "Edeka",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.159129,
+          "lon": 11.5750665,
+          "distance_m": 375,
+          "walk_min": 5
+        },
+        {
+          "name": "Rossbach & Beier",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1603634,
+          "lon": 11.571823,
+          "distance_m": 385,
+          "walk_min": 5
+        },
+        {
+          "name": "Inventcom",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1592594,
+          "lon": 11.5738901,
+          "distance_m": 387,
           "walk_min": 5
         },
         {
@@ -2090,25 +2621,70 @@
           "walk_min": 5
         },
         {
-          "name": "Sprachcaffe München",
+          "name": "Jacobsen Software",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1589278,
-          "lon": 11.5745981,
-          "distance_m": 405,
+          "lat": 48.1592027,
+          "lon": 11.5738691,
+          "distance_m": 393,
           "walk_min": 5
         },
         {
-          "name": "Druckerei Rottmüller + Partner",
+          "name": "DR. THORN Rechtsanwälte PartGmbB",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1595615,
-          "lon": 11.5793001,
-          "distance_m": 407,
+          "lat": 48.1640824,
+          "lon": 11.580727,
+          "distance_m": 399,
           "walk_min": 5
         },
         {
-          "name": "basic",
+          "name": "Schiegg",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1657992,
+          "lon": 11.5737654,
+          "distance_m": 406,
+          "walk_min": 5
+        },
+        {
+          "name": "Tröber & Partner",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1628814,
+          "lon": 11.5704997,
+          "distance_m": 409,
+          "walk_min": 5
+        },
+        {
+          "name": "Dipl. Kfm. Monika Schleypen-Beutgen",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1659403,
+          "lon": 11.5779563,
+          "distance_m": 415,
+          "walk_min": 5
+        },
+        {
+          "name": "Thomas Elsner",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1628974,
+          "lon": 11.5703889,
+          "distance_m": 417,
+          "walk_min": 5
+        },
+        {
+          "name": "Evangelische Studentinnen- und Studentengemeinde an der LMU in München",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1596367,
+          "lon": 11.5798734,
+          "distance_m": 428,
+          "walk_min": 5
+        },
+        {
+          "name": "E xpress",
           "kind": "magnet",
           "category": "magnet",
           "lat": 48.1660848,
@@ -2117,13 +2693,166 @@
           "walk_min": 5
         },
         {
-          "name": "bitagentur GmbH & Co. KG",
+          "name": "Dr. Gauch",
           "kind": "magnet",
           "category": "magnet",
-          "lat": 48.1624147,
-          "lon": 11.5818244,
-          "distance_m": 437,
-          "walk_min": 5
+          "lat": 48.1658857,
+          "lon": 11.5729191,
+          "distance_m": 443,
+          "walk_min": 6
+        },
+        {
+          "name": "Potzler GmbH",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1658884,
+          "lon": 11.5728636,
+          "distance_m": 445,
+          "walk_min": 6
+        },
+        {
+          "name": "WIGeoGIS",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1661512,
+          "lon": 11.573636,
+          "distance_m": 446,
+          "walk_min": 6
+        },
+        {
+          "name": "Isabella Atelier",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1592252,
+          "lon": 11.5721601,
+          "distance_m": 457,
+          "walk_min": 6
+        },
+        {
+          "name": "Mayer & Kuttenlochner",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1610989,
+          "lon": 11.5701153,
+          "distance_m": 460,
+          "walk_min": 6
+        },
+        {
+          "name": "RaumZeit",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1593106,
+          "lon": 11.5718722,
+          "distance_m": 463,
+          "walk_min": 6
+        },
+        {
+          "name": "Dr. Alice Diedrich",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1593246,
+          "lon": 11.5718134,
+          "distance_m": 465,
+          "walk_min": 6
+        },
+        {
+          "name": "Förderverein für existenzielle Psychotherapie",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.159243,
+          "lon": 11.5719418,
+          "distance_m": 465,
+          "walk_min": 6
+        },
+        {
+          "name": "H25",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1597739,
+          "lon": 11.5807765,
+          "distance_m": 466,
+          "walk_min": 6
+        },
+        {
+          "name": "MKNG Architektur",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1592543,
+          "lon": 11.5718964,
+          "distance_m": 467,
+          "walk_min": 6
+        },
+        {
+          "name": "Dipl.-Psych. Nadia Barucchieri",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1592979,
+          "lon": 11.571799,
+          "distance_m": 468,
+          "walk_min": 6
+        },
+        {
+          "name": "Plan & Projekt",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1592641,
+          "lon": 11.5718485,
+          "distance_m": 468,
+          "walk_min": 6
+        },
+        {
+          "name": "Marcella Ammerschlager",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1592655,
+          "lon": 11.5717816,
+          "distance_m": 471,
+          "walk_min": 6
+        },
+        {
+          "name": "Asia Center",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1659872,
+          "lon": 11.5724267,
+          "distance_m": 472,
+          "walk_min": 6
+        },
+        {
+          "name": "Dipl.-Psych. Margarete Hoffsten",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1591973,
+          "lon": 11.5718651,
+          "distance_m": 473,
+          "walk_min": 6
+        },
+        {
+          "name": "Irene Sturm",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1592396,
+          "lon": 11.5717676,
+          "distance_m": 474,
+          "walk_min": 6
+        },
+        {
+          "name": "Kanematsu GmbH",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1665759,
+          "lon": 11.5776197,
+          "distance_m": 475,
+          "walk_min": 6
+        },
+        {
+          "name": "BBF",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1589648,
+          "lon": 11.5796482,
+          "distance_m": 475,
+          "walk_min": 6
         },
         {
           "name": "Netto City",
@@ -2132,6 +2861,69 @@
           "lat": 48.1666252,
           "lon": 11.577467,
           "distance_m": 477,
+          "walk_min": 6
+        },
+        {
+          "name": "Kaiser X Labs",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.161127,
+          "lon": 11.5821067,
+          "distance_m": 481,
+          "walk_min": 6
+        },
+        {
+          "name": "Arnhard und Eck",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1589534,
+          "lon": 11.5798291,
+          "distance_m": 484,
+          "walk_min": 6
+        },
+        {
+          "name": "Opitsch & Heinisch",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1653536,
+          "lon": 11.5710869,
+          "distance_m": 485,
+          "walk_min": 6
+        },
+        {
+          "name": "Diana Neumeyer",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1668207,
+          "lon": 11.5760664,
+          "distance_m": 485,
+          "walk_min": 6
+        },
+        {
+          "name": "Ringtreuhand",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1653548,
+          "lon": 11.5710368,
+          "distance_m": 487,
+          "walk_min": 6
+        },
+        {
+          "name": "Asia Feinkost",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1599885,
+          "lon": 11.5814891,
+          "distance_m": 495,
+          "walk_min": 6
+        },
+        {
+          "name": "Iliev",
+          "kind": "magnet",
+          "category": "magnet",
+          "lat": 48.1580623,
+          "lon": 11.5747897,
+          "distance_m": 496,
           "walk_min": 6
         },
         {
@@ -2155,7 +2947,7 @@
       ],
       "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
       "disclaimer": "Estimate based on public data, no guarantee of business success.",
-      "note": "Map data as of 1 Jan 2020."
+      "note": "Map data as of 17 Dec 2026."
     }
   ],
   "best": "Leopoldstraße 50, 80802 München"

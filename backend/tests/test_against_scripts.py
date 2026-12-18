@@ -13,6 +13,15 @@ import pytest
 from app import data_source as ds
 from app.weights import BUSINESS_TYPES
 
+
+@pytest.fixture(autouse=True, scope="module")
+def map_2020():
+    """The test scripts ran on the map of 1 Jan 2020: compare on the 2020 tables, then switch back."""
+    ds.use_data_dir(ds.DATA_2020_DIR)
+    yield
+    ds.use_data_dir(ds.APP_DATA_DIR)
+
+
 VALUES = json.loads((Path(__file__).parent / "fixtures" / "script_values.json").read_text(encoding="utf-8"))
 S1, S2 = VALUES["service1"], VALUES["service2"]
 
@@ -45,7 +54,7 @@ def test_same_service2_location_factors():
     assert values.sum(0) == pytest.approx(S2["location_factor_sums"], abs=1e-6)
 
 
-@pytest.mark.skipif(not (ds.MODEL_FILE.exists() and ds.BUILDINGS_FILE.exists()),
+@pytest.mark.skipif(not (ds.MODEL_FILE.exists() and (ds.DATA_2020_DIR / "munich_buildings.csv.gz").exists()),
                     reason="service 2 model not built (scripts/train_landlord.py)")
 @pytest.mark.parametrize("shop", S2["shops"], ids=[s["key"] for s in S2["shops"]])
 def test_saved_model_gives_script_top3(shop):
