@@ -20,13 +20,13 @@ services:
     volumes:
       - dbdata:/var/lib/postgresql/data
 
-  # frontend: Derrick adds this once the React app exists in ./frontend
-  # frontend:
-  #   build: ./frontend
-  #   ports:
-  #     - "5173:80"
-  #   depends_on:
-  #     - backend
+  # React app served by nginx; /api/ is forwarded to the backend
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
 
 volumes:
   dbdata:

@@ -1,0 +1,90 @@
+import { useEffect, useState } from "react";
+import S, { PLURALS } from "../strings.js";
+import { api } from "../api.js";
+import { navigate, useLoad } from "../url.js";
+import MapView from "../map/MapView.jsx";
+import AddressInput from "../components/AddressInput.jsx";
+import TypeSelect from "../components/TypeSelect.jsx";
+import ScoreBlock from "../components/ScoreBlock.jsx";
+import Reasons from "../components/Reasons.jsx";
+import Counts from "../components/Counts.jsx";
+import BetterSpots, { betterSquares } from "../components/BetterSpots.jsx";
+import Sources from "../components/Sources.jsx";
+import { ErrorBlock, Skeleton, StartBlock } from "../components/StateBlock.jsx";
+
+export default function CheckScreen({ params, types }) {
+  const type = params.type || "cafe";
+  const [address, setAddress] = useState(params.address || "");
+  const [chosen, setChosen] = useState(type);
+  const [focus, setFocus] = useState(null);
+
+  useEffect(() => {
+    setAddress(params.address || "");
+    setChosen(params.type || "cafe");
+    setFocus(null);
+  }, [params.address, params.type]);
+
+  const key = params.address ? `${params.address}|${type}` : null;
+  const score = useLoad(() => api.score(params.address, type), key);
+  const heat = useLoad(() => api.heatmap(params.address, type), key);
+  const r = score.data;
+
+  function submit(e) {
+    e.preventDefault();
+    if (address.trim()) navigate("check", { address: address.trim(), type: chosen });
+  }
+
+  return (
+    <main className="screen">
+      <h1 className="visually-hidden">{S.modes.check}</h1>
+      <div className="map-area">
+        <form className="search" onSubmit={submit}>
+          <AddressInput id="address" label={S.form.address} value={address} onChange={setAddress} />
+          <div className="search-row">
+            <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
+            <button type="submit" className="primary">{S.form.checkButton}</button>
+          </div>
+        </form>
+        <MapView
+          label={S.legend.title}
+          pins={r ? [{ lat: r.lat, lon: r.lon, title: r.address }] : []}
+          places={r ? r.places : null}
+          competitorPlural={PLURALS[type]}
+          rings={r ? { lat: r.lat, lon: r.lon } : null}
+          squares={r ? betterSquares(heat.data) : []}
+          focus={focus}
+        />
+      </div>
+
+      <aside className="panel" aria-live="polite">
+        {!params.address && (
+          <StartBlock
+            title={S.start.checkTitle}
+            text={S.start.checkText}
+            onExample={(a) => navigate("check", { address: a, type: chosen })}
+          />
+        )}
+        {score.loading && <Skeleton />}
+        {score.error && <ErrorBlock error={score.error} onRetry={score.retry} />}
+        {r && (
+          <div className="result" key={key}>
+            <header className="result-head">
+              <h2>{r.address}</h2>
+              <p className="muted">{r.label}</p>
+            </header>
+            <ScoreBlock result={r} />
+            <Reasons reasons={r.reasons} />
+            <Counts result={r} />
+            <BetterSpots heat={heat.data} onShow={setFocus} />
+            <p>
+              <button type="button" className="secondary" onClick={() => navigate("report", { address: params.address, type })}>
+                {S.report.open}
+              </button>
+            </p>
+          </div>
+        )}
+        <Sources disclaimer={r?.disclaimer} />
+      </aside>
+    </main>
+  );
+}

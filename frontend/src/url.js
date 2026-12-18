@@ -1,0 +1,64 @@
+// Each screen and result has its own URL, so results can be shared:
+//   /check?address=...&type=cafe
+//   /compare?a=...&b=...&c=...&type=cafe
+//   /match?address=...&previous_use=none
+//   /report?address=...&type=cafe
+import { useEffect, useState } from "react";
+
+const SCREENS = ["check", "compare", "match", "report"];
+
+function readRoute() {
+  const name = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  return {
+    screen: SCREENS.includes(name) ? name : "check",
+    params: Object.fromEntries(new URLSearchParams(window.location.search)),
+  };
+}
+
+export function link(screen, params = {}) {
+  const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v));
+  const q = query.toString();
+  return `/${screen}${q ? "?" + q : ""}`;
+}
+
+export function navigate(screen, params = {}) {
+  window.history.pushState(null, "", link(screen, params));
+  window.dispatchEvent(new Event("lagecheck:navigate"));
+  window.scrollTo(0, 0);
+}
+
+export function useRoute() {
+  const [route, setRoute] = useState(readRoute);
+  useEffect(() => {
+    const update = () => setRoute(readRoute());
+    window.addEventListener("popstate", update);
+    window.addEventListener("lagecheck:navigate", update);
+    return () => {
+      window.removeEventListener("popstate", update);
+      window.removeEventListener("lagecheck:navigate", update);
+    };
+  }, []);
+  return route;
+}
+
+// Loads data for the current parameters; returns { data, error, loading, retry }.
+export function useLoad(load, key) {
+  const [state, setState] = useState({ data: null, error: null, loading: false });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!key) {
+      setState({ data: null, error: null, loading: false });
+      return;
+    }
+    let live = true;
+    setState({ data: null, error: null, loading: true });
+    load().then(
+      (data) => live && setState({ data, error: null, loading: false }),
+      (error) => live && setState({ data: null, error, loading: false }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [key, attempt]);
+  return { ...state, retry: () => setAttempt((a) => a + 1) };
+}

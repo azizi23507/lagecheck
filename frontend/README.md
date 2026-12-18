@@ -1,10 +1,66 @@
-# Frontend (Derrick)
+# Frontend
 
-Start the React app here, for example:
-
-    npm create vite@latest . -- --template react
-    npm install
-    npm run dev        # http://localhost:5173
-
-Until the backend runs, load the mock data in `public/mock/` (same format as the real API).
+The Lagecheck web app: React with Vite, plain CSS, MapLibre for the map.
 The API contract is in `../docs/api.md`. Logo files are in `public/`.
+
+## Run it
+
+Needs Node 24 (or 20 and later).
+
+    npm install
+
+**With the backend** (start it first, see the main README / `CLAUDE.md`, on port 8000):
+
+    npm run dev              # http://localhost:5173
+
+The dev server forwards `/api/...` to `http://localhost:8000`. Set `BACKEND_URL` to use another backend.
+
+**Without the backend**, from the mock files in `public/mock/`:
+
+    # PowerShell
+    $env:VITE_USE_MOCKS="true"; npm run dev
+    # bash
+    VITE_USE_MOCKS=true npm run dev
+
+Mock mode only knows the saved examples: Leopoldstraße 50 as a café (Check, Match, report) and
+Leopoldstraße 50 with Herzogstraße 61 as cafés (Compare). Any other input says that the demo only has
+these examples. The saved better-spots example is for Herzogstraße 61, which has no saved score, so
+Check shows no better spots in mock mode.
+
+**With Docker**, from the repository root, `docker compose up --build` serves the built app with nginx
+on http://localhost:5173 and forwards `/api/` to the backend container.
+
+## Settings
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `VITE_API_URL` | `/api` | where the API is (a path on the same server, or a full URL) |
+| `VITE_USE_MOCKS` | `false` | `true`: use `public/mock/` instead of the API |
+
+Both are read at build time. See `.env.example`.
+
+## Layout
+
+    src/strings.js        all UI text (English now, German later)
+    src/api.js            calls to the API, mock mode, error kinds
+    src/url.js            screen and inputs in the URL, so results can be shared
+    src/styles/           tokens.css (colours, type, spacing), base.css, print.css (A4 report)
+    src/map/              MapView (MapLibre), Legend, mapStyle (recoloured positron), geo helpers
+    src/components/       factor bar, reasons, counts, tables and states
+    src/screens/          Check, Compare, Match, Report
+
+Map tiles: OpenFreeMap (no key). Fonts: Barlow and Barlow Semi Condensed, self-hosted through @fontsource.
+
+## Screenshots
+
+With the app and the backend running:
+
+    npx playwright install chromium   # once
+    npm run screenshots
+
+This saves every screen and state at 1440 px and 375 px wide, plus the report print preview and PDF,
+to `screenshots/` (not in git).
+
+## Build
+
+    npm run build            # into dist/
