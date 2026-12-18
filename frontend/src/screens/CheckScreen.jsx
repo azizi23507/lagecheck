@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import S, { PLURALS } from "../strings.js";
 import { api } from "../api.js";
-import { navigate, useLoad } from "../url.js";
+import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import TypeSelect from "../components/TypeSelect.jsx";
@@ -15,23 +15,25 @@ import { ErrorBlock, Skeleton, StartBlock } from "../components/StateBlock.jsx";
 export default function CheckScreen({ params, types }) {
   const type = params.type || "cafe";
   const [address, setAddress] = useState(params.address || "");
+  const [point, setPoint] = useState(() => readPoint(params.point));
   const [chosen, setChosen] = useState(type);
   const [focus, setFocus] = useState(null);
 
   useEffect(() => {
     setAddress(params.address || "");
+    setPoint(readPoint(params.point));
     setChosen(params.type || "cafe");
     setFocus(null);
-  }, [params.address, params.type]);
+  }, [params.address, params.point, params.type]);
 
-  const key = params.address ? `${params.address}|${type}` : null;
-  const score = useLoad(() => api.score(params.address, type), key);
-  const heat = useLoad(() => api.heatmap(params.address, type), key);
+  const key = params.address ? `${params.address}|${params.point || ""}|${type}` : null;
+  const score = useLoad(() => api.score(params.address, type, readPoint(params.point)), key);
+  const heat = useLoad(() => api.heatmap(params.address, type, readPoint(params.point)), key);
   const r = score.data;
 
   function submit(e) {
     e.preventDefault();
-    if (address.trim()) navigate("check", { address: address.trim(), type: chosen });
+    if (address.trim()) navigate("check", { address: address.trim(), point: pointParam(point), type: chosen });
   }
 
   return (
@@ -39,7 +41,8 @@ export default function CheckScreen({ params, types }) {
       <h1 className="visually-hidden">{S.modes.check}</h1>
       <div className="map-area">
         <form className="search" onSubmit={submit}>
-          <AddressInput id="address" label={S.form.address} value={address} onChange={setAddress} />
+          <AddressInput id="address" label={S.form.address} value={address}
+            onChange={(text, p) => { setAddress(text); setPoint(p); }} />
           <div className="search-row">
             <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
             <button type="submit" className="primary">{S.form.checkButton}</button>
@@ -77,7 +80,7 @@ export default function CheckScreen({ params, types }) {
             <Counts result={r} />
             <BetterSpots heat={heat.data} onShow={setFocus} />
             <p>
-              <button type="button" className="secondary" onClick={() => navigate("report", { address: params.address, type })}>
+              <button type="button" className="secondary" onClick={() => navigate("report", { address: params.address, point: params.point, type })}>
                 {S.report.open}
               </button>
             </p>

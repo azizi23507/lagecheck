@@ -3,6 +3,8 @@
 //   /compare?a=...&b=...&c=...&type=cafe
 //   /match?address=...&previous_use=none
 //   /report?address=...&type=cafe
+// A picked suggestion adds its point, "lat,lon": point=... (compare: pa, pb, pc), so the
+// backend does not look the address up again, also when the link is shared.
 import { useEffect, useState } from "react";
 
 const SCREENS = ["check", "compare", "match", "report"];
@@ -13,6 +15,16 @@ function readRoute() {
     screen: SCREENS.includes(name) ? name : "check",
     params: Object.fromEntries(new URLSearchParams(window.location.search)),
   };
+}
+
+export function pointParam(point) {
+  return point ? `${point.lat},${point.lon}` : "";
+}
+
+export function readPoint(text) {
+  if (!text) return null;
+  const [lat, lon] = text.split(",").map(Number);
+  return Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : null;
 }
 
 export function link(screen, params = {}) {

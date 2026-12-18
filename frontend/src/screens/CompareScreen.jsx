@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
-import { navigate, useLoad } from "../url.js";
+import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import TypeSelect from "../components/TypeSelect.jsx";
@@ -13,9 +13,13 @@ import { keepUnits } from "../format.js";
 const LETTERS = ["A", "B", "C"];
 const FACTORS = ["shops", "residents", "magnets", "transit", "competition"];
 
+// the address fields: {text, point}; point is the {lat, lon} of a picked suggestion
 function fromParams(params) {
-  const list = [params.a || "", params.b || ""];
-  if (params.c) list.push(params.c);
+  const list = [
+    { text: params.a || "", point: readPoint(params.pa) },
+    { text: params.b || "", point: readPoint(params.pb) },
+  ];
+  if (params.c) list.push({ text: params.c, point: readPoint(params.pc) });
   return list;
 }
 
@@ -35,26 +39,32 @@ export default function CompareScreen({ params, types }) {
   useEffect(() => {
     setAddresses(fromParams(params));
     setChosen(params.type || "cafe");
-  }, [params.a, params.b, params.c, params.type]);
+  }, [params.a, params.b, params.c, params.pa, params.pb, params.pc, params.type]);
 
   const asked = [params.a, params.b, params.c].filter(Boolean);
-  const key = asked.length >= 2 ? `${asked.join("|")}|${type}` : null;
-  const cmp = useLoad(() => api.compare(asked, type), key);
+  const points = [params.pa, params.pb, params.pc];
+  const key = asked.length >= 2 ? `${asked.join("|")}|${points.join("|")}|${type}` : null;
+  const cmp = useLoad(() => api.compare(asked.map((address, i) => ({ address, point: readPoint(points[i]) })), type), key);
   const results = cmp.data?.results;
 
-  function setAt(i, value) {
-    setAddresses((list) => list.map((a, j) => (j === i ? value : a)));
+  function setAt(i, text, point) {
+    setAddresses((list) => list.map((a, j) => (j === i ? { text, point } : a)));
   }
 
   function submit(e) {
     e.preventDefault();
-    const list = addresses.map((a) => a.trim()).filter(Boolean);
+    const list = addresses.map((a) => ({ ...a, text: a.text.trim() })).filter((a) => a.text);
     if (list.length < 2) {
       setWarning(S.states.needTwo);
       return;
     }
     setWarning("");
-    navigate("compare", { a: list[0], b: list[1], c: list[2], type: chosen });
+    navigate("compare", {
+      a: list[0].text, pa: pointParam(list[0].point),
+      b: list[1].text, pb: pointParam(list[1].point),
+      c: list[2]?.text, pc: pointParam(list[2]?.point),
+      type: chosen,
+    });
   }
 
   const label = results ? types.find((t) => t.type === type)?.label || type : "";
@@ -66,7 +76,8 @@ export default function CompareScreen({ params, types }) {
         <form className="search" onSubmit={submit}>
           {addresses.map((a, i) => (
             <div className="compare-field" key={i}>
-              <AddressInput id={`address-${i}`} label={S.form.compareLabel(LETTERS[i])} value={a} onChange={(v) => setAt(i, v)} />
+              <AddressInput id={`address-${i}`} label={S.form.compareLabel(LETTERS[i])} value={a.text}
+                onChange={(text, p) => setAt(i, text, p)} />
               {i === 2 && (
                 <button type="button" className="icon-button" aria-label={S.form.removeAddress}
                   onClick={() => setAddresses((list) => list.slice(0, 2))}>
@@ -76,7 +87,7 @@ export default function CompareScreen({ params, types }) {
             </div>
           ))}
           {addresses.length < 3 && (
-            <button type="button" className="link with-icon" onClick={() => setAddresses((list) => [...list, ""])}>
+            <button type="button" className="link with-icon" onClick={() => setAddresses((list) => [...list, { text: "", point: null }])}>
               <PlusIcon /> {S.form.addAddress}
             </button>
           )}

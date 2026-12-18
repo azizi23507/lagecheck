@@ -17,6 +17,7 @@ Every error from our code has the same shape, with a fixed `code` the frontend c
 | 404 | `outside` | the address is outside the Munich data area; `address` is the address that failed |
 | 422 | `unknown_type` | `type` is not one of the 22 business types |
 | 422 | `unknown_previous_use` | `previous_use` is not one of `/previous-uses` |
+| 422 | `invalid_point` | only one of `lat` and `lon` was sent |
 | 503 | `model_not_built` | `/match` or `/previous-uses` without the trained service 2 model (see `data/README.md`) |
 
 A request with a missing or malformed parameter gets FastAPI's own 422, where `detail` is a list.
@@ -36,18 +37,41 @@ A request with a missing or malformed parameter gets FastAPI's own 422, where `d
 ```
 
 ## GET /suggest?q=...
-Address suggestions while typing (prototype: saved demo addresses). Mock: `suggest_example.json`.
+Address suggestions while typing, from Photon (photon.komoot.io, OpenStreetMap data) inside the Munich box (`lang=de`, at most 6). Mock: `suggest_example.json`.
+
+- Only suggestions inside Munich: an address with street and house number (`kind` `address`, also a named place at an address), or a named place without one (`kind` `place`). Both can be sent to the other endpoints with their `lat` and `lon`.
+- `kind` `street`: a street without a house number (Photon returns only streets for "Leopoldstr"); one per street name. It only completes the street in the field: it has no `housenumber` and its point is not used.
+- Queries shorter than 3 characters, and every query when Photon does not answer within 3 s, get the matching demo addresses instead. Answers are cached in memory.
+- **The public Photon server is for the demo only.** A real launch needs our own Photon server or a paid plan.
 ```json
 [
   {
-    "address": "Herzogstraße 61, 80803 München",
-    "lat": 48.162454,
-    "lon": 11.5759519
+    "label": "Leopoldstraße, München",
+    "kind": "street",
+    "street": "Leopoldstraße",
+    "housenumber": null,
+    "postcode": null,
+    "lat": 48.1812559,
+    "lon": 11.5848675
+  },
+  {
+    "label": "Leopoldstraße 50, 80802 München",
+    "kind": "address",
+    "street": "Leopoldstraße",
+    "housenumber": "50",
+    "postcode": "80802",
+    "lat": 48.1578048,
+    "lon": 11.5853266
   }
 ]
 ```
 
-## GET /score?address=...&type=...
+## A picked suggestion: `lat` and `lon`
+`/score`, `/match` and `/heatmap` also take `lat` and `lon` (optional, both or neither) next to `address`, and `/compare` takes `{"address", "lat", "lon"}` in place of an address string. Then the address is not looked up again: `address` is only the label shown in the answer. The same point gives the same results. Points outside the Munich data area get 404 `outside`.
+
+    GET /score?address=Leopoldstraße%2050,%2080802%20München&type=cafe&lat=48.1578048&lon=11.5853266
+
+## GET /score?address=...&type=...&lat=...&lon=...
 One address, one business type: the area score (service 1). Mock with all places: `score_example.json`.
 
     score = 100 × (wR·R + wP·P + wM·M + wT·T + wD·(1 − D))
@@ -129,7 +153,7 @@ One address, one business type: the area score (service 1). Mock with all places
 
 Errors: 404 `not_found` or `outside`, 422 `unknown_type` (see Errors).
 
-## GET /match?address=...&previous_use=...
+## GET /match?address=...&previous_use=...&lat=...&lon=...
 Empty-shop ranking (service 2). `previous_use` is optional (default `none`); allowed values come from `/previous-uses`. Mock: `match_example.json`.
 
 - `ranking`: the 18 learned types, sorted by `chance` (the chances add up to 1). The model is trained on all Munich openings since 2020, including same-type takeovers, so a previous café makes a café more likely.
@@ -208,7 +232,7 @@ The 25 allowed values for `previous_use` in `/match`, for a dropdown. Mock: `pre
 ```
 
 ## POST /compare
-Body: `{"addresses": ["...", "..."], "type": "cafe"}`, 2 or 3 addresses. Mock: `compare_example.json`. Each result has the `/score` format.
+Body: `{"addresses": ["...", {"address": "...", "lat": 48.16, "lon": 11.58}], "type": "cafe"}`, 2 or 3 addresses, each a string or an address with the point of a picked suggestion. Mock: `compare_example.json`. Each result has the `/score` format.
 If an address fails, the 404 `not_found` or `outside` names it in `address`, exactly as it was sent, so the frontend can say which one (A, B or C).
 ```json
 {
@@ -221,7 +245,7 @@ If an address fails, the 404 `not_found` or `outside` names it in `address`, exa
 }
 ```
 
-## GET /heatmap?address=...&type=...&radius_m=600
+## GET /heatmap?address=...&type=...&radius_m=600&lat=...&lon=...
 Area scores of the Munich reference squares (200 m) around the address, to show better spots nearby, rounded the same way as `/score`. `step_m` is always 200; `radius_m` from 200 to 1000, default 600. `dx` and `dy` are metres from the address. `better` is set if a square scores at least 3 points higher than the address, else `null`. Mock: `heatmap_example.json`.
 ```json
 {

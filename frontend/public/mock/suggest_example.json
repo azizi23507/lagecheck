@@ -1,7 +1,38 @@
 [
   {
-    "address": "Herzogstraße 61, 80803 München",
+    "label": "Leopoldstraße, München",
+    "kind": "street",
+    "street": "Leopoldstraße",
+    "housenumber": null,
+    "postcode": null,
+    "lat": 48.1812559,
+    "lon": 11.5848675
+  },
+  {
+    "label": "Leopoldstraße 50, 80802 München",
+    "kind": "address",
+    "street": "Leopoldstraße",
+    "housenumber": "50",
+    "postcode": "80802",
+    "lat": 48.1578048,
+    "lon": 11.5853266
+  },
+  {
+    "label": "Herzogstraße 61, 80803 München",
+    "kind": "address",
+    "street": "Herzogstraße",
+    "housenumber": "61",
+    "postcode": "80803",
     "lat": 48.162454,
     "lon": 11.5759519
+  },
+  {
+    "label": "Siegfriedstraße 11, 80803 München",
+    "kind": "address",
+    "street": "Siegfriedstraße",
+    "housenumber": "11",
+    "postcode": "80803",
+    "lat": 48.1631897,
+    "lon": 11.5840622
   }
 ]

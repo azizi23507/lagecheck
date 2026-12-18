@@ -11,6 +11,7 @@ const MOCK_FILES = {
   "/match": "match_example.json",
   "/business-types": "business_types_example.json",
   "/previous-uses": "previous_uses_example.json",
+  "/suggest": "suggest_example.json",
 };
 
 // kind: "notFound" | "outside" | "unavailable" | "invalid" | "network" | "server" | "mockOnly"
@@ -42,16 +43,20 @@ function mockFits(data, params = {}, body) {
   if (params.previous_use && data.previous_use && params.previous_use !== data.previous_use) return false;
   if (body) {
     if (body.type !== data.type) return false;
-    return body.addresses.every((a) => data.results.some((r) => sameAddress(a, r.address)));
+    return body.addresses.every((a) => data.results.some((r) => sameAddress(a.address || a, r.address)));
   }
   return true;
 }
 
-async function request(path, { params, body } = {}) {
+async function request(path, { params, body, signal } = {}) {
   if (USE_MOCKS) {
-    const res = await fetch(`/mock/${MOCK_FILES[path]}`);
+    const res = await fetch(`/mock/${MOCK_FILES[path]}`, { signal });
     await new Promise((r) => setTimeout(r, 300));     // so loading states are visible
     const data = await res.json();
+    if (path === "/suggest") {
+      const q = params.q.toLowerCase();
+      return data.filter((s) => s.label.toLowerCase().includes(q));
+    }
     if (!mockFits(data, params, body)) throw new ApiError("mockOnly");
     return data;
   }
@@ -60,9 +65,10 @@ async function request(path, { params, body } = {}) {
   let res;
   try {
     res = await fetch(BASE + path + query, body
-      ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
-      : undefined);
-  } catch {
+      ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal }
+      : { signal });
+  } catch (e) {
+    if (e.name === "AbortError") throw e;          // a newer request replaced this one
     throw new ApiError("network");
   }
   if (res.ok) return res.json();
@@ -82,11 +88,19 @@ async function request(path, { params, body } = {}) {
   throw new ApiError(kind, res.status, detail.message, detail.address);
 }
 
+// point: {lat, lon} of a picked suggestion, or null (then the backend looks the address up)
+const at = (point) => (point ? { lat: point.lat, lon: point.lon } : {});
+
 export const api = {
-  score: (address, type) => request("/score", { params: { address, type } }),
-  heatmap: (address, type) => request("/heatmap", { params: { address, type } }),
-  compare: (addresses, type) => request("/compare", { body: { addresses, type } }),
-  match: (address, previousUse) => request("/match", { params: { address, previous_use: previousUse } }),
+  suggest: (q, signal) => request("/suggest", { params: { q }, signal }),
+  score: (address, type, point) => request("/score", { params: { address, type, ...at(point) } }),
+  heatmap: (address, type, point) => request("/heatmap", { params: { address, type, ...at(point) } }),
+  // items: [{address, point}]
+  compare: (items, type) => request("/compare", {
+    body: { addresses: items.map(({ address, point }) => (point ? { address, ...at(point) } : address)), type },
+  }),
+  match: (address, previousUse, point) =>
+    request("/match", { params: { address, previous_use: previousUse, ...at(point) } }),
   businessTypes: () => request("/business-types"),
   previousUses: () => request("/previous-uses"),
 };

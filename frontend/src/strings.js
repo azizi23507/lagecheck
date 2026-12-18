@@ -22,6 +22,8 @@ const S = {
     addAddress: "Add a third address",
     removeAddress: "Remove this address",
     clear: "Clear address",
+    suggestions: "Address suggestions",
+    suggestionCount: (n) => (n === 1 ? "1 suggestion. Use the arrow keys to choose." : `${n} suggestions. Use the arrow keys to choose.`),
     compareLabel: (letter) => `Address ${letter}`,
   },
 

@@ -54,7 +54,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - Derived files in `backend/app/data/`: `munich_points.csv.gz` (1.0 MB), `munich_population.csv.gz` (0.1 MB), `munich_grid.json.gz` (0.4 MB) are in git. `munich_buildings.csv.gz` (11.8 MB) and `backend/app/models/landlord.joblib` (13.1 MB) are not: rebuild them (see How to run and `data/README.md`). Service 2 tests are skipped without them (as in CI).
 - scikit-learn is pinned to 1.10.0 in `backend/requirements.txt`: the saved model only loads with that version. Train again after changing it.
 - `backend/app/demo_data/addresses.json`: saved demo addresses (Leopoldstraße 50, Siegfriedstraße 11, Herzogstraße 61).
-- Next: PostGIS with OpenStreetMap (Geofabrik Oberbayern), Zensus 2022, GTFS (MVV / gtfs.de), Munich open data, behind `data_source.py` with the same return format. Only geocoding (Nominatim, cached, max 1 request/s) is live.
+- Next: PostGIS with OpenStreetMap (Geofabrik Oberbayern), Zensus 2022, GTFS (MVV / gtfs.de), Munich open data, behind `data_source.py` with the same return format. Only geocoding (Nominatim, cached, max 1 request/s) and the address suggestions (Photon, public server for the demo only, cached, 3 s timeout) are live.
 - Always show sources: "© OpenStreetMap contributors", Destatis. Always show the disclaimer.
 - No personal data in the score.
 
@@ -62,12 +62,12 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - `backend/app/main.py` FastAPI endpoints: `/health`, `/business-types`, `/suggest`, `/score`, `/match`, `/previous-uses`, `/compare` (POST), `/heatmap`
 - `backend/app/scoring.py` factors, score, verdict, reasons, service 2 factor vector and reasons (pure functions, keep them testable)
 - `backend/app/weights.py` business types, weights, reliability
-- `backend/app/geocode.py` saved demo addresses first, then Nominatim
+- `backend/app/geocode.py` address to point (saved demo addresses first, then Nominatim) and suggestions (Photon; a picked suggestion's `lat`/`lon` go to `/score`, `/match`, `/heatmap`, `/compare`, so no second lookup)
 - `backend/app/data_source.py` where the data comes from (Munich tables now, PostGIS later, same return format) and the service 2 model
 - `backend/scripts/build_munich_data.py` builds the Munich tables; `train_landlord.py` trains service 2; `make_test_values.py` writes the expected values from the original test scripts
 - `backend/tests/` pytest; run `cd backend && pytest -q`. `test_against_scripts.py` checks the backend against the test scripts.
 - `frontend/` React (Vite) app: Check, Compare, Match and Report screens, map with MapLibre (OpenFreeMap tiles). All UI text in `src/strings.js`, design tokens in `src/styles/tokens.css`, mock data in `public/mock/`. See `frontend/README.md`.
-- `docs/api.md` the API contract between backend and frontend, including the error codes (`not_found`, `outside`, `unknown_type`, `unknown_previous_use`, `model_not_built`).
+- `docs/api.md` the API contract between backend and frontend, including the error codes (`not_found`, `outside`, `unknown_type`, `unknown_previous_use`, `invalid_point`, `model_not_built`).
 
 ## Rules
 - No Claude or AI attribution lines (Co-Authored-By etc.) in commits or pull requests.

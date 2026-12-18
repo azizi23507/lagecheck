@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
-import { navigate, useLoad } from "../url.js";
+import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import FitScale from "../components/FitScale.jsx";
@@ -12,16 +12,18 @@ import { keepUnits, percent } from "../format.js";
 export default function MatchScreen({ params }) {
   const use = params.previous_use || "none";
   const [address, setAddress] = useState(params.address || "");
+  const [point, setPoint] = useState(() => readPoint(params.point));
   const [previous, setPrevious] = useState(use);
 
   useEffect(() => {
     setAddress(params.address || "");
+    setPoint(readPoint(params.point));
     setPrevious(params.previous_use || "none");
-  }, [params.address, params.previous_use]);
+  }, [params.address, params.point, params.previous_use]);
 
   const uses = useLoad(() => api.previousUses(), "uses");
-  const key = params.address ? `${params.address}|${use}` : null;
-  const match = useLoad(() => api.match(params.address, use), key);
+  const key = params.address ? `${params.address}|${params.point || ""}|${use}` : null;
+  const match = useLoad(() => api.match(params.address, use, readPoint(params.point)), key);
   const m = match.data;
   const unavailable = uses.error?.kind === "unavailable";
   const usesList = uses.data || [{ value: "none", label: "None" }];
@@ -29,7 +31,7 @@ export default function MatchScreen({ params }) {
 
   function submit(e) {
     e.preventDefault();
-    if (address.trim()) navigate("match", { address: address.trim(), previous_use: previous });
+    if (address.trim()) navigate("match", { address: address.trim(), point: pointParam(point), previous_use: previous });
   }
 
   return (
@@ -37,7 +39,8 @@ export default function MatchScreen({ params }) {
       <h1 className="visually-hidden">{S.modes.match}</h1>
       <div className="map-area">
         <form className="search" onSubmit={submit}>
-          <AddressInput id="address" label={S.form.address} value={address} onChange={setAddress} />
+          <AddressInput id="address" label={S.form.address} value={address}
+            onChange={(text, p) => { setAddress(text); setPoint(p); }} />
           <div className="search-row">
             <div className="field">
               <label htmlFor="previous-use">{S.form.previousUse}</label>
