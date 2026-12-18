@@ -13,7 +13,7 @@ const MOCK_FILES = {
   "/previous-uses": "previous_uses_example.json",
 };
 
-// kind: "notFound" | "outside" | "unavailable" | "invalid" | "network" | "server"
+// kind: "notFound" | "outside" | "unavailable" | "invalid" | "network" | "server" | "mockOnly"
 export class ApiError extends Error {
   constructor(kind, status, detail) {
     super(detail || kind);
@@ -22,11 +22,31 @@ export class ApiError extends Error {
   }
 }
 
+// "Leopoldstraße 50, München" and "Leopoldstraße 50, 80802 München" are the same example.
+function sameAddress(a, b) {
+  const street = (s) => s.split(",")[0].trim().toLowerCase();
+  return street(a) === street(b);
+}
+
+// A mock file only answers the request it was saved for.
+function mockFits(data, params = {}, body) {
+  if (params.address && data.address && !sameAddress(params.address, data.address)) return false;
+  if (params.type && data.type && params.type !== data.type) return false;
+  if (params.previous_use && data.previous_use && params.previous_use !== data.previous_use) return false;
+  if (body) {
+    if (body.type !== data.type) return false;
+    return body.addresses.every((a) => data.results.some((r) => sameAddress(a, r.address)));
+  }
+  return true;
+}
+
 async function request(path, { params, body } = {}) {
   if (USE_MOCKS) {
     const res = await fetch(`/mock/${MOCK_FILES[path]}`);
     await new Promise((r) => setTimeout(r, 300));     // so loading states are visible
-    return res.json();
+    const data = await res.json();
+    if (!mockFits(data, params, body)) throw new ApiError("mockOnly");
+    return data;
   }
 
   const query = params ? "?" + new URLSearchParams(params) : "";

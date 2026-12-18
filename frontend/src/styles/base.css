@@ -43,10 +43,10 @@ a { color: var(--brand-dark); }
 input[type="text"], select {
   width: 100%; height: 40px; padding: 0 var(--s3);
   font: inherit; color: var(--ink); background: var(--panel);
-  border: 1px solid #b6bcc5; border-radius: var(--radius);
+  border: 1px solid var(--control-edge); border-radius: var(--radius);
 }
 select { padding-right: var(--s5); }
-input::placeholder { color: #7a828d; }
+input::placeholder { color: var(--placeholder); }
 
 .address-input { position: relative; display: flex; align-items: center; }
 .address-input > svg { position: absolute; left: 11px; color: var(--muted); pointer-events: none; }
@@ -61,8 +61,8 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   font-weight: 500; white-space: nowrap;
 }
 .primary { color: #fff; background: var(--brand-dark); border: 1px solid var(--brand-dark); }
-.primary:hover:not(:disabled) { background: #0b3a47; }
-.secondary { color: var(--ink); background: var(--panel); border: 1px solid #b6bcc5; }
+.primary:hover:not(:disabled) { background: var(--brand-darker); }
+.secondary { color: var(--ink); background: var(--panel); border: 1px solid var(--control-edge); }
 .secondary:hover:not(:disabled) { border-color: var(--ink); }
 
 .link {
@@ -160,11 +160,12 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .bar span + span { box-shadow: inset 1px 0 0 #fff; }
 
 .bar-labels {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s2);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3) var(--s2);
   list-style: none; margin: var(--s2) 0 0; padding: 0;
 }
 .bar-labels li { display: grid; grid-template-columns: 10px 1fr; column-gap: 6px; align-items: center; }
-.bar-labels .name { font-family: var(--font-condensed); font-size: var(--text-s); color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.bar-labels .name { font-family: var(--font-condensed); font-size: var(--text-s); color: var(--muted); }
+.report .bar-labels { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .bar-labels .num { grid-column: 2; text-align: left; font-weight: 500; }
 .swatch { display: inline-block; width: 10px; height: 10px; flex: none; }
 
@@ -215,7 +216,6 @@ thead th.num { text-align: right; }
 .compare-table th .letter { display: block; font-size: var(--text-l); font-weight: 600; color: var(--brand-dark); }
 .compare-table th .address-short { display: block; font-size: var(--text-s); font-family: var(--font-condensed); }
 .compare-table tbody th { font-weight: 400; white-space: nowrap; }
-.compare-table tbody th .swatch { margin-right: var(--s2); }
 .compare-table .score-row td { font-size: var(--text-xl); font-weight: 600; }
 .compare-table .reason-row td { font-size: var(--text-s); text-align: left; min-width: 110px; }
 
@@ -260,7 +260,7 @@ thead th.num { text-align: right; }
   .topbar nav { gap: 0; border-top: 1px solid var(--line); }
   .topbar nav a { flex: 1; justify-content: center; height: 44px; font-size: var(--text-s); text-align: center; }
 
-  .screen, .screen.wide { grid-template-columns: 1fr; height: auto; }
+  .screen, .screen.wide { grid-template-columns: minmax(0, 1fr); height: auto; }
   .map-area { display: flex; flex-direction: column; }
   .search { position: static; width: auto; border: 0; border-bottom: 1px solid var(--line); box-shadow: none; }
   .search-row { flex-wrap: wrap; }
@@ -270,9 +270,12 @@ thead th.num { text-align: right; }
   .map { height: 45vh; min-height: 260px; }
   .legend { position: static; max-width: none; border-width: 0 0 1px; }
 
-  .panel { border-left: 0; overflow: visible; padding: var(--s4); }
+  .panel { border-left: 0; overflow: visible; padding: var(--s4); min-width: 0; }
 
-  .bar-labels { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s3); }
+  /* compare: the table scrolls sideways, the factor names stay in view */
+  .compare-table th:first-child { position: sticky; left: 0; z-index: 1; background: var(--panel); padding-right: var(--s3); }
+  .compare-table th .address-short { white-space: nowrap; }
+
 
   /* ranking rows fold into two lines */
   .ranking thead { display: none; }
@@ -285,6 +288,7 @@ thead th.num { text-align: right; }
   .report { padding: var(--s4); border-width: 1px 0; }
   .report-actions { padding: 0 var(--s4); }
   .report-grid { grid-template-columns: 1fr; }
+  .report .bar-labels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

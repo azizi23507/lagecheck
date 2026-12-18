@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { loadStyle, MAP_FONT } from "./mapStyle.js";
 import { bounds, circle, square } from "./geo.js";
 import Legend, { LAYERS } from "./Legend.jsx";
+
+// MapLibre finds its worker next to its own file, which a bundler moves, so say where it is.
+maplibregl.setWorkerUrl(workerUrl);
 
 const MUNICH = [11.575, 48.137];
 const EMPTY = { type: "FeatureCollection", features: [] };
@@ -48,6 +52,13 @@ function squareFeatures(squares) {
       geometry: { type: "Polygon", coordinates: [square(s.lat, s.lon, 200)] },
     })),
   };
+}
+
+// Room around the fitted area; on large screens the search form floats over the top of the map.
+function padding(container) {
+  const form = container.closest(".map-area")?.querySelector(".search");
+  const floating = form && getComputedStyle(form).position === "absolute";
+  return { top: floating ? form.offsetTop + form.offsetHeight + 24 : 40, bottom: 40, left: 40, right: 56 };
 }
 
 function pinElement(label, title) {
@@ -176,8 +187,8 @@ export default function MapView({ pins = [], places, competitorPlural, rings, sq
     const coords = pins.map((p) => [p.lon, p.lat]);
     if (rings) coords.push(...circle(rings.lat, rings.lon, 520, 8));
     for (const s of squares || []) coords.push([s.lon, s.lat]);
-    if (coords.length === 1) map.jumpTo({ center: coords[0], zoom: 15 });
-    else if (coords.length > 1) map.fitBounds(bounds(coords, 60), { padding: 40, maxZoom: 15.5, duration: 0 });
+    if (coords.length === 1) map.jumpTo({ center: coords[0], zoom: 15, padding: padding(box.current) });
+    else if (coords.length > 1) map.fitBounds(bounds(coords, 60), { padding: padding(box.current), maxZoom: 15.5, duration: 0 });
 
     if (still && onImage) {
       map.once("idle", () => onImage(map.getCanvas().toDataURL("image/png")));

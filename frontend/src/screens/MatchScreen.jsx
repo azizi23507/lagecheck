@@ -7,10 +7,7 @@ import AddressInput from "../components/AddressInput.jsx";
 import FitScale from "../components/FitScale.jsx";
 import Sources from "../components/Sources.jsx";
 import { ErrorBlock, Skeleton, StartBlock } from "../components/StateBlock.jsx";
-
-function percent(x) {
-  return `${(x * 100).toFixed(1)} %`;
-}
+import { keepUnits, percent } from "../format.js";
 
 export default function MatchScreen({ params }) {
   const use = params.previous_use || "none";
@@ -97,7 +94,7 @@ export default function MatchScreen({ params }) {
                     <td className="num" data-label={S.match.col.vsAverage}>{row.vs_average.toFixed(1)}×</td>
                     <td data-label={S.match.col.fit}><FitScale fit={row.fit} /></td>
                     <td className="num" data-label={S.match.col.areaScore}>{row.area_score}</td>
-                    <td className="reasons-cell">{row.reasons.length ? row.reasons.join("; ") : S.match.noReasons}</td>
+                    <td className="reasons-cell">{row.reasons.length ? keepUnits(row.reasons.join("; ")) : S.match.noReasons}</td>
                   </tr>
                 ))}
               </tbody>

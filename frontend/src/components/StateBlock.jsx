@@ -19,6 +19,7 @@ export function ErrorBlock({ error, onRetry, compare }) {
   else if (error.kind === "notFound") text = compare ? S.states.compareFailed : S.states.notFound;
   else if (error.kind === "unavailable") text = S.states.unavailable;
   else if (error.kind === "network") text = S.states.network;
+  else if (error.kind === "mockOnly") text = S.states.mockOnly;
   const canRetry = ["network", "server", "unavailable"].includes(error.kind);
   return (
     <div className="error" role="alert">

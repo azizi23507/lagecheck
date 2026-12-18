@@ -8,6 +8,7 @@ import TypeSelect from "../components/TypeSelect.jsx";
 import Sources from "../components/Sources.jsx";
 import { CloseIcon, PlusIcon } from "../components/Icons.jsx";
 import { ErrorBlock, Skeleton, StartBlock } from "../components/StateBlock.jsx";
+import { keepUnits } from "../format.js";
 
 const LETTERS = ["A", "B", "C"];
 const FACTORS = ["shops", "residents", "magnets", "transit", "competition"];
@@ -59,7 +60,7 @@ export default function CompareScreen({ params, types }) {
   const label = results ? types.find((t) => t.type === type)?.label || type : "";
 
   return (
-    <main className="screen">
+    <main className="screen wide">
       <h1 className="visually-hidden">{S.modes.compare}</h1>
       <div className="map-area">
         <form className="search" onSubmit={submit}>
@@ -126,16 +127,13 @@ export default function CompareScreen({ params, types }) {
                   </tr>
                   {FACTORS.map((f) => (
                     <tr key={f}>
-                      <th scope="row">
-                        <span className="swatch" style={{ background: `var(--${f})` }} aria-hidden="true" />
-                        {S.factors[f]}
-                      </th>
+                      <th scope="row">{S.factors[f]}</th>
                       {results.map((r, i) => <td key={i} className="num">{r.points[f].toFixed(1)}</td>)}
                     </tr>
                   ))}
                   <tr className="reason-row">
                     <th scope="row">{S.compare.mainReason}</th>
-                    {results.map((r, i) => <td key={i}>{r.reasons.good[0] || r.reasons.risk[0] || ""}</td>)}
+                    {results.map((r, i) => <td key={i}>{keepUnits(r.reasons.good[0] || r.reasons.risk[0] || "")}</td>)}
                   </tr>
                 </tbody>
               </table>

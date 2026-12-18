@@ -22,9 +22,10 @@ The dev server forwards `/api/...` to `http://localhost:8000`. Set `BACKEND_URL`
     # bash
     VITE_USE_MOCKS=true npm run dev
 
-Mock mode only knows the saved examples: Leopoldstraße 50 (café, Check and Match),
-Herzogstraße 61 (café, better spots nearby) and Leopoldstraße 50 + Herzogstraße 61 (Compare).
-Any other input gives the "outside Munich" message.
+Mock mode only knows the saved examples: Leopoldstraße 50 as a café (Check, Match, report) and
+Leopoldstraße 50 with Herzogstraße 61 as cafés (Compare). Any other input says that the demo only has
+these examples. The saved better-spots example is for Herzogstraße 61, which has no saved score, so
+Check shows no better spots in mock mode.
 
 **With Docker**, from the repository root, `docker compose up --build` serves the built app with nginx
 on http://localhost:5173 and forwards `/api/` to the backend container.

@@ -7,11 +7,14 @@
   --ink: #1d2430;
   --muted: #5f6875;
   --line: #d8dbe0;
+  --control-edge: #b6bcc5;   /* input and button borders */
+  --placeholder: #6b737e;     /* 4.8:1 on white */
   --skeleton: #e6e8e4;
 
   /* Lagecheck (from the logo) */
   --brand: #1a8c8c;       /* pin, score number, focus ring, active mode: large or non-text use only */
   --brand-dark: #0f4c5c;  /* links and small brand text (9.5:1 on white) */
+  --brand-darker: #0b3a47;   /* primary button hover */
 
   /* factors: same colour on the map, in the bar and in the legend */
   --shops: #d9921c;

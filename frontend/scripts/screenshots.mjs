@@ -3,9 +3,10 @@
 //   npm run screenshots                 BASE_URL=http://localhost:5173 by default
 import { chromium } from "@playwright/test";
 import { mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const BASE = process.env.BASE_URL || "http://localhost:5173";
-const OUT = new URL("../screenshots/", import.meta.url);
+const OUT = fileURLToPath(new URL("../screenshots/", import.meta.url));
 mkdirSync(OUT, { recursive: true });
 
 const LEO = "Leopoldstraße 50, München";
@@ -21,8 +22,8 @@ const SHOTS = [
   ["check-siegfried-hair-salon", "/check" + q({ address: SIEGFRIED, type: "hair_salon" })],
   ["check-leopold-car-repair", "/check" + q({ address: LEO, type: "car_repair" })],
   ["check-loading", "/check" + q({ address: LEO, type: "cafe" }), { route: { path: "**/api/score**", hang: true } }],
-  ["check-outside-munich", "/check" + q({ address: "Marienplatz 1, Hamburg", type: "cafe" })],
-  ["check-not-found", "/check" + q({ address: "Qwertzweg 9999, Nirgendwo", type: "cafe" })],
+  ["check-outside-munich", "/check" + q({ address: "Marienplatz 1, Augsburg", type: "cafe" })],
+  ["check-not-found", "/check" + q({ address: "Marienplatz 1, Hamburg", type: "cafe" })],
   ["check-network-error", "/check" + q({ address: LEO, type: "cafe" }), { route: { path: "**/api/**", abort: true } }],
   ["compare-start", "/compare"],
   ["compare-three", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" })],
@@ -35,7 +36,9 @@ const SHOTS = [
 
 const WIDTHS = [[1440, 900], [375, 812]];
 
-const browser = await chromium.launch();
+// Headless software WebGL sometimes leaves a blank patch in the map; use the GPU on Windows.
+const args = process.platform === "win32" ? ["--enable-gpu", "--use-angle=d3d11"] : [];
+const browser = await chromium.launch({ args });
 for (const [width, height] of WIDTHS) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   for (const [name, path, opt = {}] of SHOTS) {
@@ -52,16 +55,16 @@ for (const [width, height] of WIDTHS) {
     if (opt.route?.hang) await page.waitForTimeout(1500);
     else {
       await page.waitForLoadState("networkidle").catch(() => {});
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(3000);
     }
-    const file = new URL(`${name}-${width}.png`, OUT);
+    const file = `${OUT}${name}-${width}.png`;
     await page.screenshot({ path: file, fullPage: width < 800 });
-    console.log("saved", file.pathname);
+    console.log("saved", file);
 
     if (name.startsWith("report") && width > 800) {
       await page.emulateMedia({ media: "print" });
-      await page.screenshot({ path: new URL(`${name}-print-preview.png`, OUT), fullPage: true });
-      await page.pdf({ path: new URL(`${name}.pdf`, OUT), format: "A4", printBackground: true });
+      await page.screenshot({ path: `${OUT}${name}-print-preview.png`, fullPage: true });
+      await page.pdf({ path: `${OUT}${name}.pdf`, format: "A4", printBackground: true });
       console.log("saved print preview and PDF");
     }
     await page.close();
