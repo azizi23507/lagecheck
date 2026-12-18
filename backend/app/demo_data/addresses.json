@@ -1,5 +1,7 @@
 [
  {"address": "Leopoldstraße 50, 80802 München", "lat": 48.1578048, "lon": 11.5853266},
  {"address": "Siegfriedstraße 11, 80803 München", "lat": 48.1631897, "lon": 11.5840622},
- {"address": "Herzogstraße 61, 80803 München", "lat": 48.162454, "lon": 11.5759519}
+ {"address": "Herzogstraße 61, 80803 München", "lat": 48.162454, "lon": 11.5759519},
+ {"address": "Maria-Nindl-Platz 2, 81927 München", "lat": 48.1635963, "lon": 11.6303126},
+ {"address": "Geißblattstraße 4, 80935 München", "lat": 48.1961537, "lon": 11.551592}
 ]

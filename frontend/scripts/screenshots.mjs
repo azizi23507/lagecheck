@@ -21,6 +21,8 @@ const SHOTS = [
   ["check-suggest-leopoldstr", "/check", { type: "Leopoldstr" }],
   ["check-suggest-leopoldstrasse-50", "/check", { type: "Leopoldstraße 50", keys: ["ArrowDown", "ArrowDown"] }],
   ["check-leopold-cafe", "/check" + q({ address: LEO, type: "cafe" })],
+  ["check-maria-nindl-cafe", "/check" + q({ address: "Maria-Nindl-Platz 2, München", type: "cafe" })],
+  ["check-geissblatt-cafe", "/check" + q({ address: "Geißblattstraße 4, München", type: "cafe" })],
   ["check-herzog-cafe", "/check" + q({ address: HERZOG, type: "cafe" })],
   ["check-siegfried-hair-salon", "/check" + q({ address: SIEGFRIED, type: "hair_salon" })],
   ["check-leopold-car-repair", "/check" + q({ address: LEO, type: "car_repair" })],

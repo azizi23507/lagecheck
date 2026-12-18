@@ -28,7 +28,10 @@ const S = {
   },
 
   // Example addresses the backend knows (also usable without internet look-up).
-  examples: ["Leopoldstraße 50, München", "Herzogstraße 61, München", "Siegfriedstraße 11, München"],
+  examples: [
+    "Leopoldstraße 50, München", "Herzogstraße 61, München", "Siegfriedstraße 11, München",
+    "Maria-Nindl-Platz 2, München", "Geißblattstraße 4, München",
+  ],
   exampleShort: (a) => a.replace(", München", ""),
 
   start: {
