@@ -9,4 +9,4 @@ Scripts that download open data once and load it into PostGIS. Run them again on
 | `import_gtfs.py` | MVV / gtfs.de timetables (stops, departures per hour) | when timetables change |
 | `import_city.py` | opendata.muenchen.de (pedestrian zones, construction) | monthly |
 
-When these exist, `app/data_source.py` switches from demo files to database queries, with the same return format.
+When these exist, `app/data_source.py` switches from the Munich tables in `app/data/` to database queries, with the same return format.

@@ -35,7 +35,7 @@ Tests: `cd backend && pytest -q`
 
 ## Status
 
-- Prototype: scoring engine and API with saved demo data for Leopoldstraße 50, München.
+- Now: area score for 22 business types (service 1) and empty-shop ranking (service 2) on Munich data (OpenStreetMap as of 1 Jan 2020, Zensus 2022). Rebuilding the data and the model: `data/README.md`.
 - Next: PostGIS with OpenStreetMap, Zensus 2022 and GTFS for all of Munich, React frontend, weights from interviews.
 - Later: opportunity model (ML), PDF report, deployment on AWS Frankfurt.
 

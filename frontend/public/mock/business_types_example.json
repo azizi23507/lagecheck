@@ -1,0 +1,90 @@
+[
+  {
+    "type": "cafe",
+    "label": "Café"
+  },
+  {
+    "type": "bakery",
+    "label": "Bakery"
+  },
+  {
+    "type": "fast_food",
+    "label": "Fast food"
+  },
+  {
+    "type": "hair_salon",
+    "label": "Hair salon"
+  },
+  {
+    "type": "restaurant",
+    "label": "Restaurant"
+  },
+  {
+    "type": "bar",
+    "label": "Bar"
+  },
+  {
+    "type": "pub",
+    "label": "Pub"
+  },
+  {
+    "type": "ice_cream",
+    "label": "Ice cream"
+  },
+  {
+    "type": "pharmacy",
+    "label": "Pharmacy"
+  },
+  {
+    "type": "supermarket",
+    "label": "Supermarket"
+  },
+  {
+    "type": "kiosk",
+    "label": "Kiosk"
+  },
+  {
+    "type": "convenience",
+    "label": "Convenience store"
+  },
+  {
+    "type": "clothes",
+    "label": "Clothes shop"
+  },
+  {
+    "type": "beauty",
+    "label": "Beauty salon"
+  },
+  {
+    "type": "florist",
+    "label": "Florist"
+  },
+  {
+    "type": "optician",
+    "label": "Optician"
+  },
+  {
+    "type": "bicycle",
+    "label": "Bicycle shop"
+  },
+  {
+    "type": "car_repair",
+    "label": "Car repair"
+  },
+  {
+    "type": "butcher",
+    "label": "Butcher"
+  },
+  {
+    "type": "chemist",
+    "label": "Drugstore"
+  },
+  {
+    "type": "mobile_phone",
+    "label": "Mobile phone shop"
+  },
+  {
+    "type": "books",
+    "label": "Bookshop"
+  }
+]

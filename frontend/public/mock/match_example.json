@@ -2,34 +2,268 @@
   "address": "Leopoldstraße 50, 80802 München",
   "lat": 48.1578048,
   "lon": 11.5853266,
+  "previous_use": "none",
+  "building": {
+    "area_m2": 898,
+    "levels": 4,
+    "kind": "residential"
+  },
   "ranking": [
+    {
+      "type": "restaurant",
+      "label": "Restaurant",
+      "chance": 0.232,
+      "vs_average": 3.94,
+      "fit": "strong",
+      "area_score": 87,
+      "reasons": [
+        "Many car repair shops within 300 m",
+        "Many university buildings within 500 m",
+        "Many bars and pubs within 200 m"
+      ]
+    },
     {
       "type": "cafe",
       "label": "Café",
-      "score": 79,
-      "verdict": "good",
-      "main_reason": "U-Bahn Giselastraße is a 2 min walk (168 m)"
+      "chance": 0.124,
+      "vs_average": 2.1,
+      "fit": "good",
+      "area_score": 88,
+      "reasons": [
+        "Many university buildings within 500 m",
+        "Few kiosks within 300 m",
+        "Many florists within 300 m"
+      ]
+    },
+    {
+      "type": "beauty",
+      "label": "Beauty salon",
+      "chance": 0.111,
+      "vs_average": 1.88,
+      "fit": "good",
+      "area_score": 87,
+      "reasons": [
+        "Residential building",
+        "Many residents nearby",
+        "Many bicycle shops within 300 m"
+      ]
     },
     {
       "type": "hair_salon",
       "label": "Hair salon",
-      "score": 78,
-      "verdict": "good",
-      "main_reason": "U-Bahn Giselastraße is a 2 min walk (168 m)"
+      "chance": 0.096,
+      "vs_average": 1.64,
+      "fit": "good",
+      "area_score": 86,
+      "reasons": [
+        "Residential building",
+        "Many car repair shops within 300 m",
+        "Many service shops within 200 m"
+      ]
+    },
+    {
+      "type": "clothes",
+      "label": "Clothes shop",
+      "chance": 0.095,
+      "vs_average": 1.62,
+      "fit": "good",
+      "area_score": 87,
+      "reasons": [
+        "Many fashion shops within 200 m",
+        "Many bookshops within 300 m",
+        "Many book and culture shops within 200 m"
+      ]
     },
     {
       "type": "fast_food",
       "label": "Fast food",
-      "score": 75,
-      "verdict": "good",
-      "main_reason": "U-Bahn Giselastraße is a 2 min walk (168 m). 8 fast food places within 300 m, 1 of them closer than 100 m"
+      "chance": 0.067,
+      "vs_average": 1.14,
+      "fit": "medium",
+      "area_score": 89,
+      "reasons": [
+        "Many university buildings within 500 m",
+        "Many mobile phone shops within 300 m",
+        "Good public transport"
+      ]
+    },
+    {
+      "type": "supermarket",
+      "label": "Supermarket",
+      "chance": 0.054,
+      "vs_average": 0.91,
+      "fit": "medium",
+      "area_score": 87,
+      "reasons": [
+        "Many car repair shops within 300 m",
+        "Many supermarkets within 300 m",
+        "Many mobile phone shops within 300 m"
+      ]
+    },
+    {
+      "type": "optician",
+      "label": "Optician",
+      "chance": 0.054,
+      "vs_average": 0.91,
+      "fit": "medium",
+      "area_score": 87,
+      "reasons": [
+        "Few kiosks within 300 m",
+        "Many clothes shops within 300 m",
+        "Many book and culture shops within 200 m"
+      ]
+    },
+    {
+      "type": "bar",
+      "label": "Bar",
+      "chance": 0.041,
+      "vs_average": 0.7,
+      "fit": "weak",
+      "area_score": 87,
+      "reasons": [
+        "Many pubs within 300 m",
+        "Many bars and pubs within 200 m",
+        "Many beauty salons within 300 m"
+      ]
     },
     {
       "type": "bakery",
       "label": "Bakery",
-      "score": 70,
-      "verdict": "good",
-      "main_reason": "U-Bahn Giselastraße is a 2 min walk (168 m). 4 bakeries within 300 m, 1 of them closer than 100 m"
+      "chance": 0.033,
+      "vs_average": 0.56,
+      "fit": "weak",
+      "area_score": 87,
+      "reasons": [
+        "Many drugstores within 300 m",
+        "Many pharmacies within 300 m",
+        "Many butchers within 300 m"
+      ]
+    },
+    {
+      "type": "kiosk",
+      "label": "Kiosk",
+      "chance": 0.027,
+      "vs_average": 0.47,
+      "fit": "weak",
+      "area_score": 88,
+      "reasons": [
+        "Good public transport",
+        "Many pubs within 300 m",
+        "Many residents nearby"
+      ]
+    },
+    {
+      "type": "convenience",
+      "label": "Convenience store",
+      "chance": 0.019,
+      "vs_average": 0.33,
+      "fit": "weak",
+      "area_score": 93,
+      "reasons": [
+        "Many rail stations within 500 m",
+        "Many ice cream shops within 300 m",
+        "Many mobile phone shops within 300 m"
+      ]
+    },
+    {
+      "type": "mobile_phone",
+      "label": "Mobile phone shop",
+      "chance": 0.013,
+      "vs_average": 0.22,
+      "fit": "weak",
+      "area_score": 87,
+      "reasons": [
+        "Many mobile phone shops within 300 m",
+        "Many butchers within 300 m",
+        "Many fashion shops within 200 m"
+      ]
+    },
+    {
+      "type": "florist",
+      "label": "Florist",
+      "chance": 0.012,
+      "vs_average": 0.2,
+      "fit": "weak",
+      "area_score": 88,
+      "reasons": [
+        "Many mobile phone shops within 300 m",
+        "Many pubs within 300 m",
+        "Many bookshops within 300 m"
+      ]
+    },
+    {
+      "type": "bicycle",
+      "label": "Bicycle shop",
+      "chance": 0.01,
+      "vs_average": 0.16,
+      "fit": "weak",
+      "area_score": 88,
+      "reasons": [
+        "Many car repair shops within 300 m",
+        "Many offices within 500 m",
+        "Many book and culture shops within 200 m"
+      ]
+    },
+    {
+      "type": "ice_cream",
+      "label": "Ice cream",
+      "chance": 0.009,
+      "vs_average": 0.16,
+      "fit": "weak",
+      "area_score": 87,
+      "reasons": [
+        "Many daily food shops within 200 m",
+        "Many cafés and restaurants within 200 m",
+        "Many bookshops within 300 m"
+      ]
+    },
+    {
+      "type": "car_repair",
+      "label": "Car repair",
+      "chance": 0.003,
+      "vs_average": 0.06,
+      "fit": "weak",
+      "area_score": 93,
+      "reasons": [
+        "Many offices within 500 m",
+        "Many schools, universities, supermarkets and offices nearby",
+        "Many bicycle shops within 300 m"
+      ]
     }
-  ]
+  ],
+  "rare": [
+    {
+      "type": "pub",
+      "label": "Pub",
+      "area_score": 88,
+      "note": "too few openings to learn"
+    },
+    {
+      "type": "pharmacy",
+      "label": "Pharmacy",
+      "area_score": 89,
+      "note": "too few openings to learn"
+    },
+    {
+      "type": "butcher",
+      "label": "Butcher",
+      "area_score": 87,
+      "note": "too few openings to learn"
+    },
+    {
+      "type": "chemist",
+      "label": "Drugstore",
+      "area_score": 88,
+      "note": "too few openings to learn"
+    },
+    {
+      "type": "books",
+      "label": "Bookshop",
+      "area_score": 88,
+      "note": "too few openings to learn"
+    }
+  ],
+  "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
+  "disclaimer": "Estimate based on public data, no guarantee of business success.",
+  "note": "Map data as of 1 Jan 2020."
 }
