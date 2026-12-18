@@ -15,12 +15,17 @@ const SIEGFRIED = "Siegfriedstraße 11, München";
 const q = (params) => "?" + new URLSearchParams(params);
 
 // [name, path, options]  options.route: fake an API answer; options.type: text to type into the
-// address field (suggestions); options.keys: keys to press after that; options.click: button text to click
+// address field (suggestions); options.keys: keys to press after that; options.click: button text to click;
+// options.zoom: map zoom to show; options.popup: open the popup of the nearest competitor (or shop)
 const SHOTS = [
   ["check-start", "/check"],
   ["check-suggest-leopoldstr", "/check", { type: "Leopoldstr" }],
   ["check-suggest-leopoldstrasse-50", "/check", { type: "Leopoldstraße 50", keys: ["ArrowDown", "ArrowDown"] }],
   ["check-leopold-cafe", "/check" + q({ address: LEO, type: "cafe" })],
+  ["check-leopold-cafe-zoom14", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 14 }],
+  ["check-leopold-cafe-zoom16", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 16 }],
+  ["check-leopold-cafe-zoom18", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 18 }],
+  ["check-leopold-cafe-popup", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 17, popup: true }],
   ["check-maria-nindl-cafe", "/check" + q({ address: "Maria-Nindl-Platz 2, München", type: "cafe" })],
   ["check-geissblatt-cafe", "/check" + q({ address: "Geißblattstraße 4, München", type: "cafe" })],
   ["check-herzog-cafe", "/check" + q({ address: HERZOG, type: "cafe" })],
@@ -41,6 +46,8 @@ const SHOTS = [
 ];
 
 const WIDTHS = [[1440, 900], [375, 812]];
+// ONLY=zoom,popup takes only the shots whose name contains one of these words
+const ONLY = process.env.ONLY ? process.env.ONLY.split(",") : null;
 
 // Headless software WebGL sometimes leaves a blank patch in the map; use the GPU on Windows.
 const args = process.platform === "win32" ? ["--enable-gpu", "--use-angle=d3d11"] : [];
@@ -48,6 +55,7 @@ const browser = await chromium.launch({ args });
 for (const [width, height] of WIDTHS) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   for (const [name, path, opt = {}] of SHOTS) {
+    if (ONLY && !ONLY.some((w) => name.includes(w))) continue;
     const page = await context.newPage();
     page.on("console", (m) => { if (m.type() === "error") console.log(`  console (${name}): ${m.text()}`); });
     if (opt.route) {
@@ -69,6 +77,32 @@ for (const [width, height] of WIDTHS) {
         .catch(() => console.log(`  no suggestions shown (${name})`));
       for (const key of opt.keys || []) await page.keyboard.press(key);
       await page.waitForTimeout(400);
+    }
+    if (opt.zoom) {
+      await page.evaluate((z) => {
+        // centre on the address: the middle of the 200 m ring
+        const map = document.querySelector(".map").map;
+        const ring = map.getSource("rings").serialize().data.features[0].geometry.coordinates;
+        const mid = (i) => ring.reduce((s, c) => s + c[i], 0) / ring.length;
+        map.jumpTo({ zoom: z, center: [mid(0), mid(1)] });
+      }, opt.zoom);
+      await page.locator('.map[data-map-idle="yes"]').first().waitFor({ timeout: 20000 }).catch(() => {});
+      await page.waitForTimeout(800);
+    }
+    if (opt.popup) {
+      const at = await page.evaluate(() => {
+        const map = document.querySelector(".map").map;
+        const c = map.getCenter();
+        const near = (f) => Math.hypot(f.geometry.coordinates[0] - c.lng, f.geometry.coordinates[1] - c.lat);
+        const found = map.queryRenderedFeatures({ layers: ["competitors"] });
+        const list = found.length ? found : map.queryRenderedFeatures({ layers: ["food"] });
+        const f = list.sort((a, b) => near(a) - near(b))[0];
+        const p = map.project(f.geometry.coordinates);
+        const r = map.getCanvas().getBoundingClientRect();
+        return { x: r.left + p.x, y: r.top + p.y };
+      });
+      await page.mouse.click(at.x, at.y);
+      await page.waitForTimeout(600);
     }
     if (opt.click) {
       await page.getByRole("button", { name: opt.click, exact: false }).filter({ hasText: new RegExp(`^${opt.click}$`) }).click();

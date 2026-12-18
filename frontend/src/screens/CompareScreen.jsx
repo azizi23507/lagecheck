@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import S, { PLURALS } from "../strings.js";
+import S from "../strings.js";
 import { api } from "../api.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
@@ -107,7 +107,7 @@ export default function CompareScreen({ params, types }) {
             lat: r.lat, lon: r.lon, label: LETTERS[i], title: `${LETTERS[i]}: ${r.address}`, dim: r !== shown,
           }))}
           places={shown ? shown.places : null}
-          competitorPlural={PLURALS[type]}
+          type={type}
           rings={shown ? { lat: shown.lat, lon: shown.lon } : null}
         />
       </div>

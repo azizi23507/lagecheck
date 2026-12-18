@@ -50,11 +50,14 @@ Both are read at build time. See `.env.example`.
     src/api.js            calls to the API, mock mode, error kinds
     src/url.js            screen and inputs in the URL, so results can be shared
     src/styles/           tokens.css (colours, type, spacing), base.css, print.css (A4 report)
-    src/map/              MapView (MapLibre), Legend, mapStyle (recoloured positron), geo helpers
+    src/map/              MapView (MapLibre), Legend, markers (groups, colours, zoom levels, popup),
+                          icons, mapStyle (recoloured positron), geo helpers
     src/components/       factor bar, reasons, counts, tables and states
     src/screens/          Check, Compare, Match, Report
 
 Map tiles: OpenFreeMap (no key). Fonts: Barlow and Barlow Semi Condensed, self-hosted through @fontsource.
+Map icons: Maki (`@mapbox/maki`, CC0); butcher and drugstore from Temaki (`@rapideditor/temaki`, CC0). Below
+zoom 15 places are small dots, from 15 coloured circles with a white icon, from 17 with the name below.
 
 ## Screenshots
 
