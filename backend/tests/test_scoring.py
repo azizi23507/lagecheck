@@ -109,6 +109,19 @@ def test_percentile_against_reference_squares():
     assert other["score"] < body["score"] and other["percentile"] < body["percentile"]
 
 
+def test_area_places_are_the_score_places_without_competitors():
+    """/match shows these on its map (runs without the model, so also in CI)."""
+    cafe = client.get("/score", params={"address": LEO, "type": "cafe"}).json()
+    places = ds.area_places(cafe["lat"], cafe["lon"])
+    assert {p["kind"] for p in places} == {"shop", "magnet", "transit"}
+    key = lambda p: (p["kind"], p["category"], round(p["lat"], 6), round(p["lon"], 6))
+    without_competitors = {key(p) for p in cafe["places"] if p["kind"] != "competitor"}
+    # every /score place except the competitors is here; the extra shops are the cafés themselves
+    assert without_competitors <= {key(p) for p in places}
+    extra = len(places) - len(without_competitors)
+    assert 0 <= extra <= cafe["counts"]["competitors"]
+
+
 def test_compare_picks_best():
     r = client.post("/compare", json={"addresses": [LEO, "Herzogstraße 61, München"], "type": "cafe"}).json()
     assert r["best"].startswith("Leopoldstraße 50")
@@ -176,6 +189,10 @@ def test_match_ranking():
     assert [x["type"] for x in body["rare"]] == ["pharmacy", "butcher", "chemist", "books"]
     assert all(x["note"] == "too few openings to learn" for x in body["rare"])
     assert body["building"]["kind"] in scoring.BUILDING_KINDS
+    # map places: no competitors; all shops within 200 m (a pharmacy subtracts nothing from the shop count)
+    pharmacy = client.get("/score", params={"address": LEO, "type": "pharmacy"}).json()
+    assert {p["kind"] for p in body["places"]} == {"shop", "magnet", "transit"}
+    assert sum(p["kind"] == "shop" for p in body["places"]) == pharmacy["counts"]["shops"]
 
 
 @needs_model
