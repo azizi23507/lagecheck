@@ -66,6 +66,7 @@ class Layer:
     names: list
     lat: np.ndarray
     lon: np.ndarray
+    types: list | None = None     # place type per point (map icon), see scoring.place_type
 
     def __post_init__(self):
         self.tree = cKDTree(self.xy) if len(self.xy) else None
@@ -88,7 +89,8 @@ class Layer:
         out = []
         for i in self.tree.query_ball_point((x, y), r):
             d = float(np.hypot(*(self.xy[i] - (x, y))))
-            out.append({"name": self.names[i], "lat": float(self.lat[i]), "lon": float(self.lon[i]), "distance_m": d})
+            out.append({"name": self.names[i], "type": self.types[i] if self.types else "",
+                        "lat": float(self.lat[i]), "lon": float(self.lon[i]), "distance_m": d})
         return sorted(out, key=lambda p: p["distance_m"])
 
 
@@ -131,7 +133,8 @@ def layers() -> dict:
     out = {}
     for name, rs in rows.items():
         out[name] = Layer(np.array([[float(r["x"]), float(r["y"])] for r in rs]), [r["name"] for r in rs],
-                          np.array([float(r["lat"]) for r in rs]), np.array([float(r["lon"]) for r in rs]))
+                          np.array([float(r["lat"]) for r in rs]), np.array([float(r["lon"]) for r in rs]),
+                          [r.get("type") or name for r in rs])
     return out
 
 

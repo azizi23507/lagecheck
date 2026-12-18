@@ -86,6 +86,9 @@ One address, one business type: the area score (service 1). Mock with all places
 - `verdict` is still sent but the UI does not show it.
 - `reliability`: `"low"` for types whose area score is hard to trust, with `reliability_note` `"this type is hard to predict from location"`; for now only car repair (in our Munich test the score separates its locations from others only weakly, AUC 0.60). All other types: `"normal"`, `reliability_note` `null`.
 - `places`: everything counted, with `kind` = `competitor`, `shop`, `magnet` or `transit`, and `distance_m` and `walk_min` (80 m per minute).
+  - `name`: the OpenStreetMap name, `""` if the place has none.
+  - `type`: what the place is, for its map icon: one of the 22 business types; `school`, `university`, `supermarket` or `office` for magnets; `station` or `bus_stop`; for any other shop the OpenStreetMap `shop` or `amenity` value (for example `shoes`).
+  - `group`: its colour group on the map: `food` (restaurant, café, fast food, bar, pub, ice cream), `shop` (all other shops and services), `magnet` or `transit`. Competitors also have a group; the map draws them in their own colour.
 - `note`: the date of the map data.
 ```json
 {
@@ -139,6 +142,8 @@ One address, one business type: the area score (service 1). Mock with all places
       "name": "Papa Benz",
       "kind": "shop",
       "category": "shop",
+      "type": "restaurant",
+      "group": "food",
       "lat": 48.1579472,
       "lon": 11.5851421,
       "distance_m": 21,
@@ -217,6 +222,8 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
       "name": "Papa Benz",
       "kind": "shop",
       "category": "shop",
+      "type": "restaurant",
+      "group": "food",
       "lat": 48.1579472,
       "lon": 11.5851421,
       "distance_m": 21,

@@ -98,7 +98,8 @@ const S = {
   legend: {
     title: "On the map",
     address: "Address",
-    shops: "Shops and restaurants, within 200 m",
+    food: "Food and drink, within 200 m",
+    shops: "Other shops and services, within 200 m",
     competitors: (plural) => `${capitalise(plural)}, within 300 m`,
     stations: "Rail stations, within 600 m",
     busStops: "Bus stops, within 300 m",
@@ -168,6 +169,20 @@ const S = {
     zensus: "Zensus 2022: Destatis",
     mapDate: "Map data as of 17 Dec 2026",
     disclaimer: "Estimate based on public data, no guarantee of business success.",
+  },
+
+  // place types on the map (popup); any other OpenStreetMap shop value is shown as it is, e.g. "Shoes"
+  placeTypes: {
+    cafe: "Café", bakery: "Bakery", fast_food: "Fast food", hair_salon: "Hair salon", restaurant: "Restaurant",
+    bar: "Bar", pub: "Pub", ice_cream: "Ice cream", pharmacy: "Pharmacy", supermarket: "Supermarket",
+    kiosk: "Kiosk", convenience: "Convenience store", clothes: "Clothes shop", beauty: "Beauty salon",
+    florist: "Florist", optician: "Optician", bicycle: "Bicycle shop", car_repair: "Car repair", butcher: "Butcher",
+    chemist: "Drugstore", mobile_phone: "Mobile phone shop", books: "Bookshop",
+    station: "Rail station", bus_stop: "Bus stop", school: "School", university: "University", office: "Office",
+  },
+
+  placePopup: {
+    walk: (m, min) => `${m} m away, ${min} min walk`,
   },
 
   directions: {

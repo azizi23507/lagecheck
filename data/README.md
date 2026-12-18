@@ -13,7 +13,7 @@ Both use the Zensus 2022 grid (`population_0.parquet`) and the same 6,108 refere
 
 | File | Size | In git | Used by |
 |---|---|---|---|
-| `backend/app/data/munich_points.csv.gz` | 1.3 MB | yes | service 1 (shops, magnets, stations, bus stops, 22 types) |
+| `backend/app/data/munich_points.csv.gz` | 1.3 MB | yes | service 1 (shops, magnets, stations, bus stops, 22 types; name and type of each place for the map) |
 | `backend/app/data/munich_population.csv.gz` | 0.1 MB | yes | service 1 (residents) |
 | `backend/app/data/munich_grid.json.gz` | 0.4 MB | yes | both (6,108 reference squares) |
 | `backend/app/data/osm_2020/` (the same 3 files) | 1.6 MB | yes | tests against the scripts |

@@ -67,7 +67,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - `backend/app/data_source.py` where the data comes from (Munich tables now, PostGIS later, same return format) and the service 2 model
 - `backend/scripts/build_munich_data.py` builds the Munich tables; `train_landlord.py` trains service 2; `make_test_values.py` writes the expected values from the original test scripts
 - `backend/tests/` pytest; run `cd backend && pytest -q`. `test_against_scripts.py` checks the backend against the test scripts.
-- `frontend/` React (Vite) app: Check, Compare, Match and Report screens, map with MapLibre (OpenFreeMap tiles). All UI text in `src/strings.js`, design tokens in `src/styles/tokens.css`, mock data in `public/mock/`. See `frontend/README.md`.
+- `frontend/` React (Vite) app: Check, Compare, Match and Report screens, map with MapLibre (OpenFreeMap tiles, place markers with Maki and Temaki icons, both CC0). All UI text in `src/strings.js`, design tokens in `src/styles/tokens.css`, mock data in `public/mock/`. See `frontend/README.md`.
 - `docs/api.md` the API contract between backend and frontend, including the error codes (`not_found`, `outside`, `unknown_type`, `unknown_previous_use`, `invalid_point`, `model_not_built`).
 
 ## Rules

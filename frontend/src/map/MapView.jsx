@@ -4,32 +4,16 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { loadStyle, MAP_FONT } from "./mapStyle.js";
 import { bounds, circle, square } from "./geo.js";
-import Legend, { LAYERS } from "./Legend.jsx";
+import Legend from "./Legend.jsx";
+import { addIcons } from "./icons.js";
+import { GROUPS, addMarkerLayers, markerAt, pointFeatures, popupContent, setGroupVisible } from "./markers.js";
+import { PLURALS } from "../strings.js";
 
 // MapLibre finds its worker next to its own file, which a bundler moves, so say where it is.
 maplibregl.setWorkerUrl(workerUrl);
 
 const MUNICH = [11.575, 48.137];
 const EMPTY = { type: "FeatureCollection", features: [] };
-
-// Which map layer each place from the API belongs to.
-function layerOf(place) {
-  if (place.kind === "shop") return "shops";
-  if (place.kind === "competitor") return "competitors";
-  if (place.kind === "magnet") return "magnets";
-  return place.category === "station" ? "stations" : "busStops";
-}
-
-function pointFeatures(places) {
-  return {
-    type: "FeatureCollection",
-    features: (places || []).map((p) => ({
-      type: "Feature",
-      properties: { layer: layerOf(p), name: p.name || "", distance: p.distance_m },
-      geometry: { type: "Point", coordinates: [p.lon, p.lat] },
-    })),
-  };
-}
 
 function ringFeatures(centre) {
   if (!centre) return EMPTY;
@@ -106,33 +90,25 @@ function addLayers(map) {
     paint: { "text-color": "#5f6875", "text-halo-color": "#f1f2ef", "text-halo-width": 2 },
   });
 
-  const filter = (layer) => ["==", ["get", "layer"], layer];
-  const white = "#ffffff";
-  map.addLayer({ id: "magnets", type: "circle", source: "points", filter: filter("magnets"), layout: { visibility: "none" },
-    paint: { "circle-radius": 3.5, "circle-color": "#8a9a5b", "circle-stroke-color": white, "circle-stroke-width": 1 } });
-  map.addLayer({ id: "busStops", type: "circle", source: "points", filter: filter("busStops"),
-    paint: { "circle-radius": 3.5, "circle-color": "#3a4a63", "circle-stroke-color": white, "circle-stroke-width": 1 } });
-  map.addLayer({ id: "shops", type: "circle", source: "points", filter: filter("shops"),
-    paint: { "circle-radius": 3, "circle-color": "#d9921c", "circle-stroke-color": "#8a5a0b", "circle-stroke-width": 1 } });
-  map.addLayer({ id: "competitors", type: "circle", source: "points", filter: filter("competitors"),
-    paint: { "circle-radius": 6, "circle-color": "#c0392b", "circle-stroke-color": white, "circle-stroke-width": 1.5 } });
-  map.addLayer({ id: "stations", type: "circle", source: "points", filter: filter("stations"),
-    paint: { "circle-radius": 6, "circle-color": "#3a4a63", "circle-stroke-color": white, "circle-stroke-width": 2 } });
+  addMarkerLayers(map, MAP_FONT);
 }
 
 // pins:     [{ lat, lon, label?, title, dim? }] (dim: a pin whose places are not shown)
 // places:   the places list of a /score or /match result (points on the map)
+// type:     the chosen business type (competitor icon and legend line)
 // competitors: false where there is no single business type (Match), so the legend leaves them out
 // rings:    { lat, lon } to draw the 200 m and 500 m rings around
 // squares:  [{ lat, lon, level }] better-spot squares (level 1 to 3)
 // focus:    { lat, lon } to move the map to
 // still:    report mode: no interaction, keeps the image for printing (onImage)
-export default function MapView({ pins = [], places, competitorPlural, competitors = true, rings, squares, focus, legend = true, still = false, onImage, label }) {
+export default function MapView({ pins = [], places, type, competitors = true, rings, squares, focus, legend = true, still = false, onImage, label }) {
   const box = useRef(null);
   const mapRef = useRef(null);
   const markers = useRef([]);
   const [ready, setReady] = useState(false);
-  const [visible, setVisible] = useState(() => Object.fromEntries(LAYERS.map((l) => [l.id, l.on])));
+  const [visible, setVisible] = useState(() => Object.fromEntries(GROUPS.map((g) => [g.id, g.on])));
+  const visibleRef = useRef(visible);
+  visibleRef.current = visible;
 
   // create the map once
   useEffect(() => {
@@ -147,7 +123,10 @@ export default function MapView({ pins = [], places, competitorPlural, competito
       });
       map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right");
       if (!still) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-      map.on("load", () => {
+      box.current.map = map;   // lets scripts/screenshots.mjs set the zoom and open a popup
+      map.on("load", async () => {
+        await addIcons(map);
+        if (cancelled) return;
         addLayers(map);
         mapRef.current = map;
         setReady(true);
@@ -158,16 +137,18 @@ export default function MapView({ pins = [], places, competitorPlural, competito
       map.on("movestart", () => mark(false));
       map.on("idle", () => mark(map.areTilesLoaded()));
       if (!still) {
-        const popup = new maplibregl.Popup({ closeButton: false, offset: 8, className: "map-popup" });
-        for (const id of LAYERS.map((l) => l.id)) {
-          map.on("click", id, (e) => {
-            const f = e.features[0].properties;
-            const text = `${f.name || LAYERS.find((l) => l.id === id).short} (${f.distance} m)`;
-            popup.setLngLat(e.lngLat).setText(text).addTo(map);
-          });
-          map.on("mouseenter", id, () => { map.getCanvas().style.cursor = "pointer"; });
-          map.on("mouseleave", id, () => { map.getCanvas().style.cursor = ""; });
-        }
+        // click or tap a marker: name, type and walking distance
+        const popup = new maplibregl.Popup({ closeButton: false, offset: 12, maxWidth: "240px", className: "map-popup" });
+        map.on("click", (e) => {
+          if (!mapRef.current) return;
+          const f = markerAt(map, e.point, visibleRef.current);
+          if (f) popup.setLngLat(f.geometry.coordinates).setDOMContent(popupContent(f.properties)).addTo(map);
+          else popup.remove();
+        });
+        map.on("mousemove", (e) => {
+          if (!mapRef.current) return;
+          map.getCanvas().style.cursor = markerAt(map, e.point, visibleRef.current) ? "pointer" : "";
+        });
       }
     });
     return () => {
@@ -210,7 +191,7 @@ export default function MapView({ pins = [], places, competitorPlural, competito
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
-    for (const [id, on] of Object.entries(visible)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    for (const [id, on] of Object.entries(visible)) setGroupVisible(map, id, on);
   }, [ready, visible]);
 
   return (
@@ -219,7 +200,8 @@ export default function MapView({ pins = [], places, competitorPlural, competito
       {legend && (
         <Legend
           places={places}
-          competitorPlural={competitorPlural}
+          competitorType={type}
+          competitorPlural={PLURALS[type]}
           competitors={competitors}
           rings={!!rings}
           squares={squares && squares.length > 0}

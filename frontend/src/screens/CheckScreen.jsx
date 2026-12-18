@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import S, { PLURALS } from "../strings.js";
+import S from "../strings.js";
 import { api } from "../api.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
@@ -52,7 +52,7 @@ export default function CheckScreen({ params, types }) {
           label={S.legend.title}
           pins={r ? [{ lat: r.lat, lon: r.lon, title: r.address }] : []}
           places={r ? r.places : null}
-          competitorPlural={PLURALS[type]}
+          type={type}
           rings={r ? { lat: r.lat, lon: r.lon } : null}
           squares={r ? betterSquares(heat.data) : []}
           focus={focus}

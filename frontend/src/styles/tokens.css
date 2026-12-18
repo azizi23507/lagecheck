@@ -24,6 +24,10 @@
   --transit: #3a4a63;
   --competition: #6f3b3a;     /* factor bar: muted, so it does not read as a warning */
   --competitor-map: #c0392b;  /* competitor markers on the map only */
+  /* map markers (white icon inside, at least 3:1; colour-blind checked). MapLibre needs them as hex: src/map/markers.js */
+  --marker-food: #b8770f;     /* food and drink */
+  --marker-shop: #6b4708;     /* other shops and services */
+  --marker-magnet: #6e7d45;   /* schools, universities, supermarkets, offices */
   --error-rule: #c0392b;
 
   /* type */
