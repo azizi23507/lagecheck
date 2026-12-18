@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import S from "../strings.js";
+import S, { PLURALS } from "../strings.js";
 import { api } from "../api.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
@@ -46,6 +46,10 @@ export default function CompareScreen({ params, types }) {
   const key = asked.length >= 2 ? `${asked.join("|")}|${points.join("|")}|${type}` : null;
   const cmp = useLoad(() => api.compare(asked.map((address, i) => ({ address, point: readPoint(points[i]) })), type), key);
   const results = cmp.data?.results;
+  // the address whose shops, stations and rings the map shows (A at the start)
+  const [active, setActive] = useState(0);
+  useEffect(() => setActive(0), [key]);
+  const shown = results?.[active] || results?.[0];
 
   function setAt(i, text, point) {
     setAddresses((list) => list.map((a, j) => (j === i ? { text, point } : a)));
@@ -99,8 +103,12 @@ export default function CompareScreen({ params, types }) {
         </form>
         <MapView
           label={S.legend.title}
-          legend={false}
-          pins={(results || []).map((r, i) => ({ lat: r.lat, lon: r.lon, label: LETTERS[i], title: `${LETTERS[i]}: ${r.address}` }))}
+          pins={(results || []).map((r, i) => ({
+            lat: r.lat, lon: r.lon, label: LETTERS[i], title: `${LETTERS[i]}: ${r.address}`, dim: r !== shown,
+          }))}
+          places={shown ? shown.places : null}
+          competitorPlural={PLURALS[type]}
+          rings={shown ? { lat: shown.lat, lon: shown.lon } : null}
         />
       </div>
 
@@ -121,6 +129,15 @@ export default function CompareScreen({ params, types }) {
             <h2>{S.compare.title(label)}</h2>
             <p className="summary">{summary(results)}</p>
             <p className="score-context">{S.score.context}</p>
+            <div className="map-choice" role="group" aria-label={S.compare.onMap}>
+              <span className="map-choice-label" aria-hidden="true">{S.compare.onMap}</span>
+              {results.map((r, i) => (
+                <button type="button" key={i} aria-pressed={r === shown} aria-label={S.compare.showOnMap(LETTERS[i], r.address)}
+                  onClick={() => setActive(i)}>
+                  {LETTERS[i]}
+                </button>
+              ))}
+            </div>
             <div className="table-scroll">
               <table className="compare-table">
                 <thead>

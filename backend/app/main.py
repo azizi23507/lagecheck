@@ -69,12 +69,16 @@ def _locate(address: str, lat: float | None = None, lon: float | None = None) ->
     return loc
 
 
+def _places(places: list[dict]) -> list[dict]:
+    return [{"name": p["name"], "kind": p["kind"], "category": p["category"], "lat": p["lat"], "lon": p["lon"],
+             "distance_m": round(p["distance_m"]), "walk_min": scoring.walk_min(p["distance_m"])}
+            for p in places]
+
+
 def _result(loc: dict, t: str) -> dict:
     ev = ds.evaluate(loc["lat"], loc["lon"], t)
     raw = ev["raw"]
-    places = [{"name": p["name"], "kind": p["kind"], "category": p["category"], "lat": p["lat"], "lon": p["lon"],
-               "distance_m": round(p["distance_m"]), "walk_min": scoring.walk_min(p["distance_m"])}
-              for p in ev["places"]]
+    places = _places(ev["places"])
     return {
         "address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "type": t, "label": BUSINESS_TYPES[t]["label"],
         "radius_m": RADIUS_M,
@@ -174,6 +178,8 @@ def match(address: str = Query(..., min_length=3), previous_use: str = Query("no
                 "kind": b["kind"] if b else "none"}
     return {"address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "previous_use": previous_use,
             "building": building, "ranking": ranking, "rare": rare,
+            # for the map: shops, magnets and transit around the address; no competitors (no single type here)
+            "places": _places(ds.area_places(loc["lat"], loc["lon"])),
             "sources": SOURCES, "disclaimer": DISCLAIMER, "note": _note()}
 
 

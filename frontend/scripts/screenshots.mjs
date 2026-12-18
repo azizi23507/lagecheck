@@ -15,7 +15,7 @@ const SIEGFRIED = "Siegfriedstraße 11, München";
 const q = (params) => "?" + new URLSearchParams(params);
 
 // [name, path, options]  options.route: fake an API answer; options.type: text to type into the
-// address field (suggestions); options.keys: keys to press after that
+// address field (suggestions); options.keys: keys to press after that; options.click: button text to click
 const SHOTS = [
   ["check-start", "/check"],
   ["check-suggest-leopoldstr", "/check", { type: "Leopoldstr" }],
@@ -32,6 +32,7 @@ const SHOTS = [
   ["check-network-error", "/check" + q({ address: LEO, type: "cafe" }), { route: { path: "**/api/**", abort: true } }],
   ["compare-start", "/compare"],
   ["compare-three", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" })],
+  ["compare-three-show-b", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" }), { click: "B" }],
   ["match-start", "/match"],
   ["match-leopold", "/match" + q({ address: LEO, previous_use: "none" })],
   ["match-herzog-previous-cafe", "/match" + q({ address: HERZOG, previous_use: "cafe" })],
@@ -68,6 +69,10 @@ for (const [width, height] of WIDTHS) {
         .catch(() => console.log(`  no suggestions shown (${name})`));
       for (const key of opt.keys || []) await page.keyboard.press(key);
       await page.waitForTimeout(400);
+    }
+    if (opt.click) {
+      await page.getByRole("button", { name: opt.click, exact: false }).filter({ hasText: new RegExp(`^${opt.click}$`) }).click();
+      await page.waitForTimeout(2000);
     }
     const file = `${OUT}${name}-${width}.png`;
     await page.screenshot({ path: file, fullPage: width < 800 });

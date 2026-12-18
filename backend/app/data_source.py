@@ -209,6 +209,20 @@ def squares_near(lat: float, lon: float, radius_m: float) -> list[dict]:
 
 # ---------- one address ----------
 
+def area_places(lat: float, lon: float, skip: list[dict] = ()) -> list[dict]:
+    """Places for the map, for every business type: shops and gastronomy within 200 m, magnets within 500 m,
+    rail stations within 600 m, bus stops within 300 m. Shops at the same spot as a place in skip are left out."""
+    x, y = to_xy(lat, lon)
+    L = layers()
+    same_spot = {(round(p["lat"], 6), round(p["lon"], 6)) for p in skip}
+    shops = [p for p in L["shop"].within(x, y, SHOP_RADIUS_M) if (round(p["lat"], 6), round(p["lon"], 6)) not in same_spot]
+    places = ([{**p, "kind": "shop", "category": "shop"} for p in shops]
+              + [{**p, "kind": "magnet", "category": "magnet"} for p in L["magnet"].within(x, y, MAGNET_RADIUS_M)]
+              + [{**p, "kind": "transit", "category": "station"} for p in L["station"].within(x, y, STATION_RADIUS_M)]
+              + [{**p, "kind": "transit", "category": "bus_stop"} for p in L["bus_stop"].within(x, y, BUS_RADIUS_M)])
+    return sorted(places, key=lambda p: p["distance_m"])
+
+
 def evaluate(lat: float, lon: float, business: str) -> dict:
     """Everything the API needs for one point and one business type."""
     x, y = to_xy(lat, lon)
@@ -220,14 +234,8 @@ def evaluate(lat: float, lon: float, business: str) -> dict:
     raw["nearest_station"] = stations[0] if stations else None
     raw["competitors_within_100m"] = sum(1 for p in competitors if p["distance_m"] < 100)
     values = scoring.factor_values(raw, reference(business))
-    # places for the map; a shop that is also a competitor is shown once, as a competitor
-    same_spot = {(round(p["lat"], 6), round(p["lon"], 6)) for p in competitors}
-    shops = [p for p in L["shop"].within(x, y, SHOP_RADIUS_M) if (round(p["lat"], 6), round(p["lon"], 6)) not in same_spot]
-    places = ([{**p, "kind": "competitor", "category": business} for p in competitors]
-              + [{**p, "kind": "shop", "category": "shop"} for p in shops]
-              + [{**p, "kind": "magnet", "category": "magnet"} for p in L["magnet"].within(x, y, MAGNET_RADIUS_M)]
-              + [{**p, "kind": "transit", "category": "station"} for p in stations]
-              + [{**p, "kind": "transit", "category": "bus_stop"} for p in L["bus_stop"].within(x, y, BUS_RADIUS_M)])
+    # a shop that is also a competitor is shown once, as a competitor
+    places = [{**p, "kind": "competitor", "category": business} for p in competitors] + area_places(lat, lon, competitors)
     places.sort(key=lambda p: p["distance_m"])
     exact = scoring.score(values, business)
     return {"raw": raw, "values": values, "points": scoring.points(values, business),

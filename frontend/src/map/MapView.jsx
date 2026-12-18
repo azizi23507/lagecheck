@@ -61,9 +61,9 @@ function padding(container) {
   return { top: floating ? form.offsetTop + form.offsetHeight + 24 : 40, bottom: 40, left: 40, right: 56 };
 }
 
-function pinElement(label, title) {
+function pinElement(label, title, dim) {
   const el = document.createElement("div");
-  el.className = "pin";
+  el.className = dim ? "pin dim" : "pin";
   el.setAttribute("role", "img");
   el.setAttribute("aria-label", title);
   el.innerHTML =
@@ -120,13 +120,14 @@ function addLayers(map) {
     paint: { "circle-radius": 6, "circle-color": "#3a4a63", "circle-stroke-color": white, "circle-stroke-width": 2 } });
 }
 
-// pins:     [{ lat, lon, label?, title }]
-// places:   the places list of a /score result (points on the map)
+// pins:     [{ lat, lon, label?, title, dim? }] (dim: a pin whose places are not shown)
+// places:   the places list of a /score or /match result (points on the map)
+// competitors: false where there is no single business type (Match), so the legend leaves them out
 // rings:    { lat, lon } to draw the 200 m and 500 m rings around
 // squares:  [{ lat, lon, level }] better-spot squares (level 1 to 3)
 // focus:    { lat, lon } to move the map to
 // still:    report mode: no interaction, keeps the image for printing (onImage)
-export default function MapView({ pins = [], places, competitorPlural, rings, squares, focus, legend = true, still = false, onImage, label }) {
+export default function MapView({ pins = [], places, competitorPlural, competitors = true, rings, squares, focus, legend = true, still = false, onImage, label }) {
   const box = useRef(null);
   const mapRef = useRef(null);
   const markers = useRef([]);
@@ -187,7 +188,7 @@ export default function MapView({ pins = [], places, competitorPlural, rings, sq
 
     markers.current.forEach((m) => m.remove());
     markers.current = pins.map((p) =>
-      new maplibregl.Marker({ element: pinElement(p.label, p.title), anchor: "bottom" }).setLngLat([p.lon, p.lat]).addTo(map));
+      new maplibregl.Marker({ element: pinElement(p.label, p.title, p.dim), anchor: "bottom" }).setLngLat([p.lon, p.lat]).addTo(map));
 
     const coords = pins.map((p) => [p.lon, p.lat]);
     if (rings) coords.push(...circle(rings.lat, rings.lon, 520, 8));
@@ -219,6 +220,7 @@ export default function MapView({ pins = [], places, competitorPlural, rings, sq
         <Legend
           places={places}
           competitorPlural={competitorPlural}
+          competitors={competitors}
           rings={!!rings}
           squares={squares && squares.length > 0}
           visible={visible}

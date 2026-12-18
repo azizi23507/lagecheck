@@ -18,7 +18,7 @@ function Dot({ colour, edge, size = 10 }) {
   return <span className="dot" style={{ background: colour, borderColor: edge || "#fff", width: size, height: size }} aria-hidden="true" />;
 }
 
-export default function Legend({ places, competitorPlural, rings, squares, visible, onToggle }) {
+export default function Legend({ places, competitorPlural, competitors = true, rings, squares, visible, onToggle }) {
   // open on large screens, closed under the map on phones
   const [open] = useState(() => !window.matchMedia("(max-width: 760px)").matches);
   if (!places && !rings && !squares) return null;
@@ -27,7 +27,7 @@ export default function Legend({ places, competitorPlural, rings, squares, visib
       <summary>{S.legend.title}</summary>
       <ul>
         <li><span className="legend-pin" aria-hidden="true" />{S.legend.address}</li>
-        {places && LAYERS.map((l) => (
+        {places && LAYERS.filter((l) => competitors || l.id !== "competitors").map((l) => (
           <li key={l.id}>
             <label>
               <input type="checkbox" checked={visible[l.id]} onChange={() => onToggle(l.id)} />

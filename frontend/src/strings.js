@@ -123,6 +123,8 @@ const S = {
     mainReason: "Main reason",
     highest: (letter, score) => `${letter} has the highest score (${score}).`,
     tie: (letters, score) => `${letters.join(" and ")} share the highest score (${score}).`,
+    onMap: "On the map",
+    showOnMap: (letter, address) => `Show ${letter}, ${address}, on the map`,
   },
 
   match: {

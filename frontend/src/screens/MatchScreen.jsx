@@ -51,7 +51,13 @@ export default function MatchScreen({ params }) {
             <button type="submit" className="primary" disabled={unavailable}>{S.form.matchButton}</button>
           </div>
         </form>
-        <MapView label={S.legend.title} legend={false} pins={m ? [{ lat: m.lat, lon: m.lon, title: m.address }] : []} />
+        <MapView
+          label={S.legend.title}
+          pins={m ? [{ lat: m.lat, lon: m.lon, title: m.address }] : []}
+          places={m ? m.places : null}
+          competitors={false}
+          rings={m ? { lat: m.lat, lon: m.lon } : null}
+        />
       </div>
 
       <aside className="panel" aria-live="polite">

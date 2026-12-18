@@ -164,6 +164,7 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
   - `reasons`: up to 3 factors that raise this type's chance the most here, only from: residents, magnets, transit, shops within 200 m, the shop mix within 200 m, university, school, office or station within 500 m, previous use, building kind and size. Only above-average values are reasons ("Many ...", previous use, building), never "Few ..."; a type can have fewer than 3.
 - `rare`: the 4 types with too few openings in Munich to learn (pharmacy, butcher, chemist, books), with their `area_score` only.
 - `building`: the OpenStreetMap building at the address (`area_m2` of its outline box, `levels`, `kind` = residential, commercial, industrial, public, other, or none if no building was found).
+- `places`: for the map, in the `/score` format: shops and gastronomy within 200 m (`kind` `shop`), schools, universities, supermarkets and offices within 500 m (`magnet`), rail stations within 600 m and bus stops within 300 m (`transit`). No `competitor`: the ranking covers every type, so there is no single type to count as competition.
 ```json
 {
   "address": "Leopoldstraße 50, 80802 München",
@@ -210,6 +211,18 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
       "area_score": 89,
       "note": "too few openings to learn"
     }
+  ],
+  "places": [
+    {
+      "name": "Papa Benz",
+      "kind": "shop",
+      "category": "shop",
+      "lat": 48.1579472,
+      "lon": 11.5851421,
+      "distance_m": 21,
+      "walk_min": 1
+    },
+    "... magnets and transit as in /score, no competitors"
   ],
   "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
   "disclaimer": "Estimate based on public data, no guarantee of business success.",
