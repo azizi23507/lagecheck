@@ -1,0 +1,203 @@
+
+berlin: businesses today: 24138; new since 2020: 11231, of these same-type takeovers of a map entry: 2007
+not counted as new: name already within 40 m in 2020 469, same or respelled name at the same map entry 697
+
+==================== (a) WITHOUT SAME-TYPE TAKEOVERS (main result) ====================
+cases: 8851, 21 types; known previous use: 39%, of these same type as before: 10%
+
+RANKING 21 TYPES (random top 3 = 14%), mean of 5 fold splits, 95% range in brackets
+  model                      top 1   top 3                  splits        top 3 vs guess          top 3 vs same type, then common
+  guess                      15.3%   39.9%  [38.1%,41.6%]  39.9%-39.9%   -                       -
+  same type, then common     12.9%   39.0%  [37.2%,40.7%]  38.9%-39.2%   -0.8% [-1.2%,-0.5%]     -
+  current model              19.7%   45.8%  [44.4%,47.5%]  45.6%-46.1%   +5.9% [+4.1%,+7.7%]     +6.8% [+5.2%,+8.3%]
+  logistic C=0.003 alone     20.2%   47.1%  [45.6%,48.6%]  46.8%-47.4%   +7.2% [+5.6%,+8.8%]     +8.0% [+6.5%,+9.6%]
+  better model               21.6%   48.2%  [46.6%,49.8%]  47.9%-48.5%   +8.3% [+6.6%,+10.0%]    +9.2% [+7.6%,+10.7%]
+  better, no previous use    19.3%   45.9%  [44.4%,47.6%]  45.7%-46.2%   +6.0% [+4.4%,+7.7%]     +6.9% [+5.4%,+8.4%]
+
+  better model vs current model  top 1 +1.9% [+1.2%,+2.6%]   top 3 +2.4% [+1.8%,+3.0%]
+  stronger regularisation alone  top 1 +0.5% [+0.0%,+1.0%]   top 3 +1.2% [+0.8%,+1.7%]
+  added by the random forest     top 1 +1.4% [+0.9%,+1.9%]   top 3 +1.1% [+0.6%,+1.7%]
+
+  top 3 by previous use                     guess    same type, then common             current model    logistic C=0.003 alone              better model   better, no previous use
+  known    n=3438                           47.3%                     45.1%                     50.9%                     52.3%                     53.2%                     48.7%
+  unknown  n=5413                           35.2%                     35.2%                     42.6%                     43.7%                     45.1%                     44.2%
+
+PER TYPE, AUC (0.5 = guessing), mean of the splits
+  type           cases   current  logistic   better         95% range
+  cafe            1107     0.600     0.601    0.610       [0.59,0.63]
+  bakery           306     0.578     0.584    0.604       [0.57,0.64]
+  fast_food       1071     0.622     0.629    0.641       [0.62,0.66]
+  hair_salon       877     0.642     0.648    0.655       [0.63,0.67]
+  restaurant      1353     0.644     0.645    0.666       [0.65,0.68]
+  bar              420     0.660     0.661    0.660       [0.62,0.69]
+  pub              125     0.616     0.647    0.676       [0.63,0.71]
+  ice_cream        166     0.552     0.525    0.513       [0.47,0.56]
+  pharmacy          52     0.749     0.782    0.774       [0.71,0.83]
+  supermarket      202     0.719     0.725    0.736       [0.70,0.77]
+  kiosk            266     0.580     0.588    0.588       [0.55,0.63]
+  convenience      534     0.635     0.638    0.636       [0.61,0.66]
+  clothes          706     0.720     0.726    0.746       [0.71,0.78]
+  beauty           775     0.674     0.678    0.689       [0.66,0.71]
+  florist          204     0.671     0.668    0.670       [0.62,0.72]
+  optician          95     0.671     0.673    0.689       [0.64,0.74]
+  bicycle          133     0.596     0.598    0.628       [0.58,0.67]
+  car_repair       184     0.931     0.925    0.929       [0.91,0.95]
+  chemist           53     0.756     0.774    0.769       [0.68,0.83]
+  mobile_phone     130     0.661     0.686    0.702       [0.64,0.75]
+  books             92     0.541     0.545    0.570       [0.52,0.62]
+  mean of types            0.658     0.664    0.674
+
+  COMPARED WITH THE FAIRER GUESS (shares of the whole city, tied types share places)
+  model                               top 1   top 3                  top 3 vs own guess      top 3 vs same type, then own common
+  guess, own shares                           39.9%  [38.1%,41.6%]   -                       -
+  same type, then own common                  39.4%  [37.5%,41.0%]   -0.5% [-0.9%,-0.2%]     -
+  current model                               45.8%  [44.4%,47.5%]   +5.9% [+4.1%,+7.7%]     +6.5% [+4.8%,+8.0%]
+  logistic C=0.003 alone                      47.1%  [45.6%,48.6%]   +7.2% [+5.6%,+8.8%]     +7.7% [+6.1%,+9.2%]
+  better model                                48.2%  [46.6%,49.8%]   +8.3% [+6.6%,+10.0%]    +8.8% [+7.2%,+10.4%]
+  better, no previous use                     45.9%  [44.4%,47.6%]   +6.0% [+4.4%,+7.7%]     +6.6% [+5.0%,+8.1%]
+
+==================== (b) WITH ALL TAKEOVERS ====================
+cases: 10808, 21 types; known previous use: 50%, of these same type as before: 43%
+
+RANKING 21 TYPES (random top 3 = 14%), mean of 5 fold splits, 95% range in brackets
+  model                      top 1   top 3                  splits        top 3 vs guess          top 3 vs same type, then common
+  guess                      18.9%   44.2%  [42.2%,45.7%]  44.2%-44.2%   -                       -
+  same type, then common     28.7%   49.7%  [47.9%,51.1%]  49.6%-49.8%   +5.5% [+4.8%,+6.2%]     -
+  current model              30.9%   55.1%  [53.7%,56.5%]  54.8%-55.5%   +11.0% [+9.4%,+12.5%]   +5.4% [+4.1%,+6.8%]
+  logistic C=0.003 alone     31.4%   55.9%  [54.5%,57.2%]  55.8%-56.0%   +11.7% [+10.3%,+13.1%]  +6.2% [+5.0%,+7.5%]
+  better model               32.5%   57.1%  [55.6%,58.5%]  56.9%-57.1%   +12.9% [+11.4%,+14.4%]  +7.4% [+6.0%,+8.8%]
+  better, no previous use    22.5%   49.7%  [48.2%,51.2%]  49.7%-49.8%   +5.6% [+4.3%,+6.9%]     +0.0% [-1.2%,+1.3%]
+
+  better model vs current model  top 1 +1.6% [+1.1%,+2.1%]   top 3 +1.9% [+1.5%,+2.4%]
+  stronger regularisation alone  top 1 +0.5% [+0.1%,+0.9%]   top 3 +0.7% [+0.3%,+1.2%]
+  added by the random forest     top 1 +1.1% [+0.7%,+1.5%]   top 3 +1.2% [+0.8%,+1.6%]
+
+  top 3 by previous use                     guess    same type, then common             current model    logistic C=0.003 alone              better model   better, no previous use
+  known    n=5395                           53.2%                     64.2%                     67.6%                     68.1%                     69.0%                     55.7%
+  unknown  n=5413                           35.2%                     35.2%                     42.7%                     43.7%                     45.2%                     43.8%
+
+PER TYPE, AUC (0.5 = guessing), mean of the splits
+  type           cases   current  logistic   better         95% range
+  cafe            1343     0.669     0.671    0.678       [0.66,0.70]
+  bakery           416     0.729     0.732    0.740       [0.71,0.77]
+  fast_food       1392     0.700     0.706    0.717       [0.70,0.73]
+  hair_salon      1015     0.727     0.732    0.739       [0.72,0.75]
+  restaurant      2038     0.751     0.751    0.764       [0.75,0.78]
+  bar              476     0.710     0.712    0.711       [0.68,0.74]
+  pub              186     0.764     0.784    0.787       [0.75,0.82]
+  ice_cream        178     0.588     0.576    0.570       [0.53,0.61]
+  pharmacy          58     0.815     0.848    0.844       [0.79,0.89]
+  supermarket      257     0.807     0.810    0.826       [0.80,0.85]
+  kiosk            290     0.659     0.673    0.677       [0.64,0.71]
+  convenience      599     0.703     0.707    0.709       [0.68,0.73]
+  clothes          793     0.779     0.783    0.799       [0.77,0.82]
+  beauty           805     0.722     0.725    0.735       [0.71,0.75]
+  florist          227     0.742     0.744    0.755       [0.72,0.79]
+  optician         104     0.740     0.750    0.761       [0.71,0.81]
+  bicycle          151     0.691     0.701    0.723       [0.69,0.76]
+  car_repair       188     0.944     0.938    0.944       [0.93,0.96]
+  chemist           54     0.798     0.809    0.813       [0.75,0.86]
+  mobile_phone     144     0.724     0.748    0.751       [0.70,0.80]
+  books             94     0.602     0.621    0.631       [0.58,0.68]
+  mean of types            0.732     0.739    0.746
+
+  COMPARED WITH THE FAIRER GUESS (shares of the whole city, tied types share places)
+  model                               top 1   top 3                  top 3 vs own guess      top 3 vs same type, then own common
+  guess, own shares                           44.2%  [42.2%,45.7%]   -                       -
+  same type, then own common                  49.6%  [47.9%,51.1%]   +5.5% [+4.8%,+6.2%]     -
+  current model                               55.1%  [53.7%,56.5%]   +11.0% [+9.4%,+12.5%]   +5.5% [+4.2%,+6.9%]
+  logistic C=0.003 alone                      55.9%  [54.5%,57.2%]   +11.7% [+10.3%,+13.1%]  +6.2% [+5.0%,+7.5%]
+  better model                                57.1%  [55.6%,58.5%]   +12.9% [+11.4%,+14.4%]  +7.4% [+6.1%,+8.8%]
+  better, no previous use                     49.7%  [48.2%,51.2%]   +5.6% [+4.3%,+6.9%]     +0.1% [-1.1%,+1.4%]
+
+munich: businesses today: 11325; new since 2020: 4945, of these same-type takeovers of a map entry: 1167
+not counted as new: name already within 40 m in 2020 242, same or respelled name at the same map entry 468
+
+==================== TRAINED ON MUNICH, TESTED ON BERLIN: (a) WITHOUT SAME-TYPE TAKEOVERS (main result) ====================
+training cases: 3341; test cases: 8529 of 8851; types with enough cases in both: 17
+
+RANKING 17 TYPES (random top 3 = 18%), 95% range over berlin blocks in brackets
+  own = shares of all berlin cases, tied types share places; 'same size' trains each fold on 3341 berlin cases
+  model                               top 1   top 3                  top 3 vs own guess      top 3 vs same type, then own common
+  guess, munich shares                15.9%   37.2%  [35.8%,38.6%]   -4.2% [-6.1%,-2.2%]     -3.8% [-5.8%,-1.9%]
+  same type, then munich common       13.9%   37.6%  [36.2%,38.9%]   -3.8% [-5.7%,-1.9%]     -3.5% [-5.3%,-1.5%]
+  guess, own shares                   15.9%   41.4%  [39.7%,43.1%]   -                       -
+  same type, then own common          13.9%   41.0%  [39.4%,42.8%]   -0.4% [-0.7%,-0.0%]     -
+  current model                       18.7%   43.1%  [41.6%,45.1%]   +1.7% [-0.5%,+4.2%]     +2.1% [-0.2%,+4.6%]
+  logistic C=0.003 alone              19.7%   46.7%  [45.1%,48.7%]   +5.3% [+3.2%,+7.7%]     +5.7% [+3.6%,+8.0%]
+  better model                        20.5%   47.1%  [45.5%,48.9%]   +5.7% [+3.6%,+7.9%]     +6.0% [+4.0%,+8.4%]
+  better, no previous use             18.8%   45.2%  [43.5%,47.1%]   +3.8% [+1.6%,+6.2%]     +4.2% [+2.0%,+6.6%]
+  better, trained locally             22.5%   49.9%  [48.5%,51.5%]   +8.5% [+7.0%,+10.3%]    +8.9% [+7.4%,+10.7%]
+  better, locally, same size          21.7%   49.2%  [47.7%,50.8%]   +7.8% [+6.3%,+9.4%]     +8.1% [+6.7%,+9.8%]
+
+  better model vs current model    top 3 +4.0% [+2.8%,+5.2%]
+  added by the random forest       top 3 +0.4% [-0.4%,+1.2%]
+  trained elsewhere vs locally     top 3 -2.9% [-3.9%,-1.8%]
+    with the same number of cases  top 3 -2.1% [-3.1%,-0.9%]
+  locally: all vs same number      top 3 +0.8% [+0.3%,+1.2%]
+
+PER TYPE, AUC (0.5 = guessing)
+  type           cases   current   better   locally
+  cafe            1107     0.560    0.588     0.608
+  bakery           306     0.593    0.616     0.605
+  fast_food       1071     0.589    0.623     0.643
+  hair_salon       877     0.621    0.645     0.657
+  restaurant      1353     0.635    0.647     0.665
+  bar              420     0.632    0.615     0.659
+  ice_cream        166     0.512    0.511     0.518
+  supermarket      202     0.710    0.736     0.739
+  kiosk            266     0.597    0.625     0.590
+  convenience      534     0.539    0.539     0.635
+  clothes          706     0.715    0.751     0.748
+  beauty           775     0.641    0.651     0.690
+  florist          204     0.611    0.642     0.674
+  optician          95     0.630    0.676     0.689
+  bicycle          133     0.578    0.570     0.626
+  car_repair       184     0.926    0.919     0.930
+  mobile_phone     130     0.652    0.677     0.701
+  mean of types            0.632    0.649     0.669
+
+==================== TRAINED ON MUNICH, TESTED ON BERLIN: (b) WITH ALL TAKEOVERS ====================
+training cases: 4449; test cases: 10602 of 10808; types with enough cases in both: 18
+
+RANKING 18 TYPES (random top 3 = 17%), 95% range over berlin blocks in brackets
+  own = shares of all berlin cases, tied types share places; 'same size' trains each fold on 4449 berlin cases
+  model                               top 1   top 3                  top 3 vs own guess      top 3 vs same type, then own common
+  guess, munich shares                19.2%   41.5%  [39.5%,43.1%]   -3.6% [-4.9%,-2.2%]     -9.1% [-10.6%,-7.7%]
+  same type, then munich common       29.2%   49.2%  [47.5%,50.8%]   +4.2% [+2.8%,+5.6%]     -1.4% [-2.6%,-0.2%]
+  guess, own shares                   19.2%   45.0%  [43.1%,46.5%]   -                       -
+  same type, then own common          29.2%   50.6%  [48.8%,52.1%]   +5.6% [+4.9%,+6.3%]     -
+  current model                       30.3%   53.4%  [51.9%,55.0%]   +8.3% [+6.6%,+10.4%]    +2.8% [+1.1%,+4.8%]
+  logistic C=0.003 alone              30.7%   54.9%  [53.3%,56.4%]   +9.8% [+8.1%,+11.9%]    +4.3% [+2.6%,+6.2%]
+  better model                        31.3%   55.9%  [54.2%,57.5%]   +10.8% [+9.1%,+12.9%]   +5.3% [+3.6%,+7.3%]
+  better, no previous use             21.0%   47.5%  [45.6%,49.4%]   +2.5% [+0.5%,+4.6%]     -3.1% [-5.0%,-0.9%]
+  better, trained locally             33.1%   58.1%  [56.5%,59.4%]   +13.0% [+11.6%,+14.6%]  +7.5% [+6.1%,+9.0%]
+  better, locally, same size          32.3%   57.3%  [55.8%,58.6%]   +12.3% [+11.0%,+13.9%]  +6.7% [+5.4%,+8.2%]
+
+  better model vs current model    top 3 +2.5% [+1.7%,+3.2%]
+  added by the random forest       top 3 +1.0% [+0.5%,+1.5%]
+  trained elsewhere vs locally     top 3 -2.2% [-3.0%,-1.3%]
+    with the same number of cases  top 3 -1.4% [-2.3%,-0.5%]
+  locally: all vs same number      top 3 +0.8% [+0.5%,+1.1%]
+
+PER TYPE, AUC (0.5 = guessing)
+  type           cases   current   better   locally
+  cafe            1343     0.645    0.659     0.679
+  bakery           416     0.736    0.739     0.742
+  fast_food       1392     0.675    0.700     0.719
+  hair_salon      1015     0.714    0.735     0.739
+  restaurant      2038     0.744    0.752     0.763
+  bar              476     0.687    0.682     0.710
+  pub              186     0.651    0.686     0.788
+  ice_cream        178     0.559    0.544     0.571
+  supermarket      257     0.808    0.831     0.828
+  kiosk            290     0.678    0.699     0.676
+  convenience      599     0.635    0.650     0.710
+  clothes          793     0.783    0.804     0.802
+  beauty           805     0.699    0.710     0.735
+  florist          227     0.704    0.727     0.758
+  optician         104     0.709    0.737     0.765
+  bicycle          151     0.694    0.712     0.721
+  car_repair       188     0.938    0.937     0.945
+  mobile_phone     144     0.720    0.725     0.750
+  mean of types            0.710    0.724     0.745
