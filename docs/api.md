@@ -120,7 +120,7 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
   - `vs_average`: chance ÷ (1/18), so 1.0 = an average type.
   - `fit`: `strong` (vs_average ≥ 2.5), `good` (≥ 1.5), `medium` (≥ 0.75) or `weak`.
   - `area_score`: the `/score` value for that type at this address.
-  - `reasons`: up to 3 factors that raise this type's chance the most here, only from: residents, magnets, transit, shops within 200 m, the shop mix within 200 m, university, school, office or station within 500 m, previous use, building kind and size.
+  - `reasons`: up to 3 factors that raise this type's chance the most here, only from: residents, magnets, transit, shops within 200 m, the shop mix within 200 m, university, school, office or station within 500 m, previous use, building kind and size. Only above-average values are reasons ("Many ...", previous use, building), never "Few ..."; a type can have fewer than 3.
 - `rare`: the 4 types with too few openings in Munich to learn (pharmacy, butcher, chemist, books), with their `area_score` only.
 - `building`: the OpenStreetMap building at the address (`area_m2` of its outline box, `levels`, `kind` = residential, commercial, industrial, public, other, or none if no building was found).
 - Replaces `score`, `verdict` and `main_reason` in the ranking.

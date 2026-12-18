@@ -228,29 +228,32 @@ def factor_reason(name: str, z: float) -> str | None:
 
     Used: residents, magnets, transit, shops within 200 m, the 9 shop-mix groups,
     university/school/office/station within 500 m, previous use, building kind and size.
-    Not used: each of the 22 types within 300 m, floors. z > 0 means above the Munich average.
+    Not used: each of the 22 types within 300 m, floors.
+    Only values above the Munich average (z > 0) are reasons, so a reason is always
+    "Many ...", a previous use or a building, never "Few ..." (negative weight x low value).
     """
-    many = "Many" if z > 0 else "Few"
+    if z <= 0:
+        return None
     if name == "P":
-        return f"{many} residents nearby"
+        return "Many residents nearby"
     if name == "M":
-        return f"{many} schools, universities, supermarkets and offices nearby"
+        return "Many schools, universities, supermarkets and offices nearby"
     if name == "T":
-        return "Good public transport" if z > 0 else "Little public transport"
+        return "Good public transport"
     if name == "R":
-        return f"{many} shops and restaurants within 200 m"
+        return "Many shops and restaurants within 200 m"
     if name.startswith("mix_"):
-        return f"{many} {GROUP_LABELS[name[4:]]} within 200 m"
+        return f"Many {GROUP_LABELS[name[4:]]} within 200 m"
     if name.startswith("near_"):
-        return f"{many} {PART_LABELS[name[5:]]} within 500 m"
+        return f"Many {PART_LABELS[name[5:]]} within 500 m"
     if name.startswith("prev_"):
         c = name[5:]
-        return f"Previous use: {previous_use_label(c)}" if z > 0 and c != "none" else None
+        return f"Previous use: {previous_use_label(c)}" if c != "none" else None
     if name == "log_area":
-        return "Large building" if z > 0 else "Small building"
+        return "Large building"
     if name.startswith("kind_"):
         k = name[5:]
-        return f"{k.capitalize()} building" if z > 0 and k not in ("other", "none") else None
+        return f"{k.capitalize()} building" if k not in ("other", "none") else None
     return None
 
 

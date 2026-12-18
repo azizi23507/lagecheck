@@ -124,8 +124,9 @@ def test_match_ranking():
     assert abs(sum(chances) - 1) < 0.01
     for x in ranking:
         assert x["fit"] == scoring.fit_label(x["vs_average"])
-        assert 1 <= len(x["reasons"]) <= 3
+        assert len(x["reasons"]) <= 3
         assert not any("within 300 m" in r for r in x["reasons"])     # never the 22 single-type counts
+        assert not any(r.startswith(("Few", "Little", "Small")) for r in x["reasons"])
         assert x["area_score"] == LEO_SCORES[x["type"]]
     assert [x["type"] for x in body["rare"]] == ["pharmacy", "butcher", "chemist", "books"]
     assert all(x["note"] == "too few openings to learn" for x in body["rare"])
@@ -155,9 +156,12 @@ def test_service2_reasons_only_understandable_factors():
     assert scoring.factor_reason("levels", 2.0) is None
     assert scoring.factor_reason("near_uni", 1.0) == "Many university buildings within 500 m"
     assert scoring.factor_reason("prev_cafe", 1.0) == "Previous use: Café"
-    names = ["n_cafe", "P", "T", "R"]
-    z = [3.0, 1.0, -1.0, 1.0]
-    contributions = [9.0, 2.0, -0.5, 0.0]      # n_cafe is largest but never a reason; T and R do not push up
+    assert scoring.factor_reason("mix_cars", -1.0) is None        # no "Few ..." reasons
+    assert scoring.factor_reason("T", -1.0) is None
+    assert scoring.factor_reason("log_area", -1.0) is None
+    names = ["n_cafe", "mix_cars", "P", "T", "R"]
+    z = [3.0, -2.0, 1.0, -1.0, 1.0]
+    contributions = [9.0, 4.0, 2.0, -0.5, 0.0]  # n_cafe never a reason; mix_cars pushes up only by being low
     assert scoring.main_reasons(names, contributions, z) == ["Many residents nearby"]
 
 

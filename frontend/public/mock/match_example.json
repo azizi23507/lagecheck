@@ -136,7 +136,7 @@
       "reasons": [
         "Good public transport",
         "Many daily food shops within 200 m",
-        "Few car shops within 200 m"
+        "Many residents nearby"
       ]
     },
     {
@@ -201,7 +201,7 @@
       "reasons": [
         "Many book and culture shops within 200 m",
         "Many service shops within 200 m",
-        "Few car shops within 200 m"
+        "Many cafés and restaurants within 200 m"
       ]
     },
     {
@@ -239,8 +239,7 @@
       "area_score": 93,
       "reasons": [
         "Many offices within 500 m",
-        "Many schools, universities, supermarkets and offices nearby",
-        "Few vacant shops within 200 m"
+        "Many schools, universities, supermarkets and offices nearby"
       ]
     }
   ],

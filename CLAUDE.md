@@ -45,7 +45,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - 73 factors: 39 location factors of the nearest reference square (max 150 m, else 404), 25 previous-use dummies, 9 building factors from the OSM building at the address.
 - The app model is trained on all 4,449 Munich openings since 1 Jan 2020, including same-type takeovers (case set b), so a previous café makes a café more likely. The fair test stays case set (a) in the test scripts.
 - Output: 18 learned types ranked by chance, with vs. average (chance ÷ 1/18), fit (strong ≥ 2.5×, good ≥ 1.5×, medium ≥ 0.75×, weak), the service 1 area score and up to 3 reasons. The 4 rare types (pharmacy, butcher, chemist, books) are listed with their area score only.
-- Reasons: only factors that push the type up (weight × value in the logistic regression) and that people understand: residents, magnets, transit, shops within 200 m, the 9 shop-mix groups, university/school/office/station within 500 m, previous use, building kind and size. Never the single-type counts within 300 m.
+- Reasons: only factors that push the type up (weight × value in the logistic regression) and that people understand: residents, magnets, transit, shops within 200 m, the 9 shop-mix groups, university/school/office/station within 500 m, previous use, building kind and size. Only above-average values ("Many ...", previous use, building), never "Few ...". Never the single-type counts within 300 m.
 - The API only loads the model; it never trains. Without it, `/match` and `/previous-uses` return 503 "model not built yet".
 
 ## Data
