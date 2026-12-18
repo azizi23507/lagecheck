@@ -116,7 +116,9 @@ def test_place_type_and_group():
     assert scoring.place_type({"amenity": "university", "office": "yes"}, "magnet") == "university"
     assert scoring.place_type({"shop": "supermarket"}, "magnet") == "supermarket"
     assert scoring.place_type({"office": "company"}, "magnet") == "office"
-    assert scoring.place_type({"railway": "station"}, "station") == "station"
+    assert scoring.place_type({"railway": "station", "station": "subway"}, "station") == "ubahn"
+    assert scoring.place_type({"railway": "station", "subway": "yes"}, "station") == "ubahn"
+    assert scoring.place_type({"railway": "station", "train": "yes"}, "station") == "sbahn"
     assert scoring.place_group("shop", "pub") == "food"
     assert scoring.place_group("shop", "bakery") == "shop"
     assert scoring.place_group("magnet", "school") == "magnet"
@@ -126,7 +128,9 @@ def test_places_have_name_type_and_group():
     places = client.get("/score", params={"address": LEO, "type": "cafe"}).json()["places"]
     assert all(set(p) >= {"name", "type", "group"} and p["type"] for p in places)
     assert {p["type"] for p in places if p["kind"] == "competitor"} == {"cafe"}
-    assert {p["type"] for p in places if p["kind"] == "transit"} == {"station", "bus_stop"}
+    transit = {(p["category"], p["type"]) for p in places if p["kind"] == "transit"}
+    assert transit <= {("station", "ubahn"), ("station", "sbahn"), ("bus_stop", "bus_stop")}
+    assert ("station", "ubahn") in transit        # Giselastraße
     assert {p["type"] for p in places if p["kind"] == "magnet"} <= {"school", "university", "supermarket", "office"}
     assert all(p["group"] == ("food" if p["type"] in scoring.GASTRO else "shop") for p in places if p["kind"] == "shop")
     assert any(p["name"] == "Papa Benz" and p["type"] == "restaurant" for p in places)

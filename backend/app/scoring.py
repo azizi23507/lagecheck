@@ -68,8 +68,11 @@ def context_category(tags: dict) -> str | None:
 
 def place_type(tags: dict, category: str) -> str:
     """The type of a place on the map (its icon): one of the 22 business types; school, university,
-    supermarket or office for magnets; station or bus_stop; else the OSM shop or amenity value."""
-    if category in ("station", "bus_stop"):
+    supermarket or office for magnets; ubahn, sbahn or bus_stop; else the OSM shop or amenity value.
+    Rail stations: U-Bahn if tagged as subway, else S-Bahn (in Munich every other station is an S-Bahn stop)."""
+    if category == "station":
+        return "ubahn" if tags.get("station") == "subway" or tags.get("subway") == "yes" else "sbahn"
+    if category == "bus_stop":
         return category
     if category == "magnet":
         if tags.get("amenity") in ("school", "university"):

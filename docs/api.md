@@ -87,7 +87,7 @@ One address, one business type: the area score (service 1). Mock with all places
 - `reliability`: `"low"` for types whose area score is hard to trust, with `reliability_note` `"this type is hard to predict from location"`; for now only car repair (in our Munich test the score separates its locations from others only weakly, AUC 0.60). All other types: `"normal"`, `reliability_note` `null`.
 - `places`: everything counted, with `kind` = `competitor`, `shop`, `magnet` or `transit`, and `distance_m` and `walk_min` (80 m per minute).
   - `name`: the OpenStreetMap name, `""` if the place has none.
-  - `type`: what the place is, for its map icon: one of the 22 business types; `school`, `university`, `supermarket` or `office` for magnets; `station` or `bus_stop`; for any other shop the OpenStreetMap `shop` or `amenity` value (for example `shoes`).
+  - `type`: what the place is, for its map icon: one of the 22 business types; `school`, `university`, `supermarket` or `office` for magnets; `ubahn` (U-Bahn station, tagged as subway in OpenStreetMap), `sbahn` (every other rail station: in Munich these are S-Bahn stops) or `bus_stop`; for any other shop the OpenStreetMap `shop` or `amenity` value (for example `shoes`).
   - `group`: its colour group on the map: `food` (restaurant, café, fast food, bar, pub, ice cream), `shop` (all other shops and services), `magnet` or `transit`. Competitors also have a group; the map draws them in their own colour.
 - `note`: the date of the map data.
 ```json
