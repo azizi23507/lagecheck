@@ -118,15 +118,16 @@ needs_model = pytest.mark.skipif(not (ds.MODEL_FILE.exists() and ds.BUILDINGS_FI
 def test_match_ranking():
     body = client.get("/match", params={"address": LEO}).json()
     ranking = body["ranking"]
-    assert len(ranking) == 17
+    assert len(ranking) == 18                     # trained on case set (b): pub has enough openings
     chances = [x["chance"] for x in ranking]
     assert chances == sorted(chances, reverse=True)
     assert abs(sum(chances) - 1) < 0.01
     for x in ranking:
         assert x["fit"] == scoring.fit_label(x["vs_average"])
-        assert 2 <= len(x["reasons"]) <= 3
+        assert 1 <= len(x["reasons"]) <= 3
+        assert not any("within 300 m" in r for r in x["reasons"])     # never the 22 single-type counts
         assert x["area_score"] == LEO_SCORES[x["type"]]
-    assert [x["type"] for x in body["rare"]] == ["pub", "pharmacy", "butcher", "chemist", "books"]
+    assert [x["type"] for x in body["rare"]] == ["pharmacy", "butcher", "chemist", "books"]
     assert all(x["note"] == "too few openings to learn" for x in body["rare"])
     assert body["building"]["kind"] in scoring.BUILDING_KINDS
 
@@ -137,6 +138,37 @@ def test_match_previous_use():
     assert len(uses) == 25 and "vacant_shop" in uses and "none" in uses
     assert client.get("/match", params={"address": LEO, "previous_use": "vacant_shop"}).status_code == 200
     assert client.get("/match", params={"address": LEO, "previous_use": "zoo"}).status_code == 422
+
+
+@needs_model
+def test_previous_cafe_makes_cafe_more_likely():
+    def cafe(previous_use):
+        r = client.get("/match", params={"address": LEO, "previous_use": previous_use}).json()
+        return next(x for x in r["ranking"] if x["type"] == "cafe")
+    before, after = cafe("none"), cafe("cafe")
+    assert after["chance"] > before["chance"]
+    assert after["reasons"][0] == "Previous use: Café"
+
+
+def test_service2_reasons_only_understandable_factors():
+    assert scoring.factor_reason("n_cafe", 2.0) is None
+    assert scoring.factor_reason("levels", 2.0) is None
+    assert scoring.factor_reason("near_uni", 1.0) == "Many university buildings within 500 m"
+    assert scoring.factor_reason("prev_cafe", 1.0) == "Previous use: Café"
+    names = ["n_cafe", "P", "T", "R"]
+    z = [3.0, 1.0, -1.0, 1.0]
+    contributions = [9.0, 2.0, -0.5, 0.0]      # n_cafe is largest but never a reason; T and R do not push up
+    assert scoring.main_reasons(names, contributions, z) == ["Many residents nearby"]
+
+
+def test_reliability():
+    car = client.get("/score", params={"address": LEO, "type": "car_repair"}).json()
+    assert car["reliability"] == "low"
+    assert car["reliability_note"] == "this type is hard to predict from location"
+    cafe = client.get("/score", params={"address": LEO, "type": "cafe"}).json()
+    assert cafe["reliability"] == "normal" and cafe["reliability_note"] is None
+    low = [x["type"] for x in client.get("/business-types").json() if x["reliability"] == "low"]
+    assert low == ["car_repair"]
 
 
 def test_match_503_without_model(monkeypatch, tmp_path):

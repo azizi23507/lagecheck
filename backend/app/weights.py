@@ -57,6 +57,10 @@ _TIPS = {
     "hair_salon": "Focus on a niche, for example short appointments or a specific style.",
 }
 
+# Types whose area score is hard to trust: in fit_all_types.py the score separates
+# their locations from other squares only weakly (car repair: AUC 0.60, all others 0.73 or more).
+_LOW_RELIABILITY = {"car_repair": "this type is hard to predict from location"}
+
 BUSINESS_TYPES = {
     key: {
         "label": label,
@@ -64,6 +68,8 @@ BUSINESS_TYPES = {
         "osm": (osm_key, osm_value),
         "weights": _OWN_WEIGHTS.get(key, GENERIC_WEIGHTS),
         "tip": _TIPS.get(key, GENERIC_TIP),
+        "reliability": "low" if key in _LOW_RELIABILITY else "normal",
+        "reliability_note": _LOW_RELIABILITY.get(key),
     }
     for key, label, plural, osm_key, osm_value in _TYPES
 }

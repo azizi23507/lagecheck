@@ -63,6 +63,8 @@ def _result(loc: dict, t: str) -> dict:
         "radius_m": RADIUS_M,
         "score": round(ev["score"]),
         "verdict": scoring.verdict(ev["score"]),
+        "reliability": BUSINESS_TYPES[t]["reliability"],
+        "reliability_note": BUSINESS_TYPES[t]["reliability_note"],
         "factors": {k: None if ev["values"][k] is None else round(ev["values"][k]) for k in FACTORS},
         "points": {k: round(v, 1) for k, v in ev["points"].items()},
         "counts": {"shops": raw["shops"], "residents": round(raw["residents"]), "magnets": raw["magnets"],
@@ -95,7 +97,7 @@ def health() -> dict:
 
 @app.get("/business-types")
 def business_types() -> list[dict]:
-    return [{"type": k, "label": v["label"]} for k, v in BUSINESS_TYPES.items()]
+    return [{"type": k, "label": v["label"], "reliability": v["reliability"]} for k, v in BUSINESS_TYPES.items()]
 
 
 @app.get("/suggest")

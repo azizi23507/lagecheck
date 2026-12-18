@@ -224,7 +224,12 @@ def landlord_vector(location: list[float], previous_use: str, prev_categories: l
 
 
 def factor_reason(name: str, z: float) -> str | None:
-    """Plain text for one factor of service 2; z > 0 means above the Munich average."""
+    """Plain text for one factor of service 2, or None if the factor is not used as a reason.
+
+    Used: residents, magnets, transit, shops within 200 m, the 9 shop-mix groups,
+    university/school/office/station within 500 m, previous use, building kind and size.
+    Not used: each of the 22 types within 300 m, floors. z > 0 means above the Munich average.
+    """
     many = "Many" if z > 0 else "Few"
     if name == "P":
         return f"{many} residents nearby"
@@ -238,15 +243,11 @@ def factor_reason(name: str, z: float) -> str | None:
         return f"{many} {GROUP_LABELS[name[4:]]} within 200 m"
     if name.startswith("near_"):
         return f"{many} {PART_LABELS[name[5:]]} within 500 m"
-    if name.startswith("n_"):
-        return f"{many} {BUSINESS_TYPES[name[2:]]['label_plural']} within 300 m"
     if name.startswith("prev_"):
         c = name[5:]
         return f"Previous use: {previous_use_label(c)}" if z > 0 and c != "none" else None
     if name == "log_area":
         return "Large building" if z > 0 else "Small building"
-    if name == "levels":
-        return "Many floors" if z > 0 else "Few floors"
     if name.startswith("kind_"):
         k = name[5:]
         return f"{k.capitalize()} building" if z > 0 and k not in ("other", "none") else None
@@ -254,11 +255,12 @@ def factor_reason(name: str, z: float) -> str | None:
 
 
 def main_reasons(names: list[str], contributions, z, n: int = 3) -> list[str]:
-    """The factors with the largest weight x value in the logistic regression (only those that help)."""
+    """Up to n understandable factors with the largest positive weight x value in the logistic
+    regression, i.e. the factors that push this type up the most."""
     out = []
     for i in sorted(range(len(names)), key=lambda i: -contributions[i]):
         if contributions[i] <= 0 or len(out) == n:
-            break
+            break                                       # only factors that push the type up
         text = factor_reason(names[i], z[i])
         if text and text not in out:
             out.append(text)

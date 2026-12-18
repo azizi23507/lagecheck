@@ -1,90 +1,112 @@
 [
   {
     "type": "cafe",
-    "label": "Café"
+    "label": "Café",
+    "reliability": "normal"
   },
   {
     "type": "bakery",
-    "label": "Bakery"
+    "label": "Bakery",
+    "reliability": "normal"
   },
   {
     "type": "fast_food",
-    "label": "Fast food"
+    "label": "Fast food",
+    "reliability": "normal"
   },
   {
     "type": "hair_salon",
-    "label": "Hair salon"
+    "label": "Hair salon",
+    "reliability": "normal"
   },
   {
     "type": "restaurant",
-    "label": "Restaurant"
+    "label": "Restaurant",
+    "reliability": "normal"
   },
   {
     "type": "bar",
-    "label": "Bar"
+    "label": "Bar",
+    "reliability": "normal"
   },
   {
     "type": "pub",
-    "label": "Pub"
+    "label": "Pub",
+    "reliability": "normal"
   },
   {
     "type": "ice_cream",
-    "label": "Ice cream"
+    "label": "Ice cream",
+    "reliability": "normal"
   },
   {
     "type": "pharmacy",
-    "label": "Pharmacy"
+    "label": "Pharmacy",
+    "reliability": "normal"
   },
   {
     "type": "supermarket",
-    "label": "Supermarket"
+    "label": "Supermarket",
+    "reliability": "normal"
   },
   {
     "type": "kiosk",
-    "label": "Kiosk"
+    "label": "Kiosk",
+    "reliability": "normal"
   },
   {
     "type": "convenience",
-    "label": "Convenience store"
+    "label": "Convenience store",
+    "reliability": "normal"
   },
   {
     "type": "clothes",
-    "label": "Clothes shop"
+    "label": "Clothes shop",
+    "reliability": "normal"
   },
   {
     "type": "beauty",
-    "label": "Beauty salon"
+    "label": "Beauty salon",
+    "reliability": "normal"
   },
   {
     "type": "florist",
-    "label": "Florist"
+    "label": "Florist",
+    "reliability": "normal"
   },
   {
     "type": "optician",
-    "label": "Optician"
+    "label": "Optician",
+    "reliability": "normal"
   },
   {
     "type": "bicycle",
-    "label": "Bicycle shop"
+    "label": "Bicycle shop",
+    "reliability": "normal"
   },
   {
     "type": "car_repair",
-    "label": "Car repair"
+    "label": "Car repair",
+    "reliability": "low"
   },
   {
     "type": "butcher",
-    "label": "Butcher"
+    "label": "Butcher",
+    "reliability": "normal"
   },
   {
     "type": "chemist",
-    "label": "Drugstore"
+    "label": "Drugstore",
+    "reliability": "normal"
   },
   {
     "type": "mobile_phone",
-    "label": "Mobile phone shop"
+    "label": "Mobile phone shop",
+    "reliability": "normal"
   },
   {
     "type": "books",
-    "label": "Bookshop"
+    "label": "Bookshop",
+    "reliability": "normal"
   }
 ]

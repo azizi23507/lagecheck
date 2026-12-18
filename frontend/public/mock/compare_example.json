@@ -10,6 +10,8 @@
       "radius_m": 500,
       "score": 88,
       "verdict": "good",
+      "reliability": "normal",
+      "reliability_note": null,
       "factors": {
         "shops": 99,
         "residents": 86,
@@ -1373,6 +1375,8 @@
       "radius_m": 500,
       "score": 82,
       "verdict": "good",
+      "reliability": "normal",
+      "reliability_note": null,
       "factors": {
         "shops": 98,
         "residents": 100,

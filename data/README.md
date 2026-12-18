@@ -12,7 +12,7 @@ The API loads derived tables from `backend/app/data/` and the service 2 model fr
 | `backend/app/data/munich_population.csv.gz` | 0.1 MB | yes | service 1 (residents) |
 | `backend/app/data/munich_grid.json.gz` | 0.4 MB | yes | both (6,108 reference squares) |
 | `backend/app/data/munich_buildings.csv.gz` | 11.8 MB | **no** | service 2 (building at the address) |
-| `backend/app/models/landlord.joblib` | 10.2 MB | **no** | service 2 (trained model) |
+| `backend/app/models/landlord.joblib` | 13.1 MB | **no** | service 2 (trained model) |
 
 Without the last two files the API still runs: `/score`, `/compare` and `/heatmap` work, `/match` and `/previous-uses` return 503 "model not built yet", and the service 2 tests are skipped (as in CI).
 
@@ -26,7 +26,7 @@ From `backend/`, with the packages of `requirements.txt` and `scripts/requiremen
 
        python scripts/build_munich_data.py C:/Users/<you>/Documents/Lagecheck_data
 
-2. Train service 2 on all Munich cases (about 30 s; writes `app/models/landlord.joblib`):
+2. Train service 2 on all 4,449 Munich cases, including same-type takeovers (about 40 s; writes `app/models/landlord.joblib`):
 
        python scripts/train_landlord.py C:/Users/<you>/Documents/Lagecheck_data
 

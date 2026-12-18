@@ -1,8 +1,14 @@
 """Train the empty-shop ranking (service 2) on all Munich cases and save it.
 
-Port of final_landlord_test_v2.py, main case set (a): every business that opened
-since 1 Jan 2020 at its own location, without same-type takeovers of a map entry,
-with its previous use. Types with at least 40 cases are learned (17 in Munich).
+Port of final_landlord_test_v2.py, trained on case set (b): every business that
+opened since 1 Jan 2020 at its own location, with its previous use, INCLUDING
+same-type takeovers of a map entry (4,449 Munich shops). Types with at least 40
+cases are learned (18 in Munich).
+
+Why (b) for the app: in set (a) same-type takeovers are left out because of their
+outcome, so a model learns that a spot always changes type, and a previous café
+makes a café less likely. Set (a) stays the fair test in final_landlord_test_v2.py;
+the app uses all cases.
 
 Model, settings fixed in the tests (no tuning here):
     logistic regression: StandardScaler + LogisticRegression(C=0.003, L2)
@@ -110,13 +116,12 @@ def find_cases(b20: pd.DataFrame, now: pd.DataFrame, pl20: pd.DataFrame) -> pd.D
 
 
 def munich_cases(src: Path) -> tuple[pd.DataFrame, list[str]]:
-    """Case set (a) on the reference squares, and the learned types."""
+    """Case set (b), all cases including same-type takeovers, on the reference squares, and the learned types."""
     b20 = load_points(src / "munich_biz_2020.json", scoring.business_type)
     now = load_points(src / "munich_biz_today.json", scoring.business_type)
     pl20 = pd.concat([load_points(src / "munich_places_2020.json", prev_cat),
                       load_points(src / "munich_biz_2020.json", prev_cat)]).drop_duplicates("key").reset_index(drop=True)
-    cases = find_cases(b20, now, pl20)
-    cases = cases[~cases.same_entry]
+    cases = find_cases(b20, now, pl20)                         # set (b): same-type takeovers are kept
     dist, sq = ds.grid()["tree"].query(cases[["x", "y"]].values)
     cases = cases.assign(sq=sq)[dist <= MAX_SQUARE_M]
     types = [t for t in BUSINESS_TYPES if (cases.cat == t).sum() >= MIN_CASES]

@@ -12,7 +12,8 @@ minus the same type only if that type is in the shop count.
 
 Service 2, for a few Munich shops that opened since 2020: the top 3 of the final
 model (logistic regression C=0.003 + random forest, average), trained on all
-Munich cases with the functions of final_landlord_test_v2.py.
+Munich cases including same-type takeovers (case set b, as train_landlord.py)
+with the functions of final_landlord_test_v2.py.
 
 Run from backend/:
     python scripts/make_test_values.py C:/Users/.../Documents/Lagecheck_data
@@ -96,7 +97,7 @@ def service2(L, lt, ma, v2, BT, n_shops=8):
     pl20 = pd.concat([lt.load_points("munich_places_2020.json", v2.prev_cat),
                       lt.load_points("munich_biz_2020.json", v2.prev_cat)]).drop_duplicates("key").reset_index(drop=True)
     cases, _ = v2.find_cases(b20, now, pl20)
-    cases, types = v2.on_grid(cases[~cases.same_entry], cKDTree(d["grid"]))
+    cases, types = v2.on_grid(cases, cKDTree(d["grid"]))      # set (b), as trained for the app
     b = BT.load_buildings("munich_buildings.json")
     loc, prev, building = v2.features(cases, d["F"], b)
     X, y = np.column_stack([loc, prev, building]), cases.cat.to_numpy(object)

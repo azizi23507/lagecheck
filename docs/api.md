@@ -11,14 +11,12 @@ Data: Munich, OpenStreetMap map as of 1 Jan 2020 and Zensus 2022. Addresses must
 `{"status": "ok"}`
 
 ## GET /business-types (changed, to agree with Derrick)
-22 types instead of 4. Mock: `business_types_example.json`.
+22 types instead of 4, each with `reliability` (see `/score`). Mock: `business_types_example.json`.
 ```json
 [
-  {"type": "cafe", "label": "Café"},
-  {"type": "bakery", "label": "Bakery"},
-  {"type": "fast_food", "label": "Fast food"},
-  {"type": "hair_salon", "label": "Hair salon"},
-  {"type": "restaurant", "label": "Restaurant"},
+  {"type": "cafe", "label": "Café", "reliability": "normal"},
+  {"type": "bakery", "label": "Bakery", "reliability": "normal"},
+  {"type": "car_repair", "label": "Car repair", "reliability": "low"},
   "... 22 types: cafe, bakery, fast_food, hair_salon, restaurant, bar, pub, ice_cream, pharmacy, supermarket, kiosk, convenience, clothes, beauty, florist, optician, bicycle, car_repair, butcher, chemist, mobile_phone, books"
 ]
 ```
@@ -46,6 +44,7 @@ One address, one business type: the area score (service 1). Mock with all places
 - `points` (new): what each factor adds to the score; they add up to `score` (rounding aside). `reasons.good` names the factors with the most points.
 - `counts`: raw numbers (`shops` and `residents` are new).
 - `verdict` is still sent but the UI does not show it.
+- `reliability` (new): `"low"` for types whose area score is hard to trust, with `reliability_note` `"this type is hard to predict from location"`; for now only car repair (in our Munich test the score separates its locations from others only weakly, AUC 0.60). All other types: `"normal"`, `reliability_note` `null`.
 - `places`: everything counted, with `kind` = `competitor`, `shop` (new), `magnet` or `transit`, and `distance_m` and `walk_min` (80 m per minute).
 - `note` (changed): the date of the map data.
 ```json
@@ -58,6 +57,8 @@ One address, one business type: the area score (service 1). Mock with all places
   "radius_m": 500,
   "score": 88,
   "verdict": "good",
+  "reliability": "normal",
+  "reliability_note": null,
   "factors": {
     "shops": 99,
     "residents": 86,
@@ -114,13 +115,13 @@ Errors: 404 address not found or outside the Munich data area, 422 unknown type.
 ## GET /match?address=...&previous_use=... (changed, to agree with Derrick)
 Empty-shop ranking (service 2). `previous_use` is optional (default `none`); allowed values come from `/previous-uses`. Mock: `match_example.json`.
 
-- `ranking`: the 17 learned types, sorted by `chance` (the chances add up to 1).
+- `ranking`: the 18 learned types, sorted by `chance` (the chances add up to 1). The model is trained on all Munich openings since 2020, including same-type takeovers, so a previous café makes a café more likely.
   - `chance`: average of the two trained models (logistic regression and random forest).
-  - `vs_average`: chance ÷ (1/17), so 1.0 = an average type.
+  - `vs_average`: chance ÷ (1/18), so 1.0 = an average type.
   - `fit`: `strong` (vs_average ≥ 2.5), `good` (≥ 1.5), `medium` (≥ 0.75) or `weak`.
   - `area_score`: the `/score` value for that type at this address.
-  - `reasons`: 2 to 3 factors that raise this type's chance the most here.
-- `rare`: the 5 types with too few openings in Munich to learn (pub, pharmacy, butcher, chemist, books), with their `area_score` only.
+  - `reasons`: up to 3 factors that raise this type's chance the most here, only from: residents, magnets, transit, shops within 200 m, the shop mix within 200 m, university, school, office or station within 500 m, previous use, building kind and size.
+- `rare`: the 4 types with too few openings in Munich to learn (pharmacy, butcher, chemist, books), with their `area_score` only.
 - `building`: the OpenStreetMap building at the address (`area_m2` of its outline box, `levels`, `kind` = residential, commercial, industrial, public, other, or none if no building was found).
 - Replaces `score`, `verdict` and `main_reason` in the ranking.
 ```json
@@ -138,35 +139,35 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
     {
       "type": "restaurant",
       "label": "Restaurant",
-      "chance": 0.232,
-      "vs_average": 3.94,
+      "chance": 0.209,
+      "vs_average": 3.77,
       "fit": "strong",
       "area_score": 87,
       "reasons": [
-        "Many car repair shops within 300 m",
         "Many university buildings within 500 m",
-        "Many bars and pubs within 200 m"
+        "Many bars and pubs within 200 m",
+        "Many cafés and restaurants within 200 m"
       ]
     },
     {
-      "type": "cafe",
-      "label": "Café",
-      "chance": 0.124,
-      "vs_average": 2.1,
+      "type": "beauty",
+      "label": "Beauty salon",
+      "chance": 0.111,
+      "vs_average": 2.01,
       "fit": "good",
-      "area_score": 88,
+      "area_score": 87,
       "reasons": [
+        "Residential building",
         "Many university buildings within 500 m",
-        "Few kiosks within 300 m",
-        "Many florists within 300 m"
+        "Many beauty and hair shops within 200 m"
       ]
     }
   ],
   "rare": [
     {
-      "type": "pub",
-      "label": "Pub",
-      "area_score": 88,
+      "type": "pharmacy",
+      "label": "Pharmacy",
+      "area_score": 89,
       "note": "too few openings to learn"
     }
   ],
