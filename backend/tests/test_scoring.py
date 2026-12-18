@@ -1,6 +1,8 @@
 """API and scoring tests on the Munich data (map as of 1 Jan 2020)."""
+import pytest
 from fastapi.testclient import TestClient
 
+from app import data_source as ds
 from app import scoring
 from app.main import app
 from app.weights import BUSINESS_TYPES, FACTORS
@@ -105,8 +107,51 @@ def test_unknown_type_422():
     assert client.get("/score", params={"address": LEO, "type": "zoo"}).status_code == 422
 
 
-def test_match_ranked():
-    ranking = client.get("/match", params={"address": LEO}).json()["ranking"]
-    scores = [x["score"] for x in ranking]
-    assert scores == sorted(scores, reverse=True)
-    assert len(ranking) == len(BUSINESS_TYPES)
+
+# ---------- service 2 (needs the model and the building table, which are not in git: skipped in CI) ----------
+
+needs_model = pytest.mark.skipif(not (ds.MODEL_FILE.exists() and ds.BUILDINGS_FILE.exists()),
+                                 reason="service 2 model not built (scripts/train_landlord.py)")
+
+
+@needs_model
+def test_match_ranking():
+    body = client.get("/match", params={"address": LEO}).json()
+    ranking = body["ranking"]
+    assert len(ranking) == 17
+    chances = [x["chance"] for x in ranking]
+    assert chances == sorted(chances, reverse=True)
+    assert abs(sum(chances) - 1) < 0.01
+    for x in ranking:
+        assert x["fit"] == scoring.fit_label(x["vs_average"])
+        assert 2 <= len(x["reasons"]) <= 3
+        assert x["area_score"] == LEO_SCORES[x["type"]]
+    assert [x["type"] for x in body["rare"]] == ["pub", "pharmacy", "butcher", "chemist", "books"]
+    assert all(x["note"] == "too few openings to learn" for x in body["rare"])
+    assert body["building"]["kind"] in scoring.BUILDING_KINDS
+
+
+@needs_model
+def test_match_previous_use():
+    uses = [u["value"] for u in client.get("/previous-uses").json()]
+    assert len(uses) == 25 and "vacant_shop" in uses and "none" in uses
+    assert client.get("/match", params={"address": LEO, "previous_use": "vacant_shop"}).status_code == 200
+    assert client.get("/match", params={"address": LEO, "previous_use": "zoo"}).status_code == 422
+
+
+def test_match_503_without_model(monkeypatch, tmp_path):
+    monkeypatch.setattr(ds, "MODEL_FILE", tmp_path / "missing.joblib")
+    ds.landlord_model.cache_clear()
+    try:
+        r = client.get("/match", params={"address": LEO})
+        assert r.status_code == 503
+        assert r.json()["detail"] == "model not built yet"
+    finally:
+        ds.landlord_model.cache_clear()
+
+
+def test_fit_label():
+    assert scoring.fit_label(2.5) == "strong"
+    assert scoring.fit_label(1.5) == "good"
+    assert scoring.fit_label(0.75) == "medium"
+    assert scoring.fit_label(0.74) == "weak"

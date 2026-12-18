@@ -16,3 +16,6 @@ data/*
 .DS_Store
 .vscode/
 .idea/
+# derived files over 5 MB (rebuild them, see data/README.md)
+backend/app/data/munich_buildings.csv.gz
+backend/app/models/*.joblib

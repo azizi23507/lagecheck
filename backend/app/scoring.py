@@ -18,6 +18,7 @@ fit_all_types.py (same radii, OSM tags and percentile rule).
 """
 from __future__ import annotations
 
+import math
 from bisect import bisect_left, bisect_right
 
 from .weights import BUSINESS_TYPES, FACTORS
@@ -172,3 +173,93 @@ def reasons(raw: dict, values: dict, business: str) -> dict:
     risk = [_factor_text(k, raw, business) for k in weak]
     tip = BUSINESS_TYPES[business]["tip"] if values["competition"] >= 60 else None
     return {"good": good, "risk": risk, "tip": tip}
+
+
+# ---------- service 2: empty-shop ranking (final_landlord_test_v2.py) ----------
+
+BUILDING_KINDS = ["residential", "commercial", "industrial", "public", "other", "none"]
+FIT_LEVELS = [(2.5, "strong"), (1.5, "good"), (0.75, "medium")]
+GROUP_LABELS = {"fashion": "fashion shops", "daily food": "daily food shops", "beauty": "beauty and hair shops",
+                "nightlife": "bars and pubs", "gastro": "cafés and restaurants", "services": "service shops",
+                "culture": "book and culture shops", "cars": "car shops", "vacant": "vacant shops"}
+PART_LABELS = {"uni": "university buildings", "school": "schools", "office": "offices", "station": "rail stations"}
+
+
+def previous_use_key(category: str) -> str:
+    """'vacant shop' -> 'vacant_shop' (the value used in the API)."""
+    return category.replace(" ", "_")
+
+
+def previous_use_label(category: str) -> str:
+    if category in BUSINESS_TYPES:
+        return BUSINESS_TYPES[category]["label"]
+    return {"none": "No known previous use", "vacant shop": "Vacant shop", "other shop": "Other shop",
+            "other gastro": "Other gastronomy"}.get(category, category)
+
+
+def fit_label(vs_average: float) -> str:
+    """strong >= 2.5x the average chance, good >= 1.5x, medium >= 0.75x, else weak."""
+    for limit, label in FIT_LEVELS:
+        if vs_average >= limit:
+            return label
+    return "weak"
+
+
+def building_factors(building: dict | None, area_median: float, levels_median: float) -> list[float]:
+    """log area, floors, floors known, kind (6 dummies). Missing values get the median of the training cases."""
+    area = building["area"] if building else None
+    levels = building["levels"] if building else None
+    known = levels is not None and levels == levels          # NaN check
+    kind = building["kind"] if building else "none"
+    return ([math.log(area if area is not None else area_median),
+             levels if known else levels_median, float(known)]
+            + [float(kind == k) for k in BUILDING_KINDS])
+
+
+def landlord_vector(location: list[float], previous_use: str, prev_categories: list[str],
+                    building: dict | None, area_median: float, levels_median: float) -> list[float]:
+    """The 73 factors in the order of the test script: location (39), previous use (25), building (9)."""
+    return (list(location) + [float(previous_use == c) for c in prev_categories]
+            + building_factors(building, area_median, levels_median))
+
+
+def factor_reason(name: str, z: float) -> str | None:
+    """Plain text for one factor of service 2; z > 0 means above the Munich average."""
+    many = "Many" if z > 0 else "Few"
+    if name == "P":
+        return f"{many} residents nearby"
+    if name == "M":
+        return f"{many} schools, universities, supermarkets and offices nearby"
+    if name == "T":
+        return "Good public transport" if z > 0 else "Little public transport"
+    if name == "R":
+        return f"{many} shops and restaurants within 200 m"
+    if name.startswith("mix_"):
+        return f"{many} {GROUP_LABELS[name[4:]]} within 200 m"
+    if name.startswith("near_"):
+        return f"{many} {PART_LABELS[name[5:]]} within 500 m"
+    if name.startswith("n_"):
+        return f"{many} {BUSINESS_TYPES[name[2:]]['label_plural']} within 300 m"
+    if name.startswith("prev_"):
+        c = name[5:]
+        return f"Previous use: {previous_use_label(c)}" if z > 0 and c != "none" else None
+    if name == "log_area":
+        return "Large building" if z > 0 else "Small building"
+    if name == "levels":
+        return "Many floors" if z > 0 else "Few floors"
+    if name.startswith("kind_"):
+        k = name[5:]
+        return f"{k.capitalize()} building" if z > 0 and k not in ("other", "none") else None
+    return None
+
+
+def main_reasons(names: list[str], contributions, z, n: int = 3) -> list[str]:
+    """The factors with the largest weight x value in the logistic regression (only those that help)."""
+    out = []
+    for i in sorted(range(len(names)), key=lambda i: -contributions[i]):
+        if contributions[i] <= 0 or len(out) == n:
+            break
+        text = factor_reason(names[i], z[i])
+        if text and text not in out:
+            out.append(text)
+    return out

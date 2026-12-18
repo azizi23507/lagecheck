@@ -74,6 +74,13 @@ def _result(loc: dict, t: str) -> dict:
     }
 
 
+def _model() -> dict:
+    try:
+        return ds.landlord_model()
+    except ds.NotBuilt:
+        raise HTTPException(503, "model not built yet")
+
+
 def _direction(dx: float, dy: float) -> str:
     a = (degrees(atan2(dx, dy)) + 360) % 360
     return ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"][int((a + 22.5) // 45) % 8]
@@ -103,18 +110,43 @@ def score(address: str = Query(..., min_length=3), type: str = Query(...)) -> di
     return _result(_locate(address), type)
 
 
+@app.get("/previous-uses")
+def previous_uses() -> list[dict]:
+    """Allowed values for previous_use in /match (the previous uses the model has learned)."""
+    cats = _model()["prev_categories"]
+    return [{"value": scoring.previous_use_key(c), "label": scoring.previous_use_label(c)} for c in cats]
+
+
 @app.get("/match")
-def match(address: str = Query(..., min_length=3)) -> dict:
-    """Rank all business types for an empty shop."""
+def match(address: str = Query(..., min_length=3), previous_use: str = Query("none")) -> dict:
+    """Empty-shop ranking: the learned types ranked by their chance at this spot, plus the rare types."""
+    m = _model()
+    cats = {scoring.previous_use_key(c): c for c in m["prev_categories"]}
+    if previous_use not in cats:
+        raise HTTPException(422, f"Unknown previous_use. Use one of: {', '.join(cats)}")
     loc = _locate(address)
+    try:
+        res = ds.match(loc["lat"], loc["lon"], cats[previous_use])
+    except ds.NotBuilt:
+        raise HTTPException(503, "model not built yet")
+    n = len(res["types"])
+    area = {t: round(ds.evaluate(loc["lat"], loc["lon"], t)["score"]) for t in BUSINESS_TYPES}
     ranking = []
-    for t, info in BUSINESS_TYPES.items():
-        r = _result(loc, t)
-        main = r["reasons"]["good"][:1] + r["reasons"]["risk"][:1]
-        ranking.append({"type": t, "label": info["label"], "score": r["score"], "verdict": r["verdict"],
-                        "main_reason": ". ".join(main)})
-    ranking.sort(key=lambda x: -x["score"])
-    return {"address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "ranking": ranking}
+    for t, chance in zip(res["types"], res["chance"]):
+        vs = chance * n                                   # chance / (1 / number of learned types)
+        ranking.append({"type": t, "label": BUSINESS_TYPES[t]["label"], "chance": round(chance, 3),
+                        "vs_average": round(vs, 2), "fit": scoring.fit_label(vs), "area_score": area[t],
+                        "reasons": res["reasons"][t]})
+    ranking.sort(key=lambda r: -r["chance"])
+    rare = [{"type": t, "label": info["label"], "area_score": area[t], "note": "too few openings to learn"}
+            for t, info in BUSINESS_TYPES.items() if t not in res["types"]]
+    b = res["building"]
+    building = {"area_m2": round(b["area"]) if b else None,
+                "levels": None if not b or b["levels"] != b["levels"] else int(b["levels"]),
+                "kind": b["kind"] if b else "none"}
+    return {"address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "previous_use": previous_use,
+            "building": building, "ranking": ranking, "rare": rare,
+            "sources": SOURCES, "disclaimer": DISCLAIMER, "note": NOTE}
 
 
 class CompareIn(BaseModel):

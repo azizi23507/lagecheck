@@ -28,6 +28,8 @@ DATA_DIR = Path(__file__).parent / "data"
 POINTS_FILE = DATA_DIR / "munich_points.csv.gz"
 POPULATION_FILE = DATA_DIR / "munich_population.csv.gz"
 GRID_FILE = DATA_DIR / "munich_grid.json.gz"
+BUILDINGS_FILE = DATA_DIR / "munich_buildings.csv.gz"                       # not in git, see data/README.md
+MODEL_FILE = Path(__file__).parent / "models" / "landlord.joblib"           # not in git, see data/README.md
 MAX_SQUARE_M = 150         # an address must be this close to a reference square
 MAP_DATE = "1 Jan 2020"
 
@@ -197,6 +199,74 @@ def evaluate(lat: float, lon: float, business: str) -> dict:
     places.sort(key=lambda p: p["distance_m"])
     return {"raw": raw, "values": values, "points": scoring.points(values, business),
             "score": scoring.score(values, business), "places": places}
+
+
+# ---------- service 2: empty-shop ranking ----------
+
+class NotBuilt(Exception):
+    """The model or the building table is missing: run scripts/build_munich_data.py and scripts/train_landlord.py."""
+
+
+@lru_cache
+def buildings() -> dict:
+    if not BUILDINGS_FILE.exists():
+        raise NotBuilt(BUILDINGS_FILE.name)
+    with gzip.open(BUILDINGS_FILE, "rt", encoding="utf-8", newline="") as f:
+        rs = list(csv.DictReader(f))
+    box = np.array([[float(r["x0"]), float(r["y0"]), float(r["x1"]), float(r["y1"])] for r in rs])
+    centre = np.column_stack([(box[:, 0] + box[:, 2]) / 2, (box[:, 1] + box[:, 3]) / 2])
+    return {"box": box, "area": np.array([float(r["area"]) for r in rs]),
+            "levels": np.array([float(r["levels"]) if r["levels"] else np.nan for r in rs]),
+            "kind": [r["kind"] for r in rs], "tree": cKDTree(centre)}
+
+
+def building_at(x: float, y: float) -> dict | None:
+    """Smallest building whose box contains the point; else the nearest within 30 m; else None
+    (as building_test.building_of)."""
+    b = buildings()
+    idx = np.array(b["tree"].query_ball_point((x, y), 300), int)
+    j = None
+    if len(idx):
+        box = b["box"][idx]
+        inside = idx[(box[:, 0] <= x) & (box[:, 2] >= x) & (box[:, 1] <= y) & (box[:, 3] >= y)]
+        if len(inside):
+            j = int(inside[np.argmin(b["area"][inside])])
+    if j is None:
+        dist, k = b["tree"].query((x, y))
+        if dist <= 30:
+            j = int(k)
+    if j is None:
+        return None
+    return {"area": float(b["area"][j]), "levels": float(b["levels"][j]), "kind": b["kind"][j]}
+
+
+@lru_cache
+def landlord_model() -> dict:
+    """The saved models of scripts/train_landlord.py (logistic regression and random forest)."""
+    if not MODEL_FILE.exists():
+        raise NotBuilt(MODEL_FILE.name)
+    import joblib                     # only needed for service 2
+    return joblib.load(MODEL_FILE)
+
+
+def match(lat: float, lon: float, previous_use: str = "none") -> dict:
+    """Chance of each learned type at this spot (average of both models), building and reasons."""
+    m = landlord_model()
+    square, _ = nearest_square(lat, lon)
+    x, y = to_xy(lat, lon)
+    building = building_at(x, y)
+    vec = scoring.landlord_vector(grid()["landlord_factors"]["values"][square], previous_use, m["prev_categories"],
+                                  building, m["area_median"], m["levels_median"])
+    X = np.array([vec])
+    lr, rf, types = m["logistic"], m["forest"], m["types"]
+    p_lr = lr.predict_proba(X)[0][[list(lr.classes_).index(t) for t in types]]
+    p_rf = rf.predict_proba(X)[0][[list(rf.classes_).index(t) for t in types]]
+    chance = (p_lr + p_rf) / 2
+    z = lr.named_steps["standardscaler"].transform(X)[0]
+    coef = lr.named_steps["logisticregression"].coef_
+    classes = list(lr.classes_)
+    reasons = {t: scoring.main_reasons(m["feature_names"], coef[classes.index(t)] * z, z) for t in types}
+    return {"types": types, "chance": chance.tolist(), "reasons": reasons, "building": building}
 
 
 def warm_up() -> None:
