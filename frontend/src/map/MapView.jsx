@@ -151,6 +151,11 @@ export default function MapView({ pins = [], places, competitorPlural, rings, sq
         mapRef.current = map;
         setReady(true);
       });
+      // data-map-idle="yes" once the map has drawn everything (used by scripts/check-map.mjs)
+      const mark = (done) => { if (box.current) box.current.dataset.mapIdle = done ? "yes" : "no"; };
+      map.on("dataloading", () => mark(false));
+      map.on("movestart", () => mark(false));
+      map.on("idle", () => mark(map.areTilesLoaded()));
       if (!still) {
         const popup = new maplibregl.Popup({ closeButton: false, offset: 8, className: "map-popup" });
         for (const id of LAYERS.map((l) => l.id)) {

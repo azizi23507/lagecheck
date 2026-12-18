@@ -7,6 +7,7 @@ import { chromium } from "@playwright/test";
 const BASE = process.env.BASE_URL || "http://localhost:5173";
 const PATH = "/check?" + new URLSearchParams({ address: "Leopoldstraße 50, München", type: "cafe" });
 const MIN_COLOURS = 20;          // an empty map is one plain colour; a drawn map has many
+const WAIT_MS = 20000;           // longest wait for the result and for the map to finish loading
 
 // On Windows the headless browser draws WebGL through the GPU (as in screenshots.mjs).
 const browser = await chromium.launch({ args: process.platform === "win32" ? ["--enable-gpu", "--use-angle=d3d11"] : [] });
@@ -17,7 +18,12 @@ page.on("pageerror", (e) => errors.push(e.message));
 
 // "load", not "networkidle": a missing backend must not hang the check, it shows as console errors
 await page.goto(BASE + PATH, { waitUntil: "load" });
-await page.waitForTimeout(8000);
+// First the result (the map then moves to the address), then the map: MapLibre is idle and
+// all tiles are loaded (MapView sets data-map-idle="yes"; any move or new data resets it).
+await page.locator(".score-number").first().waitFor({ timeout: WAIT_MS })
+  .catch(() => console.log("note: no score shown (is the backend running?)"));
+const loaded = await page.locator('.map[data-map-idle="yes"]').first().waitFor({ timeout: WAIT_MS })
+  .then(() => true, () => false);
 
 // Count the colours in a picture of the map canvas (4 bits per channel). The search form,
 // legend and markers float over the map, so hide everything but the canvas first.
@@ -40,6 +46,10 @@ const colours = await page.evaluate(async (b64) => {
 await browser.close();
 
 let failed = false;
+if (!loaded) {
+  console.error(`FAIL: the map did not finish loading within ${WAIT_MS / 1000} s`);
+  failed = true;
+}
 if (colours < MIN_COLOURS) {
   console.error(`FAIL: the map canvas looks empty (${colours} colours)`);
   failed = true;
