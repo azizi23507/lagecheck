@@ -1,3 +1,4 @@
 # only for the scripts in this folder (building the data and training), on top of ../requirements.txt
 pandas==3.1.2
 pyarrow==26.0.1
+osmium==4.4.0

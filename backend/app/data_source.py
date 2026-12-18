@@ -1,8 +1,10 @@
 """Where the data around a point comes from.
 
-Now: tables in app/data/, built from the Munich OpenStreetMap snapshot of
-1 Jan 2020 and the Zensus 2022 grid by scripts/build_munich_data.py
-(see data/README.md). Next: PostGIS, keeping the same return formats.
+Now: tables in app/data/, built by scripts/build_munich_data.py from a current
+OpenStreetMap extract (Geofabrik) and the Zensus 2022 grid (see data/README.md).
+app/data/osm_2020/ holds the same tables from the map of 1 Jan 2020, the data of our
+tests: the service 2 model is trained on it and test_against_scripts.py checks it.
+Next: PostGIS, keeping the same return formats.
 
 All distances are in metres in EPSG:3035, as in the test scripts.
 """
@@ -24,14 +26,28 @@ from .scoring import (BUS_RADIUS_M, COMPETITION_RADIUS_M, MAGNET_RADIUS_M, RESID
                       STATION_RADIUS_M)
 from .weights import BUSINESS_TYPES
 
-DATA_DIR = Path(__file__).parent / "data"
-POINTS_FILE = DATA_DIR / "munich_points.csv.gz"
-POPULATION_FILE = DATA_DIR / "munich_population.csv.gz"
-GRID_FILE = DATA_DIR / "munich_grid.json.gz"
-BUILDINGS_FILE = DATA_DIR / "munich_buildings.csv.gz"                       # not in git, see data/README.md
+APP_DATA_DIR = Path(__file__).parent / "data"                               # current map (the app)
+DATA_2020_DIR = APP_DATA_DIR / "osm_2020"                                   # map of 1 Jan 2020 (tests, training)
 MODEL_FILE = Path(__file__).parent / "models" / "landlord.joblib"           # not in git, see data/README.md
 MAX_SQUARE_M = 150         # an address must be this close to a reference square
-MAP_DATE = "1 Jan 2020"
+
+
+def use_data_dir(path: Path) -> None:
+    """Load the tables from this folder from now on (app/data or app/data/osm_2020)."""
+    global DATA_DIR, POINTS_FILE, POPULATION_FILE, GRID_FILE, BUILDINGS_FILE
+    DATA_DIR = Path(path)
+    POINTS_FILE = DATA_DIR / "munich_points.csv.gz"
+    POPULATION_FILE = DATA_DIR / "munich_population.csv.gz"
+    GRID_FILE = DATA_DIR / "munich_grid.json.gz"
+    BUILDINGS_FILE = DATA_DIR / "munich_buildings.csv.gz"                   # not in git, see data/README.md
+    for cached in (layers, population, grid, reference, square_scores, sorted_square_scores, shown_square_scores,
+                   buildings):
+        cached.cache_clear()
+
+
+def map_date() -> str:
+    """Date of the OpenStreetMap data of the loaded tables, e.g. '17 Dec 2026'."""
+    return grid()["map_date"]
 
 _to_xy = Transformer.from_crs("EPSG:4326", "EPSG:3035", always_xy=True)
 
@@ -287,6 +303,9 @@ def match(lat: float, lon: float, previous_use: str = "none") -> dict:
     classes = list(lr.classes_)
     reasons = {t: scoring.main_reasons(m["feature_names"], coef[classes.index(t)] * z, z) for t in types}
     return {"types": types, "chance": chance.tolist(), "reasons": reasons, "building": building}
+
+
+use_data_dir(APP_DATA_DIR)
 
 
 def warm_up() -> None:

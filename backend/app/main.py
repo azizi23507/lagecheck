@@ -19,7 +19,11 @@ from .weights import BUSINESS_TYPES, FACTORS
 
 SOURCES = "© OpenStreetMap contributors, Destatis (Zensus 2022)"
 DISCLAIMER = "Estimate based on public data, no guarantee of business success."
-NOTE = f"Map data as of {ds.MAP_DATE}."
+
+
+def _note() -> str:
+    return f"Map data as of {ds.map_date()}."
+
 RADIUS_M = 500
 
 app = FastAPI(title="Lagecheck API", version="0.3.0")
@@ -86,7 +90,7 @@ def _result(loc: dict, t: str) -> dict:
                    "competitors": raw["competition"]},
         "reasons": scoring.reasons(raw, ev["values"], t),
         "places": places,
-        "sources": SOURCES, "disclaimer": DISCLAIMER, "note": NOTE,
+        "sources": SOURCES, "disclaimer": DISCLAIMER, "note": _note(),
     }
 
 
@@ -170,7 +174,7 @@ def match(address: str = Query(..., min_length=3), previous_use: str = Query("no
                 "kind": b["kind"] if b else "none"}
     return {"address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "previous_use": previous_use,
             "building": building, "ranking": ranking, "rare": rare,
-            "sources": SOURCES, "disclaimer": DISCLAIMER, "note": NOTE}
+            "sources": SOURCES, "disclaimer": DISCLAIMER, "note": _note()}
 
 
 class PointIn(BaseModel):
