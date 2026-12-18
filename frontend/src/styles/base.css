@@ -223,11 +223,21 @@ thead th.num { text-align: right; }
 .square-sample { width: 12px; height: 12px; flex: none; background: rgba(26, 140, 140, 0.26); border: 1px solid var(--brand-dark); margin-left: 20px; }
 
 .pin { cursor: default; line-height: 0; }
+.pin.dim { opacity: 0.5; }
 .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { font-family: var(--font); font-size: var(--text-map); }
 .map-popup .maplibregl-popup-content { font-family: var(--font); font-size: var(--text-s); padding: var(--s1) var(--s2); border-radius: 0; box-shadow: none; border: 1px solid var(--line); }
 
 /* ---------- compare ---------- */
 .summary { font-weight: 500; margin: var(--s2) 0 var(--s4); }
+/* which address the map shows: A, B or C */
+.map-choice { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s4); }
+.map-choice-label { font-family: var(--font-condensed); font-size: var(--text-s); color: var(--muted); margin-right: var(--s1); }
+.map-choice button {
+  min-width: 36px; height: 32px; padding: 0 var(--s2); border-radius: var(--radius);
+  font-weight: 600; color: var(--brand-dark); background: var(--panel); border: 1px solid var(--control-edge);
+}
+.map-choice button:hover { border-color: var(--ink); }
+.map-choice button[aria-pressed="true"] { color: #fff; background: var(--brand-dark); border-color: var(--brand-dark); }
 .table-scroll { overflow-x: auto; }
 .compare-table th .letter { display: block; font-size: var(--text-l); font-weight: 600; color: var(--brand-dark); }
 .compare-table th .address-short { display: block; font-size: var(--text-s); font-family: var(--font-condensed); }
