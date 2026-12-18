@@ -30,6 +30,11 @@ Check shows no better spots in mock mode.
 **With Docker**, from the repository root, `docker compose up --build` serves the built app with nginx
 on http://localhost:5173 and forwards `/api/` to the backend container.
 
+Check that the built app draws the map and has no console errors (the CI job `docker-map-check` runs this
+against `docker compose up --build`):
+
+    npm run check:map            # BASE_URL=http://localhost:5173 by default
+
 ## Settings
 
 | Variable | Default | Meaning |
