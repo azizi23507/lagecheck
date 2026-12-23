@@ -33,16 +33,20 @@ flowchart TD
 - Docker with Compose, Git and Caddy from the Ubuntu packages
 - 2 GB swap, as a reserve when the app is built
 - A read-only GitHub deploy key, so the server can pull but not push
+- A second SSH key in `~/.ssh/authorized_keys`, only for GitHub Actions. It is restricted: it can start `deploy/deploy.sh` and nothing else, with no shell and no port forwarding
 - `.env` from `.env.example` with a random `POSTGRES_PASSWORD`, set before the first start, because the database keeps the password it was created with
 
 ## Update and rollback
 
-- **Update:** `cd ~/lagecheck && git pull && docker compose up -d --build`
-- **Rollback:** `git checkout <last working commit> && docker compose up -d --build`; later back with `git checkout main` and a normal update
+- **Update:** automatic. After CI has passed on `main`, `.github/workflows/deploy.yml` starts `deploy/deploy.sh` on the server over SSH. The script pulls `main`, builds and starts the app, waits up to 120 seconds until `/api/health` reports the database as `ok`, and deletes old images. If CI fails, nothing is deployed. If the app is not healthy, the workflow fails and shows the backend's last log lines.
+- **By hand:** `gh workflow run deploy.yml`, or as a fallback on the server: `cd ~/lagecheck && git pull && docker compose up -d --build`
+- **Rollback:** `git revert <commit>` and push; this goes through CI and is deployed like any change. Faster, on the server: `git checkout <last working commit> && docker compose up -d --build`. Automatic deploys then fail on purpose until `git checkout main`, so they don't undo the rollback.
+
+One deploy runs at a time. If `main` already has a newer commit when CI finishes, that deploy is skipped, because the server always takes the newest `main`: the newer commit is deployed after its own CI run.
 
 ## CI
 
-GitHub Actions (`.github/workflows/ci.yml`) runs three jobs on every push and pull request. It does not deploy.
+GitHub Actions (`.github/workflows/ci.yml`) runs three jobs on every push and pull request. When they pass on `main`, the deploy starts.
 
 - `backend-tests`: the backend tests with pytest
 - `frontend-build`: all texts exist in German and English, and the React app builds
@@ -51,3 +55,5 @@ GitHub Actions (`.github/workflows/ci.yml`) runs three jobs on every push and pu
 ## Secrets
 
 `.env`, the SSH keys and the DuckDNS token never go into git, and not into this file either.
+
+The deploy workflow uses four GitHub Actions secrets: `LIGHTSAIL_HOST`, `LIGHTSAIL_USER`, `LIGHTSAIL_SSH_KEY` (the private half of the restricted key, stored only there) and `LIGHTSAIL_KNOWN_HOSTS` (the server's host key, so the workflow only connects to the right server). To replace the key, make a new pair, update the secret and exchange the line in `authorized_keys`.

@@ -1,0 +1,55 @@
+name: Deploy
+# Updates the live server after CI has passed on main. By hand: gh workflow run deploy.yml
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    # only pushes: a pull request from a fork can also come from a branch called main
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # one deploy at a time; a running one is never cancelled
+    concurrency:
+      group: deploy-live
+      cancel-in-progress: false
+    steps:
+      # The server always takes the newest main. If someone pushed again since this CI run,
+      # that commit is not tested yet: skip, its own CI run starts the next deploy.
+      - name: Is the tested commit still the newest?
+        id: newest
+        if: github.event_name == 'workflow_run'
+        env:
+          TESTED: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          newest=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
+          if [ "$newest" != "$TESTED" ]; then
+            echo "::notice::main has a newer commit, its own CI run will deploy it"
+            echo "skip=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up SSH
+        if: steps.newest.outputs.skip != 'yes'
+        env:
+          SSH_KEY: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.LIGHTSAIL_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          umask 077
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+      # No command here: the server runs deploy/deploy.sh for this key, whatever is asked.
+      - name: Deploy
+        if: steps.newest.outputs.skip != 'yes'
+        env:
+          LIGHTSAIL_HOST: ${{ secrets.LIGHTSAIL_HOST }}
+          LIGHTSAIL_USER: ${{ secrets.LIGHTSAIL_USER }}
+        run: ssh -T -o BatchMode=yes -o ServerAliveInterval=30 "$LIGHTSAIL_USER@$LIGHTSAIL_HOST" < /dev/null

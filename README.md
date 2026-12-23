@@ -100,7 +100,7 @@ The scripts in `analysis/` test both services on real openings and closures in M
 
 We work in an agile way, in small steps that each end in a working app. The [backlog board](https://github.com/users/azizi23507/projects/4) holds all work with MoSCoW priorities (Must, Should, Could). It was set up on 24 Dec 2026; earlier work was added from the pull requests and commits.
 
-New screens follow the same flow: requirement (from interviews, written as a user story) → wireframe (clickable HTML prototype) → design (colours, type and spacing in [`tokens.css`](frontend/src/styles/tokens.css)) → React code → tests and CI → deploy → measure ([metrics](docs/metrics.md)).
+New screens follow the same flow: requirement (from interviews, written as a user story) → wireframe (clickable HTML prototype) → design (colours, type and spacing in [`tokens.css`](frontend/src/styles/tokens.css)) → React code → tests and CI → automatic deploy after CI passes ([deployment](docs/deploy.md)) → measure ([metrics](docs/metrics.md)).
 
 ## Repository
 
@@ -109,10 +109,10 @@ New screens follow the same flow: requirement (from interviews, written as a use
 | `backend/` | FastAPI app, scoring, model, data scripts and tests |
 | `frontend/` | React app |
 | `analysis/` | the tests behind the score and the model |
-| `deploy/` | Caddy config of the live server |
+| `deploy/` | deploy script and Caddy config of the live server |
 | `docs/` | API, deployment and metrics |
 | `.devcontainer/` | the stage environment (Codespaces) |
-| `.github/` | CI |
+| `.github/` | CI and automatic deploy |
 
 More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Metrics](docs/metrics.md)
 
