@@ -13,9 +13,11 @@ from __future__ import annotations
 import csv
 import gzip
 import json
+import logging
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import lru_cache, wraps
 from pathlib import Path
+from threading import Lock
 
 import numpy as np
 from pyproj import Transformer
@@ -30,6 +32,8 @@ APP_DATA_DIR = Path(__file__).parent / "data"                               # cu
 DATA_2020_DIR = APP_DATA_DIR / "osm_2020"                                   # map of 1 Jan 2020 (tests, training)
 MODEL_FILE = Path(__file__).parent / "models" / "landlord.joblib"           # scripts/train_landlord.py
 MAX_SQUARE_M = 150         # an address must be this close to a reference square
+
+log = logging.getLogger(__name__)
 
 
 def use_data_dir(path: Path) -> None:
@@ -254,7 +258,20 @@ class NotBuilt(Exception):
     """The model or the building table is missing: run scripts/build_munich_data.py and scripts/train_landlord.py."""
 
 
-@lru_cache
+def load_once(load):
+    """lru_cache for slow loads: a request that comes while another thread is loading waits for
+    the result (lru_cache alone would load it a second time)."""
+    cached, lock = lru_cache(load), Lock()
+
+    @wraps(load)
+    def get():
+        with lock:
+            return cached()
+    get.cache_clear = cached.cache_clear
+    return get
+
+
+@load_once
 def buildings() -> dict:
     if not BUILDINGS_FILE.exists():
         raise NotBuilt(BUILDINGS_FILE.name)
@@ -287,7 +304,7 @@ def building_at(x: float, y: float) -> dict | None:
     return {"area": float(b["area"][j]), "levels": float(b["levels"][j]), "kind": b["kind"][j]}
 
 
-@lru_cache
+@load_once
 def landlord_model() -> dict:
     """The saved models of scripts/train_landlord.py (logistic regression and random forest)."""
     if not MODEL_FILE.exists():
@@ -324,3 +341,12 @@ def warm_up() -> None:
     for t in BUSINESS_TYPES:
         reference(t)
         sorted_square_scores(t)
+
+
+def warm_up_match() -> None:
+    """Load the service 2 model and the building table and rank one spot, so the first /match is fast.
+    Takes some seconds: main.py runs it in a background thread. Without the files, /match answers 503."""
+    try:
+        match(48.137, 11.575)          # Marienplatz
+    except NotBuilt as e:
+        log.warning("Service 2 is off, %s is missing.", e)

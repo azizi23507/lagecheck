@@ -1,4 +1,7 @@
 """API and scoring tests on the Munich data (current map, as of 17 Dec 2026)."""
+import threading
+import time
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -271,6 +274,48 @@ def test_match_503_without_model(monkeypatch, tmp_path):
         r = client.get("/match", params={"address": LEO})
         assert r.status_code == 503
         assert r.json()["detail"]["code"] == "model_not_built"
+    finally:
+        ds.landlord_model.cache_clear()
+
+
+def test_load_once_waits_instead_of_loading_twice():
+    calls = []
+
+    @ds.load_once
+    def slow():
+        calls.append(1)
+        time.sleep(0.2)
+        return "model"
+
+    results = []
+    threads = [threading.Thread(target=lambda: results.append(slow())) for _ in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert results == ["model"] * 4 and len(calls) == 1
+
+
+def test_app_answers_while_the_model_loads(monkeypatch):
+    loading, go_on = threading.Event(), threading.Event()
+
+    def slow_warm_up():
+        loading.set()
+        go_on.wait(10)
+    monkeypatch.setattr(ds, "warm_up_match", slow_warm_up)
+    try:
+        with TestClient(app) as started:                    # "with" runs the startup code
+            assert loading.wait(5)
+            assert started.get("/health").json()["status"] == "ok"
+    finally:
+        go_on.set()
+
+
+def test_start_without_model_does_not_fail(monkeypatch, tmp_path):
+    monkeypatch.setattr(ds, "MODEL_FILE", tmp_path / "missing.joblib")
+    ds.landlord_model.cache_clear()
+    try:
+        ds.warm_up_match()
     finally:
         ds.landlord_model.cache_clear()
 

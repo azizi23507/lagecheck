@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 from math import atan2, degrees
+from threading import Thread
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
@@ -47,6 +48,8 @@ app.add_middleware(
 def _warm() -> None:
     ds.warm_up()
     db.status()           # creates the cache table if it is missing
+    # in the background, so the app answers at once; a /match that comes too early waits for it
+    Thread(target=ds.warm_up_match, daemon=True).start()
 
 
 # ---------- helpers ----------
