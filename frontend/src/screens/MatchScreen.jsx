@@ -60,7 +60,7 @@ export default function MatchScreen({ params }) {
         />
       </div>
 
-      <aside className="panel" aria-live="polite">
+      <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
         {unavailable && !key && <ErrorBlock error={uses.error} onRetry={uses.retry} />}
         {!params.address && !unavailable && (
           <StartBlock

@@ -4,6 +4,8 @@ const S = {
   appName: "Lagecheck",
   description: "Lagecheck scores Munich addresses for small businesses, using open data.",
   skip: "Skip to content",
+  skipMap: "Skip the map",
+  result: "Result",
   language: "Language",
 
   modes: {
@@ -155,7 +157,6 @@ const S = {
     rareNote: "These types opened too rarely in Munich since 2020 to rank them. Their area score still applies.",
     rareCol: { type: "Type", areaScore: "Area score" },
     fit: { strong: "Strong", good: "Good", medium: "Medium", weak: "Weak" },
-    fitScale: (word) => `Fit: ${word}`,
     noReasons: "No single factor stands out",
     showAll: (n) => `Show all ${n} types`,
     showTop: (n) => `Show only the top ${n}`,

@@ -159,7 +159,7 @@ async function keyboardFlow(browser) {
     const s = getComputedStyle(e);
     const label = e.getAttribute("aria-label") || e.labels?.[0]?.textContent || e.textContent || "";
     return { id: e.id, tag: e.tagName.toLowerCase(), label: label.trim().slice(0, 50),
-      visible: (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== "none", inPanel: Boolean(e.closest(".panel")) };
+      visible: (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== "none", inPanel: Boolean(e.closest(".panel")), skipMap: e.classList.contains("skip-map") };
   });
   const stops = [];
   async function tabUntil(found, max = 40) {
@@ -193,8 +193,17 @@ async function keyboardFlow(browser) {
   step("start the check", shown, `${n} x Tab, then Enter; score ${shown ? await score.textContent() : "not shown"}`);
   await waitForPage(page);
   step("result sits in a live region", await page.locator(".panel").getAttribute("aria-live"), "aria-live is set on the result panel, so screen readers announce it");
-  n = await tabUntil((f) => f.inPanel);
-  step("reach the result with Tab", n, `${n} x Tab from the button`);
+  n = await tabUntil((f) => f.skipMap || f.inPanel);
+  if (stops.at(-1).skipMap) {
+    await page.keyboard.press("Enter");
+    stops.push(await focused());
+  }
+  step("reach the result", stops.at(-1).inPanel, `${n} x Tab from the button, then Enter on "Skip the map"`);
+  const scrolled = () => page.locator(".panel").evaluate((e) => e.scrollTop);
+  const before = await scrolled();
+  await page.keyboard.press("PageDown");
+  await page.waitForTimeout(500);
+  step("scroll the result", (await scrolled()) > before, "Page Down on the result panel");
   const hidden = stops.filter((f) => !f.visible).map((f) => f.label || f.tag);
   step("focus is always visible", hidden.length === 0, hidden.length ? `no outline on: ${[...new Set(hidden)].join(", ")}` : `${stops.length} stops`);
   await context.close();

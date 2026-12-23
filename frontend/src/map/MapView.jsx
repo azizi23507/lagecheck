@@ -49,16 +49,24 @@ function padding(container) {
   return room;
 }
 
+// Keyboard users jump from the form to the result, past the map controls and the legend.
+function skipMap(e) {
+  e.preventDefault();
+  document.getElementById("result").focus();
+}
+
 function pinElement(label, title, dim) {
+  // letters need 4.5:1: white on a slightly darker teal, or dark on white for the pins not shown in detail
+  const fill = dim ? "#fff" : label ? "#178080" : "#1A8C8C";
   const el = document.createElement("div");
-  el.className = dim ? "pin dim" : "pin";
+  el.className = "pin";
   el.setAttribute("role", "img");
   el.setAttribute("aria-label", title);
   el.innerHTML =
     '<svg viewBox="22 8 76 102" width="28" height="38" aria-hidden="true">' +
-    '<path d="M60 8C38.5 8 22 24.3 22 45.2c0 27.6 31.8 59.6 35.4 63.1a3.7 3.7 0 0 0 5.2 0C66.2 104.8 98 72.8 98 45.2 98 24.3 81.5 8 60 8z" fill="#1A8C8C" stroke="#0F4C5C" stroke-width="3"/>' +
+    '<path d="M60 8C38.5 8 22 24.3 22 45.2c0 27.6 31.8 59.6 35.4 63.1a3.7 3.7 0 0 0 5.2 0C66.2 104.8 98 72.8 98 45.2 98 24.3 81.5 8 60 8z" fill="' + fill + '" stroke="#0F4C5C" stroke-width="' + (dim ? 5 : 3) + '"/>' +
     (label
-      ? `<text x="60" y="58" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="600" font-size="40" fill="#fff">${label}</text>`
+      ? `<text x="60" y="58" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="600" font-size="40" fill="${dim ? "#0F4C5C" : "#fff"}">${label}</text>`
       : '<circle cx="60" cy="45" r="12" fill="#fff"/>') +
     "</svg>";
   return el;
@@ -206,6 +214,7 @@ export default function MapView({ pins = [], places, type, competitors = true, r
 
   return (
     <div className="map-wrap">
+      {!still && <a className="skip-map" href="#result" onClick={skipMap}>{S.skipMap}</a>}
       {/* empty until MapLibre fills it; base.css shows data-note in the empty box */}
       <div ref={box} className="map" role="region" aria-label={label} data-note={failed ? S.states.mapFailed : S.states.mapLoading} />
       {legend && (

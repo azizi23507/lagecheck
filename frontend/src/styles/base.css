@@ -28,6 +28,9 @@ p { margin: 0 0 var(--s3); }
 
 .skip { position: absolute; left: var(--s2); top: -100px; background: var(--panel); padding: var(--s2) var(--s3); z-index: 10; }
 .skip:focus { top: var(--s2); }
+/* before the map, only visible with the keyboard; left of the zoom buttons */
+.skip-map { position: absolute; top: var(--s4); right: var(--s7); z-index: 3; background: var(--panel); padding: var(--s2) var(--s3); }
+.skip-map:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
@@ -143,6 +146,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   display: flex; flex-direction: column; min-height: 0; overflow-y: auto;
   padding: var(--s5); background: var(--panel); border-left: 1px solid var(--line);
 }
+.panel:focus-visible { outline-offset: -2px; }   /* inside, else the window edge cuts it off */
 .result { animation: panel-in 160ms ease-out; }
 @keyframes panel-in { from { opacity: 0; transform: translateX(12px); } }
 
@@ -245,7 +249,6 @@ thead th.num { text-align: right; }
 .square-sample { width: 12px; height: 12px; flex: none; background: rgba(26, 140, 140, 0.26); border: 1px solid var(--brand-dark); margin-left: 20px; }
 
 .pin { cursor: default; line-height: 0; }
-.pin.dim { opacity: 0.5; }
 .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { font-family: var(--font); font-size: var(--text-map); }
 .map-popup strong { display: block; font-weight: 600; }
 .map-popup .popup-walk { color: var(--muted); }
@@ -293,9 +296,9 @@ thead th.num { text-align: right; }
 .report-actions { display: flex; justify-content: space-between; gap: var(--s3); max-width: 210mm; margin: 0 auto var(--s4); }
 .report { max-width: 210mm; margin: 0 auto; padding: 18mm 16mm; background: var(--panel); border: 1px solid var(--line); }
 .report-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--s3); margin-bottom: var(--s5); border-bottom: 1px solid var(--ink); }
-.report-head span { font-family: var(--font-condensed); font-weight: 500; color: var(--muted); }
-.report h1 { font-size: var(--text-xl); font-weight: 600; }
-.report h1 + .muted { margin: var(--s1) 0 var(--s4); }
+.report-head h1 { font-size: var(--text-m); line-height: inherit; font-family: var(--font-condensed); font-weight: 500; color: var(--muted); }
+.report h2 { font-size: var(--text-xl); font-weight: 600; }
+.report h2 + .muted { margin: var(--s1) 0 var(--s4); }
 .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); margin-top: var(--s5); }
 .report-grid .reasons h3:first-child { margin-top: 0; }
 .report-map { margin: 0; }
@@ -320,6 +323,9 @@ thead th.num { text-align: right; }
   .search-row .primary { width: 100%; }
   .map-wrap { position: relative; inset: auto; }
   .map { height: 45vh; min-height: 260px; }
+  /* the report sets the height itself, so its map must not cover the text below */
+  .report-map-live .map-wrap { position: absolute; inset: 0; }
+  .report-map-live .map { height: 100%; }
   .legend { position: static; max-width: none; border-width: 0 0 1px; }
 
   .panel { border-left: 0; overflow: visible; padding: var(--s4); min-width: 0; }

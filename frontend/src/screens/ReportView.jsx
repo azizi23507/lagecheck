@@ -34,13 +34,13 @@ export default function ReportView({ params }) {
       <article className="report">
         <header className="report-head">
           <img src="/logo.svg" alt={S.appName} width="141" height="36" />
-          <span>{S.report.title}</span>
+          <h1>{S.report.title}</h1>
         </header>
         {score.loading && <Skeleton />}
         {score.error && <ErrorBlock error={score.error} onRetry={score.retry} />}
         {r && (
           <>
-            <h1>{r.address}</h1>
+            <h2>{r.address}</h2>
             <p className="muted">{r.label}</p>
             <ScoreBlock result={r} />
             <div className="report-grid">

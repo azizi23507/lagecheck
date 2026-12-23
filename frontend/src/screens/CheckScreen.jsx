@@ -59,7 +59,7 @@ export default function CheckScreen({ params, types }) {
         />
       </div>
 
-      <aside className="panel" aria-live="polite">
+      <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
         {!params.address && (
           <StartBlock
             title={S.start.checkTitle}

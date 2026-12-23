@@ -130,7 +130,7 @@ export default function CompareScreen({ params, types }) {
         />
       </div>
 
-      <aside className="panel" aria-live="polite">
+      <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
         {!key && (
           <StartBlock
             title={S.start.compareTitle}

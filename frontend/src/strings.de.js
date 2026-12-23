@@ -4,6 +4,8 @@ const S = {
   appName: "Lagecheck",
   description: "Lagecheck bewertet Münchner Adressen für kleine Unternehmen, auf Basis offener Daten.",
   skip: "Zum Inhalt springen",
+  skipMap: "Karte überspringen",
+  result: "Ergebnis",
   language: "Sprache",
 
   modes: {
@@ -154,7 +156,6 @@ const S = {
     rareNote: "Diese Branchen haben in München seit 2020 zu selten eröffnet, um sie einzuordnen. Ihr Lage-Score gilt trotzdem.",
     rareCol: { type: "Branche", areaScore: "Lage-Score" },
     fit: { strong: "Sehr gut", good: "Gut", medium: "Mittel", weak: "Gering" },
-    fitScale: (word) => `Eignung: ${word}`,
     noReasons: "Kein einzelner Faktor sticht heraus",
     showAll: (n) => `Alle ${n} Branchen anzeigen`,
     showTop: (n) => `Nur die ersten ${n} anzeigen`,
