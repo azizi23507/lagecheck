@@ -9,7 +9,7 @@ You need Docker.
     cp .env.example .env
     docker compose up --build
 
-Then open http://localhost:5173. How to run the parts without Docker is in [README.md](README.md) and [frontend/README.md](frontend/README.md).
+Then open http://localhost:5173. How to run the parts without Docker is in [README.md](README.md).
 
 ## Test it
 

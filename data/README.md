@@ -1,6 +1,6 @@
 # Data
 
-Downloaded raw data goes here (OpenStreetMap extracts, Zensus CSV, GTFS zip). It is ignored by git because the files are large. Run the importers in `backend/importers/` to fill this folder (next step, PostGIS).
+Downloaded raw data (OpenStreetMap extracts, Zensus grid) can go here. It is ignored by git because the files are large.
 
 ## Munich tables for the API (now)
 

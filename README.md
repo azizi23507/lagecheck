@@ -43,6 +43,28 @@ Try: http://localhost:8000/score?address=Leopoldstraße%2050&type=cafe
 
 Tests: `cd backend && pytest -q`
 
+## Frontend
+
+With the backend running on port 8000 (Node 24):
+
+    cd frontend
+    npm install
+    npm run dev
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `VITE_API_URL` | `/api` | where the API is (a path on the same server, or a full URL) |
+| `VITE_USE_MOCKS` | `false` | `true`: use the example files in `public/mock/` instead of the API |
+
+Both are read when the app is built or started, see `frontend/.env.example`.
+
+- Mock mode (`VITE_USE_MOCKS=true npm run dev`) needs no backend, but only knows the saved examples: Leopoldstraße 50 as a café, and compared with Herzogstraße 61.
+- `npm run check:map` checks in a real browser that the running app draws the map without errors.
+- `npm run check:strings` checks that every text exists in English and German.
+- `npm run screenshots` saves every screen, for desktop and phone, to `frontend/screenshots/` (not in git; `UI_LANG=de` for German).
+
+`check:map` and `screenshots` need a browser once: `npx playwright install chromium`.
+
 ## Deployment
 
 Live: https://getlagecheck.duckdns.org (AWS Lightsail, Frankfurt). To try a pull request before merging, start a GitHub Codespace on its branch. Setup, updates, rollback and checks: [docs/deploy.md](docs/deploy.md).
@@ -56,9 +78,8 @@ Live: https://getlagecheck.duckdns.org (AWS Lightsail, Frankfurt). To try a pull
 
 ## Repository
 
-    backend/     FastAPI, scoring, data import
+    backend/     FastAPI, scoring, data scripts
     frontend/    React app
-    ml/          opportunity model (later)
     docs/        API contract, deployment, interviews
     deploy/      Caddy config of the live server
     analysis/    the tests behind the score and the model
@@ -95,6 +116,8 @@ Details for every file: [DATA_LICENSE.md](DATA_LICENSE.md).
 | [Maki](https://github.com/mapbox/maki) and [Temaki](https://github.com/rapideditor/temaki) icons | CC0-1.0 |
 | [Vite](https://vite.dev/) (build) | MIT |
 | [Playwright](https://playwright.dev/) (tests) | Apache-2.0 |
+
+The U-Bahn and S-Bahn markers are our own drawings, not the official signs.
 
 **Backend**
 
