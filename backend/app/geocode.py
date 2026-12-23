@@ -2,9 +2,11 @@
 
 geocode():
 1. Saved demo addresses (works offline, used in tests and the prototype).
-2. Otherwise Nominatim (OpenStreetMap). Usage policy: max 1 request per
-   second, a real User-Agent, cache every result. Results outside the demo
-   area are rejected for now, because there is no data there yet.
+2. The database cache (db.py), which survives restarts and deploys.
+3. The memory cache, then Nominatim (OpenStreetMap). Usage policy: max 1 request
+   per second, a real User-Agent, cache every result. Found addresses are saved in
+   the database. Results outside the demo area are rejected for now, because there
+   is no data there yet.
 
 suggest(): Photon (photon.komoot.io, OpenStreetMap data), limited to the Munich box.
 The public Photon server is for the demo only; a real launch needs our own Photon
@@ -19,6 +21,8 @@ from functools import lru_cache
 from pathlib import Path
 
 import httpx
+
+from . import db
 
 ADDRESS_FILE = Path(__file__).parent / "demo_data" / "addresses.json"
 USER_AGENT = "Lagecheck student project (TH Deggendorf)"
@@ -35,12 +39,25 @@ AREA_TYPES = {"city", "district", "locality", "county", "state", "country", "pos
 _suggest_cache: dict[str, list[dict]] = {}
 
 
-def key(text: str) -> str:
+def _plain(text: str) -> str:
     text = text.lower().replace("ß", "ss")
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+
+
+def key(text: str) -> str:
+    text = _plain(text)
     text = text.replace("strasse", "str").replace("str.", "str")
     text = text.replace("munchen", "").replace("muenchen", "").replace("munich", "")
     return "".join(ch for ch in text if ch.isalnum())
+
+
+def cache_key(address: str) -> str:
+    """key() of the whole address for the database cache. key() drops the word München, but
+    Nominatim may find "Hauptstraße 5" in another town than "Hauptstraße 5, München", so
+    addresses that name Munich get a mark. "" = nothing to save it under (no Latin letters)."""
+    k = key(address)
+    munich = any(name in _plain(address) for name in ("munchen", "muenchen", "munich"))
+    return k + "@munich" if k and munich else k
 
 
 @lru_cache
@@ -134,7 +151,13 @@ def geocode(address: str) -> dict | None:
     for a in saved():
         if key(a["address"].split(",")[0]) == k:
             return a
-    return _nominatim(address)
+    k = cache_key(address)
+    found = db.get(k) if k else None
+    if found is None:
+        found = _nominatim(address)           # from its memory cache if it was asked before
+        if found is not None and k:
+            db.put(k, address, found)
+    return found
 
 
 @lru_cache(maxsize=2048)

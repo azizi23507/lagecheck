@@ -1,22 +1,30 @@
 services:
   backend:
     build: ./backend
+    # only reachable from this computer (also below); on a server, a web server in front serves the app
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
       DATABASE_URL: postgresql://${POSTGRES_USER:-lagecheck}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-lagecheck}
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
+  # saves geocoded addresses (backend/app/db.py); no published port, only reachable inside Docker
   db:
     image: postgis/postgis:16-3.4
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-lagecheck}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
       POSTGRES_DB: ${POSTGRES_DB:-lagecheck}
-    ports:
-      - "5432:5432"
+    # -h 127.0.0.1: not ready yet while the image sets up a new database (then only its socket answers)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 30s
     volumes:
       - dbdata:/var/lib/postgresql/data
 
@@ -24,7 +32,7 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "5173:80"
+      - "127.0.0.1:5173:80"
     depends_on:
       - backend
 

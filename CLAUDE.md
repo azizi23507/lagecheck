@@ -56,7 +56,8 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - Derived files in `backend/app/data/` (current) and `backend/app/data/osm_2020/` (2020): `munich_points.csv.gz` (1.3 / 1.0 MB), `munich_population.csv.gz` (0.1 MB), `munich_grid.json.gz` (0.4 MB), all in git. In git too, for service 2: the current `munich_buildings.csv.gz` (12.0 MB) and `backend/app/models/landlord.joblib` (13.1 MB). Not in git: `osm_2020/munich_buildings.csv.gz` (11.8 MB), only needed to train the model and for the tests that check it against the test script; these are skipped without it (as in CI). To rebuild, see How to run and `data/README.md`.
 - scikit-learn is pinned to 1.10.0 in `backend/requirements.txt`: the saved model only loads with that version. Train again after changing it.
 - `backend/app/demo_data/addresses.json`: saved demo addresses (Leopoldstraße 50, Siegfriedstraße 11, Herzogstraße 61; Maria-Nindl-Platz 2, a middle score; Geißblattstraße 4, a quiet area). Café on the current map: 87, 88, 83, 66, 47.
-- Next: PostGIS with OpenStreetMap (Geofabrik Oberbayern), Zensus 2022, GTFS (MVV / gtfs.de), Munich open data, behind `data_source.py` with the same return format. Only geocoding (Nominatim, cached, max 1 request/s) and the address suggestions (Photon, public server for the demo only, cached, 3 s timeout) are live.
+- Database: PostGIS (from `docker-compose.yml`) is the lasting cache of geocoded addresses, table `geocode_cache`. Order in `geocode()`: saved demo addresses, database, memory, Nominatim; only found addresses are saved. Without a database (`DATABASE_URL` missing or not reachable) the app works the same with the memory cache only; `/health` says `"db": "off"`.
+- Next: the open data in PostGIS too: OpenStreetMap (Geofabrik Oberbayern), Zensus 2022, GTFS (MVV / gtfs.de), Munich open data, behind `data_source.py` with the same return format. Only geocoding (Nominatim, cached, max 1 request/s) and the address suggestions (Photon, public server for the demo only, cached, 3 s timeout) are live.
 - Always show sources: "© OpenStreetMap contributors", Destatis. Always show the disclaimer.
 - No personal data in the score.
 
@@ -65,10 +66,11 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - `backend/app/scoring.py` factors, score, verdict, reasons, service 2 factor vector and reasons (pure functions, keep them testable)
 - `backend/app/weights.py` business types, weights, reliability
 - `backend/app/texts.py` all texts the API sends (type names, reasons, tips, notes) in English and German; `lang=de` picks German, English is the default
-- `backend/app/geocode.py` address to point (saved demo addresses first, then Nominatim) and suggestions (Photon; a picked suggestion's `lat`/`lon` go to `/score`, `/match`, `/heatmap`, `/compare`, so no second lookup)
+- `backend/app/db.py` the PostGIS database: creates and uses the table `geocode_cache`, or switches itself off if there is no database
+- `backend/app/geocode.py` address to point (saved demo addresses, database cache, memory cache, then Nominatim) and suggestions (Photon; a picked suggestion's `lat`/`lon` go to `/score`, `/match`, `/heatmap`, `/compare`, so no second lookup)
 - `backend/app/data_source.py` where the data comes from (Munich tables now, PostGIS later, same return format) and the service 2 model
 - `backend/scripts/build_munich_data.py` builds the Munich tables; `train_landlord.py` trains service 2; `make_test_values.py` writes the expected values from the original test scripts
-- `backend/tests/` pytest; run `cd backend && pytest -q`. `test_against_scripts.py` checks the backend against the test scripts.
+- `backend/tests/` pytest; run `cd backend && pytest -q`. `test_against_scripts.py` checks the backend against the test scripts. The database tests in `test_db.py` only run with a `DATABASE_URL` that answers (skipped in the CI pytest job; the Docker job checks `/health` instead).
 - `frontend/` React (Vite) app: Check, Compare, Match and Report screens, map with MapLibre (OpenFreeMap tiles, place markers with Maki and Temaki icons, both CC0; U-Bahn blue with a white U, S-Bahn green with a white S; magnets grey-violet, as green is the S-Bahn; all layers are on at the start). UI in German ("Sie") and English: all text in `src/strings.en.js` and `src/strings.de.js` (`npm run check:strings` fails if one is missing), language from the link (`lang=`), the last choice or the browser. Design tokens in `src/styles/tokens.css`, mock data in `public/mock/`. See `frontend/README.md`.
 - `docs/api.md` the API contract between backend and frontend, including the error codes (`not_found`, `outside`, `unknown_type`, `unknown_previous_use`, `invalid_point`, `model_not_built`).
 
