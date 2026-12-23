@@ -96,6 +96,12 @@ The scripts in `analysis/` test both services on real openings and closures in M
 | `final_landlord_test_v2_official.py` | the same with official Bavarian building data | 49.4 %, so the app keeps OpenStreetMap buildings |
 | `final_landlord_test_v2_city.py` | the same settings in Berlin | trained in Berlin 49.9 %, guess 41.4 %; trained on Munich only 47.1 %, guess 41.4 % |
 
+## How we work
+
+We work in an agile way, in small steps that each end in a working app. The [backlog board](https://github.com/users/azizi23507/projects/4) holds all work with MoSCoW priorities (Must, Should, Could). It was set up on 24 Dec 2026; earlier work was added from the pull requests and commits.
+
+New screens follow the same flow: requirement (from interviews, written as a user story) → wireframe (clickable HTML prototype) → design (colours, type and spacing in [`tokens.css`](frontend/src/styles/tokens.css)) → React code → tests and CI → deploy → measure ([metrics](docs/metrics.md)).
+
 ## Repository
 
 | Folder | Content |
