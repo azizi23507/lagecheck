@@ -79,7 +79,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 
 ## Rules
 - No Claude or AI attribution lines (Co-Authored-By etc.) in commits or pull requests.
-- `main` always works. Work on a branch, merge by pull request.
+- `main` always works. Push directly to `main`; use a branch only when a change is big or risky. Run the backend tests and the frontend build before pushing, and fix CI right away if it fails after a push.
 - Never commit `.env` or keys. Large data files stay out of git, except the two files service 2 needs to run (`munich_buildings.csv.gz`, `landlord.joblib`, about 25 MB). Retrain the model only when needed, because every new version stays in the git history.
 - If the API response format changes, update `docs/api.md` and the mock files in the same pull request.
 - Plain, simple code; comments in English.
