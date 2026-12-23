@@ -37,7 +37,6 @@ If you changed texts in the app, also run `npm run check:strings`: every text ne
 ## Where the documentation is
 
 - [README.md](README.md): overview and how to run it
-- [CLAUDE.md](CLAUDE.md): project brief with the score, the model, the data and the code layout
 - [docs/api.md](docs/api.md): the API between backend and frontend
 - [docs/deploy.md](docs/deploy.md): environments, server and updates
 - [data/README.md](data/README.md): where the data comes from and how to rebuild it

@@ -10,7 +10,7 @@ from app.weights import BUSINESS_TYPES, FACTORS
 client = TestClient(app)
 LEO = "Leopoldstraße 50, München"
 
-# Leopoldstraße 50, area score per type (service 1). Change only together with CLAUDE.md.
+# Leopoldstraße 50, area score per type (service 1). Change only with a new map or new weights.
 LEO_SCORES = {
     "cafe": 87, "bakery": 86, "fast_food": 87, "hair_salon": 86, "restaurant": 87, "bar": 87, "pub": 87,
     "ice_cream": 87, "pharmacy": 88, "supermarket": 87, "kiosk": 87, "convenience": 87, "clothes": 87,

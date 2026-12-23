@@ -47,7 +47,7 @@ From `backend/`, with the packages of `requirements.txt` and `scripts/requiremen
 
           python scripts/build_munich_data.py C:/Users/<you>/Documents/Lagecheck_data current
 
-   d. Set `mapDate` in `frontend/src/strings.en.js` and `strings.de.js` to the new date, and update the Leopoldstraße 50 values in `tests/test_scoring.py` and `CLAUDE.md`.
+   d. Set `mapDate` in `frontend/src/strings.en.js` and `strings.de.js` to the new date, and update the Leopoldstraße 50 values in `tests/test_scoring.py`.
 
    One difference to the 2020 download: bus stops count as `highway=bus_stop` on nodes **and** ways. In 2020 the tag was on nodes (64 ways); since then Munich mappers moved most stops onto platform ways (2,045), so nodes alone would lose more than half of them.
 

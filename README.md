@@ -80,7 +80,7 @@ Live: https://getlagecheck.duckdns.org (AWS Lightsail, Frankfurt). To try a pull
 
     backend/     FastAPI, scoring, data scripts
     frontend/    React app
-    docs/        API contract, deployment, interviews
+    docs/        API contract, deployment
     deploy/      Caddy config of the live server
     analysis/    the tests behind the score and the model
     data/        downloaded raw data (not in git)
