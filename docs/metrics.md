@@ -133,12 +133,12 @@ Automatic tests find only part of all problems. We have not tested with a real s
 - Load the map after the page
 - Load the model in the background when the backend starts
 - The accessibility findings (see "Accessibility"), and a link that skips the map
+- A real `robots.txt`. The SEO points above were measured before; with the file, the start page gets 100 in a local check
 
 **Still to do:**
 
 1. **Shorten the blocking time of the map on phones**, for example by starting it only when the result is on the page. Needs a test first.
 2. **Test with a real screen reader** (NVDA on Windows, VoiceOver on an iPhone).
-3. **Add a real `robots.txt`:** the server now answers with the app's HTML page, which costs the SEO points.
 
 ## Usability test (planned)
 
