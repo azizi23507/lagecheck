@@ -4,14 +4,26 @@
     {
       "file": "index.css",
       "type": "css",
-      "rawKb": 90.3,
-      "gzipKb": 14.6
+      "rawKb": 20.9,
+      "gzipKb": 4.9
     },
     {
       "file": "index.js",
       "type": "js",
-      "rawKb": 1368.4,
-      "gzipKb": 386.7
+      "rawKb": 292.7,
+      "gzipKb": 94.1
+    },
+    {
+      "file": "maplibre.js",
+      "type": "js",
+      "rawKb": 1098.8,
+      "gzipKb": 298.2
+    },
+    {
+      "file": "maplibre.css",
+      "type": "css",
+      "rawKb": 69.6,
+      "gzipKb": 9.9
     },
     {
       "file": "maplibre-gl-worker.mjs",
@@ -21,11 +33,11 @@
     }
   ],
   "js": {
-    "rawKb": 1880.7,
-    "gzipKb": 535.1
+    "rawKb": 1903.8,
+    "gzipKb": 540.7
   },
   "css": {
-    "rawKb": 90.3,
-    "gzipKb": 14.6
+    "rawKb": 90.5,
+    "gzipKb": 14.8
   }
 }

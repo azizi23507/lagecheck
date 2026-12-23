@@ -1,6 +1,6 @@
 # Metrics: performance, accessibility and usability
 
-Measured on 23 Dec 2026 on the live app, https://getlagecheck.duckdns.org. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
+Measured on 23 Dec 2026 on the live app, https://getlagecheck.duckdns.org, before and after three fixes: compression, loading the map after the page, and loading the model at startup. Unless marked "before", all numbers are from after the fixes. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
 
 | What | Tool | Pages |
 |---|---|---|
@@ -9,8 +9,29 @@ Measured on 23 Dec 2026 on the live app, https://getlagecheck.duckdns.org. The r
 | Keyboard | Playwright, Chromium 161 | Check, from the start page to the result |
 | API times | Node.js 24, one request at a time | `/score`, `/compare` (3 addresses), `/match`, `/heatmap` |
 | Build size | Vite production build | JavaScript and CSS |
+| Server memory | `docker stats` on the live server | the three containers |
 
 All requests used our saved demo addresses. This was not a load test: the numbers say nothing about many users at the same time. They come from one computer and one internet connection, so other places will see other times.
+
+## Before and after
+
+| | Before | After |
+|---|---|---|
+| **Performance score, slowed-down phone:** start / result | 27 / 26 | **50 / 56** |
+| Performance score, desktop, measured: start / result | 65 / 59 | 64 / 61 |
+| Performance score, default settings, mobile: start / result | 66 / 64 | 69 / 67 |
+| Performance score, default settings, desktop: start / result | 69 / 55 | 72 / 68 |
+| **LCP, slowed-down phone:** start / result | 11.1 s / 10.6 s | **3.2 s / 2.6 s** |
+| LCP, desktop, measured: start / result | 1.1 s / 1.5 s | 1.0 s / 1.5 s |
+| TBT, slowed-down phone: start / result | 2,053 / 2,760 ms | 2,385 / 2,582 ms |
+| **JavaScript sent, all files** | 1,881 kB | **544 kB** |
+| JavaScript needed before the page shows | 1,368 kB | 95 kB |
+| `/score` answer sent | 24.3 kB | 4.6 kB |
+| **First `/match` after a start, local Docker** | 7.3 s | **0.2 s** |
+
+- The big gain is on slow connections: the first content shows about 8 seconds earlier. On a fast desktop little changes; differences of a few points are normal between runs.
+- **The blocking time (TBT) did not improve.** The map code does the same work as before, only after the first content.
+- The first `/match` is fast once the model has loaded in the background, about 8 seconds after the start. A `/match` that comes earlier waits for it. On live, the first `/match` we sent after the update took 0.8 s, including a new connection. We have no live number from before the fix.
 
 ## Performance
 
@@ -18,48 +39,62 @@ All requests used our saved demo addresses. This was not a load test: the number
 
 | Page | Mode | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|---|
-| Start | mobile | 66 | 100 | 100 | 92 |
-| Start | desktop | 69 | 100 | 100 | 92 |
-| Result | mobile | 64 | 100 | 100 | 92 |
-| Result | desktop | 55 | 100 | 100 | 92 |
+| Start | mobile | 69 | 100 | 100 | 92 |
+| Start | desktop | 72 | 100 | 100 | 92 |
+| Result | mobile | 67 | 100 | 100 | 92 |
+| Result | desktop | 68 | 100 | 100 | 92 |
 
 **Loading times**
 
 | Page | Mode | Method | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|
-| Start | mobile | calculated | 1.4 s | 1.4 s | 3,451 ms | 0 |
-| Start | mobile | **slowed down** | **11.1 s** | **11.1 s** | 2,053 ms | 0 |
-| Start | desktop | calculated | 0.3 s | 0.3 s | 752 ms | 0 |
-| Start | desktop | measured | 1.1 s | 1.1 s | 737 ms | 0 |
-| Result | mobile | calculated | 1.4 s | 1.4 s | 5,190 ms | 0 |
-| Result | mobile | **slowed down** | **10.6 s** | **10.6 s** | 2,760 ms | 0.03 |
-| Result | desktop | calculated | 1.6 s | 1.9 s | 812 ms | 0.013 |
-| Result | desktop | measured | 0.8 s | 1.5 s | 1,157 ms | 0.013 |
+| Start | mobile | calculated | 1.1 s | 1.1 s | 3,101 ms | 0 |
+| Start | mobile | **slowed down** | **3.2 s** | **3.2 s** | 2,385 ms | 0 |
+| Start | desktop | calculated | 0.4 s | 0.4 s | 723 ms | 0 |
+| Start | desktop | measured | 1.0 s | 1.0 s | 868 ms | 0 |
+| Result | mobile | calculated | 1.0 s | 1.0 s | 3,823 ms | 0.007 |
+| Result | mobile | **slowed down** | **2.6 s** | **2.6 s** | 2,582 ms | 0.037 |
+| Result | desktop | calculated | 0.4 s | 1.1 s | 803 ms | 0.015 |
+| Result | desktop | measured | 0.7 s | 1.5 s | 1,147 ms | 0.015 |
 
 FCP: first content visible. LCP: largest content visible (good: up to 2.5 s). TBT: time the page is blocked by scripts (good: up to 200 ms). CLS: how much the page jumps (good: up to 0.1).
 
-*Calculated* is the Lighthouse default: it loads the page fast and estimates the times on a slow network. For this app its FCP and LCP are far too good, because the page stays empty until the whole script has arrived. So we measured again with network and processor really slowed down (slow 4G, processor 4 times slower). For desktop this method does not slow anything down. With it the mobile performance score is 27 (start) and 26 (result), and the desktop score 65 and 59.
+*Calculated* is the Lighthouse default: it loads the page fast and estimates the times on a slow network. For this app its FCP and LCP are too good, because nothing shows until the main script has arrived. So we also measured with network and processor really slowed down (slow 4G, processor 4 times slower). For desktop this method does not slow anything down. With it the mobile performance score is 50 (start) and 56 (result), and the desktop score 64 and 61.
+
+On the result page on a phone, the LCP is a line of text that shows before the score. The score follows when the API answers: in one of the slowed-down runs the answer arrived after 3.2 s, before the fixes after 11.5 s.
 
 **Build size**
 
 | Part | Raw | With gzip |
 |---|---|---|
-| Main script (React, MapLibre, our code) | 1,368 kB | 387 kB |
-| MapLibre worker | 512 kB | 148 kB |
-| CSS | 90 kB | 15 kB |
+| Main script (React, our code) | 293 kB | 94 kB |
+| MapLibre, loaded after the page | 1,099 kB | 298 kB |
+| MapLibre worker, loaded with the map | 512 kB | 148 kB |
+| CSS | 91 kB | 15 kB |
 
-The live server sends these files **without** compression, so visitors download the raw size.
+nginx in the frontend container compresses these files and the API answers with gzip.
 
 **API response times** in ms
 
 | Endpoint | Live: first request | Live: median | Live: p95 | Local Docker: first request | Local Docker: median | Local Docker: p95 |
 |---|---|---|---|---|---|---|
-| `/score` | 366 | 51 | 79 | 171 | 11 | 11 |
-| `/compare` | 197 | 76 | 115 | | | |
-| `/match` | 323 | 219 | 230 | **7,309** | 239 | 248 |
-| `/heatmap` | 140 | 38 | 47 | | | |
+| `/score` | 253 | 44 | 53 | 166 | 11 | 12 |
+| `/compare` | 167 | 49 | 62 | | | |
+| `/match` | 408 | 189 | 201 | 246 | 238 | 269 |
+| `/heatmap` | 185 | 38 | 46 | | | |
 
-Median and p95 are from 20 requests on an open connection. On live, the first request opens a new connection, but the server was already running with its data in memory. In local Docker the app had just been started: its first `/match` loads the model. We expect a similar wait on live after every deploy, but did not measure it there.
+Median and p95 are from 20 requests on an open connection. The first request opens a new connection. The live server was already running with its data in memory; the local app had just been started, and its model had already loaded in the background.
+
+**Server memory**
+
+| Container | Memory |
+|---|---|
+| backend, model loaded | 540 MB |
+| database | 30 MB |
+| frontend | 5 MB |
+| **Total** | **about 575 MB of 1.86 GB (31 %)** |
+
+Measured with `docker stats` 30 seconds after a restart, on the live server: AWS Lightsail with 2 GB RAM and 2 GB swap. Caddy and the system run outside the containers and are not included.
 
 ## Accessibility
 
@@ -78,20 +113,26 @@ axe could not decide some cases, mostly the contrast of texts and letters on the
 
 ## In short
 
-**Good:** the API answers fast, the layout hardly moves while loading, the app can be used without a mouse, and axe found nothing critical.
+**Good:** the API answers fast, also right after a restart once the model has loaded, the server has memory to spare, the layout hardly moves while loading, the app can be used without a mouse, and axe found nothing critical.
 
-**Weak:** on a slow phone the page stays empty for about 11 seconds, and the map code blocks it for another 2 to 3 seconds. The first empty-shop ranking after a restart is slow. In that ranking, screen readers may miss the fit.
+**Weak:** on a slow phone the first content still takes about 3 seconds, and the map code then blocks the page for about 2.5 seconds. In the empty-shop ranking, screen readers may miss the fit.
 
 ## Fixes, by impact
 
-1. **Compress the files on the live server** (`encode zstd gzip` in `deploy/Caddyfile`). The main script takes 8.6 of the 11 seconds on the slowed-down phone and would shrink to 28 % of its size, which should save about 6 seconds. It also makes the API answers smaller.
-2. **Load the map after the page.** Put MapLibre in its own file, so the form and the result show before the map. This shortens the empty page further and moves the blocking time behind the first content.
-3. **Load the model when the backend starts**, not with the first `/match` (7.3 s in local Docker).
-4. **Make the fit in the ranking readable for screen readers:** remove the `aria-label` and stop hiding the word.
-5. **Make the Match result panel focusable** (`tabindex="0"` with a name), so it scrolls with the keyboard in every browser.
-6. **Name the language buttons with their visible text**, for example "DE, Deutsch".
-7. **Add a link from the form to the result**, to skip the 15 Tab stops of the map.
-8. **Small ones:** use h2 instead of h3 on the report, and add a real `robots.txt` (the server now answers with the app's HTML page, which costs the SEO points).
+**Done**, with the results under "Before and after":
+
+- Compress the files and the API answers (gzip in `frontend/nginx.conf`, so it works in all three environments)
+- Load the map after the page
+- Load the model in the background when the backend starts
+
+**Still to do:**
+
+1. **Make the fit in the ranking readable for screen readers:** remove the `aria-label` and stop hiding the word.
+2. **Make the Match result panel focusable** (`tabindex="0"` with a name), so it scrolls with the keyboard in every browser.
+3. **Name the language buttons with their visible text**, for example "DE, Deutsch".
+4. **Shorten the blocking time of the map on phones**, for example by starting it only when the result is on the page. Needs a test first.
+5. **Add a link from the form to the result**, to skip the 15 Tab stops of the map.
+6. **Small ones:** use h2 instead of h3 on the report, and add a real `robots.txt` (the server now answers with the app's HTML page, which costs the SEO points).
 
 ## Usability test (planned)
 

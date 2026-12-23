@@ -11,30 +11,30 @@
       "page": "check-start",
       "mode": "mobile",
       "performanceRuns": [
-        27,
-        27,
-        27
+        50,
+        53,
+        50
       ],
-      "performance": 27,
+      "performance": 50,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 92,
-      "lcpMs": 11132,
-      "fcpMs": 11132,
-      "tbtMs": 2053,
+      "lcpMs": 3242,
+      "fcpMs": 3242,
+      "tbtMs": 2385,
       "cls": 0,
-      "speedIndexMs": 15715,
-      "transferKb": 2465,
+      "speedIndexMs": 8273,
+      "transferKb": 1050,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "710 ms"
+          "value": "600 ms"
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "value": "20.3 s"
+          "value": "12.4 s"
         },
         {
           "id": "mainthread-work-breakdown",
@@ -55,16 +55,6 @@
           "title": "Elements with visible text labels do not have matching accessible names."
         },
         {
-          "id": "unused-css-rules",
-          "title": "Reduce unused CSS",
-          "value": "Est savings of 81 KiB"
-        },
-        {
-          "id": "unused-javascript",
-          "title": "Reduce unused JavaScript",
-          "value": "Est savings of 724 KiB"
-        },
-        {
           "id": "robots-txt",
           "title": "robots.txt is not valid",
           "value": "15 errors found"
@@ -80,7 +70,7 @@
         {
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
-          "value": "Est savings of 1 KiB"
+          "value": "Est savings of 0 KiB"
         },
         {
           "id": "lcp-breakdown-insight",
@@ -93,7 +83,7 @@
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 450 ms"
+          "value": "Est savings of 170 ms"
         }
       ]
     },
@@ -101,30 +91,25 @@
       "page": "check-start",
       "mode": "desktop",
       "performanceRuns": [
-        69,
-        63,
-        65
+        70,
+        61,
+        64
       ],
-      "performance": 65,
+      "performance": 64,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 92,
-      "lcpMs": 1059,
-      "fcpMs": 1059,
-      "tbtMs": 737,
+      "lcpMs": 950,
+      "fcpMs": 950,
+      "tbtMs": 868,
       "cls": 0,
-      "speedIndexMs": 2329,
-      "transferKb": 2270,
+      "speedIndexMs": 2420,
+      "transferKb": 1202,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "520 ms"
-        },
-        {
-          "id": "interactive",
-          "title": "Time to Interactive",
-          "value": "2.5 s"
+          "value": "590 ms"
         },
         {
           "id": "bootup-time",
@@ -140,14 +125,9 @@
           "title": "Elements with visible text labels do not have matching accessible names."
         },
         {
-          "id": "unused-css-rules",
-          "title": "Reduce unused CSS",
-          "value": "Est savings of 82 KiB"
-        },
-        {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 723 KiB"
+          "value": "Est savings of 210 KiB"
         },
         {
           "id": "robots-txt",
@@ -165,7 +145,7 @@
         {
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
-          "value": "Est savings of 1 KiB"
+          "value": "Est savings of 0 KiB"
         },
         {
           "id": "network-dependency-tree-insight",
@@ -173,7 +153,8 @@
         },
         {
           "id": "render-blocking-insight",
-          "title": "Render-blocking requests"
+          "title": "Render-blocking requests",
+          "value": "Est savings of 110 ms"
         }
       ]
     },
@@ -181,40 +162,40 @@
       "page": "check-result",
       "mode": "mobile",
       "performanceRuns": [
-        26,
-        26,
-        26
+        58,
+        56,
+        54
       ],
-      "performance": 26,
+      "performance": 56,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 92,
-      "lcpMs": 10630,
-      "fcpMs": 10630,
-      "tbtMs": 2760,
-      "cls": 0.03,
-      "speedIndexMs": 17523,
-      "transferKb": 2590,
+      "lcpMs": 2581,
+      "fcpMs": 2581,
+      "tbtMs": 2582,
+      "cls": 0.037,
+      "speedIndexMs": 9562,
+      "transferKb": 1155,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "700 ms"
+          "value": "520 ms"
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "value": "21.5 s"
+          "value": "12.1 s"
         },
         {
           "id": "mainthread-work-breakdown",
           "title": "Minimize main-thread work",
-          "value": "6.3 s"
+          "value": "5.4 s"
         },
         {
           "id": "bootup-time",
           "title": "Reduce JavaScript execution time",
-          "value": "4.0 s"
+          "value": "3.3 s"
         },
         {
           "id": "valid-source-maps",
@@ -223,16 +204,6 @@
         {
           "id": "label-content-name-mismatch",
           "title": "Elements with visible text labels do not have matching accessible names."
-        },
-        {
-          "id": "unused-css-rules",
-          "title": "Reduce unused CSS",
-          "value": "Est savings of 79 KiB"
-        },
-        {
-          "id": "unused-javascript",
-          "title": "Reduce unused JavaScript",
-          "value": "Est savings of 688 KiB"
         },
         {
           "id": "robots-txt",
@@ -250,15 +221,11 @@
         {
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
-          "value": "Est savings of 1 KiB"
+          "value": "Est savings of 0 KiB"
         },
         {
           "id": "forced-reflow-insight",
           "title": "Forced reflow"
-        },
-        {
-          "id": "lcp-breakdown-insight",
-          "title": "LCP breakdown"
         },
         {
           "id": "network-dependency-tree-insight",
@@ -267,7 +234,7 @@
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 520 ms"
+          "value": "Est savings of 170 ms"
         }
       ]
     },
@@ -275,40 +242,40 @@
       "page": "check-result",
       "mode": "desktop",
       "performanceRuns": [
-        59,
         58,
-        61
+        61,
+        63
       ],
-      "performance": 59,
+      "performance": 61,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 92,
-      "lcpMs": 1488,
-      "fcpMs": 788,
-      "tbtMs": 1157,
-      "cls": 0.013,
-      "speedIndexMs": 2637,
-      "transferKb": 3629,
+      "lcpMs": 1478,
+      "fcpMs": 653,
+      "tbtMs": 1147,
+      "cls": 0.015,
+      "speedIndexMs": 2395,
+      "transferKb": 2569,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "530 ms"
+          "value": "580 ms"
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "value": "3.5 s"
+          "value": "3.6 s"
         },
         {
           "id": "mainthread-work-breakdown",
           "title": "Minimize main-thread work",
-          "value": "2.5 s"
+          "value": "2.7 s"
         },
         {
           "id": "bootup-time",
           "title": "Reduce JavaScript execution time",
-          "value": "2.0 s"
+          "value": "2.2 s"
         },
         {
           "id": "valid-source-maps",
@@ -319,19 +286,9 @@
           "title": "Elements with visible text labels do not have matching accessible names."
         },
         {
-          "id": "total-byte-weight",
-          "title": "Avoid enormous network payloads",
-          "value": "Total size was 3,654 KiB"
-        },
-        {
-          "id": "unused-css-rules",
-          "title": "Reduce unused CSS",
-          "value": "Est savings of 79 KiB"
-        },
-        {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 687 KiB"
+          "value": "Est savings of 189 KiB"
         },
         {
           "id": "robots-txt",
@@ -349,7 +306,7 @@
         {
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
-          "value": "Est savings of 1 KiB"
+          "value": "Est savings of 0 KiB"
         },
         {
           "id": "forced-reflow-insight",
@@ -362,7 +319,7 @@
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 2,520 ms"
+          "value": "Est savings of 130 ms"
         }
       ]
     }

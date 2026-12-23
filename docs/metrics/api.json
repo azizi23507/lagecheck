@@ -6,42 +6,42 @@
   "note": "cold: first request on a new connection; warm: same connection, one at a time",
   "live": {
     "/score": {
-      "coldMs": 366,
-      "warmMedianMs": 51,
-      "warmP95Ms": 79,
-      "answerKb": 24.3
+      "coldMs": 253,
+      "warmMedianMs": 44,
+      "warmP95Ms": 53,
+      "answerKb": 4.6
     },
     "/compare": {
-      "coldMs": 197,
-      "warmMedianMs": 76,
-      "warmP95Ms": 115,
-      "answerKb": 72.1
+      "coldMs": 167,
+      "warmMedianMs": 49,
+      "warmP95Ms": 62,
+      "answerKb": 11.8
     },
     "/match": {
-      "coldMs": 323,
-      "warmMedianMs": 219,
-      "warmP95Ms": 230,
-      "answerKb": 27.2
+      "coldMs": 408,
+      "warmMedianMs": 189,
+      "warmP95Ms": 201,
+      "answerKb": 4.9
     },
     "/heatmap": {
-      "coldMs": 140,
+      "coldMs": 185,
       "warmMedianMs": 38,
-      "warmP95Ms": 47,
-      "answerKb": 1.6
+      "warmP95Ms": 46,
+      "answerKb": 0.5
     }
   },
   "local": {
     "/score": {
-      "coldMs": 171,
+      "coldMs": 166,
       "warmMedianMs": 11,
-      "warmP95Ms": 11,
-      "answerKb": 24.3
+      "warmP95Ms": 12,
+      "answerKb": 4.6
     },
     "/match": {
-      "coldMs": 7309,
-      "warmMedianMs": 239,
-      "warmP95Ms": 248,
-      "answerKb": 27.2
+      "coldMs": 246,
+      "warmMedianMs": 238,
+      "warmP95Ms": 269,
+      "answerKb": 4.9
     }
   }
 }
