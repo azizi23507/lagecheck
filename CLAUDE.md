@@ -37,6 +37,7 @@ The API shows each factor's points rounded to 0.1 and the score as the rounded s
 - Weights live in `backend/app/weights.py`, fixed from our Munich tests (`model_analysis.py`, `fit_all_types.py`). Local context (L) stays in the code with weight 0 until Munich open data is loaded and tested.
 - An extra factor may be added per business type later if its Part A rating (1 to 5) averages 4 or more and its data is free and it passes a test.
 - The UI shows no good/risky verdict (team decision); the API still sends `verdict`. Reasons name the factors with the most points.
+- UI names: M is shown as "Schools and offices", D as "Low competition" (few points = many competitors). Compare calls scores up to 2 points apart "practically equal" and names the factor with the largest gap for the others.
 - `reliability`: "low" for car_repair (AUC 0.60, "this type is hard to predict from location"), "normal" for all others.
 - 22 business types (OSM tags as in `download_more.py`): cafe, bakery, fast_food, hair_salon, restaurant, bar, pub, ice_cream, pharmacy, supermarket, kiosk, convenience, clothes, beauty, florist, optician, bicycle, car_repair, butcher, chemist, mobile_phone, books.
 - Reference result (tests depend on it), Leopoldstraße 50, München, current map: florist, car_repair 92; pharmacy, bicycle 88; cafe, fast_food, restaurant, bar, pub, ice_cream, supermarket, kiosk, convenience, clothes, beauty, optician, butcher, chemist, mobile_phone, books 87; bakery, hair_salon 86. Café percentile 99.0.

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import S from "../strings.js";
 import { iconMarkup, iconOf } from "./icons.js";
 import { COLOURS, GROUPS } from "./markers.js";
@@ -20,12 +20,19 @@ function Marker({ id, icon }) {
 }
 
 export default function Legend({ places, competitorType, competitorPlural, competitors = true, rings, squares, visible, onToggle }) {
-  // open on large screens, closed under the map on phones
-  const [open] = useState(() => !window.matchMedia("(max-width: 760px)").matches);
-  if (!places && !rings && !squares) return null;
+  const box = useRef(null);
+  const empty = !places && !rings && !squares;
+  // When it first appears: open where the map has room for it next to the address, else closed
+  // (small windows, phones). Set before MapView fits the map, which leaves room for an open legend.
+  useLayoutEffect(() => {
+    if (!box.current) return;
+    const width = box.current.closest(".map-area")?.clientWidth || 0;
+    box.current.open = width >= 680 && window.matchMedia("(min-width: 761px) and (min-height: 760px)").matches;
+  }, [empty]);
+  if (empty) return null;
   const groups = GROUPS.filter((g) => competitors || g.id !== "competitors");
   return (
-    <details className="legend" open={open}>
+    <details className="legend" ref={box}>
       <summary>{S.legend.title}</summary>
       <ul>
         <li><span className="legend-pin" aria-hidden="true" />{S.legend.address}</li>

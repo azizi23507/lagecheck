@@ -23,11 +23,29 @@ function fromParams(params) {
   return list;
 }
 
+// Scores up to this many points apart count as practically equal.
+const CLOSE = 2;
+
 // The summary is a fact about the scores, not a recommendation.
 function summary(results) {
   const top = Math.max(...results.map((r) => r.score));
-  const letters = results.map((r, i) => (r.score === top ? LETTERS[i] : null)).filter(Boolean);
-  return letters.length === 1 ? S.compare.highest(letters[0], top) : S.compare.tie(letters, top);
+  const near = results.map((r, i) => ({ letter: LETTERS[i], score: r.score })).filter((r) => top - r.score <= CLOSE);
+  if (near.length === 1) return S.compare.highest(near[0].letter, top);
+  if (near.every((r) => r.score === top)) return S.compare.tie(near.map((r) => r.letter), top);
+  return S.compare.equal(near);
+}
+
+// For each address that is not close to the best one: the factor where it loses the most points.
+function differences(results) {
+  const best = results.reduce((a, b) => (b.score > a.score ? b : a));
+  return results.filter((r) => best.score - r.score > CLOSE).map((r) => {
+    const gap = (f) => best.points[f] - r.points[f];
+    const factor = FACTORS.reduce((a, b) => (gap(b) > gap(a) ? b : a));
+    return S.compare.difference({
+      letter: LETTERS[results.indexOf(r)], best: LETTERS[results.indexOf(best)], gap: best.score - r.score,
+      factor, points: r.points[factor].toFixed(1), bestPoints: best.points[factor].toFixed(1),
+    });
+  });
 }
 
 export default function CompareScreen({ params, types }) {
@@ -128,6 +146,7 @@ export default function CompareScreen({ params, types }) {
           <div className="result" key={key}>
             <h2>{S.compare.title(label)}</h2>
             <p className="summary">{summary(results)}</p>
+            {differences(results).map((text) => <p className="difference" key={text}>{text}</p>)}
             <p className="score-context">{S.score.context}</p>
             <div className="map-choice" role="group" aria-label={S.compare.onMap}>
               <span className="map-choice-label" aria-hidden="true">{S.compare.onMap}</span>
