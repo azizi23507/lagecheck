@@ -35,19 +35,24 @@ Try: http://localhost:8000/score?address=Leopoldstraße%2050&type=cafe
 
 Tests: `cd backend && pytest -q`
 
+## Deployment
+
+Live: https://getlagecheck.duckdns.org (AWS Lightsail, Frankfurt). To try a pull request before merging, start a GitHub Codespace on its branch. Setup, updates, rollback and checks: [docs/deploy.md](docs/deploy.md).
+
 ## Status
 
 - Now: area score for 22 business types (service 1) and empty-shop ranking (service 2) on Munich data (OpenStreetMap as of 17 Dec 2026, Zensus 2022; our tests and the service 2 training use the map of 1 Jan 2020). Rebuilding the data and the model: `data/README.md`.
 - The PostGIS database is used as the lasting cache of geocoded addresses.
 - Next: OpenStreetMap, Zensus 2022 and GTFS in PostGIS too, weights from interviews.
-- Later: opportunity model (ML), PDF report, deployment on AWS Frankfurt.
+- Later: opportunity model (ML), PDF report, automatic deployment after a merge.
 
 ## Repository
 
     backend/     FastAPI, scoring, data import
     frontend/    React app
     ml/          opportunity model (later)
-    docs/        API contract, interviews
+    docs/        API contract, deployment, interviews
+    deploy/      Caddy config of the live server
     data/        downloaded raw data (not in git)
 
 ## Address suggestions
