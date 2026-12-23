@@ -17,11 +17,11 @@ Both use the Zensus 2022 grid (`population_0.parquet`) and the same 6,108 refere
 | `backend/app/data/munich_population.csv.gz` | 0.1 MB | yes | service 1 (residents) |
 | `backend/app/data/munich_grid.json.gz` | 0.4 MB | yes | both (6,108 reference squares) |
 | `backend/app/data/osm_2020/` (the same 3 files) | 1.6 MB | yes | tests against the scripts |
-| `backend/app/data/munich_buildings.csv.gz` | 12.0 MB | **no** | service 2 (building at the address) |
+| `backend/app/data/munich_buildings.csv.gz` | 12.0 MB | yes | service 2 (building at the address) |
 | `backend/app/data/osm_2020/munich_buildings.csv.gz` | 11.8 MB | **no** | service 2 training and its test |
-| `backend/app/models/landlord.joblib` | 13.1 MB | **no** | service 2 (trained model) |
+| `backend/app/models/landlord.joblib` | 13.1 MB | yes | service 2 (trained model) |
 
-Without the files that are not in git the API still runs: `/score`, `/compare` and `/heatmap` work, `/match` and `/previous-uses` return 503 "model not built yet", and the service 2 tests are skipped (as in CI).
+The API runs with the files in git. Only the 2020 building table is not in git: it is needed to train the model and for the tests that check the model against the test script, which are skipped without it (as in CI).
 
 ### Rebuild
 
@@ -47,7 +47,7 @@ From `backend/`, with the packages of `requirements.txt` and `scripts/requiremen
 
           python scripts/build_munich_data.py C:/Users/<you>/Documents/Lagecheck_data current
 
-   d. Set `mapDate` in `frontend/src/strings.js` to the new date, and update the Leopoldstraße 50 values in `tests/test_scoring.py` and `CLAUDE.md`.
+   d. Set `mapDate` in `frontend/src/strings.en.js` and `strings.de.js` to the new date, and update the Leopoldstraße 50 values in `tests/test_scoring.py` and `CLAUDE.md`.
 
    One difference to the 2020 download: bus stops count as `highway=bus_stop` on nodes **and** ways. In 2020 the tag was on nodes (64 ways); since then Munich mappers moved most stops onto platform ways (2,045), so nodes alone would lose more than half of them.
 

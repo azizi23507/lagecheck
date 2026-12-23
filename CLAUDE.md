@@ -53,7 +53,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 ## Data
 - The app: Munich, OpenStreetMap from a Geofabrik extract as of 17 Dec 2026 (the API says "Map data as of 17 Dec 2026"), Zensus 2022 100 m grid, OSM building outlines. Bus stops count as `highway=bus_stop` on nodes and ways (mappers moved most stops onto platform ways since 2020).
 - Our tests and the service 2 training: the map of 1 Jan 2020 (`Lagecheck_data`, files of our tests) in `backend/app/data/osm_2020/`. The 6,108 reference squares, the weights and the trained model come from it and do not change with a new map.
-- Derived files in `backend/app/data/` (current) and `backend/app/data/osm_2020/` (2020): `munich_points.csv.gz` (1.3 / 1.0 MB), `munich_population.csv.gz` (0.1 MB), `munich_grid.json.gz` (0.4 MB) are in git. `munich_buildings.csv.gz` (12.0 / 11.8 MB) and `backend/app/models/landlord.joblib` (13.1 MB) are not: rebuild them (see How to run and `data/README.md`). Service 2 tests are skipped without them (as in CI).
+- Derived files in `backend/app/data/` (current) and `backend/app/data/osm_2020/` (2020): `munich_points.csv.gz` (1.3 / 1.0 MB), `munich_population.csv.gz` (0.1 MB), `munich_grid.json.gz` (0.4 MB), all in git. In git too, for service 2: the current `munich_buildings.csv.gz` (12.0 MB) and `backend/app/models/landlord.joblib` (13.1 MB). Not in git: `osm_2020/munich_buildings.csv.gz` (11.8 MB), only needed to train the model and for the tests that check it against the test script; these are skipped without it (as in CI). To rebuild, see How to run and `data/README.md`.
 - scikit-learn is pinned to 1.10.0 in `backend/requirements.txt`: the saved model only loads with that version. Train again after changing it.
 - `backend/app/demo_data/addresses.json`: saved demo addresses (Leopoldstraße 50, Siegfriedstraße 11, Herzogstraße 61; Maria-Nindl-Platz 2, a middle score; Geißblattstraße 4, a quiet area). Café on the current map: 87, 88, 83, 66, 47.
 - Next: PostGIS with OpenStreetMap (Geofabrik Oberbayern), Zensus 2022, GTFS (MVV / gtfs.de), Munich open data, behind `data_source.py` with the same return format. Only geocoding (Nominatim, cached, max 1 request/s) and the address suggestions (Photon, public server for the demo only, cached, 3 s timeout) are live.
@@ -75,7 +75,7 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 ## Rules
 - No Claude or AI attribution lines (Co-Authored-By etc.) in commits or pull requests.
 - `main` always works. Work on a branch, merge by pull request.
-- Never commit `.env`, keys or large data files.
+- Never commit `.env` or keys. Large data files stay out of git, except the two files service 2 needs to run (`munich_buildings.csv.gz`, `landlord.joblib`, about 25 MB). Retrain the model only when needed, because every new version stays in the git history.
 - If the API response format changes, update `docs/api.md` and the mock files in the same pull request.
 - Plain, simple code; comments in English.
 
@@ -87,7 +87,7 @@ or without Docker:
     cd backend && pip install -r requirements.txt && uvicorn app.main:app --reload --port 8000
     cd frontend && npm install && npm run dev       # http://localhost:5173
 
-Build the files that are not in git (service 2), from `backend/` (current map: download and convert first, see `data/README.md`):
+Rebuild the tables and the model (only for a new map or a new scikit-learn version), from `backend/` (current map: download and convert first, see `data/README.md`):
     pip install -r scripts/requirements.txt
     python scripts/build_munich_data.py <path to Lagecheck_data> 2020
     python scripts/build_munich_data.py <path to Lagecheck_data> current

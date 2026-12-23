@@ -17,7 +17,7 @@ Output (in the folder of the map):
     munich_population.csv.gz   residents per 100 m cell around Munich                     (in git)
     munich_grid.json.gz        the 6,108 reference squares (200 m): raw values per factor
                                and type (service 1), the 39 location factors (service 2) (in git)
-    munich_buildings.csv.gz    building boxes, floors and kind (service 2)               (NOT in git, about 10 MB)
+    munich_buildings.csv.gz    building boxes, floors and kind (service 2)               (12 MB; the 2020 one is NOT in git)
 
 Reference squares and service 2 factors as in landlord_test.load_city; building
 table as in building_test.load_buildings.
