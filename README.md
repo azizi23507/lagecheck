@@ -37,7 +37,7 @@ The tests behind both are in [analysis/](analysis/README.md).
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     B["Browser<br/>React, MapLibre"] --> C["Caddy<br/>HTTPS"]
     subgraph D[Docker Compose]
         N["nginx<br/>app files"] -->|"/api/"| A["FastAPI<br/>score and model"]
