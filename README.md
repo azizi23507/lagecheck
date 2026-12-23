@@ -104,11 +104,11 @@ The scripts in `analysis/` test both services on real openings and closures in M
 | `frontend/` | React app |
 | `analysis/` | the tests behind the score and the model |
 | `deploy/` | Caddy config of the live server |
-| `docs/` | API and deployment |
+| `docs/` | API, deployment and metrics |
 | `.devcontainer/` | the stage environment (Codespaces) |
 | `.github/` | CI |
 
-More: [API](docs/api.md) · [Deployment](docs/deploy.md)
+More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Metrics](docs/metrics.md)
 
 ## Credits
 

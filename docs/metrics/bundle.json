@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-23",
+  "files": [
+    {
+      "file": "index.css",
+      "type": "css",
+      "rawKb": 90.3,
+      "gzipKb": 14.6
+    },
+    {
+      "file": "index.js",
+      "type": "js",
+      "rawKb": 1368.4,
+      "gzipKb": 386.7
+    },
+    {
+      "file": "maplibre-gl-worker.mjs",
+      "type": "js",
+      "rawKb": 512.3,
+      "gzipKb": 148.4
+    }
+  ],
+  "js": {
+    "rawKb": 1880.7,
+    "gzipKb": 535.1
+  },
+  "css": {
+    "rawKb": 90.3,
+    "gzipKb": 14.6
+  }
+}

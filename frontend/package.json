@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "screenshots": "node scripts/screenshots.mjs",
     "check:strings": "node scripts/check-strings.mjs",
-    "check:map": "node scripts/check-map.mjs"
+    "check:map": "node scripts/check-map.mjs",
+    "metrics": "node scripts/measure.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",
@@ -21,6 +22,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@vitejs/plugin-react": "^6.3.1",
     "vite": "^8.4.4"
