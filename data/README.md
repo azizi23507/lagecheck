@@ -61,4 +61,4 @@ To refresh the expected values of `tests/test_against_scripts.py` (they come fro
 
     python scripts/make_test_values.py C:/Users/<you>/Documents/Lagecheck_data
 
-Sources: © OpenStreetMap contributors (ODbL); Zensus 2022, Statistisches Bundesamt (Destatis), Datenlizenz Deutschland.
+Sources: © OpenStreetMap contributors (ODbL); Zensus 2022, Statistisches Bundesamt (Destatis), Datenlizenz Deutschland. Licences of every file: [DATA_LICENSE.md](../DATA_LICENSE.md).

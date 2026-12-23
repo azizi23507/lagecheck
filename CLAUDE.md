@@ -76,6 +76,8 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - `.devcontainer/` the stage environment: a GitHub Codespace that starts the app from any branch
 - `deploy/` config of the live server (`Caddyfile`)
 - `docs/deploy.md` the three environments (dev, stage, live), server setup, update, rollback and checks
+- `LICENSE` MIT, for the code; `DATA_LICENSE.md` the licences of the data and the model (ODbL, Datenlizenz Deutschland): add every new data source there
+- `CONTRIBUTING.md` how to run, test and contribute; also `CODE_OF_CONDUCT.md`, `SECURITY.md` and the issue templates in `.github/ISSUE_TEMPLATE/`
 
 ## Rules
 - No Claude or AI attribution lines (Co-Authored-By etc.) in commits or pull requests.
