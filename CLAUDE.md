@@ -73,6 +73,9 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - `backend/tests/` pytest; run `cd backend && pytest -q`. `test_against_scripts.py` checks the backend against the test scripts. The database tests in `test_db.py` only run with a `DATABASE_URL` that answers (skipped in the CI pytest job; the Docker job checks `/health` instead).
 - `frontend/` React (Vite) app: Check, Compare, Match and Report screens, map with MapLibre (OpenFreeMap tiles, place markers with Maki and Temaki icons, both CC0; U-Bahn blue with a white U, S-Bahn green with a white S; magnets grey-violet, as green is the S-Bahn; all layers are on at the start). UI in German ("Sie") and English: all text in `src/strings.en.js` and `src/strings.de.js` (`npm run check:strings` fails if one is missing), language from the link (`lang=`), the last choice or the browser. Design tokens in `src/styles/tokens.css`, mock data in `public/mock/`. See `frontend/README.md`.
 - `docs/api.md` the API contract between backend and frontend, including the error codes (`not_found`, `outside`, `unknown_type`, `unknown_previous_use`, `invalid_point`, `model_not_built`).
+- `.devcontainer/` the stage environment: a GitHub Codespace that starts the app from any branch
+- `deploy/` config of the live server (`Caddyfile`)
+- `docs/deploy.md` the three environments (dev, stage, live), server setup, update, rollback and checks
 
 ## Rules
 - No Claude or AI attribution lines (Co-Authored-By etc.) in commits or pull requests.
