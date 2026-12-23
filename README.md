@@ -2,101 +2,76 @@
 
 [![CI](https://github.com/azizi23507/lagecheck/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/azizi23507/lagecheck/actions/workflows/ci.yml)
 
-Lagecheck scores street addresses in Munich for small businesses such as cafés, bakeries or hair salons. It uses free open data about shops, residents, schools, offices, public transport and competitors, and it explains every score.
+Lagecheck scores street addresses in Munich for small businesses such as cafés, bakeries or hair salons. It uses only free open data, covers 22 business types and shows the reasons behind every result.
 
 **Live app: https://getlagecheck.duckdns.org**
 
-- **Check an address:** enter an address and a business type, get a score from 0 to 100, the reasons and a map. You can also compare 2 to 3 addresses.
-- **Match an empty shop:** enter the address of an empty shop, get the business types ranked by how well they fit.
-
 > Estimate based on public data, no guarantee of business success.
-
-[Contributing](CONTRIBUTING.md) · [Deployment](docs/deploy.md) · [API](docs/api.md) · [Code license (MIT)](LICENSE) · [Data licences](DATA_LICENSE.md) · [Security](SECURITY.md)
 
 University project, Digital Product Development, TH Deggendorf, winter semester 2026/27.
 Team: Aziz (backend, frontend, data), Sammy and Isabel (business).
 
-## How the score works
+## Two services
 
-Five factors are compared with 6,108 places all over Munich: shops nearby, residents, magnets (schools, universities, supermarkets, offices), public transport and competition. Each business type has its own weights:
+- **Check my address**, for business owners: an address and a business type give a score from 0 to 100, the points of each factor, the reasons, a map and better spots nearby. Two or three addresses can be compared.
+- **Match my empty shop**, for landlords and brokers: the address of an empty shop gives a ranking of the business types most likely to open there, with reasons.
 
-    Score = 100 × (w1 × shops + w2 × residents + w3 × magnets + w4 × transit + w5 × (1 − competition))
+## How it works
 
-The app shows the points of each factor, and they add up to the score. The empty-shop ranking uses a model trained on 4,449 shop openings in Munich since 2020.
+**The area score** combines five factors:
 
-## Run it
+| Factor | What it counts |
+|---|---|
+| Shops | shops and gastronomy within 200 m |
+| Residents | people living within 500 m |
+| Schools and offices | schools, universities, supermarkets and offices within 500 m |
+| Public transport | rail stations within 600 m and bus stops within 300 m |
+| Competition | businesses of the same type within 300 m (fewer is better) |
 
-    cp .env.example .env
-    docker compose up --build
+Each factor is ranked against 6,108 reference squares across the city, so the score says how an address compares with the rest of Munich. It is a weighted sum. Nearby shops count for about half, because they were the strongest sign of new openings in our tests. The other weights depend on the business type.
 
-App: http://localhost:5173, API docs: http://localhost:8000/docs (both only reachable from the same computer)
+**The empty-shop ranking** is a learned model: the average of a logistic regression and a random forest. It was trained on 4,449 shops that opened in Munich since 2020 and uses 73 factors about the location, the previous use and the building. In our test on Munich, the type that really opened was among the top 3 in 50.2 % of cases, against 37.1 % when always guessing the most common types. Four rare types have too few openings to learn from and only get their area score.
 
-Docker also starts a PostGIS database. It keeps the addresses found with Nominatim, so they are not looked up again after a restart. http://localhost:8000/health shows `"db": "ok"` when it is connected.
+The tests behind both are in [analysis/](analysis/README.md).
 
-Without Docker (works without a database too):
+## Architecture
 
-    cd backend
-    pip install -r requirements.txt
-    uvicorn app.main:app --reload --port 8000
+```mermaid
+flowchart LR
+    B["Browser<br/>React, MapLibre"] --> C["Caddy<br/>HTTPS"]
+    subgraph D[Docker Compose]
+        N["nginx<br/>app files"] -->|"/api/"| A["FastAPI<br/>score and model"]
+        A --> P[("PostGIS<br/>geocoding cache")]
+    end
+    C --> N
+```
 
-Try: http://localhost:8000/score?address=Leopoldstraße%2050&type=cafe
+- **Frontend:** React and MapLibre, in German and English, served by nginx.
+- **Backend:** FastAPI. It loads the prepared map tables and the trained model from files, and looks up addresses with Nominatim. PostGIS stores found addresses, so none is looked up twice.
+- **Environments:** everything runs in Docker Compose (`docker compose up --build`). Stage is a GitHub Codespace, live is a server on AWS Lightsail behind Caddy.
+- **CI:** GitHub Actions runs the backend tests, builds the frontend and checks the whole app in a real browser.
 
-Tests: `cd backend && pytest -q`
+## Data sources
 
-## Frontend
-
-With the backend running on port 8000 (Node 24):
-
-    cd frontend
-    npm install
-    npm run dev
-
-| Setting | Default | Meaning |
-|---|---|---|
-| `VITE_API_URL` | `/api` | where the API is (a path on the same server, or a full URL) |
-| `VITE_USE_MOCKS` | `false` | `true`: use the example files in `public/mock/` instead of the API |
-
-Both are read when the app is built or started, see `frontend/.env.example`.
-
-- Mock mode (`VITE_USE_MOCKS=true npm run dev`) needs no backend, but only knows the saved examples: Leopoldstraße 50 as a café, and compared with Herzogstraße 61.
-- `npm run check:map` checks in a real browser that the running app draws the map without errors.
-- `npm run check:strings` checks that every text exists in English and German.
-- `npm run screenshots` saves every screen, for desktop and phone, to `frontend/screenshots/` (not in git; `UI_LANG=de` for German).
-
-`check:map` and `screenshots` need a browser once: `npx playwright install chromium`.
-
-## Deployment
-
-Live: https://getlagecheck.duckdns.org (AWS Lightsail, Frankfurt). To try a pull request before merging, start a GitHub Codespace on its branch. Setup, updates, rollback and checks: [docs/deploy.md](docs/deploy.md).
-
-## Status
-
-- Now: area score for 22 business types (service 1) and empty-shop ranking (service 2) on Munich data (OpenStreetMap as of 17 Dec 2026, Zensus 2022; our tests and the service 2 training use the map of 1 Jan 2020). Rebuilding the data and the model: `data/README.md`.
-- The PostGIS database is used as the lasting cache of geocoded addresses.
-- Next: OpenStreetMap, Zensus 2022 and GTFS in PostGIS too, weights from interviews.
-- Later: opportunity model (ML), PDF report, automatic deployment after a merge.
+- **OpenStreetMap:** shops, gastronomy, schools, offices, stations, bus stops and building outlines (map of 17 Dec 2026; tests and model training use the map of 1 Jan 2020). © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0
+- **Zensus 2022:** residents per 100 m grid cell. © Statistisches Bundesamt (Destatis), Datenlizenz Deutschland – Namensnennung – Version 2.0
 
 ## Repository
 
-    backend/     FastAPI, scoring, data scripts
-    frontend/    React app
-    docs/        API contract, deployment
-    deploy/      Caddy config of the live server
-    analysis/    the tests behind the score and the model
-    data/        downloaded raw data (not in git)
+| Folder | Content |
+|---|---|
+| `backend/` | FastAPI app, scoring, model, data scripts and tests |
+| `frontend/` | React app |
+| `analysis/` | the tests behind the score and the model |
+| `data/` | what each data file is and where it comes from |
+| `deploy/` | Caddy config of the live server |
+| `docs/` | API and deployment |
+| `.devcontainer/` | the stage environment (Codespaces) |
+| `.github/` | CI and issue templates |
 
-## Address suggestions
-
-While typing, the app suggests Munich addresses from Photon (photon.komoot.io, OpenStreetMap data); a picked suggestion sends its point, so the address is not looked up again. **The public Photon server is for the demo only:** a real launch needs our own Photon server or a paid plan. Without Photon the demo addresses are suggested.
+More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Data files](data/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Credits
-
-**Data**
-
-- © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0
-- Zensus 2022: © Statistisches Bundesamt (Destatis), Datenlizenz Deutschland – Namensnennung – Version 2.0
-
-Details for every file: [DATA_LICENSE.md](DATA_LICENSE.md).
 
 **Online services**
 
@@ -132,8 +107,6 @@ The U-Bahn and S-Bahn markers are our own drawings, not the official signs.
 | [pandas](https://pandas.pydata.org/) (data scripts) | BSD-3-Clause |
 | [Apache Arrow](https://arrow.apache.org/) (data scripts) | Apache-2.0 |
 | [pyosmium](https://osmcode.org/pyosmium/) (data scripts) | BSD-2-Clause |
-
-The full lists are in `frontend/package-lock.json`, `backend/requirements.txt` and `backend/scripts/requirements.txt`.
 
 ## License
 

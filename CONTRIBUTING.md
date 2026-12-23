@@ -2,23 +2,11 @@
 
 Thank you for helping with Lagecheck. By contributing you agree that your code is published under the [MIT License](LICENSE). Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Run it
+## Run and test
 
-You need Docker.
+`docker compose up --build` starts the whole app. Before every push, run `pytest -q` in `backend/` and `npm run build` in `frontend/`.
 
-    cp .env.example .env
-    docker compose up --build
-
-Then open http://localhost:5173. How to run the parts without Docker is in [README.md](README.md).
-
-## Test it
-
-Run both before every push:
-
-    cd backend && pip install -r requirements.txt && pytest -q
-    cd frontend && npm install && npm run build
-
-If you changed texts in the app, also run `npm run check:strings`: every text needs a German and an English version.
+A new text in the app needs a German and an English version; `npm run check:strings` checks that.
 
 ## Workflow
 
@@ -36,8 +24,8 @@ If you changed texts in the app, also run `npm run check:strings`: every text ne
 
 ## Where the documentation is
 
-- [README.md](README.md): overview and how to run it
+- [README.md](README.md): what Lagecheck is and how it is built
 - [docs/api.md](docs/api.md): the API between backend and frontend
-- [docs/deploy.md](docs/deploy.md): environments, server and updates
-- [data/README.md](data/README.md): where the data comes from and how to rebuild it
+- [docs/deploy.md](docs/deploy.md): environments, server, updates and CI
+- [data/README.md](data/README.md): what each data file is and where it comes from
 - [analysis/README.md](analysis/README.md): the tests behind the score and the model
