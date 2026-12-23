@@ -16,7 +16,7 @@ const q = (params) => "?" + new URLSearchParams(params);
 
 // [name, path, options]  options.route: fake an API answer; options.type: text to type into the
 // address field (suggestions); options.keys: keys to press after that; options.click: button text to click;
-// options.zoom: map zoom to show; options.popup: open the popup of the nearest competitor (or shop)
+// options.phone: only at 375 px; options.zoom: map zoom to show; options.popup: open the popup of the nearest competitor (or shop)
 const SHOTS = [
   ["check-start", "/check"],
   ["check-suggest-leopoldstr", "/check", { type: "Leopoldstr" }],
@@ -42,6 +42,7 @@ const SHOTS = [
   ["compare-three-show-b", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" }), { click: "B" }],
   ["match-start", "/match"],
   ["match-leopold", "/match" + q({ address: LEO, previous_use: "none" })],
+  ["match-leopold-all", "/match" + q({ address: LEO, previous_use: "none" }), { click: "Show all 18 types", phone: true }],
   ["match-herzog-previous-cafe", "/match" + q({ address: HERZOG, previous_use: "cafe" })],
   ["match-unavailable", "/match" + q({ address: LEO, previous_use: "none" }), { route: { path: "**/api/{match,previous-uses}**", status: 503 } }],
   ["report-leopold-cafe", "/report" + q({ address: LEO, type: "cafe" })],
@@ -58,6 +59,7 @@ for (const [width, height] of WIDTHS) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   for (const [name, path, opt = {}] of SHOTS) {
     if (ONLY && !ONLY.some((w) => name.includes(w))) continue;
+    if (opt.phone && width > 800) continue;
     const page = await context.newPage();
     page.on("console", (m) => { if (m.type() === "error") console.log(`  console (${name}): ${m.text()}`); });
     if (opt.route) {

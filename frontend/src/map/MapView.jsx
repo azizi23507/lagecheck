@@ -38,11 +38,21 @@ function squareFeatures(squares) {
   };
 }
 
-// Room around the fitted area; on large screens the search form floats over the top of the map.
+// Room around the fitted area. On large screens the search form floats over the top of the map and
+// the legend over the bottom left, so the address goes into the free part next to them.
 function padding(container) {
-  const form = container.closest(".map-area")?.querySelector(".search");
-  const floating = form && getComputedStyle(form).position === "absolute";
-  return { top: floating ? form.offsetTop + form.offsetHeight + 24 : 40, bottom: 40, left: 40, right: 56 };
+  const room = { top: 40, bottom: 40, left: 40, right: 56 };
+  const area = container.closest(".map-area");
+  const floats = (el) => el && getComputedStyle(el).position === "absolute";
+  const form = area?.querySelector(".search");
+  const legend = area?.querySelector(".legend");
+  if (floats(form)) room.top = form.offsetTop + form.offsetHeight + 24;
+  if (floats(legend)) {
+    const left = legend.offsetLeft + legend.offsetWidth + 24;
+    if (!legend.open) room.bottom = container.clientHeight - legend.offsetTop + 16;
+    else if (container.clientWidth - left - room.right >= 240) room.left = left;
+  }
+  return room;
 }
 
 function pinElement(label, title, dim) {

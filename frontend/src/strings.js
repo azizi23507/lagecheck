@@ -47,9 +47,9 @@ const S = {
   factors: {
     shops: "Shops",
     residents: "Residents",
-    magnets: "Magnets",
+    magnets: "Schools and offices",
     transit: "Transit",
-    competition: "Competition",
+    competition: "Low competition",   // few points = many competitors
   },
   factorHelp: {
     shops: "Shops and restaurants within 200 m",
@@ -106,7 +106,7 @@ const S = {
     busStops: "Bus stops, within 300 m",
     magnets: "Schools, universities, supermarkets, offices, within 500 m",
     ring200: "200 m: shops",
-    ring500: "500 m: residents and magnets",
+    ring500: "500 m: residents, schools, offices",
     better: "Squares that score higher",
   },
 
@@ -124,7 +124,13 @@ const S = {
     score: "Area score",
     mainReason: "Main reason",
     highest: (letter, score) => `${letter} has the highest score (${score}).`,
-    tie: (letters, score) => `${letters.join(" and ")} share the highest score (${score}).`,
+    tie: (letters, score) => `${list(letters)} share the highest score (${score}).`,
+    // scores this close say the same about the areas
+    equal: (items) => `${list(items.map((i) => `${i.letter} (${i.score})`))} are practically equal.`,
+    // why an address scores less: the factor with the largest gap to the best address
+    difference: (d) =>
+      `${d.letter} scores ${d.gap} points less than ${d.best}. Biggest difference: ${S.compare.factor[d.factor]}, ${d.points} instead of ${d.bestPoints} points.`,
+    factor: { shops: "shops", residents: "residents", magnets: "schools and offices", transit: "transit", competition: "competition" },
     onMap: "On the map",
     showOnMap: (letter, address) => `Show ${letter}, ${address}, on the map`,
   },
@@ -148,6 +154,8 @@ const S = {
     fit: { strong: "Strong", good: "Good", medium: "Medium", weak: "Weak" },
     fitScale: (word) => `Fit: ${word}`,
     noReasons: "No single factor stands out",
+    showAll: (n) => `Show all ${n} types`,
+    showTop: (n) => `Show only the top ${n}`,
   },
 
   states: {
@@ -204,6 +212,11 @@ export const PLURALS = {
 
 function capitalise(s) {
   return s ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+// "A", "A and B", "A, B and C"
+function list(items) {
+  return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
 function article(label) {

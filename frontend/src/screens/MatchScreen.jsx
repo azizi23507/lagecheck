@@ -4,10 +4,9 @@ import { api } from "../api.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
-import FitScale from "../components/FitScale.jsx";
+import Ranking from "../components/Ranking.jsx";
 import Sources from "../components/Sources.jsx";
 import { ErrorBlock, Skeleton, StartBlock } from "../components/StateBlock.jsx";
-import { keepUnits, percent } from "../format.js";
 
 export default function MatchScreen({ params }) {
   const use = params.previous_use || "none";
@@ -84,30 +83,7 @@ export default function MatchScreen({ params }) {
 
             <h3>{S.match.rankingTitle}</h3>
             <p className="muted">{S.match.rankingNote}</p>
-            <table className="ranking">
-              <thead>
-                <tr>
-                  <th scope="col">{S.match.col.type}</th>
-                  <th scope="col" className="num">{S.match.col.chance}</th>
-                  <th scope="col" className="num">{S.match.col.vsAverage}</th>
-                  <th scope="col">{S.match.col.fit}</th>
-                  <th scope="col" className="num">{S.match.col.areaScore}</th>
-                  <th scope="col">{S.match.col.reasons}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {m.ranking.map((row) => (
-                  <tr key={row.type}>
-                    <th scope="row">{row.label}</th>
-                    <td className="num" data-label={S.match.col.chance}>{percent(row.chance)}</td>
-                    <td className="num" data-label={S.match.col.vsAverage}>{row.vs_average.toFixed(1)}×</td>
-                    <td data-label={S.match.col.fit}><FitScale fit={row.fit} /></td>
-                    <td className="num" data-label={S.match.col.areaScore}>{row.area_score}</td>
-                    <td className="reasons-cell">{row.reasons.length ? keepUnits(row.reasons.join("; ")) : S.match.noReasons}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <Ranking rows={m.ranking} />
 
             <h3>{S.match.rareTitle}</h3>
             <p className="muted">{S.match.rareNote}</p>
