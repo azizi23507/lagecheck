@@ -163,6 +163,8 @@ const S = {
 
   states: {
     loading: "Loading",
+    mapLoading: "Map is loading",
+    mapFailed: "The map could not be loaded. Please reload the page.",
     notFound: "We could not find this address. Check the spelling and the house number.",
     outside: "This address is outside Munich. Lagecheck covers Munich for now.",
     compareFailed: "One of the addresses could not be checked. Check that each one is a Munich address with a house number.",

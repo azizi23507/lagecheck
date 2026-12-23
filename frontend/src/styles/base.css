@@ -122,6 +122,9 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .map-area { position: relative; min-width: 0; }
 .map-wrap { position: absolute; inset: 0; }
 .map { width: 100%; height: 100%; background: var(--paper); }
+/* placeholder until the map code has arrived: same box, so nothing moves */
+.map:empty { display: flex; align-items: center; justify-content: center; }
+.map:empty::before { content: attr(data-note); color: var(--muted); font-size: var(--text-s); }
 
 .search {
   position: absolute; top: var(--s4); left: var(--s4); z-index: 2;

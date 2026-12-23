@@ -162,6 +162,8 @@ const S = {
 
   states: {
     loading: "Wird geladen",
+    mapLoading: "Karte wird geladen",
+    mapFailed: "Die Karte konnte nicht geladen werden. Bitte laden Sie die Seite neu.",
     notFound: "Wir konnten diese Adresse nicht finden. Prüfen Sie die Schreibweise und die Hausnummer.",
     outside: "Diese Adresse liegt außerhalb von München. Lagecheck deckt vorerst nur München ab.",
     compareFailed: "Eine der Adressen konnte nicht geprüft werden. Achten Sie darauf, dass jede eine Münchner Adresse mit Hausnummer ist.",

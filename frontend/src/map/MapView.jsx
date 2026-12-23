@@ -1,16 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import * as maplibregl from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
-import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { loadStyle, MAP_FONT } from "./mapStyle.js";
 import { bounds, circle, square } from "./geo.js";
 import Legend from "./Legend.jsx";
 import { addIcons } from "./icons.js";
 import { GROUPS, addMarkerLayers, markerAt, pointFeatures, popupContent, setGroupVisible } from "./markers.js";
 import S, { PLURALS } from "../strings.js";
-
-// MapLibre finds its worker next to its own file, which a bundler moves, so say where it is.
-maplibregl.setWorkerUrl(workerUrl);
 
 const MUNICH = [11.575, 48.137];
 const EMPTY = { type: "FeatureCollection", features: [] };
@@ -114,8 +108,10 @@ function addLayers(map) {
 export default function MapView({ pins = [], places, type, competitors = true, rings, squares, focus, legend = true, still = false, onImage, label }) {
   const box = useRef(null);
   const mapRef = useRef(null);
+  const libRef = useRef(null);         // MapLibre, once its code has arrived
   const markers = useRef([]);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [visible, setVisible] = useState(() => Object.fromEntries(GROUPS.map((g) => [g.id, g.on])));
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
@@ -124,8 +120,9 @@ export default function MapView({ pins = [], places, type, competitors = true, r
   useEffect(() => {
     let map;
     let cancelled = false;
-    loadStyle().then((style) => {
+    Promise.all([import("./maplibre.js"), loadStyle()]).then(([{ default: maplibregl }, style]) => {
       if (cancelled) return;
+      libRef.current = maplibregl;
       map = new maplibregl.Map({
         container: box.current, style, center: MUNICH, zoom: 12,
         attributionControl: false, interactive: !still, canvasContextAttributes: { preserveDrawingBuffer: still },
@@ -160,6 +157,9 @@ export default function MapView({ pins = [], places, type, competitors = true, r
           map.getCanvas().style.cursor = markerAt(map, e.point, visibleRef.current) ? "pointer" : "";
         });
       }
+    }).catch((error) => {
+      console.error("The map could not be loaded:", error);
+      if (!cancelled) setFailed(true);
     });
     return () => {
       cancelled = true;
@@ -179,7 +179,7 @@ export default function MapView({ pins = [], places, type, competitors = true, r
 
     markers.current.forEach((m) => m.remove());
     markers.current = pins.map((p) =>
-      new maplibregl.Marker({ element: pinElement(p.label, p.title, p.dim), anchor: "bottom" }).setLngLat([p.lon, p.lat]).addTo(map));
+      new libRef.current.Marker({ element: pinElement(p.label, p.title, p.dim), anchor: "bottom" }).setLngLat([p.lon, p.lat]).addTo(map));
 
     const coords = pins.map((p) => [p.lon, p.lat]);
     if (rings) coords.push(...circle(rings.lat, rings.lon, 520, 8));
@@ -206,7 +206,8 @@ export default function MapView({ pins = [], places, type, competitors = true, r
 
   return (
     <div className="map-wrap">
-      <div ref={box} className="map" role="region" aria-label={label} />
+      {/* empty until MapLibre fills it; base.css shows data-note in the empty box */}
+      <div ref={box} className="map" role="region" aria-label={label} data-note={failed ? S.states.mapFailed : S.states.mapLoading} />
       {legend && (
         <Legend
           places={places}
