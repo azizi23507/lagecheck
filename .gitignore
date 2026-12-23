@@ -17,9 +17,7 @@ data/*
 .vscode/
 .idea/
 # derived files over 5 MB (rebuild them, see data/README.md)
-backend/app/data/munich_buildings.csv.gz
 backend/app/data/osm_2020/munich_buildings.csv.gz
-backend/app/models/*.joblib
 # test data and results in analysis/ (see analysis/README.md)
 analysis/*.json
 analysis/*.parquet

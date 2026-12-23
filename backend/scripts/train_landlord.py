@@ -24,7 +24,7 @@ app runs on a current map: the model stays the one we tested.
 
 Run from backend/ after scripts/build_munich_data.py ... 2020 (needs pandas, see scripts/requirements.txt):
     python scripts/train_landlord.py C:/Users/.../Documents/Lagecheck_data
-Writes app/models/landlord.joblib (about 10 MB, not in git).
+Writes app/models/landlord.joblib (about 13 MB, in git: commit a new one only when needed).
 """
 from __future__ import annotations
 

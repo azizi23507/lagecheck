@@ -28,7 +28,7 @@ from .weights import BUSINESS_TYPES
 
 APP_DATA_DIR = Path(__file__).parent / "data"                               # current map (the app)
 DATA_2020_DIR = APP_DATA_DIR / "osm_2020"                                   # map of 1 Jan 2020 (tests, training)
-MODEL_FILE = Path(__file__).parent / "models" / "landlord.joblib"           # not in git, see data/README.md
+MODEL_FILE = Path(__file__).parent / "models" / "landlord.joblib"           # scripts/train_landlord.py
 MAX_SQUARE_M = 150         # an address must be this close to a reference square
 
 
@@ -39,7 +39,7 @@ def use_data_dir(path: Path) -> None:
     POINTS_FILE = DATA_DIR / "munich_points.csv.gz"
     POPULATION_FILE = DATA_DIR / "munich_population.csv.gz"
     GRID_FILE = DATA_DIR / "munich_grid.json.gz"
-    BUILDINGS_FILE = DATA_DIR / "munich_buildings.csv.gz"                   # not in git, see data/README.md
+    BUILDINGS_FILE = DATA_DIR / "munich_buildings.csv.gz"                   # the 2020 one is not in git, see data/README.md
     for cached in (layers, population, grid, reference, square_scores, sorted_square_scores, shown_square_scores,
                    buildings):
         cached.cache_clear()

@@ -193,7 +193,7 @@ def test_unknown_type_422():
 
 
 
-# ---------- service 2 (needs the model and the building table, which are not in git: skipped in CI) ----------
+# ---------- service 2 (needs the model and the building table; both are in git) ----------
 
 needs_model = pytest.mark.skipif(not (ds.MODEL_FILE.exists() and ds.BUILDINGS_FILE.exists()),
                                  reason="service 2 model not built (scripts/train_landlord.py)")
