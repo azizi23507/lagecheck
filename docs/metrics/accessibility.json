@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "url": "https://getlagecheck.duckdns.org",
+  "url": "http://localhost:15173",
   "axeCore": "4.14.1",
   "chrome": "161.0.8219.4",
   "keyboard": {
@@ -31,14 +31,19 @@
         "detail": "aria-live is set on the result panel, so screen readers announce it"
       },
       {
-        "name": "reach the result with Tab",
+        "name": "reach the result",
         "ok": true,
-        "detail": "15 x Tab from the button"
+        "detail": "1 x Tab from the button, then Enter on \"Skip the map\""
+      },
+      {
+        "name": "scroll the result",
+        "ok": true,
+        "detail": "Page Down on the result panel"
       },
       {
         "name": "focus is always visible",
         "ok": true,
-        "detail": "26 stops"
+        "detail": "13 stops"
       }
     ],
     "tabStops": [
@@ -47,27 +52,14 @@
       "a: Check address",
       "a: Compare",
       "a: Match empty shop",
-      "button: Deutsch",
-      "button: English",
+      "button: DE, Deutsch",
+      "button: EN, English",
       "input: Address in Munich",
       "button: Clear address",
       "select: Business type",
       "button: Check address",
-      "canvas: Map",
-      "button: Zoom in",
-      "button: Zoom out",
-      "a: OpenFreeMap",
-      "a: © OpenMapTiles",
-      "a: OpenStreetMap",
-      "summary: On the map",
-      "input: Food and drink, within 200 m",
-      "input: Other shops and services, within 200 m",
-      "input: Bakeries, within 300 m",
-      "input: UU-Bahn stations, within 600 m",
-      "input: SS-Bahn stations, within 600 m",
-      "input: Bus stops, within 300 m",
-      "input: Schools, universities, supermarkets, offices, with",
-      "button: Show on map"
+      "a: Skip the map",
+      "aside: Result"
     ]
   },
   "results": [
@@ -75,16 +67,7 @@
       "page": "check-start",
       "lang": "en",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -100,16 +83,7 @@
       "page": "check-result",
       "lang": "en",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -125,16 +99,7 @@
       "page": "compare",
       "lang": "en",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -158,32 +123,7 @@
       "page": "match",
       "lang": "en",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "aria-prohibited-attr",
-          "impact": "serious",
-          "help": "Elements must only use permitted ARIA attributes",
-          "wcag": true,
-          "elements": 18,
-          "example": "span[aria-label=\"Fit: Strong\"]"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        },
-        {
-          "id": "scrollable-region-focusable",
-          "impact": "serious",
-          "help": "Scrollable region must have keyboard access",
-          "wcag": true,
-          "elements": 1,
-          "example": "aside"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -199,24 +139,7 @@
       "page": "report",
       "lang": "en",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "heading-order",
-          "impact": "moderate",
-          "help": "Heading levels should only increase by one",
-          "wcag": false,
-          "elements": 1,
-          "example": ".reasons > h3:nth-child(1)"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -232,16 +155,7 @@
       "page": "check-start",
       "lang": "de",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -257,16 +171,7 @@
       "page": "check-result",
       "lang": "de",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -282,16 +187,7 @@
       "page": "compare",
       "lang": "de",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -315,32 +211,7 @@
       "page": "match",
       "lang": "de",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "aria-prohibited-attr",
-          "impact": "serious",
-          "help": "Elements must only use permitted ARIA attributes",
-          "wcag": true,
-          "elements": 18,
-          "example": "span[aria-label=\"Eignung: Sehr gut\"]"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        },
-        {
-          "id": "scrollable-region-focusable",
-          "impact": "serious",
-          "help": "Scrollable region must have keyboard access",
-          "wcag": true,
-          "elements": 1,
-          "example": "aside"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -356,24 +227,7 @@
       "page": "report",
       "lang": "de",
       "size": "desktop",
-      "violations": [
-        {
-          "id": "heading-order",
-          "impact": "moderate",
-          "help": "Heading levels should only increase by one",
-          "wcag": false,
-          "elements": 1,
-          "example": ".reasons > h3:nth-child(1)"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -389,16 +243,7 @@
       "page": "check-start",
       "lang": "en",
       "size": "phone",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -414,16 +259,7 @@
       "page": "check-result",
       "lang": "en",
       "size": "phone",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -439,16 +275,7 @@
       "page": "compare",
       "lang": "en",
       "size": "phone",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -472,24 +299,7 @@
       "page": "match",
       "lang": "en",
       "size": "phone",
-      "violations": [
-        {
-          "id": "aria-prohibited-attr",
-          "impact": "serious",
-          "help": "Elements must only use permitted ARIA attributes",
-          "wcag": true,
-          "elements": 5,
-          "example": "span[aria-label=\"Fit: Strong\"]"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -505,31 +315,14 @@
       "page": "report",
       "lang": "en",
       "size": "phone",
-      "violations": [
-        {
-          "id": "heading-order",
-          "impact": "moderate",
-          "help": "Heading levels should only increase by one",
-          "wcag": false,
-          "elements": 1,
-          "example": ".reasons > h3:nth-child(1)"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[lang=\"de\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 6,
+          "elements": 4,
           "example": ".maplibregl-ctrl-attrib-inner"
         }
       ]
@@ -538,16 +331,7 @@
       "page": "check-start",
       "lang": "de",
       "size": "phone",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -563,16 +347,7 @@
       "page": "check-result",
       "lang": "de",
       "size": "phone",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -588,16 +363,7 @@
       "page": "compare",
       "lang": "de",
       "size": "phone",
-      "violations": [
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -621,24 +387,7 @@
       "page": "match",
       "lang": "de",
       "size": "phone",
-      "violations": [
-        {
-          "id": "aria-prohibited-attr",
-          "impact": "serious",
-          "help": "Elements must only use permitted ARIA attributes",
-          "wcag": true,
-          "elements": 5,
-          "example": "span[aria-label=\"Eignung: Sehr gut\"]"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
@@ -654,31 +403,14 @@
       "page": "report",
       "lang": "de",
       "size": "phone",
-      "violations": [
-        {
-          "id": "heading-order",
-          "impact": "moderate",
-          "help": "Heading levels should only increase by one",
-          "wcag": false,
-          "elements": 1,
-          "example": ".reasons > h3:nth-child(1)"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 2,
-          "example": "button[aria-label=\"Deutsch\"]"
-        }
-      ],
+      "violations": [],
       "needsReview": [
         {
           "id": "color-contrast",
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 7,
+          "elements": 5,
           "example": ".maplibregl-ctrl-attrib-inner"
         }
       ]

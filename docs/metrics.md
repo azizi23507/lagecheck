@@ -1,6 +1,6 @@
 # Metrics: performance, accessibility and usability
 
-Measured on 23 Dec 2026 on the live app, https://getlagecheck.duckdns.org, before and after three fixes: compression, loading the map after the page, and loading the model at startup. Unless marked "before", all numbers are from after the fixes. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
+Measured on 23 Dec 2026 on the live app, https://getlagecheck.duckdns.org, before and after three fixes: compression, loading the map after the page, and loading the model at startup. Unless marked "before", all numbers are from after the fixes. The accessibility results are newer: they come from the same version with the accessibility fixes, tested in local Docker. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
 
 | What | Tool | Pages |
 |---|---|---|
@@ -98,24 +98,32 @@ Measured with `docker stats` 30 seconds after a restart, on the live server: AWS
 
 ## Accessibility
 
-axe found no critical problems. The findings are the same in English and German:
+axe finds no problems any more on the 20 pages it checks (5 pages, 2 languages, 2 screen sizes). The first measurement had four findings, all fixed:
 
-| Impact | Finding | Where | Elements per page |
+| Impact | Finding | Where | Fix |
 |---|---|---|---|
-| serious | The fit ("Strong", "Good", ...) has a label that screen readers may ignore, and the visible word is hidden from them (`aria-prohibited-attr`) | Match | 18 (phone: 5) |
-| serious | The DE and EN buttons are named "Deutsch" and "English", which does not contain the visible text; a problem for voice control (`label-content-name-mismatch`) | all pages | 2 |
-| serious | The scrolling result panel has no control inside, so some browsers cannot scroll it with the keyboard (`scrollable-region-focusable`) | Match, 1440 px | 1 |
-| moderate | A heading level is skipped, h1 to h3 (`heading-order`) | Report | 1 |
+| serious | Screen readers could miss the fit ("Strong", "Good", ...) (`aria-prohibited-attr`) | Match | The visible word is now read out |
+| serious | The DE and EN buttons had names without the visible text, a problem for voice control (`label-content-name-mismatch`) | all pages | They are named "DE, Deutsch" and "EN, English" |
+| serious | Some browsers could not scroll the result panel with the keyboard (`scrollable-region-focusable`) | Match, 1440 px | The panel can be focused on Check, Compare and Match, and has a name |
+| moderate | A heading level was skipped (`heading-order`) | Report | "Location report" is the h1, the address the h2 |
 
-axe could not decide some cases, mostly the contrast of texts and letters on the map. They are listed as `needsReview` in `accessibility.json` and still need a check by hand. Lighthouse gives accessibility 100 because it tests fewer rules and leaves some findings out of the score.
+axe cannot decide some cases (`needsReview` in `accessibility.json`). We checked them by hand:
 
-**Keyboard only:** the whole flow works: reach the address field (8 × Tab), type, pick a suggestion, choose a business type, start the check, read the result. The focus was visible at all 26 stops. From the button to the first control in the result it takes 15 × Tab, through the map and its legend. The result panel is a live region, so screen readers should announce it; we have not tested this with a real screen reader.
+- **Letters in the Compare pins:** white on teal had only 4.1:1, and the pins not selected were half see-through. Now 4.7:1 and 9.5:1 (needed: 4.5:1).
+- **Map sources at the bottom of the map:** at least 5.8:1, also over the dark markers.
+- **Buttons A, B, C in Compare:** their names contain the letter ("Show A, ...").
+- **S-Bahn icon:** white on green has 4.3:1. That is enough for an icon (3:1), and its name is next to it in the legend.
+- **Report on a phone:** the map covered the first reason. Fixed.
+
+**Keyboard only:** the whole flow works: reach the address field (8 × Tab), type, pick a suggestion, choose a business type, start the check, read and scroll the result. The focus is visible at all 13 stops. A link "Skip the map" leads from the form straight to the result: 1 × Tab and Enter instead of 15 × Tab. The result panel is a live region, so screen readers should announce it.
+
+Automatic tests find only part of all problems. We have not tested with a real screen reader yet.
 
 ## In short
 
-**Good:** the API answers fast, also right after a restart once the model has loaded, the server has memory to spare, the layout hardly moves while loading, the app can be used without a mouse, and axe found nothing critical.
+**Good:** the API answers fast, also right after a restart once the model has loaded, the server has memory to spare, the layout hardly moves while loading, the app can be used without a mouse, and axe finds no problems.
 
-**Weak:** on a slow phone the first content still takes about 3 seconds, and the map code then blocks the page for about 2.5 seconds. In the empty-shop ranking, screen readers may miss the fit.
+**Weak:** on a slow phone the first content still takes about 3 seconds, and the map code then blocks the page for about 2.5 seconds. Nobody has tried the app with a real screen reader yet.
 
 ## Fixes, by impact
 
@@ -124,15 +132,13 @@ axe could not decide some cases, mostly the contrast of texts and letters on the
 - Compress the files and the API answers (gzip in `frontend/nginx.conf`, so it works in all three environments)
 - Load the map after the page
 - Load the model in the background when the backend starts
+- The accessibility findings (see "Accessibility"), and a link that skips the map
 
 **Still to do:**
 
-1. **Make the fit in the ranking readable for screen readers:** remove the `aria-label` and stop hiding the word.
-2. **Make the Match result panel focusable** (`tabindex="0"` with a name), so it scrolls with the keyboard in every browser.
-3. **Name the language buttons with their visible text**, for example "DE, Deutsch".
-4. **Shorten the blocking time of the map on phones**, for example by starting it only when the result is on the page. Needs a test first.
-5. **Add a link from the form to the result**, to skip the 15 Tab stops of the map.
-6. **Small ones:** use h2 instead of h3 on the report, and add a real `robots.txt` (the server now answers with the app's HTML page, which costs the SEO points).
+1. **Shorten the blocking time of the map on phones**, for example by starting it only when the result is on the page. Needs a test first.
+2. **Test with a real screen reader** (NVDA on Windows, VoiceOver on an iPhone).
+3. **Add a real `robots.txt`:** the server now answers with the app's HTML page, which costs the SEO points.
 
 ## Usability test (planned)
 
