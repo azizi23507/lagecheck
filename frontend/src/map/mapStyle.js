@@ -1,6 +1,8 @@
 // OpenFreeMap "positron" (free, no API key), recoloured to the Lagecheck map paper:
 // light paper, white streets with grey edges, grey-blue water, muted labels.
 
+import { LANG } from "../lang.js";
+
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 
 const PAPER = "#f1f2ef";
@@ -30,7 +32,10 @@ let cached = null;
 
 export async function loadStyle() {
   if (cached) return structuredClone(cached);
-  const style = await (await fetch(STYLE_URL)).json();
+  let text = await (await fetch(STYLE_URL)).text();
+  // the style asks for English place names ("Munich"); the German page takes the German ones
+  if (LANG === "de") text = text.replaceAll('"name_en"', '"name:de"');
+  const style = JSON.parse(text);
   for (const layer of style.layers) {
     const paint = COLOURS[layer.id];
     if (paint) layer.paint = { ...layer.paint, ...paint };

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
+import { LOCALE } from "../lang.js";
 import { navigate, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
 import ScoreBlock from "../components/ScoreBlock.jsx";
@@ -17,7 +18,7 @@ export default function ReportView({ params }) {
   const score = useLoad(() => api.score(params.address, type, readPoint(params.point)), key);
   const [image, setImage] = useState(null);
   const r = score.data;
-  const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const today = new Date().toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <main className="report-page">

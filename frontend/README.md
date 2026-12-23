@@ -35,6 +35,17 @@ against `docker compose up --build`):
 
     npm run check:map            # BASE_URL=http://localhost:5173 by default
 
+## Languages
+
+German and English, with the switch DE | EN in the top bar. The language comes from `lang=de` or `lang=en` in
+the link, else the last choice, else the browser. Every link the app makes carries `lang`, so a shared result
+opens in the same language. The API sends its texts (reasons, tips, type names) in that language too.
+
+A new text goes into both `src/strings.en.js` and `src/strings.de.js`. This check fails if one is missing (the
+CI job `frontend-build` runs it):
+
+    npm run check:strings
+
 ## Settings
 
 | Variable | Default | Meaning |
@@ -46,7 +57,9 @@ Both are read at build time. See `.env.example`.
 
 ## Layout
 
-    src/strings.js        all UI text (English now, German later)
+    src/strings.en.js     all UI text in English; src/strings.de.js the same in German (Sie)
+    src/strings.js        picks the texts of the page language
+    src/lang.js           the page language and the DE | EN switch
     src/api.js            calls to the API, mock mode, error kinds
     src/url.js            screen and inputs in the URL, so results can be shared
     src/styles/           tokens.css (colours, type, spacing), base.css, print.css (A4 report)
@@ -66,6 +79,7 @@ With the app and the backend running:
 
     npx playwright install chromium   # once
     npm run screenshots
+    UI_LANG=de npm run screenshots    # the German version, files named ...-de-...
 
 This saves every screen and state at 1440 px and 375 px wide, plus the report print preview and PDF,
 to `screenshots/` (not in git).

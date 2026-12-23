@@ -7,7 +7,7 @@ import { bounds, circle, square } from "./geo.js";
 import Legend from "./Legend.jsx";
 import { addIcons } from "./icons.js";
 import { GROUPS, addMarkerLayers, markerAt, pointFeatures, popupContent, setGroupVisible } from "./markers.js";
-import { PLURALS } from "../strings.js";
+import S, { PLURALS } from "../strings.js";
 
 // MapLibre finds its worker next to its own file, which a bundler moves, so say where it is.
 maplibregl.setWorkerUrl(workerUrl);
@@ -129,7 +129,7 @@ export default function MapView({ pins = [], places, type, competitors = true, r
       map = new maplibregl.Map({
         container: box.current, style, center: MUNICH, zoom: 12,
         attributionControl: false, interactive: !still, canvasContextAttributes: { preserveDrawingBuffer: still },
-        fadeDuration: 0,
+        fadeDuration: 0, locale: S.mapControls,
       });
       map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right");
       if (!still) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");

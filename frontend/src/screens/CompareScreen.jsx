@@ -8,7 +8,7 @@ import TypeSelect from "../components/TypeSelect.jsx";
 import Sources from "../components/Sources.jsx";
 import { CloseIcon, PlusIcon } from "../components/Icons.jsx";
 import { ErrorBlock, Skeleton, StartBlock } from "../components/StateBlock.jsx";
-import { keepUnits } from "../format.js";
+import { number } from "../format.js";
 
 const LETTERS = ["A", "B", "C"];
 const FACTORS = ["shops", "residents", "magnets", "transit", "competition"];
@@ -43,7 +43,7 @@ function differences(results) {
     const factor = FACTORS.reduce((a, b) => (gap(b) > gap(a) ? b : a));
     return S.compare.difference({
       letter: LETTERS[results.indexOf(r)], best: LETTERS[results.indexOf(best)], gap: best.score - r.score,
-      factor, points: r.points[factor].toFixed(1), bestPoints: best.points[factor].toFixed(1),
+      factor, points: number(r.points[factor], 1), bestPoints: number(best.points[factor], 1),
     });
   });
 }
@@ -161,7 +161,7 @@ export default function CompareScreen({ params, types }) {
               <table className="compare-table">
                 <thead>
                   <tr>
-                    <th scope="col"><span className="visually-hidden">Factor</span></th>
+                    <th scope="col"><span className="visually-hidden">{S.compare.factorColumn}</span></th>
                     {results.map((r, i) => (
                       <th scope="col" key={i} className="num">
                         <span className="letter">{LETTERS[i]}</span>
@@ -183,13 +183,9 @@ export default function CompareScreen({ params, types }) {
                   {FACTORS.map((f) => (
                     <tr key={f}>
                       <th scope="row">{S.factors[f]}</th>
-                      {results.map((r, i) => <td key={i} className="num">{r.points[f].toFixed(1)}</td>)}
+                      {results.map((r, i) => <td key={i} className="num">{number(r.points[f], 1)}</td>)}
                     </tr>
                   ))}
-                  <tr className="reason-row">
-                    <th scope="row">{S.compare.mainReason}</th>
-                    {results.map((r, i) => <td key={i}>{keepUnits(r.reasons.good[0] || r.reasons.risk[0] || "")}</td>)}
-                  </tr>
                 </tbody>
               </table>
             </div>

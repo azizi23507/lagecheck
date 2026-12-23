@@ -296,7 +296,7 @@ def landlord_model() -> dict:
     return joblib.load(MODEL_FILE)
 
 
-def match(lat: float, lon: float, previous_use: str = "none") -> dict:
+def match(lat: float, lon: float, previous_use: str = "none", lang: str = "en") -> dict:
     """Chance of each learned type at this spot (average of both models), building and reasons."""
     m = landlord_model()
     square, _ = nearest_square(lat, lon)
@@ -312,7 +312,7 @@ def match(lat: float, lon: float, previous_use: str = "none") -> dict:
     z = lr.named_steps["standardscaler"].transform(X)[0]
     coef = lr.named_steps["logisticregression"].coef_
     classes = list(lr.classes_)
-    reasons = {t: scoring.main_reasons(m["feature_names"], coef[classes.index(t)] * z, z) for t in types}
+    reasons = {t: scoring.main_reasons(m["feature_names"], coef[classes.index(t)] * z, z, lang=lang) for t in types}
     return {"types": types, "chance": chance.tolist(), "reasons": reasons, "building": building}
 
 

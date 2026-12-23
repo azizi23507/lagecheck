@@ -1,0 +1,134 @@
+[
+  {
+    "type": "cafe",
+    "label": "Café",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "bakery",
+    "label": "Bäckerei",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "fast_food",
+    "label": "Imbiss",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "hair_salon",
+    "label": "Friseursalon",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "restaurant",
+    "label": "Restaurant",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "bar",
+    "label": "Bar",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "pub",
+    "label": "Kneipe",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "ice_cream",
+    "label": "Eisdiele",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "pharmacy",
+    "label": "Apotheke",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "supermarket",
+    "label": "Supermarkt",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "kiosk",
+    "label": "Kiosk",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "convenience",
+    "label": "Minimarkt",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "clothes",
+    "label": "Modegeschäft",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "beauty",
+    "label": "Kosmetikstudio",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "florist",
+    "label": "Blumenladen",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "optician",
+    "label": "Optiker",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "bicycle",
+    "label": "Fahrradladen",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "car_repair",
+    "label": "Kfz-Werkstatt",
+    "reliability": "low",
+    "reliability_note": "diese Branche lässt sich aus der Lage nur schwer vorhersagen"
+  },
+  {
+    "type": "butcher",
+    "label": "Metzgerei",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "chemist",
+    "label": "Drogerie",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "mobile_phone",
+    "label": "Handyshop",
+    "reliability": "normal",
+    "reliability_note": null
+  },
+  {
+    "type": "books",
+    "label": "Buchhandlung",
+    "reliability": "normal",
+    "reliability_note": null
+  }
+]

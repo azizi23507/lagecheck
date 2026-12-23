@@ -1,6 +1,7 @@
 // Screenshots of every screen and state at 1440 px and 375 px, for checking the design.
 // Needs the app (npm run dev) and the backend running. Saves to frontend/screenshots/ (not in git).
 //   npm run screenshots                 BASE_URL=http://localhost:5173 by default
+//   UI_LANG=de npm run screenshots      the German version, saved as <name>-de-<width>.png
 import { chromium } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -12,6 +13,8 @@ mkdirSync(OUT, { recursive: true });
 const LEO = "Leopoldstraße 50, München";
 const HERZOG = "Herzogstraße 61, München";
 const SIEGFRIED = "Siegfriedstraße 11, München";
+const UI_LANG = process.env.UI_LANG || "en";
+const SUFFIX = UI_LANG === "de" ? "-de" : "";
 const q = (params) => "?" + new URLSearchParams(params);
 
 // [name, path, options]  options.route: fake an API answer; options.type: text to type into the
@@ -42,7 +45,7 @@ const SHOTS = [
   ["compare-three-show-b", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" }), { click: "B" }],
   ["match-start", "/match"],
   ["match-leopold", "/match" + q({ address: LEO, previous_use: "none" })],
-  ["match-leopold-all", "/match" + q({ address: LEO, previous_use: "none" }), { click: "Show all 18 types", phone: true }],
+  ["match-leopold-all", "/match" + q({ address: LEO, previous_use: "none" }), { click: UI_LANG === "de" ? "Alle 18 Branchen anzeigen" : "Show all 18 types", phone: true }],
   ["match-herzog-previous-cafe", "/match" + q({ address: HERZOG, previous_use: "cafe" })],
   ["match-unavailable", "/match" + q({ address: LEO, previous_use: "none" }), { route: { path: "**/api/{match,previous-uses}**", status: 503 } }],
   ["report-leopold-cafe", "/report" + q({ address: LEO, type: "cafe" })],
@@ -69,7 +72,7 @@ for (const [width, height] of WIDTHS) {
         return route.fulfill({ status: opt.route.status, contentType: "application/json", body: '{"detail":{"code":"model_not_built","message":"model not built yet"}}' });
       });
     }
-    await page.goto(BASE + path);
+    await page.goto(`${BASE}${path}${path.includes("?") ? "&" : "?"}lang=${UI_LANG}`);
     if (opt.route?.hang) await page.waitForTimeout(1500);
     else {
       await page.waitForLoadState("networkidle").catch(() => {});
@@ -112,14 +115,14 @@ for (const [width, height] of WIDTHS) {
       await page.getByRole("button", { name: opt.click, exact: false }).filter({ hasText: new RegExp(`^${opt.click}$`) }).click();
       await page.waitForTimeout(2000);
     }
-    const file = `${OUT}${name}-${width}.png`;
+    const file = `${OUT}${name}${SUFFIX}-${width}.png`;
     await page.screenshot({ path: file, fullPage: width < 800 });
     console.log("saved", file);
 
     if (name.startsWith("report") && width > 800) {
       await page.emulateMedia({ media: "print" });
-      await page.screenshot({ path: `${OUT}${name}-print-preview.png`, fullPage: true });
-      await page.pdf({ path: `${OUT}${name}.pdf`, format: "A4", printBackground: true });
+      await page.screenshot({ path: `${OUT}${name}${SUFFIX}-print-preview.png`, fullPage: true });
+      await page.pdf({ path: `${OUT}${name}${SUFFIX}.pdf`, format: "A4", printBackground: true });
       console.log("saved print preview and PDF");
     }
     await page.close();

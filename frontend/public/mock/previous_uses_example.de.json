@@ -1,0 +1,102 @@
+[
+  {
+    "value": "bakery",
+    "label": "Bäckerei"
+  },
+  {
+    "value": "bar",
+    "label": "Bar"
+  },
+  {
+    "value": "beauty",
+    "label": "Kosmetikstudio"
+  },
+  {
+    "value": "bicycle",
+    "label": "Fahrradladen"
+  },
+  {
+    "value": "books",
+    "label": "Buchhandlung"
+  },
+  {
+    "value": "butcher",
+    "label": "Metzgerei"
+  },
+  {
+    "value": "cafe",
+    "label": "Café"
+  },
+  {
+    "value": "car_repair",
+    "label": "Kfz-Werkstatt"
+  },
+  {
+    "value": "chemist",
+    "label": "Drogerie"
+  },
+  {
+    "value": "clothes",
+    "label": "Modegeschäft"
+  },
+  {
+    "value": "convenience",
+    "label": "Minimarkt"
+  },
+  {
+    "value": "fast_food",
+    "label": "Imbiss"
+  },
+  {
+    "value": "florist",
+    "label": "Blumenladen"
+  },
+  {
+    "value": "hair_salon",
+    "label": "Friseursalon"
+  },
+  {
+    "value": "ice_cream",
+    "label": "Eisdiele"
+  },
+  {
+    "value": "kiosk",
+    "label": "Kiosk"
+  },
+  {
+    "value": "mobile_phone",
+    "label": "Handyshop"
+  },
+  {
+    "value": "none",
+    "label": "Nicht bekannt"
+  },
+  {
+    "value": "optician",
+    "label": "Optiker"
+  },
+  {
+    "value": "other_shop",
+    "label": "Anderes Geschäft"
+  },
+  {
+    "value": "pharmacy",
+    "label": "Apotheke"
+  },
+  {
+    "value": "pub",
+    "label": "Kneipe"
+  },
+  {
+    "value": "restaurant",
+    "label": "Restaurant"
+  },
+  {
+    "value": "supermarket",
+    "label": "Supermarkt"
+  },
+  {
+    "value": "vacant_shop",
+    "label": "Leer stehender Laden"
+  }
+]

@@ -21,6 +21,8 @@ from __future__ import annotations
 import math
 from bisect import bisect_left, bisect_right
 
+from . import texts
+from .texts import TEXTS
 from .weights import BUSINESS_TYPES, FACTORS
 
 SHOP_RADIUS_M = 200
@@ -170,28 +172,29 @@ def walk_min(metres: float) -> int:
 
 # ---------- reasons ----------
 
-def _factor_text(k: str, raw: dict, business: str) -> str:
-    plural = BUSINESS_TYPES[business]["label_plural"]
+def _factor_text(k: str, raw: dict, business: str, lang: str) -> str:
+    T = TEXTS[lang]
     if k == "shops":
-        return f"{raw['shops']} shops and restaurants within {SHOP_RADIUS_M} m"
+        return T["shops"].format(n=raw["shops"], r=SHOP_RADIUS_M)
     if k == "residents":
-        return f"About {round(raw['residents'], -2):,.0f} residents within {RESIDENT_RADIUS_M} m"
+        return T["residents"].format(n=texts.number(round(raw["residents"], -2), lang), r=RESIDENT_RADIUS_M)
     if k == "magnets":
-        return f"{raw['magnets']} schools, universities, supermarkets and offices within {MAGNET_RADIUS_M} m"
+        return T["magnets"].format(n=raw["magnets"], r=MAGNET_RADIUS_M)
     if k == "transit":
-        bus = f"{raw['bus_stops']} bus stops within {BUS_RADIUS_M} m"
+        n = raw["bus_stops"]
+        bus = T["bus_one" if n == 1 else "bus"].format(n=n, r=BUS_RADIUS_M)
         s = raw.get("nearest_station")
         if s is None:
-            return f"No rail station within {STATION_RADIUS_M} m, {bus}"
-        return f"Station {s['name']} is a {walk_min(s['distance_m'])} min walk ({round(s['distance_m'])} m), {bus}"
+            return T["no_station"].format(r=STATION_RADIUS_M, bus=bus)
+        return T["station"].format(name=s["name"], min=walk_min(s["distance_m"]), m=round(s["distance_m"]), bus=bus)
     if k == "competition":
         n, close = raw["competition"], raw["competitors_within_100m"]
-        extra = f", {close} of them closer than 100 m" if close else ""
-        return f"{n} {plural} within {COMPETITION_RADIUS_M} m{extra}"
+        text = T["competition"].format(n=n, type=texts.counted_type(business, n, lang), r=COMPETITION_RADIUS_M)
+        return text + (T["closer"].format(n=close) if close else "")
     raise KeyError(k)
 
 
-def reasons(raw: dict, values: dict, business: str) -> dict:
+def reasons(raw: dict, values: dict, business: str, lang: str = "en") -> dict:
     """good: the factors with the most points (and at least average). risk: weak factors, most important first."""
     w = BUSINESS_TYPES[business]["weights"]
     pts = points(values, business)
@@ -199,12 +202,16 @@ def reasons(raw: dict, values: dict, business: str) -> dict:
     def strength(k):                 # 0 to 100, high is good for the business
         return 100 - values[k] if k == "competition" else values[k]
 
+    def plus(k):                     # " (+49 points)"
+        n = round(pts[k])
+        return TEXTS[lang]["points_one" if n == 1 else "points"].format(n=n)
+
     ranked = sorted(pts, key=lambda k: -pts[k])
-    good = [f"{_factor_text(k, raw, business)} (+{round(pts[k])} points)"
+    good = [_factor_text(k, raw, business, lang) + plus(k)
             for k in ranked if strength(k) >= 50][:3]
     weak = sorted((k for k in pts if w[k] > 0 and strength(k) < 35), key=lambda k: -w[k])
-    risk = [_factor_text(k, raw, business) for k in weak]
-    tip = BUSINESS_TYPES[business]["tip"] if values["competition"] >= 60 else None
+    risk = [_factor_text(k, raw, business, lang) for k in weak]
+    tip = texts.tip(business, lang) if values["competition"] >= 60 else None
     return {"good": good, "risk": risk, "tip": tip}
 
 
@@ -212,10 +219,6 @@ def reasons(raw: dict, values: dict, business: str) -> dict:
 
 BUILDING_KINDS = ["residential", "commercial", "industrial", "public", "other", "none"]
 FIT_LEVELS = [(2.5, "strong"), (1.5, "good"), (0.75, "medium")]
-GROUP_LABELS = {"fashion": "fashion shops", "daily food": "daily food shops", "beauty": "beauty and hair shops",
-                "nightlife": "bars and pubs", "gastro": "cafés and restaurants", "services": "service shops",
-                "culture": "book and culture shops", "cars": "car shops", "vacant": "vacant shops"}
-PART_LABELS = {"uni": "university buildings", "school": "schools", "office": "offices", "station": "rail stations"}
 
 
 def previous_use_key(category: str) -> str:
@@ -223,11 +226,10 @@ def previous_use_key(category: str) -> str:
     return category.replace(" ", "_")
 
 
-def previous_use_label(category: str) -> str:
+def previous_use_label(category: str, lang: str = "en") -> str:
     if category in BUSINESS_TYPES:
-        return BUSINESS_TYPES[category]["label"]
-    return {"none": "No known previous use", "vacant shop": "Vacant shop", "other shop": "Other shop",
-            "other gastro": "Other gastronomy"}.get(category, category)
+        return texts.label(category, lang)
+    return TEXTS[lang]["previous_use"].get(category, category)
 
 
 def fit_label(vs_average: float) -> str:
@@ -256,7 +258,7 @@ def landlord_vector(location: list[float], previous_use: str, prev_categories: l
             + building_factors(building, area_median, levels_median))
 
 
-def factor_reason(name: str, z: float) -> str | None:
+def factor_reason(name: str, z: float, lang: str = "en") -> str | None:
     """Plain text for one factor of service 2, or None if the factor is not used as a reason.
 
     Used: residents, magnets, transit, shops within 200 m, the 9 shop-mix groups,
@@ -267,37 +269,37 @@ def factor_reason(name: str, z: float) -> str | None:
     """
     if z <= 0:
         return None
+    T = TEXTS[lang]
     if name == "P":
-        return "Many residents nearby"
+        return T["many_residents"]
     if name == "M":
-        return "Many schools, universities, supermarkets and offices nearby"
+        return T["many_magnets"]
     if name == "T":
-        return "Good public transport"
+        return T["good_transit"]
     if name == "R":
-        return "Many shops and restaurants within 200 m"
+        return T["many_shops"]
     if name.startswith("mix_"):
-        return f"Many {GROUP_LABELS[name[4:]]} within 200 m"
+        return T["many"].format(what=T["mix"][name[4:]], r=200)
     if name.startswith("near_"):
-        return f"Many {PART_LABELS[name[5:]]} within 500 m"
+        return T["many"].format(what=T["near"][name[5:]], r=500)
     if name.startswith("prev_"):
         c = name[5:]
-        return f"Previous use: {previous_use_label(c)}" if c != "none" else None
+        return T["previous"].format(use=previous_use_label(c, lang)) if c != "none" else None
     if name == "log_area":
-        return "Large building"
+        return T["large_building"]
     if name.startswith("kind_"):
-        k = name[5:]
-        return f"{k.capitalize()} building" if k not in ("other", "none") else None
+        return T["kind"].get(name[5:])            # no reason for "other" and "none"
     return None
 
 
-def main_reasons(names: list[str], contributions, z, n: int = 3) -> list[str]:
+def main_reasons(names: list[str], contributions, z, n: int = 3, lang: str = "en") -> list[str]:
     """Up to n understandable factors with the largest positive weight x value in the logistic
     regression, i.e. the factors that push this type up the most."""
     out = []
     for i in sorted(range(len(names)), key=lambda i: -contributions[i]):
         if contributions[i] <= 0 or len(out) == n:
             break                                       # only factors that push the type up
-        text = factor_reason(names[i], z[i])
+        text = factor_reason(names[i], z[i], lang)
         if text and text not in out:
             out.append(text)
     return out

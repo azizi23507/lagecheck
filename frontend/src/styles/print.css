@@ -17,7 +17,8 @@
   .report-head { margin-bottom: 14px; }
   .report h1 + .muted { margin: 2px 0 8px; }
   .report .score-percentile { margin-top: 2px; }
-  .report-grid { grid-template-columns: 1fr 1fr; margin-top: 12px; }
+  .report-grid { grid-template-columns: 5fr 7fr; margin-top: 12px; }
+  .reasons { font-size: var(--text-s); }
   .report .bar-labels { grid-template-columns: repeat(6, auto); }
   .report h3 { margin: 12px 0 4px; }
   .reasons li { padding: 2px 0; }
