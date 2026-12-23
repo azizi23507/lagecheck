@@ -24,8 +24,6 @@ A new text in the app needs a German and an English version; `npm run check:stri
 
 ## Where the documentation is
 
-- [README.md](README.md): what Lagecheck is and how it is built
+- [README.md](README.md): what Lagecheck is, how it is built, the data and the validation
 - [docs/api.md](docs/api.md): the API between backend and frontend
 - [docs/deploy.md](docs/deploy.md): environments, server, updates and CI
-- [data/README.md](data/README.md): what each data file is and where it comes from
-- [analysis/README.md](analysis/README.md): the tests behind the score and the model

@@ -35,7 +35,7 @@ Every error from our code has the same shape, with a fixed `code` the frontend c
 | 422 | `unknown_type` | `type` is not one of the 22 business types |
 | 422 | `unknown_previous_use` | `previous_use` is not one of `/previous-uses` |
 | 422 | `invalid_point` | only one of `lat` and `lon` was sent |
-| 503 | `model_not_built` | `/match` or `/previous-uses` without the trained service 2 model (see `data/README.md`) |
+| 503 | `model_not_built` | `/match` or `/previous-uses` without the trained service 2 model (see `README.md`) |
 
 A request with a missing or malformed parameter gets FastAPI's own 422, where `detail` is a list.
 
@@ -257,7 +257,7 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
 }
 ```
 
-Errors: 404 `not_found` or `outside`, 422 `unknown_previous_use`, 503 `model_not_built` (the server has no trained model; see `data/README.md`).
+Errors: 404 `not_found` or `outside`, 422 `unknown_previous_use`, 503 `model_not_built` (the server has no trained model; see `README.md`).
 
 ## GET /previous-uses
 The 25 allowed values for `previous_use` in `/match`, for a dropdown. Mock: `previous_uses_example.json`. 503 if the model is not built.

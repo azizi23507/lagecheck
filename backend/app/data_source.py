@@ -1,7 +1,7 @@
 """Where the data around a point comes from.
 
 Now: tables in app/data/, built by scripts/build_munich_data.py from a current
-OpenStreetMap extract (Geofabrik) and the Zensus 2022 grid (see data/README.md).
+OpenStreetMap extract (Geofabrik) and the Zensus 2022 grid (see README.md).
 app/data/osm_2020/ holds the same tables from the map of 1 Jan 2020, the data of our
 tests: the service 2 model is trained on it and test_against_scripts.py checks it.
 Next: PostGIS, keeping the same return formats.
@@ -39,7 +39,7 @@ def use_data_dir(path: Path) -> None:
     POINTS_FILE = DATA_DIR / "munich_points.csv.gz"
     POPULATION_FILE = DATA_DIR / "munich_population.csv.gz"
     GRID_FILE = DATA_DIR / "munich_grid.json.gz"
-    BUILDINGS_FILE = DATA_DIR / "munich_buildings.csv.gz"                   # the 2020 one is not in git, see data/README.md
+    BUILDINGS_FILE = DATA_DIR / "munich_buildings.csv.gz"                   # the 2020 one is not in git, see README.md
     for cached in (layers, population, grid, reference, square_scores, sorted_square_scores, shown_square_scores,
                    buildings):
         cached.cache_clear()

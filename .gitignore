@@ -9,9 +9,8 @@ __pycache__/
 # node
 node_modules/
 dist/
-# data (too big for git)
-data/*
-!data/README.md
+# raw data (too big for git)
+/data/
 # os / editor
 .DS_Store
 .vscode/
@@ -19,9 +18,9 @@ data/*
 # only on our own computers
 CLAUDE.md
 docs/interviews/
-# derived files over 5 MB (rebuild them, see data/README.md)
+# derived files over 5 MB (rebuild them, see README.md)
 backend/app/data/osm_2020/munich_buildings.csv.gz
-# test data and results in analysis/ (see analysis/README.md)
+# test data and results in analysis/
 analysis/*.json
 analysis/*.parquet
 analysis/factors.csv
