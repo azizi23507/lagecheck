@@ -7,22 +7,30 @@ from __future__ import annotations
 
 import os
 from math import atan2, degrees
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from . import data_source as ds
-from . import scoring
+from . import scoring, texts
 from .geocode import geocode, suggest
 from .weights import BUSINESS_TYPES, FACTORS
 
-SOURCES = "© OpenStreetMap contributors, Destatis (Zensus 2022)"
-DISCLAIMER = "Estimate based on public data, no guarantee of business success."
+# language of the texts in the answer: labels, reasons, tips, notes (texts.py)
+Lang = Literal["en", "de"]
 
 
-def _note() -> str:
-    return f"Map data as of {ds.map_date()}."
+def _footer(lang: Lang) -> dict:
+    T = texts.TEXTS[lang]
+    return {"sources": T["sources"], "disclaimer": T["disclaimer"],
+            "note": T["map_date"].format(date=texts.date(ds.map_date(), lang))}
+
+
+def _reliability_note(t: str, lang: Lang) -> str | None:
+    return texts.TEXTS[lang]["low_reliability"] if BUSINESS_TYPES[t]["reliability"] == "low" else None
+
 
 RADIUS_M = 500
 
@@ -76,26 +84,26 @@ def _places(places: list[dict]) -> list[dict]:
             for p in places]
 
 
-def _result(loc: dict, t: str) -> dict:
+def _result(loc: dict, t: str, lang: Lang) -> dict:
     ev = ds.evaluate(loc["lat"], loc["lon"], t)
     raw = ev["raw"]
     places = _places(ev["places"])
     return {
-        "address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "type": t, "label": BUSINESS_TYPES[t]["label"],
+        "address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "type": t, "label": texts.label(t, lang),
         "radius_m": RADIUS_M,
         "score": ev["shown_score"],
         "percentile": round(ev["percentile"], 1),
         "verdict": scoring.verdict(ev["score"]),
         "reliability": BUSINESS_TYPES[t]["reliability"],
-        "reliability_note": BUSINESS_TYPES[t]["reliability_note"],
+        "reliability_note": _reliability_note(t, lang),
         "factors": {k: None if ev["values"][k] is None else round(ev["values"][k]) for k in FACTORS},
         "points": scoring.rounded_points(ev["values"], t),
         "counts": {"shops": raw["shops"], "residents": round(raw["residents"]), "magnets": raw["magnets"],
                    "bus_stops": raw["bus_stops"], "stations": sum(1 for p in places if p["category"] == "station"),
                    "competitors": raw["competition"]},
-        "reasons": scoring.reasons(raw, ev["values"], t),
+        "reasons": scoring.reasons(raw, ev["values"], t, lang),
         "places": places,
-        "sources": SOURCES, "disclaimer": DISCLAIMER, "note": _note(),
+        **_footer(lang),
     }
 
 
@@ -119,8 +127,8 @@ def health() -> dict:
 
 
 @app.get("/business-types")
-def business_types() -> list[dict]:
-    return [{"type": k, "label": v["label"], "reliability": v["reliability"], "reliability_note": v["reliability_note"]}
+def business_types(lang: Lang = "en") -> list[dict]:
+    return [{"type": k, "label": texts.label(k, lang), "reliability": v["reliability"], "reliability_note": _reliability_note(k, lang)}
             for k, v in BUSINESS_TYPES.items()]
 
 
@@ -137,21 +145,21 @@ LON = Query(None, ge=-180, le=180)
 
 @app.get("/score")
 def score(address: str = Query(..., min_length=3), type: str = Query(...),
-          lat: float | None = LAT, lon: float | None = LON) -> dict:
+          lat: float | None = LAT, lon: float | None = LON, lang: Lang = "en") -> dict:
     _check_type(type)
-    return _result(_locate(address, lat, lon), type)
+    return _result(_locate(address, lat, lon), type, lang)
 
 
 @app.get("/previous-uses")
-def previous_uses() -> list[dict]:
+def previous_uses(lang: Lang = "en") -> list[dict]:
     """Allowed values for previous_use in /match (the previous uses the model has learned)."""
     cats = _model()["prev_categories"]
-    return [{"value": scoring.previous_use_key(c), "label": scoring.previous_use_label(c)} for c in cats]
+    return [{"value": scoring.previous_use_key(c), "label": scoring.previous_use_label(c, lang)} for c in cats]
 
 
 @app.get("/match")
 def match(address: str = Query(..., min_length=3), previous_use: str = Query("none"),
-          lat: float | None = LAT, lon: float | None = LON) -> dict:
+          lat: float | None = LAT, lon: float | None = LON, lang: Lang = "en") -> dict:
     """Empty-shop ranking: the learned types ranked by their chance at this spot, plus the rare types."""
     m = _model()
     cats = {scoring.previous_use_key(c): c for c in m["prev_categories"]}
@@ -159,7 +167,7 @@ def match(address: str = Query(..., min_length=3), previous_use: str = Query("no
         raise _error(422, "unknown_previous_use", f"Unknown previous_use. Use one of: {', '.join(cats)}")
     loc = _locate(address, lat, lon)
     try:
-        res = ds.match(loc["lat"], loc["lon"], cats[previous_use])
+        res = ds.match(loc["lat"], loc["lon"], cats[previous_use], lang)
     except ds.NotBuilt:
         raise _error(503, "model_not_built", "model not built yet")
     n = len(res["types"])
@@ -167,12 +175,12 @@ def match(address: str = Query(..., min_length=3), previous_use: str = Query("no
     ranking = []
     for t, chance in zip(res["types"], res["chance"]):
         vs = chance * n                                   # chance / (1 / number of learned types)
-        ranking.append({"type": t, "label": BUSINESS_TYPES[t]["label"], "chance": round(chance, 3),
+        ranking.append({"type": t, "label": texts.label(t, lang), "chance": round(chance, 3),
                         "vs_average": round(vs, 2), "fit": scoring.fit_label(vs), "area_score": area[t],
                         "reasons": res["reasons"][t]})
     ranking.sort(key=lambda r: -r["chance"])
-    rare = [{"type": t, "label": info["label"], "area_score": area[t], "note": "too few openings to learn"}
-            for t, info in BUSINESS_TYPES.items() if t not in res["types"]]
+    rare = [{"type": t, "label": texts.label(t, lang), "area_score": area[t], "note": texts.TEXTS[lang]["rare"]}
+            for t in BUSINESS_TYPES if t not in res["types"]]
     b = res["building"]
     building = {"area_m2": round(b["area"]) if b else None,
                 "levels": None if not b or b["levels"] != b["levels"] else int(b["levels"]),
@@ -181,7 +189,7 @@ def match(address: str = Query(..., min_length=3), previous_use: str = Query("no
             "building": building, "ranking": ranking, "rare": rare,
             # for the map: shops, magnets and transit around the address; no competitors (no single type here)
             "places": _places(ds.area_places(loc["lat"], loc["lon"])),
-            "sources": SOURCES, "disclaimer": DISCLAIMER, "note": _note()}
+            **_footer(lang)}
 
 
 class PointIn(BaseModel):
@@ -197,11 +205,11 @@ class CompareIn(BaseModel):
 
 
 @app.post("/compare")
-def compare(body: CompareIn) -> dict:
+def compare(body: CompareIn, lang: Lang = "en") -> dict:
     """2 or 3 addresses side by side for one business type."""
     _check_type(body.type)
     locs = [_locate(a) if isinstance(a, str) else _locate(a.address, a.lat, a.lon) for a in body.addresses]
-    results = [_result(loc, body.type) for loc in locs]
+    results = [_result(loc, body.type, lang) for loc in locs]
     best = max(results, key=lambda r: r["score"])
     return {"type": body.type, "results": results, "best": best["address"]}
 

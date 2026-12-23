@@ -5,6 +5,23 @@ If the format changes, update the mock files in `frontend/public/mock/` in the s
 
 Data: Munich, OpenStreetMap map as of 17 Dec 2026 (Geofabrik extract; `note` gives the date) and Zensus 2022. Addresses must be within 150 m of a Munich reference square (200 m grid over the built-up city); others return 404 `outside`.
 
+## Language: `lang`
+`/score`, `/match`, `/compare`, `/business-types` and `/previous-uses` take an optional query parameter `lang`: `en` (default) or `de`. It changes only the texts: `label`, `reasons`, `reliability_note`, the `note` of rare types, `disclaimer` and `note`. Codes (`type`, `fit`, `kind`, error codes) and all numbers are the same in both languages. Any other value gets a 422. Error messages stay English; the frontend has its own text for each code. The texts are in `backend/app/texts.py`; German mocks: `*_example.de.json`.
+
+    GET /score?address=Leopoldstraße%2050,%20München&type=cafe&lang=de
+```json
+{
+  "label": "Café",
+  "reasons": {
+    "good": ["67 Geschäfte und Restaurants im Umkreis von 200 m (+49 Punkte)", "..."],
+    "risk": ["9 Cafés im Umkreis von 300 m, davon 3 näher als 100 m"],
+    "tip": "Bieten Sie etwas an, das es in der Straße noch nicht gibt, zum Beispiel Frühstück oder einen schnellen Mittagstisch."
+  },
+  "disclaimer": "Schätzung auf Basis öffentlicher Daten, keine Garantie für geschäftlichen Erfolg.",
+  "note": "Kartendaten vom 17. Dez. 2026."
+}
+```
+
 ## Errors
 Every error from our code has the same shape, with a fixed `code` the frontend can rely on (the `message` text may change):
 ```json
@@ -185,27 +202,27 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
     {
       "type": "restaurant",
       "label": "Restaurant",
-      "chance": 0.209,
-      "vs_average": 3.77,
+      "chance": 0.189,
+      "vs_average": 3.41,
       "fit": "strong",
       "area_score": 87,
       "reasons": [
         "Many university buildings within 500 m",
         "Many bars and pubs within 200 m",
-        "Many cafés and restaurants within 200 m"
+        "Many vacant shops within 200 m"
       ]
     },
     {
-      "type": "beauty",
-      "label": "Beauty salon",
-      "chance": 0.111,
-      "vs_average": 2.01,
+      "type": "hair_salon",
+      "label": "Hair salon",
+      "chance": 0.121,
+      "vs_average": 2.19,
       "fit": "good",
-      "area_score": 87,
+      "area_score": 86,
       "reasons": [
         "Residential building",
-        "Many university buildings within 500 m",
-        "Many beauty and hair shops within 200 m"
+        "Many residents nearby",
+        "Many schools within 500 m"
       ]
     }
   ],
@@ -213,7 +230,7 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
     {
       "type": "pharmacy",
       "label": "Pharmacy",
-      "area_score": 89,
+      "area_score": 88,
       "note": "too few openings to learn"
     }
   ],
