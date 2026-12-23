@@ -21,9 +21,11 @@ Five factors, each from 0 to 100: residents, magnets (offices, schools, shops), 
     cp .env.example .env
     docker compose up --build
 
-API docs: http://localhost:8000/docs
+App: http://localhost:5173, API docs: http://localhost:8000/docs (both only reachable from the same computer)
 
-Without Docker:
+Docker also starts a PostGIS database. It keeps the addresses found with Nominatim, so they are not looked up again after a restart. http://localhost:8000/health shows `"db": "ok"` when it is connected.
+
+Without Docker (works without a database too):
 
     cd backend
     pip install -r requirements.txt
@@ -36,7 +38,8 @@ Tests: `cd backend && pytest -q`
 ## Status
 
 - Now: area score for 22 business types (service 1) and empty-shop ranking (service 2) on Munich data (OpenStreetMap as of 17 Dec 2026, Zensus 2022; our tests and the service 2 training use the map of 1 Jan 2020). Rebuilding the data and the model: `data/README.md`.
-- Next: PostGIS with OpenStreetMap, Zensus 2022 and GTFS for all of Munich, React frontend, weights from interviews.
+- The PostGIS database is used as the lasting cache of geocoded addresses.
+- Next: OpenStreetMap, Zensus 2022 and GTFS in PostGIS too, weights from interviews.
 - Later: opportunity model (ML), PDF report, deployment on AWS Frankfurt.
 
 ## Repository

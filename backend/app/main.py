@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from . import data_source as ds
-from . import scoring, texts
+from . import db, scoring, texts
 from .geocode import geocode, suggest
 from .weights import BUSINESS_TYPES, FACTORS
 
@@ -46,6 +46,7 @@ app.add_middleware(
 @app.on_event("startup")
 def _warm() -> None:
     ds.warm_up()
+    db.status()           # creates the cache table if it is missing
 
 
 # ---------- helpers ----------
@@ -123,7 +124,7 @@ def _direction(dx: float, dy: float) -> str:
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok"}
+    return {"status": "ok", "db": db.status()}
 
 
 @app.get("/business-types")

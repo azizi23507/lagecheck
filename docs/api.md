@@ -40,7 +40,10 @@ Every error from our code has the same shape, with a fixed `code` the frontend c
 A request with a missing or malformed parameter gets FastAPI's own 422, where `detail` is a list.
 
 ## GET /health
-`{"status": "ok"}`
+`{"status": "ok", "db": "ok"}`
+
+- `status`: always `"ok"` when the API answers.
+- `db`: `"ok"` if the PostGIS database answers, else `"off"`. The database only caches geocoded addresses, so with `"off"` every endpoint still works; found addresses are then forgotten on a restart.
 
 ## GET /business-types
 22 types, each with `reliability` and `reliability_note` (as in `/score`). Mock: `business_types_example.json`.

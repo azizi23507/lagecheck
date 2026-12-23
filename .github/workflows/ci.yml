@@ -49,6 +49,8 @@ jobs:
         working-directory: frontend
       - name: Wait for the app
         run: for i in $(seq 1 60); do curl -sf http://localhost:5173/api/health && exit 0; sleep 2; done; exit 1
+      - name: The database is connected
+        run: curl -sf http://localhost:5173/api/health | tee /dev/stderr | jq -e '.db == "ok"'
       - run: npm run check:map
         working-directory: frontend
       - if: failure()
