@@ -14,7 +14,7 @@ export const COLOURS = {
   magnets: "#7a6a8a",     // schools, universities, supermarkets, offices: grey-violet
 };
 
-// Legend lines and map layers, in legend order. "on": shown at the start (magnets are off until switched on).
+// Legend lines and map layers, in legend order. "on": shown at the start (all are; the legend switches them).
 // icon: the legend icon (competitors use the icon of the chosen type).
 export const GROUPS = [
   { id: "food", on: true, icon: "restaurant" },
@@ -23,7 +23,7 @@ export const GROUPS = [
   { id: "ubahn", on: true, icon: "letter-U" },
   { id: "sbahn", on: true, icon: "letter-S" },
   { id: "busStops", on: true, icon: "bus" },
-  { id: "magnets", on: false, icon: "school" },
+  { id: "magnets", on: true, icon: "school" },
 ];
 
 // Drawing order, bottom to top: competitors always on top.
