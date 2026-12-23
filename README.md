@@ -9,7 +9,7 @@ Lagecheck scores street addresses in Munich for small businesses such as cafés,
 > Estimate based on public data, no guarantee of business success.
 
 University project, Digital Product Development, TH Deggendorf, winter semester 2026/27.
-Team: Aziz (backend, frontend, data), Sammy and Isabel (business).
+Team: Aziz (backend, frontend, data), Derrick Emmanuel Otieno (frontend), Sammy and Isabel (business).
 
 ## Two services
 
@@ -94,7 +94,7 @@ The scripts in `analysis/` test both services on real openings and closures in M
 | `landlord_test.py` | first version, one score per type | 34.8 %, guessing the most common types 33.0 %, so a learned model was needed |
 | `final_landlord_test_v2.py` | the final model (helper: `building_test.py`) | 50.2 %, guess 37.1 %, old model 47.0 % |
 | `final_landlord_test_v2_official.py` | the same with official Bavarian building data | 49.4 %, so the app keeps OpenStreetMap buildings |
-| `final_landlord_test_v2_city.py` | the same settings in Berlin | 48.2 %, guess 39.9 %; trained on Munich only 47.1 %, guess 41.4 % |
+| `final_landlord_test_v2_city.py` | the same settings in Berlin | trained in Berlin 49.9 %, guess 41.4 %; trained on Munich only 47.1 %, guess 41.4 % |
 
 ## Repository
 
@@ -106,9 +106,9 @@ The scripts in `analysis/` test both services on real openings and closures in M
 | `deploy/` | Caddy config of the live server |
 | `docs/` | API and deployment |
 | `.devcontainer/` | the stage environment (Codespaces) |
-| `.github/` | CI and issue templates |
+| `.github/` | CI |
 
-More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+More: [API](docs/api.md) · [Deployment](docs/deploy.md)
 
 ## Credits
 
