@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "screenshots": "node scripts/screenshots.mjs",
+    "check:strings": "node scripts/check-strings.mjs",
     "check:map": "node scripts/check-map.mjs"
   },
   "dependencies": {

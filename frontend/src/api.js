@@ -1,6 +1,8 @@
 // Talks to the Lagecheck backend. With VITE_USE_MOCKS=true every request is answered
 // with the example files in public/mock/ (only those examples exist).
 
+import { LANG } from "./lang.js";
+
 const BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
 export const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === "true";
 
@@ -13,6 +15,8 @@ const MOCK_FILES = {
   "/previous-uses": "previous_uses_example.json",
   "/suggest": "suggest_example.json",
 };
+// endpoints whose answers contain texts: they get lang, and have a German mock (..._example.de.json)
+const WITH_TEXTS = ["/score", "/compare", "/match", "/business-types", "/previous-uses"];
 
 // kind: "notFound" | "outside" | "unavailable" | "invalid" | "network" | "server" | "mockOnly"
 export class ApiError extends Error {
@@ -50,7 +54,9 @@ function mockFits(data, params = {}, body) {
 
 async function request(path, { params, body, signal } = {}) {
   if (USE_MOCKS) {
-    const res = await fetch(`/mock/${MOCK_FILES[path]}`, { signal });
+    const german = LANG === "de" && WITH_TEXTS.includes(path);
+    const file = german ? MOCK_FILES[path].replace(".json", ".de.json") : MOCK_FILES[path];
+    const res = await fetch(`/mock/${file}`, { signal });
     await new Promise((r) => setTimeout(r, 300));     // so loading states are visible
     const data = await res.json();
     if (path === "/suggest") {
@@ -61,7 +67,8 @@ async function request(path, { params, body, signal } = {}) {
     return data;
   }
 
-  const query = params ? "?" + new URLSearchParams(params) : "";
+  const all = WITH_TEXTS.includes(path) ? { ...params, lang: LANG } : params;
+  const query = all ? "?" + new URLSearchParams(all) : "";
   let res;
   try {
     res = await fetch(BASE + path + query, body

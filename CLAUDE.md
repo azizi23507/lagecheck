@@ -24,7 +24,7 @@ Five factors, each a percentile from 0 to 1 against the 6,108 Munich reference s
 
     Score = 100 × (wR·R + wP·P + wM·M + wT·T + wD·(1 − D))     weights per business type, sum = 1
 
-The API shows each factor's points rounded to 0.1 and the score as the rounded sum of those points, so the parts add up to the score. `percentile`: share of the 6,108 reference squares with a lower (exact) score for this type, ties count half; the UI shows it as "Higher than 92% of Munich".
+The API shows each factor's points rounded to 0.1 and the score as the rounded sum of those points, so the parts add up to the score. `percentile`: share of the 6,108 reference squares with a lower (exact) score for this type, ties count half; the UI shows it as "Higher than 92% of Munich" ("Höher als in 92 % der Münchner Lagen").
 
 | Type | R | P | M | T | D |
 |---|---|---|---|---|---|
@@ -64,11 +64,12 @@ Final model of `final_landlord_test_v2.py`: the average of a multinomial logisti
 - `backend/app/main.py` FastAPI endpoints: `/health`, `/business-types`, `/suggest`, `/score`, `/match`, `/previous-uses`, `/compare` (POST), `/heatmap`
 - `backend/app/scoring.py` factors, score, verdict, reasons, service 2 factor vector and reasons (pure functions, keep them testable)
 - `backend/app/weights.py` business types, weights, reliability
+- `backend/app/texts.py` all texts the API sends (type names, reasons, tips, notes) in English and German; `lang=de` picks German, English is the default
 - `backend/app/geocode.py` address to point (saved demo addresses first, then Nominatim) and suggestions (Photon; a picked suggestion's `lat`/`lon` go to `/score`, `/match`, `/heatmap`, `/compare`, so no second lookup)
 - `backend/app/data_source.py` where the data comes from (Munich tables now, PostGIS later, same return format) and the service 2 model
 - `backend/scripts/build_munich_data.py` builds the Munich tables; `train_landlord.py` trains service 2; `make_test_values.py` writes the expected values from the original test scripts
 - `backend/tests/` pytest; run `cd backend && pytest -q`. `test_against_scripts.py` checks the backend against the test scripts.
-- `frontend/` React (Vite) app: Check, Compare, Match and Report screens, map with MapLibre (OpenFreeMap tiles, place markers with Maki and Temaki icons, both CC0; U-Bahn blue with a white U, S-Bahn green with a white S; magnets grey-violet, as green is the S-Bahn). All UI text in `src/strings.js`, design tokens in `src/styles/tokens.css`, mock data in `public/mock/`. See `frontend/README.md`.
+- `frontend/` React (Vite) app: Check, Compare, Match and Report screens, map with MapLibre (OpenFreeMap tiles, place markers with Maki and Temaki icons, both CC0; U-Bahn blue with a white U, S-Bahn green with a white S; magnets grey-violet, as green is the S-Bahn). UI in German ("Sie") and English: all text in `src/strings.en.js` and `src/strings.de.js` (`npm run check:strings` fails if one is missing), language from the link (`lang=`), the last choice or the browser. Design tokens in `src/styles/tokens.css`, mock data in `public/mock/`. See `frontend/README.md`.
 - `docs/api.md` the API contract between backend and frontend, including the error codes (`not_found`, `outside`, `unknown_type`, `unknown_previous_use`, `invalid_point`, `model_not_built`).
 
 ## Rules

@@ -1,10 +1,13 @@
-// All text the user sees. English now; a German version can replace this file later.
+// All text of the app in English. The same keys as strings.de.js.
 
 const S = {
   appName: "Lagecheck",
+  description: "Lagecheck scores Munich addresses for small businesses, using open data.",
   skip: "Skip to content",
+  language: "Language",
 
   modes: {
+    label: "Modes",
     check: "Check address",
     compare: "Compare",
     match: "Match empty shop",
@@ -16,6 +19,7 @@ const S = {
     type: "Business type",
     lessReliable: "less reliable",
     previousUse: "Previous use",
+    noPreviousUse: "No known previous use",
     checkButton: "Check address",
     compareButton: "Compare addresses",
     matchButton: "Rank business types",
@@ -67,7 +71,6 @@ const S = {
     rest: "Not reached",
     // share of Munich reference squares with a lower score; never "100%"
     higherThan: (p) => `Higher than ${Math.min(99, Math.floor(p))}% of Munich`,
-    pointsUnit: "points",
     reliabilityNote: (note) => capitalise(note) + ".",
   },
 
@@ -121,8 +124,8 @@ const S = {
 
   compare: {
     title: (label) => `${label}: scores side by side`,
+    factorColumn: "Factor",
     score: "Area score",
-    mainReason: "Main reason",
     highest: (letter, score) => `${letter} has the highest score (${score}).`,
     tie: (letters, score) => `${list(letters)} share the highest score (${score}).`,
     // scores this close say the same about the areas
@@ -180,7 +183,7 @@ const S = {
     disclaimer: "Estimate based on public data, no guarantee of business success.",
   },
 
-  // place types on the map (popup); any other OpenStreetMap shop value is shown as it is, e.g. "Shoes"
+  // place types on the map (popup)
   placeTypes: {
     cafe: "Café", bakery: "Bakery", fast_food: "Fast food", hair_salon: "Hair salon", restaurant: "Restaurant",
     bar: "Bar", pub: "Pub", ice_cream: "Ice cream", pharmacy: "Pharmacy", supermarket: "Supermarket",
@@ -190,6 +193,10 @@ const S = {
     ubahn: "U-Bahn station", sbahn: "S-Bahn station", bus_stop: "Bus stop", school: "School", university: "University", office: "Office",
   },
 
+  otherPlaceTypes: {},
+  // any other OpenStreetMap shop value, e.g. "shoes" -> "Shoes"
+  unknownPlaceType: (type) => capitalise((type || "shop").replace(/_/g, " ")),
+
   placePopup: {
     walk: (m, min) => `${m} m away, ${min} min walk`,
   },
@@ -197,6 +204,13 @@ const S = {
   directions: {
     north: "north", "north-east": "north-east", east: "east", "south-east": "south-east",
     south: "south", "south-west": "south-west", west: "west", "north-west": "north-west",
+  },
+
+  // texts of the map controls (MapLibre)
+  mapControls: {
+    "Map.Title": "Map",
+    "NavigationControl.ZoomIn": "Zoom in",
+    "NavigationControl.ZoomOut": "Zoom out",
   },
 };
 

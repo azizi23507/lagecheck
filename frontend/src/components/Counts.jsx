@@ -1,4 +1,5 @@
 import S, { PLURALS } from "../strings.js";
+import { number } from "../format.js";
 
 export default function Counts({ result }) {
   const c = result.counts;
@@ -18,7 +19,7 @@ export default function Counts({ result }) {
           {rows.map(([label, n]) => (
             <tr key={label}>
               <th scope="row">{label}</th>
-              <td className="num">{n.toLocaleString("en")}</td>
+              <td className="num">{number(n)}</td>
             </tr>
           ))}
         </tbody>

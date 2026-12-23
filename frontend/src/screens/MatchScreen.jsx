@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
+import { keepUnits } from "../format.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
@@ -25,7 +26,7 @@ export default function MatchScreen({ params }) {
   const match = useLoad(() => api.match(params.address, use, readPoint(params.point)), key);
   const m = match.data;
   const unavailable = uses.error?.kind === "unavailable";
-  const usesList = uses.data || [{ value: "none", label: "None" }];
+  const usesList = uses.data || [{ value: "none", label: S.form.noPreviousUse }];
   const useLabel = usesList.find((u) => u.value === use)?.label || use;
 
   function submit(e) {
@@ -78,7 +79,7 @@ export default function MatchScreen({ params }) {
             </header>
             <dl className="building">
               <dt>{S.match.building}</dt>
-              <dd>{S.match.buildingText(m.building)}</dd>
+              <dd>{keepUnits(S.match.buildingText(m.building))}</dd>
             </dl>
 
             <h3>{S.match.rankingTitle}</h3>

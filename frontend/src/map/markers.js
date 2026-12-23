@@ -45,9 +45,7 @@ export function groupOf(place) {
 }
 
 export function typeLabel(type) {
-  if (S.placeTypes[type]) return S.placeTypes[type];
-  const words = (type || "shop").replace(/_/g, " ");
-  return words[0].toUpperCase() + words.slice(1);
+  return S.placeTypes[type] || S.otherPlaceTypes[type] || S.unknownPlaceType(type);
 }
 
 export function pointFeatures(places) {

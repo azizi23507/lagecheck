@@ -5,7 +5,9 @@
 //   /report?address=...&type=cafe
 // A picked suggestion adds its point, "lat,lon": point=... (compare: pa, pb, pc), so the
 // backend does not look the address up again, also when the link is shared.
+// lang=en or lang=de keeps the language of a shared link.
 import { useEffect, useState } from "react";
+import { LANG } from "./lang.js";
 
 const SCREENS = ["check", "compare", "match", "report"];
 
@@ -28,9 +30,8 @@ export function readPoint(text) {
 }
 
 export function link(screen, params = {}) {
-  const query = new URLSearchParams(Object.entries(params).filter(([, v]) => v));
-  const q = query.toString();
-  return `/${screen}${q ? "?" + q : ""}`;
+  const query = new URLSearchParams(Object.entries({ ...params, lang: LANG }).filter(([, v]) => v));
+  return `/${screen}?${query}`;
 }
 
 export function navigate(screen, params = {}) {

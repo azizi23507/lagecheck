@@ -4,7 +4,7 @@ import { iconMarkup, iconOf } from "./icons.js";
 import { COLOURS, GROUPS } from "./markers.js";
 
 function name(id, competitorPlural) {
-  return id === "competitors" ? S.legend.competitors(competitorPlural || "competitors") : S.legend[id];
+  return id === "competitors" ? S.legend.competitors(competitorPlural) : S.legend[id];
 }
 
 // The same circle with its white icon as on the map.

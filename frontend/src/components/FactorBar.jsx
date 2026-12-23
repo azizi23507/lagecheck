@@ -1,4 +1,5 @@
 import S from "../strings.js";
+import { number } from "../format.js";
 
 const ORDER = ["shops", "residents", "magnets", "transit", "competition"];
 
@@ -21,13 +22,13 @@ export default function FactorBar({ points }) {
           <li key={f} title={S.factorHelp[f]}>
             <span className="swatch" style={{ background: `var(--${f})` }} aria-hidden="true" />
             <span className="name">{S.factors[f]}</span>
-            <span className="num">{points[f].toFixed(1)}</span>
+            <span className="num">{number(points[f], 1)}</span>
           </li>
         ))}
         <li>
           <span className="swatch rest" aria-hidden="true" />
           <span className="name">{S.score.rest}</span>
-          <span className="num">{rest.toFixed(1)}</span>
+          <span className="num">{number(rest, 1)}</span>
         </li>
       </ol>
     </figure>
