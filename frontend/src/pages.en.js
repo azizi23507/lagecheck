@@ -70,7 +70,13 @@ export default {
   about: {
     title: "Four students, one question: what should open here?",
     lead: "Lagecheck started as a student project at Technische Hochschule Deggendorf in the winter semester 2026/27.",
-    team: [["Aziz", "backend, frontend, data", "cafe", 3], ["Derrick", "frontend", "books", 1], ["Sammy", "business", "bakery", 2], ["Isabel", "business", "florist", 4]],
+    // [name on the sign, full name, title, shop, floors]
+    team: [
+      ["Aziz", "Abdul Aziz Azizi", "Co-Founder & Chief Technology Officer", "cafe", 3],
+      ["Derrick", "Derrick Emmanuel Otieno", "Co-Founder & Head of Frontend Engineering", "books", 1],
+      ["Samuel", "Samuel Safari Onyango", "Co-Founder & Head of Business Development", "bakery", 2],
+      ["Isabel", "Isabel Willy", "Co-Founder & Head of Market Strategy", "florist", 4],
+    ],
     whyTitle: "Big chains have location experts. The bakery on the corner has a feeling.",
     why: ["Tools that analyse locations are mostly made for chains, investors and people with GIS training. A small landlord with one empty shop, or someone opening their first café, gets little of that.",
       "We think they should see the same facts, in words they understand, at a price they can pay."],
@@ -83,7 +89,7 @@ export default {
     title: "Legal notice and privacy",
     lead: "Lagecheck is a student project without a company behind it. Nothing is sold here.",
     sections: [
-      ["Who is behind it", ["Aziz, Derrick Emmanuel Otieno, Sammy and Isabel, students at Technische Hochschule Deggendorf, course Digital Product Development, winter semester 2026/27.",
+      ["Who is behind it", ["Abdul Aziz Azizi, Derrick Emmanuel Otieno, Samuel Safari Onyango and Isabel Willy, students at Technische Hochschule Deggendorf, course Digital Product Development, winter semester 2026/27.",
         "You reach us through the issues of our project on GitHub:"]],
       ["What the numbers are", ["The score and the ranking are estimates from public data. They are no advice and no guarantee of business success. Please check a location yourself before you sign a contract."]],
       ["What happens to an address you enter", ["The address goes to our server. If we don't know it yet, the server asks two free services based on OpenStreetMap: Photon for the suggestions while you type, and Nominatim for the position. They get the text you typed, and the request comes from our server, not from your device.",

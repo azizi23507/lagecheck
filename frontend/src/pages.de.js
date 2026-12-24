@@ -70,7 +70,13 @@ export default {
   about: {
     title: "Vier Studierende, eine Frage: Was sollte hier eröffnen?",
     lead: "Lagecheck begann als Studienprojekt an der Technischen Hochschule Deggendorf im Wintersemester 2026/27.",
-    team: [["Aziz", "Backend, Frontend, Daten", "cafe", 3], ["Derrick", "Frontend", "books", 1], ["Sammy", "Business", "bakery", 2], ["Isabel", "Business", "florist", 4]],
+    // [name on the sign, full name, title, shop, floors]
+    team: [
+      ["Aziz", "Abdul Aziz Azizi", "Co-Founder & Chief Technology Officer", "cafe", 3],
+      ["Derrick", "Derrick Emmanuel Otieno", "Co-Founder & Head of Frontend Engineering", "books", 1],
+      ["Samuel", "Samuel Safari Onyango", "Co-Founder & Head of Business Development", "bakery", 2],
+      ["Isabel", "Isabel Willy", "Co-Founder & Head of Market Strategy", "florist", 4],
+    ],
     whyTitle: "Große Ketten haben Standortexperten. Die Bäckerei an der Ecke hat ein Gefühl.",
     why: ["Werkzeuge für Standortanalysen sind meist für Ketten, Investoren und Leute mit GIS-Ausbildung gemacht. Wer einen einzigen leeren Laden besitzt oder sein erstes Café eröffnet, hat wenig davon.",
       "Wir finden: Auch sie sollten dieselben Fakten sehen, in verständlichen Worten und zu einem Preis, den sie zahlen können."],
@@ -83,7 +89,7 @@ export default {
     title: "Impressum und Datenschutz",
     lead: "Lagecheck ist ein Studienprojekt ohne Firma dahinter. Hier wird nichts verkauft.",
     sections: [
-      ["Wer dahintersteht", ["Aziz, Derrick Emmanuel Otieno, Sammy und Isabel, Studierende der Technischen Hochschule Deggendorf, Kurs Digital Product Development, Wintersemester 2026/27.",
+      ["Wer dahintersteht", ["Abdul Aziz Azizi, Derrick Emmanuel Otieno, Samuel Safari Onyango und Isabel Willy, Studierende der Technischen Hochschule Deggendorf, Kurs Digital Product Development, Wintersemester 2026/27.",
         "Sie erreichen uns über die Issues unseres Projekts auf GitHub:"]],
       ["Was die Zahlen sind", ["Score und Rangliste sind Schätzungen aus öffentlichen Daten. Sie sind keine Beratung und keine Garantie für geschäftlichen Erfolg. Bitte prüfen Sie einen Standort selbst, bevor Sie einen Vertrag unterschreiben."]],
       ["Was mit einer eingegebenen Adresse passiert", ["Die Adresse geht an unseren Server. Kennen wir sie noch nicht, fragt der Server zwei kostenlose Dienste auf Basis von OpenStreetMap: Photon für die Vorschläge beim Tippen und Nominatim für die Position. Sie erhalten den eingegebenen Text, und die Anfrage kommt von unserem Server, nicht von Ihrem Gerät.",

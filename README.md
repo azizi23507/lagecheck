@@ -9,7 +9,13 @@ Lagecheck scores street addresses in Munich for small businesses such as cafés,
 > Estimate based on public data, no guarantee of business success.
 
 University project, Digital Product Development, TH Deggendorf, winter semester 2026/27.
-Team: Aziz (backend, frontend, data), Derrick Emmanuel Otieno (frontend), Sammy and Isabel (business).
+
+Team:
+
+- Abdul Aziz Azizi: Co-Founder & Chief Technology Officer
+- Derrick Emmanuel Otieno: Co-Founder & Head of Frontend Engineering
+- Samuel Safari Onyango: Co-Founder & Head of Business Development
+- Isabel Willy: Co-Founder & Head of Market Strategy
 
 ## Two services
 

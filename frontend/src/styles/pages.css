@@ -110,8 +110,8 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
 .faq details p { padding-bottom: 20px; }
 
 .hero:has(.team) { padding-bottom: 0; }
-.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin: 34px calc(-1 * var(--edge-space)) 0; padding: 0 var(--edge-space); background: linear-gradient(transparent calc(100% - 92px), var(--ink) calc(100% - 92px)); }
-.team p { height: 92px; padding-top: 16px; color: var(--white); text-align: center; line-height: 1.35; }
+.team { --names: 104px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin: 34px calc(-1 * var(--edge-space)) 0; padding: 0 var(--edge-space); background: linear-gradient(transparent calc(100% - var(--names)), var(--ink) calc(100% - var(--names))); }
+.team p { height: var(--names); padding: 16px 8px 0; text-wrap: balance; color: var(--white); text-align: center; line-height: 1.35; }
 .team strong { display: block; font-size: 20px; }
 .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px 40px; font-size: var(--text-l); }
 .promises strong { display: block; font-size: 40px; line-height: 1.2; font-weight: 780; font-stretch: 88%; letter-spacing: -0.02em; }
@@ -124,6 +124,7 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
 .legal p { max-width: 42em; }
 .legal p + p { margin-top: 10px; }
 
+@media (max-width: 1100px) { .team { --names: 124px; } }      /* long names need two lines */
 @media (max-width: 860px) {
   .hero-city { height: 860px; }
   .wish { padding-top: calc(var(--top) + 12px); }
@@ -148,9 +149,11 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
   .plans p { min-height: 0; }
   .calc li { grid-template-columns: 112px 1fr 78px; gap: 0 10px; }
   .includes :is(td, th) { font-size: 15px; padding: 10px 5px; }
-  .team { grid-template-columns: 1fr 1fr; row-gap: 0; padding: 0 8px; background: none; }
+  .team { --names: 124px; grid-template-columns: 1fr 1fr; row-gap: 0; padding: 0 8px; background: none; }
   .team li { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
-  .team p { height: 80px; padding-top: 10px; font-size: 14px; background: var(--ink); }
+  .team strong { font-size: 17px; }
+  .team p { padding-top: 10px; font-size: 14px; background: var(--ink); }
   .legal section { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 350px) { .team { --names: 146px; } }
 @media (prefers-reduced-motion: reduce) { .weights li { transition: none; } }

@@ -160,8 +160,8 @@ export function AboutScreen() {
     <main>
       <Hero colour="spring" title={T.title} lead={T.lead}>
         <ul className="team">
-          {T.team.map(([name, role, type, floors]) => (
-            <li key={name}><Shopfront type={type} sign={name} floors={floors} /><p><strong>{name}</strong>{role}</p></li>
+          {T.team.map(([sign, name, role, type, floors]) => (
+            <li key={name}><Shopfront type={type} sign={sign} floors={floors} /><p><strong>{name}</strong>{role}</p></li>
           ))}
         </ul>
       </Hero>
