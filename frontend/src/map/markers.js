@@ -31,8 +31,8 @@ export const GROUPS = [
   { id: "magnets", on: true, icon: "school", radius: 500 },
 ];
 
-// Drawing order, bottom to top: competitors always on top.
-export const DRAW_ORDER = ["magnets", "busStops", "shops", "food", "sbahn", "ubahn", "competitors"];
+// Drawing order of the dots, bottom to top: competitors always on top.
+const DRAW_ORDER = ["magnets", "busStops", "shops", "food", "sbahn", "ubahn", "competitors"];
 
 const ICON_ZOOM = 14;          // from here: icons where there is room (below: only dots)
 const NAME_ZOOM = 17;          // from here: the place names
@@ -65,7 +65,8 @@ function pointFeatures(places) {
       return {
         type: "Feature",
         properties: {
-          layer: group, icon: iconOf(p.type), badge: `${group}-${iconOf(p.type)}`, rank: rank(group, p.distance_m),
+          layer: group, icon: iconOf(p.type), badge: `${group}-${iconOf(p.type)}`,
+          rank: rank(group, p.distance_m), order: DRAW_ORDER.indexOf(group),
           name: p.name || "", label: typeLabel(p.type), distance: p.distance_m, walk: p.walk_min,
         },
         geometry: { type: "Point", coordinates: [p.lon, p.lat] },
@@ -83,39 +84,38 @@ export function setPlaces(map, places) {
   map.getSource("points").setData(data);
 }
 
-// Per group a layer of dots and a layer of names, then one layer with the icons of all groups, so that
-// they share the free space. Icons are placed first, so names never cover an icon. The names are their
-// own layers with a plain text field: a zoom-dependent text field makes MapLibre lay out labels again
-// while zooming, which halved the frame rate on a slow phone.
+// One layer each for all dots, all names and all icons, not one per group: every layer is drawn again for
+// every map tile, on every picture while the map moves. Icons are placed first, so names never cover one.
+// The names have a plain text field: a zoom-dependent one makes MapLibre lay out labels again while zooming.
+const LAYERS = ["dots", "names", "icons"];
+const byGroup = (values, other) => ["match", ["get", "layer"], ...Object.entries(values).flat(), other];
+
 export function addMarkerLayers(map, font) {
-  const filter = (id) => ["==", ["get", "layer"], id];
-  for (const id of DRAW_ORDER) {
-    const extra = id === "competitors" || id === "ubahn" || id === "sbahn" ? 1.5 : 0;
-    map.addLayer({
-      id, type: "circle", source: "points", filter: filter(id),
-      paint: {
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 14, 2.5 + extra, 16, 4 + extra, 18, 6 + extra],
-        "circle-color": COLORS[id],
-        "circle-pitch-scale": "viewport",
-        "circle-stroke-color": DOT_EDGE[id] || "#ffffff",
-        "circle-stroke-width": 1,
-      },
-    });
-  }
-  for (const id of DRAW_ORDER) {
-    map.addLayer({
-      id: `${id}-names`, type: "symbol", source: "points", filter: filter(id), minzoom: NAME_ZOOM,
-      layout: {
-        "text-field": ["get", "name"],
-        "text-font": font,
-        "text-size": 12,
-        "text-anchor": "top",
-        "text-offset": [0, id === "competitors" ? 1.6 : 1.35],      // below the circle, or it would hide the name
-        "text-max-width": 9,
-      },
-      paint: { "text-color": INK, "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
-    });
-  }
+  const extra = byGroup({ competitors: 1.5, ubahn: 1.5, sbahn: 1.5 }, 0);
+  map.addLayer({
+    id: "dots", type: "circle", source: "points",
+    layout: { "circle-sort-key": ["get", "order"] },
+    paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 14, ["+", 2.5, extra], 16, ["+", 4, extra], 18, ["+", 6, extra]],
+      "circle-color": byGroup(COLORS, INK),
+      "circle-pitch-scale": "viewport",
+      "circle-stroke-color": byGroup(DOT_EDGE, "#ffffff"),
+      "circle-stroke-width": 1,
+    },
+  });
+  map.addLayer({
+    id: "names", type: "symbol", source: "points", minzoom: NAME_ZOOM,
+    layout: {
+      "text-field": ["get", "name"],
+      "text-font": font,
+      "text-size": 12,
+      "text-anchor": "top",
+      "text-offset": byGroup({ competitors: ["literal", [0, 1.6]] }, ["literal", [0, 1.35]]),      // below the circle, or it would hide the name
+      "text-max-width": 9,
+      "symbol-sort-key": ["get", "rank"],
+    },
+    paint: { "text-color": INK, "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
+  });
   map.addLayer({
     id: "icons", type: "symbol", source: "points", minzoom: ICON_ZOOM,
     layout: {
@@ -129,27 +129,22 @@ export function addMarkerLayers(map, font) {
 
 // on: { food: true, ... } the groups to show
 export function showGroups(map, on) {
-  for (const id of DRAW_ORDER) {
-    for (const layer of [id, `${id}-names`]) map.setLayoutProperty(layer, "visibility", on[id] ? "visible" : "none");
-  }
   const shown = DRAW_ORDER.filter((id) => on[id]);
-  map.setFilter("icons", ["in", ["get", "layer"], ["literal", shown]]);
+  for (const layer of LAYERS) map.setFilter(layer, ["in", ["get", "layer"], ["literal", shown]]);
   map.setLayoutProperty("icons", "icon-padding", room(shown.length === 1));
 }
 
 // The marker under a click or tap: an icon, else a dot within 12 px, competitors first, else the nearest.
-export function markerAt(map, point, visible) {
+export function markerAt(map, point) {
   const icon = map.queryRenderedFeatures(point, { layers: ["icons"] })[0];
   if (icon) return icon;
-  const ids = DRAW_ORDER.filter((id) => visible[id]);
-  const box = [[point.x - 12, point.y - 12], [point.x + 12, point.y + 12]];
-  const found = map.queryRenderedFeatures(box, { layers: ids });
+  const found = map.queryRenderedFeatures([[point.x - 12, point.y - 12], [point.x + 12, point.y + 12]], { layers: ["dots"] });
   if (!found.length) return null;
   const dist = (f) => {
     const p = map.project(f.geometry.coordinates);
     return Math.hypot(p.x - point.x, p.y - point.y);
   };
-  const competitors = found.filter((f) => f.layer.id === "competitors");
+  const competitors = found.filter((f) => f.properties.layer === "competitors");
   return (competitors.length ? competitors : found).sort((a, b) => dist(a) - dist(b))[0];
 }
 

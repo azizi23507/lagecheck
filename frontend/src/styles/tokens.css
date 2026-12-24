@@ -29,8 +29,8 @@
   --text-s: 14px;
   --text-m: 16px;
   --text-l: 18px;
-  --text-huge: clamp(30px, 3.5vw, 50px);
-  --text-hero: clamp(34px, 4.4vw, 64px);
+  --text-huge: clamp(24px, 2.4vw, 34px);
+  --text-hero: clamp(28px, 3vw, 44px);
 
   --top: 68px;           /* height of the top bar */
   --side: 460px;         /* width of the result next to the map */

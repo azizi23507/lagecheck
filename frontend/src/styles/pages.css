@@ -25,18 +25,18 @@
 .in-sentence input::placeholder { color: #60788c; }
 .wish-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-top: 20px; }
 .wish-go a { padding: 12px 0; font-weight: 600; }
-.wish-promise { margin-top: 18px; max-width: 32em; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
+.wish-promise { margin-top: 16px; max-width: 32em; font-size: 18px; line-height: 1.4; text-wrap: pretty; }
 .wish .examples { margin-top: 0; }
 .wish-promise, .wish-go, .wish .examples { background: var(--sky); padding: 0 10px 4px 0; }
 .city-key { position: absolute; left: 0; bottom: 0; z-index: 2; pointer-events: none; background: var(--sky); padding: 18px 24px 20px var(--edge-space); }
 .city-key p { max-width: 250px; line-height: 1.35; margin-bottom: 10px; }
-.city-key strong { display: block; font-size: 40px; line-height: 1; font-weight: 780; }
+.city-key strong { display: block; font-size: 32px; line-height: 1; font-weight: 780; }
 .city-steps { display: flex; }
 .city-steps span { width: 46px; font-size: 14px; }
 .city-steps i { display: block; height: 14px; margin-bottom: 3px; box-shadow: inset 0 0 0 1px #0d22361f; }
 
 /* ---------- home and information pages ---------- */
-.zero { font-size: clamp(120px, 21vw, 300px); line-height: 0.85; font-weight: 800; font-stretch: 78%; letter-spacing: -0.04em; }
+.zero { font-size: clamp(96px, 14vw, 200px); line-height: 0.85; font-weight: 800; font-stretch: 78%; letter-spacing: -0.04em; }
 .huge { font-size: var(--text-huge); line-height: 1.12; font-weight: 750; font-stretch: 92%; letter-spacing: -0.02em; margin-bottom: 18px; text-wrap: balance; }
 .huge select { background-color: var(--sun); }
 /* sections below the first screen are laid out only when they come near it */
@@ -61,7 +61,7 @@
 /* three results as buildings on one street; each opens its result */
 .door-towers { width: 100%; margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; }
 .door-towers a { position: relative; display: grid; justify-items: center; text-decoration: none; }
-.door-towers strong { font-size: 60px; line-height: 1; font-weight: 800; font-stretch: 80%; letter-spacing: -0.02em; }
+.door-towers strong { font-size: 48px; line-height: 1; font-weight: 800; font-stretch: 80%; letter-spacing: -0.02em; }
 .door-towers .rise { width: 52%; max-width: 116px; height: calc(var(--s) * 2.8px); }
 .door-towers .tower { height: 280px; flex: none; }
 .door-towers .ground { padding: 0 6px; text-decoration: underline; text-underline-offset: 4px; }
@@ -69,14 +69,14 @@
 .door-towers a:focus-visible { outline-offset: -4px; }
 .door-shop { width: 100%; margin-top: auto; padding: 24px var(--edge-space) 0; display: grid; grid-template-columns: 1fr minmax(0, 340px); gap: 24px; align-items: end; }
 .door-shop p { margin-bottom: 6px; }
-.door-shop ol { padding-bottom: 28px; font-size: 24px; font-weight: 700; line-height: 1.2; counter-reset: fit; }
+.door-shop ol { padding-bottom: 28px; font-size: 20px; font-weight: 700; line-height: 1.2; counter-reset: fit; }
 .door-shop li { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
 .door-shop .place-icon svg { width: 26px; height: 26px; }
 
 .hundred { display: block; width: 100%; }
 
 .test-bars li { display: grid; grid-template-columns: 104px 1fr; gap: 0 14px; align-items: center; margin-bottom: 20px; }
-.test-bars strong { font-size: 38px; line-height: 1; font-weight: 780; font-stretch: 84%; }
+.test-bars strong { font-size: 30px; line-height: 1; font-weight: 780; font-stretch: 84%; }
 .test-bars i { display: block; height: 40px; background: #0d223659; }
 .test-bars .us i { background: var(--ink); }
 .test-bars span { grid-column: 2; padding-top: 4px; }
@@ -86,29 +86,29 @@
 .weights i { height: 100%; background-image: linear-gradient(90deg, transparent 72%, #0000003d 72%); }
 .weights p { font-size: 15px; line-height: 1.3; color: var(--soft); }
 .weights strong { display: block; color: var(--ink); font-size: 18px; }
-.weights b { font-size: 34px; font-weight: 780; font-stretch: 86%; }
+.weights b { font-size: 28px; font-weight: 780; font-stretch: 86%; }
 .sky .histogram .bins { height: 220px; }
 .score-head.score-head .bins { height: 74px; }
 .changes li { display: grid; grid-template-columns: 34px 1fr 56px 34px 1fr; gap: 14px; align-items: center; font-size: 20px; padding: 16px 0; }
 .changes .place-icon svg { width: 32px; height: 32px; }
 .changes li > svg { width: 56px; fill: var(--ink); }
 .limits li { font-size: var(--text-l); padding-bottom: 22px; }
-.limits strong { display: block; font-size: 24px; line-height: 1.3; color: var(--sun); }
+.limits strong { display: block; font-size: 20px; line-height: 1.3; color: var(--sun); }
 
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .plans article { padding: 40px var(--edge-space) 44px; display: flex; flex-direction: column; align-items: flex-start; }
-.plans h2 { font-size: 34px; margin-bottom: 6px; }
+.plans h2 { font-size: 26px; margin-bottom: 6px; }
 .plans p { font-size: 17px; min-height: 3em; }
 .plans dl { flex: 1; margin: 20px 0 10px; }
 .plans dl div { padding-bottom: 20px; }
-.plans dt { font-size: 52px; line-height: 1.1; font-weight: 800; font-stretch: 84%; letter-spacing: -0.03em; }
+.plans dt { font-size: 40px; line-height: 1.1; font-weight: 800; font-stretch: 84%; letter-spacing: -0.03em; }
 .plans dd { font-size: 17px; }
 input[type="range"] { appearance: none; width: 100%; height: 44px; margin: 22px 0 0; background: none; cursor: pointer; }
 input[type="range"]::-webkit-slider-runnable-track { height: 10px; background: var(--ink); }
 input[type="range"]::-webkit-slider-thumb { appearance: none; width: 34px; height: 44px; margin-top: -17px; background: var(--orange); }
 input[type="range"]::-moz-range-track { height: 10px; background: var(--ink); }
 input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; border-radius: 0; background: var(--orange); }
-.calc output { font-size: 56px; font-weight: 800; font-stretch: 84%; line-height: 1; margin-right: 6px; }
+.calc output { font-size: 42px; font-weight: 800; font-stretch: 84%; line-height: 1; margin-right: 6px; }
 .calc li { display: grid; grid-template-columns: 130px 1fr 92px; gap: 0 14px; align-items: center; padding: 8px 0; }
 .calc .cost-bar i { display: block; height: 34px; background: #c3cfc9; }
 .calc .best i { background: var(--orange); }
@@ -129,9 +129,9 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
 .team p { height: var(--names); padding: 16px 8px 0; text-wrap: balance; color: var(--white); text-align: center; line-height: 1.35; }
 .team strong { display: block; font-size: 20px; }
 .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px 40px; font-size: var(--text-l); }
-.promises strong { display: block; font-size: 40px; line-height: 1.2; font-weight: 780; font-stretch: 88%; letter-spacing: -0.02em; }
+.promises strong { display: block; font-size: 26px; line-height: 1.2; font-weight: 780; font-stretch: 88%; letter-spacing: -0.02em; }
 .way li { position: relative; font-size: var(--text-l); padding: 0 0 24px 40px; }
-.way strong { display: block; font-size: 24px; line-height: 1.3; }
+.way strong { display: block; font-size: 20px; line-height: 1.3; }
 .way li::before { content: ""; position: absolute; left: 0; top: 5px; width: 20px; height: 20px; background: var(--orange); }
 .way li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 25px; bottom: -5px; width: 4px; background: var(--ink); }
 .legal { padding: 24px var(--edge-space) 60px; }
@@ -155,7 +155,7 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
   .door.sun .ground { min-height: 16px; }
   .wish { padding-top: calc(var(--top) + 12px); }
   .wish-go { margin-top: 14px; }
-  .wish-line { font-size: min(34px, 8.7vw); }
+  .wish-line { font-size: min(28px, 7.4vw); }
   :lang(en) .in-sentence { max-width: calc(100% - 1.4em); }     /* so "at" and the field share a line */
   .wish-promise { margin-top: 12px; font-size: 17px; }
   .wish .examples { font-size: 15px; gap: 0 14px; }
@@ -164,7 +164,7 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
   .city-key strong { font-size: 30px; }
   .two, .doors, .plans { grid-template-columns: minmax(0, 1fr); }
   .door { padding-top: 36px; }
-  .door-towers strong { font-size: 48px; }
+  .door-towers strong { font-size: 40px; }
   .door-towers .rise { height: calc(var(--s) * 2.3px); }
   .door-towers .tower { height: 230px; }
   .door-towers .ground { font-size: 14px; font-stretch: 85%; }

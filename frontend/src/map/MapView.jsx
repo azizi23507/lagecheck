@@ -81,6 +81,21 @@ function camera(box, center, { factor, above, still, tower }) {
   };
 }
 
+// Puts the names next to the stories of the tower, from the ground up and at least 25 px apart.
+// Directly in the page, not through React: this runs on every picture while the map moves.
+function placeNames(element, list, gap) {
+  if (!element) return;
+  let last = Infinity;
+  for (const span of element.children) {
+    const n = list.find((x) => x.id === span.dataset.story);
+    span.hidden = !n;
+    if (!n) continue;
+    last = Math.min(n.y, last - 25);
+    span.classList.toggle("pale", n.pale);
+    span.style.transform = `translate(${(n.x + gap).toFixed(1)}px, ${(last - 12).toFixed(1)}px)`;
+  }
+}
+
 // A small flag on the map: "For rent", or the letter of an address in Compare.
 function flagElement(text, title, onClick) {
   const el = document.createElement(onClick ? "button" : "div");
@@ -137,11 +152,11 @@ export default function MapView({
   const mapRef = useRef(null);
   const libRef = useRef(null);         // MapLibre, once its code has arrived
   const towerRef = useRef(null);
+  const namesRef = useRef(null);       // the box with the names next to the stories
   const roof = useRef(15);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [above, setAbove] = useState(false);
-  const [names, setNames] = useState([]);      // the names next to the stories
   const [visible, setVisible] = useState(() => Object.fromEntries(GROUPS.map((g) => [g.id, g.on])));
   const narrow = useNarrow();
   useEffect(() => { tappedAt = null; }, []);     // a place on an earlier page is no way back
@@ -151,7 +166,7 @@ export default function MapView({
   const shownGroups = factor ? FACTORS.find((f) => f.id === factor).groups : null;
   const groupOn = (id) => visible[id] && (!shownGroups || shownGroups.includes(id));
   const on = Object.fromEntries(GROUPS.map((g) => [g.id, groupOn(g.id)]));
-  now.current = { points, factor, on, above, center };
+  now.current = { points, factor, above, center, narrow };
 
   // Starting the map blocks a slow phone for a moment. So on phones it starts only when someone
   // scrolls near it. Wide screens show it at once, and so does the report, which prints it.
@@ -183,8 +198,10 @@ export default function MapView({
         container: box.current, style: mapStyle(), maxPitch: 75,
         ...camera(box.current, now.current.center, { still, tower: Boolean(points) }), padding: undefined,
         attributionControl: false, interactive: !still, cooperativeGestures: !still && window.matchMedia(PHONE).matches,
+        // phones often have 3 x 3 pixels per point: 2 x 2 look the same and are less than half the work
+        pixelRatio: Math.min(window.devicePixelRatio, 2),
         canvasContextAttributes: { antialias: true, preserveDrawingBuffer: still },
-        fadeDuration: 0, locale: S.mapControls,
+        fadeDuration: still ? 0 : 200, locale: S.mapControls,      // 0 looks for free space for icons and names on every picture
       });
       map.jumpTo(camera(box.current, now.current.center, { still, tower: Boolean(points) }));
       map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right");
@@ -206,22 +223,23 @@ export default function MapView({
       map.on("idle", () => mark(map.areTilesLoaded()));
       if (!still) {
         // the names of the stories follow the tower
+        let { clientWidth: width, clientHeight: height } = box.current;
+        map.on("resize", () => ({ clientWidth: width, clientHeight: height } = box.current));
         map.on("render", () => {
-          const list = towerRef.current && now.current.points
-            ? towerRef.current.labels(box.current.clientWidth, box.current.clientHeight) : [];
-          setNames((old) => (JSON.stringify(old) === JSON.stringify(list) ? old : list));
+          const { points: shown, above: hidden, narrow: phone } = now.current;
+          placeNames(namesRef.current, shown && !hidden && towerRef.current ? towerRef.current.labels(width, height) : [], phone ? 20 : 32);
         });
         // click or tap a marker: name, type and walking distance
         const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12, maxWidth: "240px", className: "map-popup" });
         map.on("click", (e) => {
           if (!mapRef.current) return;
-          const f = markerAt(map, e.point, now.current.on);
+          const f = markerAt(map, e.point);
           if (f) popup.setLngLat(f.geometry.coordinates).setDOMContent(popupContent(f.properties)).addTo(map);
           else popup.remove();
         });
         map.on("mousemove", (e) => {
           if (!mapRef.current) return;
-          map.getCanvas().style.cursor = markerAt(map, e.point, now.current.on) ? "pointer" : "";
+          map.getCanvas().style.cursor = markerAt(map, e.point) ? "pointer" : "";
         });
       }
     }).catch((error) => {
@@ -342,26 +360,15 @@ export default function MapView({
     showGroups(mapRef.current, on);
   }, [ready, onKey]);
 
-  // names from the ground up, at least 25 px apart
-  let last = Infinity;
-  const spread = names.map((n) => {
-    last = Math.min(n.y, last - 25);
-    return { ...n, y: last };
-  });
-
   return (
     <div className={above ? "map-wrap" : "map-wrap tilted"}>
       {/* empty until MapLibre fills it; the style shows data-note in the empty box */}
       <div ref={box} className="map" role="region" aria-label={label} data-note={failed ? S.states.mapFailed : S.states.mapLoading} />
-      {!above && (
-        <div className="tower-names" aria-hidden="true">
-          {spread.map((n) => (
-            <span key={n.id} className={n.pale ? "pale" : undefined} style={{ transform: `translate(${(n.x + (narrow ? 20 : 32)).toFixed(1)}px, ${(n.y - 12).toFixed(1)}px)` }}>
-              <i className={`story-${n.id}`} />{S.factors[n.id]} <b>{number(n.points, 0)}</b>
-            </span>
-          ))}
-        </div>
-      )}
+      <div ref={namesRef} className="tower-names" aria-hidden="true">
+        {FACTORS.map((f) => (
+          <span key={f.id} data-story={f.id} hidden><i className={`story-${f.id}`} />{S.factors[f.id]} <b>{points ? number(points[f.id], 0) : ""}</b></span>
+        ))}
+      </div>
       {back && <button type="button" className="primary map-back" onClick={scrollBack}>{S.backUp}</button>}
       {legend && !failed && (
         <Legend

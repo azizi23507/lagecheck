@@ -22,7 +22,7 @@ svg { display: block; }
 .skip { position: fixed; left: 8px; top: -100px; background: var(--ink); color: var(--white); padding: 12px 16px; z-index: 20; }
 .skip:focus { top: 8px; }
 .muted { color: var(--soft); }
-.lead { font-size: 20px; line-height: 1.45; max-width: 34em; margin-top: 16px; }
+.lead { font-size: 18px; line-height: 1.45; max-width: 34em; margin-top: 16px; }
 
 .sky { background: var(--sky); }
 .sun { background: var(--sun); }

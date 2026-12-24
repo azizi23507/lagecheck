@@ -112,8 +112,9 @@ for (const [width, height] of WIDTHS) {
         const map = document.querySelector(".map").map;
         const c = map.getCenter();
         const near = (f) => Math.hypot(f.geometry.coordinates[0] - c.lng, f.geometry.coordinates[1] - c.lat);
-        const found = map.queryRenderedFeatures({ layers: ["competitors"] });
-        const list = found.length ? found : map.queryRenderedFeatures({ layers: ["food"] });
+        const dots = map.queryRenderedFeatures({ layers: ["dots"] });
+        const found = dots.filter((f) => f.properties.layer === "competitors");
+        const list = found.length ? found : dots.filter((f) => f.properties.layer === "food");
         const f = list.sort((a, b) => near(a) - near(b))[0];
         const p = map.project(f.geometry.coordinates);
         const r = map.getCanvas().getBoundingClientRect();

@@ -33,6 +33,18 @@ The app got a new design with a 3D city on the home page, a 3D map and more page
 - On a desktop the 3D map loads with the result, and its code still blocks the page for about a second.
 - **Without WebGL** the pages still work: the city, the tower and the map are missing, but the score, the reasons and the numbers are there.
 
+### Moving the map
+
+Pictures per second while the 3D map moves, on a simulated slow phone (375 px, 3 pixels per point, processor 4 times slower, local build, median of 3 runs, Dec 24, 2026):
+
+| | Before | After |
+|---|---|---|
+| Turn | 10 | **27** |
+| Zoom in | 8 | **25** |
+| Move sideways | 18 | **32** |
+
+What made the difference: the names next to the tower move without React; dots, names and streets are 3 map layers instead of 17; our own points are in 5 map tiles instead of 29; the free space for icons and names is looked for every 0.2 s, not for every picture; street names start at zoom 15.5; at most 2 pixels per point. Switching off edge smoothing saved nothing, so it stayed on.
+
 ## Before and after: three fixes (old design)
 
 | | Before | After the three fixes | Phones: map starts with the result | Phones: result before the map |

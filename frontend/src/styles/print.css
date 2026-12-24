@@ -4,14 +4,14 @@
 .report-actions a { font-weight: 600; }
 .sheet { width: 210mm; max-width: 100%; min-height: 297mm; margin: 0 auto 22px; padding: 13mm 15mm; background: var(--white); font-size: 14px; line-height: 1.42; display: flex; flex-direction: column; }
 .report-empty { min-height: 0; margin-top: 40px; }
-.report-empty h1 { font-size: 36px; }
+.report-empty h1 { font-size: 28px; }
 .report-ways { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .sheet.sky { background: var(--sky); }
 .sheet.sun { background: var(--sun); }
 .sheet h2, .sheet h3 { font-size: 18px; margin: 18px 0 5px; }
 .sheet > h2:first-child { margin-top: 0; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; text-align: right; line-height: 1.35; }
-.cover h1 { font-size: 42px; margin-top: 30px; }
+.cover h1 { font-size: 34px; margin-top: 30px; }
 .cover-address { font-size: 17px; margin-top: 6px; }
 .cover-meaning { font-size: 16px; line-height: 1.4; margin-top: 14px; max-width: 34em; }
 .cover-score { display: flex; justify-content: space-between; height: 84mm; margin-top: 14px; }
@@ -49,7 +49,7 @@
 
 @media screen and (max-width: 860px) {
   .sheet { padding: 22px 16px; min-height: 0; }
-  .cover h1 { font-size: 32px; }
+  .cover h1 { font-size: 26px; }
   .cover-score { height: auto; align-items: flex-end; gap: 14px; }
   .cover-score .score-number { font-size: 120px; }
   .cover-score .rise { width: 90px; height: calc(var(--s) * 2.6px); }
