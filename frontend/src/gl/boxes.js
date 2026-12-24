@@ -119,18 +119,22 @@ export const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").
 const slowDown = (p) => 1 - (1 - p) ** 3;
 
 // Calls step(0..1) until ms have passed, slowing down at the end (ease). Returns a function that stops it.
-// When the computer is busy (the map starts), it waits with it instead of jumping ahead.
+// When the computer is busy (the map starts), it waits a little instead of jumping ahead, but never long:
+// a number that stands still halfway would look like the result.
 const LONGEST = 50;       // ms that one picture may move on
+const LATEST = 1.6;       // it ends after this many times ms, however busy the computer is
 export function animate(ms, step, ease = slowDown) {
   if (!ms || calm()) {
     step(1);
     return () => {};
   }
   let frame;
+  let first;
   let last;
   let passed = 0;
   const next = (now) => {
-    passed += Math.min(LONGEST, now - (last ?? now));
+    first ??= now;
+    passed = Math.max(passed + Math.min(LONGEST, now - (last ?? now)), now - first - (LATEST - 1) * ms);
     last = now;
     const p = Math.min(1, passed / ms);
     step(ease(p));
