@@ -56,6 +56,18 @@
 .tower .story-transit b, .tower .story-magnets b { color: var(--white); }
 .rise { height: calc(var(--s) * 1% ); overflow: hidden; display: flex; align-items: flex-end; }
 
+/* While a result builds up (grow.js): --grown is the points built so far, --from the points before this part.
+   Only clip and transform, so nothing on the page moves out of its place. */
+.growing [data-to] { position: relative; color: transparent; }
+.growing [data-to]::before { content: attr(data-shown); content: attr(data-shown) / ""; position: absolute; left: 0; bottom: 0; color: var(--ink); }
+.growing .lot strong::before { right: 0; text-align: center; }
+.growing .story-bar i { transform-origin: left; transform: scaleX(clamp(0, (var(--grown) - var(--from)) / max(var(--points), 0.01), 1)); }
+.growing .bins :is(.below, .mine) { --reached: clamp(0, (var(--grown) - var(--from)) * 99, 1); background: color-mix(in srgb, #2f8fc1, var(--passed) calc(var(--reached) * 100%)); }
+.bins .below { --passed: var(--white); }
+.bins .mine { --passed: var(--ink); }
+.growing .rise { clip-path: inset(max(0%, (var(--s) - var(--grown)) / var(--s) * 100%) 0 0); }
+.growing .lot strong { transform: translateY(max(0px, (var(--s) - var(--grown)) * var(--point))); }
+
 .offer { display: grid; grid-template-columns: 74px 1fr; gap: 22px; align-items: end; background: var(--sun); padding: 26px 28px 0; }
 .offer > .tower { height: 150px; background: var(--white); padding: 0 20px; }
 .offer > div:last-child { padding-bottom: 26px; }
@@ -81,6 +93,23 @@
 /* empty shop */
 .shopfront { width: 100%; }
 .shopfront .sign { font-family: var(--font); font-weight: 750; letter-spacing: 0.01em; }
+/* The tenant changes (Shopfront with `was`): the shutter comes down, behind it the shop changes, the shutter goes up.
+   The base style is the end of it, for people who do not want motion. */
+.changing { --swap: 0.2s; --open: 0.5s; }
+.from-empty { --swap: 0.7s; --open: 0.7s; }
+.changing .was, .changing .shutter { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .changing .was { animation: gone var(--swap) step-end; }
+  .changing .shutter { animation: shut var(--swap) ease-in, open var(--open) cubic-bezier(0.5, 0, 0.3, 1) var(--swap); }
+  .from-empty .shutter { animation-name: closed, open; }
+  .changing .sign { transform-box: fill-box; transform-origin: center; animation: turn 0.2s ease-out var(--swap) backwards; }
+  .changing .sign.was { animation: gone var(--swap) step-end; }
+  @keyframes gone { from { visibility: visible; } to { visibility: hidden; } }
+  @keyframes shut { from { visibility: visible; transform: translateY(-138px); } to { visibility: visible; } }
+  @keyframes closed { from, to { visibility: visible; } }
+  @keyframes open { from { visibility: visible; } to { visibility: visible; transform: translateY(-138px); } }
+  @keyframes turn { from { transform: scaleY(0); } }
+}
 /* the first answer: type and chance, with the shop beside it */
 .match-head { display: grid; grid-template-columns: 1fr 196px; gap: 0 20px; padding: 4px 28px 18px; background: var(--sun); }
 .match-head > div { align-self: end; }
@@ -137,6 +166,10 @@
 .tower-names [hidden] { display: none; }
 .tower-names i { width: 10px; height: 10px; }
 .tower-names .pale { opacity: 0.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .tower-names span { animation: appear 0.25s; }
+  @keyframes appear { from { opacity: 0; } }
+}
 .map-flag { background: var(--sun); color: var(--ink); border: 0; padding: 6px 13px; font: 750 17px/1.3 var(--font); }
 .map-flag::after { content: ""; position: absolute; left: 50%; top: 100%; height: 34px; border-left: 2px solid var(--ink); }
 button.map-flag { background: var(--ink); color: var(--white); min-width: 44px; min-height: 44px; }
@@ -183,12 +216,13 @@ button.map-flag::after { display: none; }
 .compare-field .field { flex: 1; }
 .compare-form .search .link { align-self: end; }
 .compare-form .search-row { grid-column: 1 / -1; margin: 0; max-width: 580px; }
-.skyline { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin: 20px calc(-1 * var(--edge-space)) 0; padding: 0 var(--edge-space); background: linear-gradient(transparent calc(100% - 72px), var(--ink) calc(100% - 72px)); }
+/* --point: how high one point is */
+.skyline { --point: 0.48vh; flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin: 20px calc(-1 * var(--edge-space)) 0; padding: 0 var(--edge-space); background: linear-gradient(transparent calc(100% - 72px), var(--ink) calc(100% - 72px)); }
 .lot { display: grid; justify-items: center; align-content: end; }
 .compare-top:has(.waiting) { margin-bottom: 60vh; }   /* the footer waits below the screen */
 .lot strong { font-size: clamp(54px, 8vw, 116px); line-height: 1; font-weight: 800; font-stretch: 80%; letter-spacing: -0.02em; }
-.skyline .rise { width: clamp(76px, 15vw, 190px); height: calc(var(--s) * 0.48vh); }
-.skyline .tower { height: 48vh; flex: none; }
+.skyline .rise { width: clamp(76px, 15vw, 190px); height: calc(var(--s) * var(--point)); }
+.skyline .tower { height: calc(100 * var(--point)); flex: none; }
 .skyline .ghost { background: linear-gradient(90deg, #0d22361a 72%, #0d22362e 72%); }
 .skyline .ground { height: 72px; display: flex; gap: 10px; align-items: center; color: var(--white); font-size: 18px; font-weight: 600; text-align: center; }
 .ground > b { background: var(--white); color: var(--ink); min-width: 28px; line-height: 28px; font-weight: 800; }
@@ -260,9 +294,7 @@ th { font-weight: 600; }
   .compare-top h1 { min-height: 2lh; }
   .skyline .lot { min-height: calc(36vh + 76px); }
   .compare-form .search { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .skyline { padding: 0 6px; }
-  .skyline .rise { height: calc(var(--s) * 0.36vh); }
-  .skyline .tower { height: 36vh; }
+  .skyline { --point: 0.36vh; padding: 0 6px; }
   .skyline .ground { flex-direction: column; gap: 3px; justify-content: center; font-size: 14px; line-height: 1.15; font-stretch: 85%; height: 76px; }
   .skyline { background: linear-gradient(transparent calc(100% - 76px), var(--ink) calc(100% - 76px)); }
   .compare-more { grid-template-columns: minmax(0, 1fr); }

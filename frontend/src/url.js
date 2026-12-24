@@ -59,22 +59,24 @@ export function useRoute() {
 
 // Loads data for the current parameters; returns { data, error, loading, retry }.
 export function useLoad(load, key) {
-  const [state, setState] = useState({ data: null, error: null, loading: Boolean(key) });
+  const [state, setState] = useState({});
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!key) {
-      setState({ data: null, error: null, loading: false });
+      setState({});
       return;
     }
     let live = true;
-    setState({ data: null, error: null, loading: true });
+    setState({});
     load().then(
-      (data) => live && setState({ data, error: null, loading: false }),
-      (error) => live && setState({ data: null, error, loading: false }),
+      (data) => live && setState({ key, data }),
+      (error) => live && setState({ key, error }),
     );
     return () => {
       live = false;
     };
   }, [key, attempt]);
-  return { ...state, retry: () => setAttempt((a) => a + 1) };
+  // an answer for an earlier key is not shown, not even for one picture
+  const { data = null, error = null } = state.key === key ? state : {};
+  return { data, error, loading: Boolean(key) && !data && !error, retry: () => setAttempt((a) => a + 1) };
 }

@@ -116,17 +116,24 @@ export class Boxes {
 
 export const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Calls step(0..1) until ms have passed, slowing down at the end. Returns a function that stops it.
-export function animate(ms, step) {
+const slowDown = (p) => 1 - (1 - p) ** 3;
+
+// Calls step(0..1) until ms have passed, slowing down at the end (ease). Returns a function that stops it.
+// When the computer is busy (the map starts), it waits with it instead of jumping ahead.
+const LONGEST = 50;       // ms that one picture may move on
+export function animate(ms, step, ease = slowDown) {
   if (!ms || calm()) {
     step(1);
     return () => {};
   }
   let frame;
-  const start = performance.now();
+  let last;
+  let passed = 0;
   const next = (now) => {
-    const p = Math.min(1, Math.max(0, (now - start) / ms));
-    step(1 - (1 - p) ** 3);
+    passed += Math.min(LONGEST, now - (last ?? now));
+    last = now;
+    const p = Math.min(1, passed / ms);
+    step(ease(p));
     if (p < 1) frame = requestAnimationFrame(next);
   };
   frame = requestAnimationFrame(next);

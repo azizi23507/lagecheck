@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
 import { maxPoints } from "../factors.js";
+import { useGrow } from "../grow.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import CityBackdrop from "../city/CityBackdrop.jsx";
-import MapView, { scrollToMap } from "../map/MapView.jsx";
+import MapView, { preloadMap, scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import BetterSpots, { betterSquares } from "../components/BetterSpots.jsx";
 import Examples from "../components/Examples.jsx";
@@ -25,6 +26,7 @@ export default function CheckScreen({ params, types }) {
   const [focus, setFocus] = useState(null);
   const [factor, setFactor] = useState(null);      // the story someone tapped
 
+  useEffect(preloadMap, []);
   useEffect(() => {
     setAddress(params.address);
     setPoint(readPoint(params.point));
@@ -38,6 +40,7 @@ export default function CheckScreen({ params, types }) {
   const heat = useLoad(() => api.heatmap(params.address, type, readPoint(params.point)), key);
   const r = score.data;
   const max = maxPoints(types, type);
+  const result = useGrow(r ? `check|${key}` : null, r?.score);
 
   function submit(e) {
     e.preventDefault();
@@ -61,10 +64,10 @@ export default function CheckScreen({ params, types }) {
         {score.error && <ErrorBlock error={score.error} onRetry={score.retry} />}
         {score.error && <Examples to="check" params={{ type }} pick={[0, 3, 4]} />}
         {r && (
-          <div className="result" key={key}>
+          <div className="result" key={key} ref={result}>
             <header className="score-head">
               <div className="score">
-                <strong className="score-number">{r.score}</strong>
+                <strong className="score-number" data-to={r.score}>{r.score}</strong>
                 <p><b>{S.score.points}</b>{S.score.higherThan(r.percentile, S.aType[r.type])}</p>
               </div>
               <Histogram bins={r.distribution} score={r.score} />

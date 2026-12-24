@@ -7,6 +7,7 @@ import { GROUPS, addMarkerLayers, markerAt, popupContent, setPlaces, showGroups 
 import { createTower, houseAt } from "./tower.js";
 import { calm } from "../gl/boxes.js";
 import { FACTORS } from "../factors.js";
+import { GROW_MS } from "../grow.js";
 import S, { PLURALS } from "../strings.js";
 import { number } from "../format.js";
 
@@ -23,6 +24,12 @@ function useNarrow() {
     return () => query.removeEventListener("change", update);
   }, [query]);
   return narrow;
+}
+
+// Loads the code of the map while the result is still on its way, on screens that show the map at once.
+// Otherwise it arrives while the score counts up, and the counting hangs.
+export function preloadMap() {
+  if (!window.matchMedia(PHONE).matches) import("./maplibre.js").catch(() => {});     // MapView tries again
 }
 
 // For "Show on map" and the story buttons: on phones the map is further down the page.
@@ -295,7 +302,7 @@ export default function MapView({
         towerRef.current = createTower(libRef.current, map, [center.lon, center.lat]);
         map.addLayer(towerRef.current);
         towerRef.current.hide(now.current.above);
-        towerRef.current.show(now.current.points, roof.current, now.current.factor, still ? 0 : 1000);
+        towerRef.current.show(now.current.points, roof.current, now.current.factor, still ? 0 : GROW_MS);
       }
       if (still && onImage) map.once("idle", () => onImage(map.getCanvas().toDataURL("image/png")));
     };
@@ -316,7 +323,7 @@ export default function MapView({
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
-    towerRef.current?.show(points, roof.current, factor, lastFactor.current === factor ? 700 : 0);
+    towerRef.current?.show(points, roof.current, factor, lastFactor.current === factor ? GROW_MS : 0);
     map.getSource("rings").setData(ringFeatures(center, factor));
     map.setPaintProperty("houses", "fill-extrusion-color", factor === "residents"
       ? ["case", ["<", ["distance", { type: "Point", coordinates: [center.lon, center.lat] }], 500], "#b5dc74", "#ffffff"]

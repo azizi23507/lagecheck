@@ -3,8 +3,9 @@ import S from "../strings.js";
 import { api } from "../api.js";
 import { CLOSE, number, streetOf } from "../format.js";
 import { TOP_DOWN, maxPoints } from "../factors.js";
+import { useGrow } from "../grow.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
-import MapView, { scrollToMap } from "../map/MapView.jsx";
+import MapView, { preloadMap, scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
@@ -56,6 +57,7 @@ export default function CompareScreen({ params, types }) {
   const [chosen, setChosen] = useState(type);
   const [warning, setWarning] = useState("");
 
+  useEffect(preloadMap, []);
   useEffect(() => {
     setAddresses(fromParams(params));
     setChosen(params.type || "cafe");
@@ -67,6 +69,8 @@ export default function CompareScreen({ params, types }) {
   const cmp = useLoad(() => api.compare(asked.map((address, i) => ({ address, point: readPoint(points[i]) })), type), key);
   const results = cmp.data?.results;
   const max = maxPoints(types, type);
+  // all towers grow at the same speed: the one that grows longest is ahead
+  const skyline = useGrow(results ? `compare|${key}` : null, results && Math.max(...results.map((r) => r.score)));
   // the address that the map shows (A at the start)
   const [active, setActive] = useState(0);
   const shown = results?.[active] || results?.[0];
@@ -141,16 +145,16 @@ export default function CompareScreen({ params, types }) {
         )}
         {cmp.loading && <p className="visually-hidden" role="status">{S.states.loading}</p>}
         {cmp.error && <ErrorBlock error={cmp.error} onRetry={cmp.retry} letterOf={(a) => LETTERS[asked.indexOf(a)] || null} />}
-        <div className={cmp.loading ? "skyline waiting" : "skyline"} aria-hidden={!results}>
+        <div className={cmp.loading ? "skyline waiting" : "skyline"} aria-hidden={!results} ref={skyline}>
           {results ? results.map((r, i) => (
-            <div className="lot" key={i}>
-              <strong>{r.score}</strong>
-              <div className="rise" style={{ "--s": r.score }}><Tower points={r.points} score={r.score} numbers /></div>
+            <div className="lot" key={i} style={{ "--s": r.score }}>
+              <strong data-to={r.score}>{r.score}</strong>
+              <div className="rise"><Tower points={r.points} score={r.score} numbers /></div>
               <div className="ground"><b>{LETTERS[i]}</b> {short(r.address)}</div>
             </div>
           )) : LETTERS.slice(0, asked.length || 3).map((letter, i) => (
-            <div className="lot" key={letter}>
-              <div className="rise ghost" style={{ "--s": [62, 78, 44][i] }} />
+            <div className="lot" key={letter} style={{ "--s": [62, 78, 44][i] }}>
+              <div className="rise ghost" />
               <div className="ground"><b>{letter}</b></div>
             </div>
           ))}

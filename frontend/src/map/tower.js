@@ -1,6 +1,7 @@
 // The score tower on the map: a MapLibre layer that puts the points of the factors on the roof of the house.
 import { FACTORS } from "../factors.js";
 import { Boxes, animate, multiply, project, rgb } from "../gl/boxes.js";
+import { gentle } from "../grow.js";
 
 const METERS_PER_POINT = 1.9;
 const HALF = 19;                              // half the width of the tower in meters
@@ -12,49 +13,55 @@ export function createTower(maplibregl, map, point) {
   // meters east, north and up from the address -> the world of the map
   const world = [scale, 0, 0, 0, 0, -scale, 0, 0, 0, 0, scale, 0, mercator.x, mercator.y, 0, 1];
   let boxes = null;
-  let data = null;
   let matrix = null;
-  let t = 0;
+  let roof = 0;
+  let stories = [];       // [{ id, points, pale, paint, from }] from: the points below it
+  let grown = 0;          // how many points are built
+  let changed = false;
   let hidden = false;
   let stop = () => {};
-  let stories = [];
+
+  // the stories as far as they are built, then the points that are missing to 100, as glass
+  function build() {
+    const list = [];
+    const box = (low, high, color, alpha) => list.push(0, 0, HALF, HALF, low, high, low, high, ...color, alpha, ...color, alpha);
+    for (const s of stories) {
+      const height = Math.min(s.points, grown - s.from) * METERS_PER_POINT;
+      const low = roof + s.from * METERS_PER_POINT;
+      if (height > 0) box(low, low + Math.max(0.1, height - 0.7), s.paint, 1);
+    }
+    box(roof + grown * METERS_PER_POINT, roof + 100 * METERS_PER_POINT, INK, 0.13);
+    boxes.set(new Float32Array(list));
+  }
 
   return {
     id: "tower", type: "custom", renderingMode: "3d",
     onAdd(_, gl) { boxes = new Boxes(gl); },
     render(gl, { defaultProjectionData }) {
       matrix = multiply(defaultProjectionData.mainMatrix, world);
-      if (data) {
-        boxes.set(data);
-        data = null;
-      }
-      if (!hidden) boxes.draw(matrix, t, [0.74, 0.74, 0.8]);
+      if (changed) build();
+      changed = false;
+      if (!hidden) boxes.draw(matrix, 1, [0.74, 0.74, 0.8]);
     },
-    // factor: the chosen one, the others turn pale
-    show(points, roof, factor, ms) {
-      const list = [];
+    // Builds the tower story by story in ms (0: at once). factor: the chosen one, the others turn pale
+    show(points, onRoof, factor, ms) {
+      roof = onRoof;
       stories = [];
-      let z = roof;
+      let sum = 0;
       for (const f of FACTORS) {
-        const height = (points[f.id] || 0) * METERS_PER_POINT;
-        if (height < 0.1) continue;
+        if (points[f.id] < 0.05) continue;
         const pale = Boolean(factor) && factor !== f.id;
-        const color = rgb(f.color).map((v) => (pale ? v * 0.45 + 0.52 : v));
-        list.push(0, 0, HALF, HALF, z, z, z, z + Math.max(0.1, height - 0.7), ...color, 1, ...color, 1);
-        stories.push({ id: f.id, color: f.color, points: points[f.id], pale, middle: z + height / 2 });
-        z += height;
+        stories.push({ id: f.id, points: points[f.id], pale, paint: rgb(f.color).map((v) => (pale ? v * 0.45 + 0.52 : v)), from: sum });
+        sum += points[f.id];
       }
-      // the points that are missing to 100, as glass
-      list.push(0, 0, HALF, HALF, z, z, z, roof + 100 * METERS_PER_POINT, ...INK, 0, ...INK, 0.13);
-      data = new Float32Array(list);
       stop();
-      stop = animate(ms, (p) => { t = p; map.triggerRepaint(); });
+      stop = animate(ms, (p) => { grown = sum * p; changed = true; map.triggerRepaint(); }, gentle);
     },
-    // where the names of the stories go: [{ id, color, points, pale, x, y }]
+    // where the names of the stories go, each one once its story is there: [{ id, points, pale, x, y }]
     labels(width, height) {
-      if (!matrix || t < 0.6) return [];
-      return stories.filter((s) => s.points >= 0.5).flatMap((s) => {
-        const q = project(matrix, 0, 0, s.middle, width, height);
+      if (!matrix) return [];
+      return stories.filter((s) => s.points >= 0.5 && grown > s.from + s.points / 2).flatMap((s) => {
+        const q = project(matrix, 0, 0, roof + (s.from + s.points / 2) * METERS_PER_POINT, width, height);
         return q ? [{ ...s, x: q[0], y: q[1] }] : [];
       });
     },

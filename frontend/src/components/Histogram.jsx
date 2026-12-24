@@ -9,7 +9,7 @@ export default function Histogram({ bins, score }) {
     <figure className="histogram">
       <div className="bins" role="img" aria-label={S.score.distributionAlt(score)}>
         {bins.map((n, i) => (
-          <i key={i} className={i === mine ? "mine" : i < mine ? "below" : undefined} style={{ height: `${Math.max(1.5, (n / max) * 100)}%` }} />
+          <i key={i} className={i === mine ? "mine" : i < mine ? "below" : undefined} style={{ height: `${Math.max(1.5, (n / max) * 100)}%`, "--from": i * width }} />
         ))}
       </div>
       <figcaption><span>0</span><span>{S.score.distribution}</span><span>100</span></figcaption>

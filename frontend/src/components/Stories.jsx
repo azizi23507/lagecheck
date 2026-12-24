@@ -32,17 +32,20 @@ export function MissingPoints({ result, max }) {
 export default function Stories({ result, max, picked, onPick }) {
   const rows = max ? [...FACTORS].sort((a, b) => max[b.id] - max[a.id]) : FACTORS;
   const longest = max ? max[rows[0].id] : 100;
+  let sum = 0;     // the points of the rows above: while the result builds up, the bars fill one after the other
   return (
     <ul className="stories">
       {rows.map((f) => {
         const points = result.points[f.id];
+        const from = sum;
+        sum += points;
         const content = (
           <>
             <strong>{S.factors[f.id]}</strong>
             <span className="story-points"><b>{number(points, 1)}</b>{max && ` ${S.score.of} ${max[f.id]}`}</span>
             {max && (
               <span className="story-bar" style={{ width: `${(max[f.id] / longest) * 100}%` }}>
-                <i className={`story-${f.id}`} style={{ width: `${Math.min(100, (points / max[f.id]) * 100)}%` }} />
+                <i className={`story-${f.id}`} style={{ width: `${Math.min(100, (points / max[f.id]) * 100)}%`, "--from": from, "--points": points }} />
               </span>
             )}
             <span className="story-text">{keepUnits(countText(f.id, result))}</span>

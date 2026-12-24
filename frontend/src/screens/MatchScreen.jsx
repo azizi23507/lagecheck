@@ -3,9 +3,10 @@ import { flushSync } from "react-dom";
 import S, { PLURALS } from "../strings.js";
 import { api } from "../api.js";
 import { keepUnits, number, percent } from "../format.js";
+import { markSeen, wasSeen } from "../grow.js";
 import { listingText } from "../listing.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
-import MapView from "../map/MapView.jsx";
+import MapView, { preloadMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import Examples from "../components/Examples.jsx";
 import FitScale from "../components/FitScale.jsx";
@@ -37,15 +38,17 @@ function CopyButton({ text }) {
   );
 }
 
-function Result({ m, useLabel, params }) {
-  const [type, setType] = useState(m.ranking[0].type);
+// id: the key of this result. The first time, the shop above starts empty.
+function Result({ id, m, useLabel, params }) {
+  const [{ type, was }, setShop] = useState({ type: m.ranking[0].type, was: wasSeen(`match|${id}`) ? null : { type: null } });
+  useEffect(() => markSeen(`match|${id}`), [id]);
   const row = m.ranking.find((r) => r.type === type);
   const max = m.ranking[0].chance;
   const listing = listingText(m);
   // The reasons of the old type close above the tapped row: scroll by the same amount, so the row stays under the finger.
   function pick(button, next) {
     const before = button.getBoundingClientRect().top;
-    flushSync(() => setType(next));
+    flushSync(() => setShop((shop) => (shop.type === next ? shop : { type: next, was: { type, label: row.label } })));
     const panel = button.closest(".panel");
     const scroller = getComputedStyle(panel).overflowY === "visible" ? window : panel;
     scroller.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
@@ -57,7 +60,7 @@ function Result({ m, useLabel, params }) {
           <h2>{row.label}</h2>
           <strong className="chance-number">{percent(row.chance)}</strong>
         </div>
-        <Shopfront type={type} label={row.label} />
+        <Shopfront key={type} type={type} label={row.label} was={was} />
         <p className="match-meaning">{S.match.ofHundred(PLURALS[type], Math.round(row.chance * 100))}</p>
         <p className="score-context">{S.match.context}</p>
       </header>
@@ -115,6 +118,7 @@ export default function MatchScreen({ params }) {
   const [point, setPoint] = useState(() => readPoint(params.point));
   const [previous, setPrevious] = useState(use);
 
+  useEffect(preloadMap, []);
   useEffect(() => {
     setAddress(params.address || "");
     setPoint(readPoint(params.point));
@@ -176,7 +180,7 @@ export default function MatchScreen({ params }) {
         {match.loading && <Skeleton />}
         {match.error && <ErrorBlock error={match.error} onRetry={match.retry} />}
         {match.error && !unavailable && match.error.kind !== "unavailable" && <Examples to="match" params={{ previous_use: use }} pick={[0, 1, 2]} />}
-        {m && <Result key={key} m={m} useLabel={useLabel} params={params} />}
+        {m && <Result key={key} id={key} m={m} useLabel={useLabel} params={params} />}
         <Sources disclaimer={m?.disclaimer} />
       </aside>
       <div className={m ? "map-area" : "map-area no-map"}>
