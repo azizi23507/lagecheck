@@ -32,6 +32,7 @@ flowchart TD
 - A static IP with the free DuckDNS name `getlagecheck.duckdns.org`. Only ports 22, 80 and 443 are open.
 - Docker with Compose, Git and Caddy from the Ubuntu packages
 - 2 GB swap, as a reserve when the app is built
+- After a reboot the app starts by itself: all three containers have `restart: unless-stopped` in `docker-compose.yml`, and Docker and Caddy start with the system (the default of the Ubuntu packages)
 - A read-only GitHub deploy key, so the server can pull but not push
 - A second SSH key in `~/.ssh/authorized_keys`, only for GitHub Actions. It is restricted: it can start `deploy/deploy.sh` and nothing else, with no shell and no port forwarding
 - `.env` from `.env.example` with a random `POSTGRES_PASSWORD`, set before the first start, because the database keeps the password it was created with
