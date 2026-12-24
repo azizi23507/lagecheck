@@ -1,16 +1,16 @@
-# Data licences
+# Data licenses
 
-The code is under the [MIT License](LICENSE). The data and the trained model are not: they come from the open data sources below and keep their licences.
+The code is under the [MIT License](LICENSE). The data and the trained model are not: they come from the open data sources below and keep their licenses.
 
-## Which licence applies to which file
+## Which license applies to which file
 
-| File | Made from | Licence |
+| File | Made from | License |
 |---|---|---|
 | `backend/app/data/munich_points.csv.gz` | OpenStreetMap | ODbL 1.0 |
 | `backend/app/data/munich_buildings.csv.gz` | OpenStreetMap | ODbL 1.0 |
 | `backend/app/data/munich_grid.json.gz` | OpenStreetMap and Zensus 2022 | ODbL 1.0; credit Destatis too |
 | `backend/app/data/munich_population.csv.gz` | Zensus 2022 | Datenlizenz Deutschland, Namensnennung, 2.0 |
-| `backend/app/data/osm_2020/` | the same tables for the map of 1 Jan 2020 | as above |
+| `backend/app/data/osm_2020/` | the same tables for the map of Jan 1, 2020 | as above |
 | `backend/app/models/landlord.joblib` | trained on OpenStreetMap and Zensus 2022 | ODbL 1.0; credit Destatis too |
 
 The saved demo addresses (`backend/app/demo_data/`), the example answers (`frontend/public/mock/`) and the test values (`backend/tests/fixtures/`) also contain OpenStreetMap data, under the ODbL 1.0.
@@ -19,7 +19,7 @@ The saved demo addresses (`backend/app/demo_data/`), the example answers (`front
 
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/).
 
-Used for shops, gastronomy, schools, universities, supermarkets, offices, stations, bus stops and building outlines. The current map is a [Geofabrik](https://download.geofabrik.de/europe/germany/bayern/oberbayern.html) extract, the map of 1 Jan 2020 comes from the Overpass API.
+Used for stores, gastronomy, schools, universities, supermarkets, offices, stations, bus stops and building outlines. The current map is a [Geofabrik](https://download.geofabrik.de/europe/germany/bayern/oberbayern.html) extract, the map of Jan 1, 2020 comes from the Overpass API.
 
 **Our derived databases, meaning the tables made from OpenStreetMap and the model trained on them, are shared under the ODbL 1.0.** If you publish a changed version of them, credit OpenStreetMap and share it under the ODbL as well.
 
@@ -41,4 +41,4 @@ The home page quotes one figure of the Statistisches Bundesamt (Destatis), publi
 
 ## Planned, not used yet
 
-Timetables (GTFS from MVV or gtfs.de) and the open data of the city of Munich are mentioned in the documentation as next steps. No such data is in the app or in this repository. Their licences must be checked and added here before they are used.
+Timetables (GTFS from MVV or gtfs.de) and the open data of the city of Munich are mentioned in the documentation as next steps. No such data is in the app or in this repository. Their licenses must be checked and added here before they are used.

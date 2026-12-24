@@ -180,7 +180,7 @@ def previous_uses(lang: Lang = "en") -> list[dict]:
 @app.get("/match")
 def match(address: str = Query(..., min_length=3), previous_use: str = Query("none"),
           lat: float | None = LAT, lon: float | None = LON, lang: Lang = "en") -> dict:
-    """Empty-shop ranking: the learned types ranked by their chance at this spot, plus the rare types."""
+    """Empty-store ranking: the learned types ranked by their chance at this spot, plus the rare types."""
     m = _model()
     cats = {scoring.previous_use_key(c): c for c in m["prev_categories"]}
     if previous_use not in cats:

@@ -13,11 +13,11 @@
   },
   {
     "value": "bicycle",
-    "label": "Bicycle shop"
+    "label": "Bike shop"
   },
   {
     "value": "books",
-    "label": "Bookshop"
+    "label": "Bookstore"
   },
   {
     "value": "butcher",
@@ -29,7 +29,7 @@
   },
   {
     "value": "car_repair",
-    "label": "Car repair"
+    "label": "Auto repair"
   },
   {
     "value": "chemist",
@@ -37,7 +37,7 @@
   },
   {
     "value": "clothes",
-    "label": "Clothes shop"
+    "label": "Clothing store"
   },
   {
     "value": "convenience",
@@ -65,7 +65,7 @@
   },
   {
     "value": "mobile_phone",
-    "label": "Mobile phone shop"
+    "label": "Cell phone store"
   },
   {
     "value": "none",
@@ -77,7 +77,7 @@
   },
   {
     "value": "other_shop",
-    "label": "Other shop"
+    "label": "Other store"
   },
   {
     "value": "pharmacy",
@@ -97,6 +97,6 @@
   },
   {
     "value": "vacant_shop",
-    "label": "Vacant shop"
+    "label": "Vacant store"
   }
 ]

@@ -2,7 +2,7 @@ import S from "../strings.js";
 
 const STEPS = ["weak", "medium", "good", "strong"];
 
-// Fit as a word with a small 4-step scale in ink (no traffic-light colours).
+// Fit as a word with a small 4-step scale in ink (no traffic-light colors).
 export default function FitScale({ fit }) {
   const n = STEPS.indexOf(fit) + 1;
   return (

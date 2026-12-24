@@ -32,11 +32,11 @@ svg { display: block; }
 .white { background: var(--white); }
 .ink { background: var(--ink); color: var(--white); }
 
-.storey-shops { background-color: var(--shops); }
-.storey-transit { background-color: var(--transit); }
-.storey-residents { background-color: var(--residents); }
-.storey-magnets { background-color: var(--magnets); }
-.storey-competition { background-color: var(--competition); }
+.story-shops { background-color: var(--shops); }
+.story-transit { background-color: var(--transit); }
+.story-residents { background-color: var(--residents); }
+.story-magnets { background-color: var(--magnets); }
+.story-competition { background-color: var(--competition); }
 
 /* ---------- controls ---------- */
 .primary, .secondary, .button {

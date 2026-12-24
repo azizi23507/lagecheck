@@ -15,7 +15,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # one deploy at a time; a running one is never cancelled
+    # one deploy at a time; a running one is never canceled
     concurrency:
       group: deploy-live
       cancel-in-progress: false

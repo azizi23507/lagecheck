@@ -23,7 +23,7 @@ function choose() {
 }
 
 export const LANG = choose();
-export const LOCALE = LANG === "de" ? "de-DE" : "en-GB";
+export const LOCALE = LANG === "de" ? "de-DE" : "en-US";
 
 // Loads the page again in the other language, with the same screen and inputs.
 export function switchLanguage(lang) {

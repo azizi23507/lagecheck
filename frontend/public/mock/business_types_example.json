@@ -157,7 +157,7 @@
   },
   {
     "type": "clothes",
-    "label": "Clothes shop",
+    "label": "Clothing store",
     "reliability": "normal",
     "reliability_note": null,
     "weights": {
@@ -209,7 +209,7 @@
   },
   {
     "type": "bicycle",
-    "label": "Bicycle shop",
+    "label": "Bike shop",
     "reliability": "normal",
     "reliability_note": null,
     "weights": {
@@ -222,7 +222,7 @@
   },
   {
     "type": "car_repair",
-    "label": "Car repair",
+    "label": "Auto repair",
     "reliability": "low",
     "reliability_note": "this type is hard to predict from location",
     "weights": {
@@ -261,7 +261,7 @@
   },
   {
     "type": "mobile_phone",
-    "label": "Mobile phone shop",
+    "label": "Cell phone store",
     "reliability": "normal",
     "reliability_note": null,
     "weights": {
@@ -274,7 +274,7 @@
   },
   {
     "type": "books",
-    "label": "Bookshop",
+    "label": "Bookstore",
     "reliability": "normal",
     "reliability_note": null,
     "weights": {

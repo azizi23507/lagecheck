@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
+import { maxPoints } from "../factors.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import CityBackdrop from "../city/CityBackdrop.jsx";
 import MapView, { scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import BetterSpots, { betterSquares } from "../components/BetterSpots.jsx";
+import Examples from "../components/Examples.jsx";
 import Histogram from "../components/Histogram.jsx";
 import Link from "../components/Link.jsx";
 import Reasons from "../components/Reasons.jsx";
 import Sources from "../components/Sources.jsx";
-import Storeys from "../components/Storeys.jsx";
+import Stories, { MissingPoints } from "../components/Stories.jsx";
 import Tower from "../components/Tower.jsx";
 import TypeSelect from "../components/TypeSelect.jsx";
 import { ErrorBlock, Skeleton } from "../components/StateBlock.jsx";
@@ -21,7 +23,7 @@ export default function CheckScreen({ params, types }) {
   const [point, setPoint] = useState(() => readPoint(params.point));
   const [chosen, setChosen] = useState(type);
   const [focus, setFocus] = useState(null);
-  const [factor, setFactor] = useState(null);      // the storey someone tapped
+  const [factor, setFactor] = useState(null);      // the story someone tapped
 
   useEffect(() => {
     setAddress(params.address);
@@ -35,6 +37,7 @@ export default function CheckScreen({ params, types }) {
   const score = useLoad(() => api.score(params.address, type, readPoint(params.point)), key);
   const heat = useLoad(() => api.heatmap(params.address, type, readPoint(params.point)), key);
   const r = score.data;
+  const max = maxPoints(types, type);
 
   function submit(e) {
     e.preventDefault();
@@ -56,22 +59,23 @@ export default function CheckScreen({ params, types }) {
       <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
         {score.loading && <Skeleton />}
         {score.error && <ErrorBlock error={score.error} onRetry={score.retry} />}
+        {score.error && <Examples to="check" params={{ type }} pick={[0, 3, 4]} />}
         {r && (
           <div className="result" key={key}>
             <header className="score-head">
-              <p className="score">
+              <div className="score">
                 <strong className="score-number">{r.score}</strong>
-                <span>{S.score.points}</span>
-              </p>
-              <p className="score-place">{S.score.higherThan(r.percentile, S.aType[r.type])}</p>
+                <p><b>{S.score.points}</b>{S.score.higherThan(r.percentile, S.aType[r.type])}</p>
+              </div>
               <Histogram bins={r.distribution} score={r.score} />
               <p className="score-context">{S.score.context}</p>
               {r.reliability_note && <p className="score-note">{S.score.reliabilityNote(r.reliability_note)}</p>}
             </header>
             <div className="panel-body">
               <h2>{S.score.builtFrom}</h2>
+              <MissingPoints result={r} max={max} />
               <p className="muted">{S.score.tapHint}</p>
-              <Storeys result={r} picked={factor} onPick={(f) => { setFactor(f); if (f) scrollToMap(); }} />
+              <Stories result={r} max={max} picked={factor} onPick={(f) => { setFactor(f); if (f) scrollToMap(); }} />
               <Reasons reasons={r.reasons} />
               <BetterSpots heat={heat.data} onShow={(s) => { setFocus(s); scrollToMap(); }} />
             </div>
@@ -93,13 +97,14 @@ export default function CheckScreen({ params, types }) {
         {r && (
           <MapView
             label={S.legend.title}
-            centre={{ lat: r.lat, lon: r.lon }}
+            center={{ lat: r.lat, lon: r.lon }}
             points={r.points}
             factor={factor}
             places={r.places}
             type={type}
             squares={betterSquares(heat.data)}
             focus={focus}
+            back
           />
         )}
       </div>

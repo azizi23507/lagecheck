@@ -25,22 +25,31 @@ function useNarrow() {
   return narrow;
 }
 
-// For "Show on map" and the storey buttons: on phones the map is further down the page.
+// For "Show on map" and the story buttons: on phones the map is further down the page.
+let tappedAt = null;        // where the page was, for the way back
 export function scrollToMap() {
   if (window.matchMedia(PHONE).matches) {
+    tappedAt = window.scrollY;
     document.querySelector(".map-area").scrollIntoView({ behavior: calm() ? "auto" : "smooth" });
   }
 }
 
+function scrollBack() {
+  const result = document.getElementById("result");
+  const top = tappedAt ?? result.getBoundingClientRect().top + window.scrollY - 110;     // below the top bar
+  tappedAt = null;
+  window.scrollTo({ top, behavior: calm() ? "auto" : "smooth" });
+}
+
 const collection = (features) => ({ type: "FeatureCollection", features });
 
-// The circle around the address: 200 m, or the one of the chosen factor in its colour.
-function ringFeatures(centre, factor) {
+// The circle around the address: 200 m, or the one of the chosen factor in its color.
+function ringFeatures(center, factor) {
   const f = FACTORS.find((x) => x.id === factor);
-  const ring = circle(centre.lat, centre.lon, f ? f.radius : 200);
+  const ring = circle(center.lat, center.lon, f ? f.radius : 200);
   return collection([{
     type: "Feature",
-    properties: { colour: f ? f.colour : INK, area: f ? 0.16 : 0.05 },
+    properties: { color: f ? f.color : INK, area: f ? 0.16 : 0.05 },
     geometry: { type: "Polygon", coordinates: [ring] },
   }]);
 }
@@ -54,7 +63,7 @@ function squareFeatures(squares) {
 }
 
 // How the camera looks at the address: from the side, with room above it for the tower.
-function camera(box, centre, { factor, above, still, tower }) {
+function camera(box, center, { factor, above, still, tower }) {
   const f = FACTORS.find((x) => x.id === factor);
   const [w, h] = [box.clientWidth, box.clientHeight];
   // legend.open: the legend covers the left side of a large map
@@ -63,11 +72,11 @@ function camera(box, centre, { factor, above, still, tower }) {
   const base = Math.max(13.8, Math.min(16.4, 16.35 + Math.log2(Math.min(w - covered / 2, h * 1.35) / 900)));
   const wider = !f || f.radius <= 300 ? 0 : f.radius >= 600 ? 0.75 : 0.5;
   return {
-    center: [centre.lon, centre.lat],
+    center: [center.lon, center.lat],
     zoom: (above ? base - 0.3 : base) - wider - (still ? 0.1 : 0),
     pitch: above ? 0 : 60,
     bearing: above ? 0 : -24,
-    // on a phone the tower stands left of the middle, so the names of its storeys fit beside it
+    // on a phone the tower stands left of the middle, so the names of its stories fit beside it
     padding: { left: w - covered > 420 ? covered : 0, right: tower && !above && !still && w < 520 ? w * 0.3 : 0, top: above ? 0 : h * 0.36, bottom: 0 },
   };
 }
@@ -108,20 +117,21 @@ class AboveControl {
   onRemove() { this.box.remove(); }
 }
 
-// centre:   { lat, lon } the address the map shows
+// center:   { lat, lon } the address the map shows
 // points:   the points per factor: draws the score tower on the house (Check, Compare, report)
 // sign:     a text over the house instead of a tower (Match: "To let")
-// factor:   the chosen factor: only its places, its circle, the other storeys pale
+// factor:   the chosen factor: only its places, its circle, the other stories pale
 // places:   the places list of a /score or /match result
 // type:     the chosen business type (competitor icon and legend line)
 // competitors: false where there is no single business type (Match), so the legend leaves them out
 // others:   [{ lat, lon, text, title, onClick }] the other addresses in Compare
 // squares:  [{ lat, lon, level }] better spots nearby (level 1 to 3)
 // focus:    { lat, lon } to move the map to
+// back:     on phones, a button that leads back up to the list
 // still:    report mode: no interaction, gives its picture to onImage for printing
 export default function MapView({
-  centre, points, sign, factor = null, places, type, competitors = true, others, squares, focus,
-  legend = true, still = false, onImage, label,
+  center, points, sign, factor = null, places, type, competitors = true, others, squares, focus,
+  legend = true, back = false, still = false, onImage, label,
 }) {
   const box = useRef(null);
   const mapRef = useRef(null);
@@ -131,16 +141,17 @@ export default function MapView({
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [above, setAbove] = useState(false);
-  const [names, setNames] = useState([]);      // the names next to the storeys
+  const [names, setNames] = useState([]);      // the names next to the stories
   const [visible, setVisible] = useState(() => Object.fromEntries(GROUPS.map((g) => [g.id, g.on])));
   const narrow = useNarrow();
+  useEffect(() => { tappedAt = null; }, []);     // a place on an earlier page is no way back
 
   // what the map shows right now, for the code that MapLibre calls later
   const now = useRef({});
   const shownGroups = factor ? FACTORS.find((f) => f.id === factor).groups : null;
   const groupOn = (id) => visible[id] && (!shownGroups || shownGroups.includes(id));
   const on = Object.fromEntries(GROUPS.map((g) => [g.id, groupOn(g.id)]));
-  now.current = { points, factor, on, above, centre };
+  now.current = { points, factor, on, above, center };
 
   // Starting the map blocks a slow phone for a moment. So on phones it starts only when someone
   // scrolls near it. Wide screens show it at once, and so does the report, which prints it.
@@ -164,18 +175,18 @@ export default function MapView({
   useEffect(() => {
     if (!started) return undefined;
     let map;
-    let cancelled = false;
+    let canceled = false;
     import("./maplibre.js").then(({ default: maplibregl }) => {
-      if (cancelled) return;
+      if (canceled) return;
       libRef.current = maplibregl;
       map = new maplibregl.Map({
         container: box.current, style: mapStyle(), maxPitch: 75,
-        ...camera(box.current, now.current.centre, { still, tower: Boolean(points) }), padding: undefined,
+        ...camera(box.current, now.current.center, { still, tower: Boolean(points) }), padding: undefined,
         attributionControl: false, interactive: !still, cooperativeGestures: !still && window.matchMedia(PHONE).matches,
         canvasContextAttributes: { antialias: true, preserveDrawingBuffer: still },
         fadeDuration: 0, locale: S.mapControls,
       });
-      map.jumpTo(camera(box.current, now.current.centre, { still, tower: Boolean(points) }));
+      map.jumpTo(camera(box.current, now.current.center, { still, tower: Boolean(points) }));
       map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right");
       if (!still) {
         map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
@@ -184,7 +195,7 @@ export default function MapView({
       box.current.map = map;   // lets scripts/screenshots.mjs set the zoom and open a popup
       map.on("load", async () => {
         await addIcons(map);
-        if (cancelled) return;
+        if (canceled) return;
         addMarkerLayers(map, MAP_FONT);
         mapRef.current = map;
         setReady(true);
@@ -194,7 +205,7 @@ export default function MapView({
       map.on("movestart", () => mark(false));
       map.on("idle", () => mark(map.areTilesLoaded()));
       if (!still) {
-        // the names of the storeys follow the tower
+        // the names of the stories follow the tower
         map.on("render", () => {
           const list = towerRef.current && now.current.points
             ? towerRef.current.labels(box.current.clientWidth, box.current.clientHeight) : [];
@@ -215,10 +226,10 @@ export default function MapView({
       }
     }).catch((error) => {
       console.error("The map could not be loaded:", error);
-      if (!cancelled) setFailed(true);
+      if (!canceled) setFailed(true);
     });
     return () => {
-      cancelled = true;
+      canceled = true;
       towerRef.current?.stop();
       towerRef.current = null;
       if (map) map.remove();
@@ -228,7 +239,7 @@ export default function MapView({
   }, [still, started]);
 
   // a new address: fly there, then mark its house and build the tower on the roof
-  const here = `${centre.lat},${centre.lon}`;
+  const here = `${center.lat},${center.lon}`;
   const first = useRef(true);
   useEffect(() => {
     const map = mapRef.current;
@@ -238,32 +249,32 @@ export default function MapView({
     towerRef.current = null;
     map.getSource("own").setData(EMPTY);
 
-    const view = camera(box.current, centre, { factor: now.current.factor, above: now.current.above, still, tower: Boolean(points) });
+    const view = camera(box.current, center, { factor: now.current.factor, above: now.current.above, still, tower: Boolean(points) });
     const jump = first.current || still || calm();
     first.current = false;
     if (jump) map.jumpTo(view);
     else map.flyTo({ ...view, duration: 2400, curve: 1.35 });
 
     const flag = sign
-      ? new libRef.current.Marker({ element: flagElement(sign), anchor: "bottom", offset: [0, -34] }).setLngLat([centre.lon, centre.lat]).addTo(map)
+      ? new libRef.current.Marker({ element: flagElement(sign), anchor: "bottom", offset: [0, -34] }).setLngLat([center.lon, center.lat]).addTo(map)
       : null;
 
     let done = false;
     const build = () => {
       if (done) return;
       done = true;
-      const house = houseAt(map, centre.lat, centre.lon);
+      const house = houseAt(map, center.lat, center.lon);
       roof.current = house ? house.height + 1 : 1;
       if (house) {
         map.getSource("own").setData(collection([{
           type: "Feature",
-          properties: { colour: sign ? "#ffcf33" : INK, height: house.height + (sign ? 1 : 0.5) },
+          properties: { color: sign ? "#ffcf33" : INK, height: house.height + (sign ? 1 : 0.5) },
           geometry: { type: "Polygon", coordinates: house.polygon },
         }]));
       }
       if (now.current.points) {
         mark(false);
-        towerRef.current = createTower(libRef.current, map, [centre.lon, centre.lat]);
+        towerRef.current = createTower(libRef.current, map, [center.lon, center.lat]);
         map.addLayer(towerRef.current);
         towerRef.current.hide(now.current.above);
         towerRef.current.show(now.current.points, roof.current, now.current.factor, still ? 0 : 1000);
@@ -288,12 +299,12 @@ export default function MapView({
     const map = mapRef.current;
     if (!ready || !map) return;
     towerRef.current?.show(points, roof.current, factor, lastFactor.current === factor ? 700 : 0);
-    map.getSource("rings").setData(ringFeatures(centre, factor));
+    map.getSource("rings").setData(ringFeatures(center, factor));
     map.setPaintProperty("houses", "fill-extrusion-color", factor === "residents"
-      ? ["case", ["<", ["distance", { type: "Point", coordinates: [centre.lon, centre.lat] }], 500], "#b5dc74", "#ffffff"]
+      ? ["case", ["<", ["distance", { type: "Point", coordinates: [center.lon, center.lat] }], 500], "#b5dc74", "#ffffff"]
       : "#ffffff");
     if (lastFactor.current !== factor) {
-      map.easeTo({ ...camera(box.current, centre, { factor, above, still, tower: Boolean(points) }), duration: calm() ? 0 : 700 });
+      map.easeTo({ ...camera(box.current, center, { factor, above, still, tower: Boolean(points) }), duration: calm() ? 0 : 700 });
       lastFactor.current = factor;
     }
   }, [ready, here, shownPoints, factor]);
@@ -304,7 +315,7 @@ export default function MapView({
     if (!ready || lastAbove.current === above) return;
     lastAbove.current = above;
     towerRef.current?.hide(above);   // from above, its roof would only cover the house
-    mapRef.current.easeTo({ ...camera(box.current, centre, { factor, above, still, tower: Boolean(points) }), duration: calm() ? 0 : 900 });
+    mapRef.current.easeTo({ ...camera(box.current, center, { factor, above, still, tower: Boolean(points) }), duration: calm() ? 0 : 900 });
   }, [ready, above]);
 
   // markers, better spots and the other addresses
@@ -346,11 +357,12 @@ export default function MapView({
         <div className="tower-names" aria-hidden="true">
           {spread.map((n) => (
             <span key={n.id} className={n.pale ? "pale" : undefined} style={{ transform: `translate(${(n.x + (narrow ? 20 : 32)).toFixed(1)}px, ${(n.y - 12).toFixed(1)}px)` }}>
-              <i className={`storey-${n.id}`} />{S.factors[n.id]} <b>{number(n.points, 0)}</b>
+              <i className={`story-${n.id}`} />{S.factors[n.id]} <b>{number(n.points, 0)}</b>
             </span>
           ))}
         </div>
       )}
+      {back && <button type="button" className="primary map-back" onClick={scrollBack}>{S.backUp}</button>}
       {legend && !failed && (
         <Legend
           places={places}

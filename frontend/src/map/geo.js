@@ -1,4 +1,4 @@
-// Small geometry helpers in metres around a point (good enough for a few km).
+// Small geometry helpers in meters around a point (good enough for a few km).
 
 const M_PER_DEG_LAT = 111320;
 
@@ -6,8 +6,8 @@ function mPerDegLon(lat) {
   return M_PER_DEG_LAT * Math.cos((lat * Math.PI) / 180);
 }
 
-export function offset(lat, lon, dxMetres, dyMetres) {
-  return [lon + dxMetres / mPerDegLon(lat), lat + dyMetres / M_PER_DEG_LAT];
+export function offset(lat, lon, dxMeters, dyMeters) {
+  return [lon + dxMeters / mPerDegLon(lat), lat + dyMeters / M_PER_DEG_LAT];
 }
 
 export function circle(lat, lon, radius, steps = 96) {
@@ -24,13 +24,13 @@ export function square(lat, lon, size) {
   return [offset(lat, lon, -h, -h), offset(lat, lon, h, -h), offset(lat, lon, h, h), offset(lat, lon, -h, h), offset(lat, lon, -h, -h)];
 }
 
-export function bounds(points, padMetres = 0) {
+export function bounds(points, padMeters = 0) {
   let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
   for (const [lon, lat] of points) {
     w = Math.min(w, lon); e = Math.max(e, lon); s = Math.min(s, lat); n = Math.max(n, lat);
   }
-  const [w2, s2] = offset(s, w, -padMetres, -padMetres);
-  const [e2, n2] = offset(n, e, padMetres, padMetres);
+  const [w2, s2] = offset(s, w, -padMeters, -padMeters);
+  const [e2, n2] = offset(n, e, padMeters, padMeters);
   return [[w2, s2], [e2, n2]];
 }
 

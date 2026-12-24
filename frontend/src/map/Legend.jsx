@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import S from "../strings.js";
 import { keepUnits } from "../format.js";
 import { iconMarkup, iconOf } from "./icons.js";
-import { COLOURS, GROUPS, ICON_COLOURS } from "./markers.js";
+import { COLORS, GROUPS, ICON_COLORS } from "./markers.js";
 
 function name(id, competitorPlural) {
   return keepUnits(id === "competitors" ? S.legend.competitors(competitorPlural) : S.legend[id]);
@@ -13,7 +13,7 @@ function Marker({ id, icon }) {
   return (
     <span
       className={id === "competitors" ? "marker competitor" : "marker"}
-      style={{ background: COLOURS[id], color: ICON_COLOURS[id] || "#fff" }}
+      style={{ background: COLORS[id], color: ICON_COLORS[id] || "#fff" }}
       aria-hidden="true"
       dangerouslySetInnerHTML={{ __html: iconMarkup(icon, "currentColor") }}
     />

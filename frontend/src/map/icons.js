@@ -1,5 +1,5 @@
 // Map icons: Maki (mapbox/maki, CC0) and two from Temaki (rapideditor/temaki, CC0, made to go with Maki).
-// All are 15 x 15 SVGs. They are drawn white inside a coloured circle (see MapView and Legend).
+// All are 15 x 15 SVGs. They are drawn white inside a colored circle (see MapView and Legend).
 import bakery from "@mapbox/maki/icons/bakery.svg?raw";
 import bar from "@mapbox/maki/icons/bar.svg?raw";
 import beer from "@mapbox/maki/icons/beer.svg?raw";
@@ -56,9 +56,9 @@ export function iconOf(type) {
 export const mapIcon = (name) => `lc-${name}`;
 
 // The icon as inline SVG markup (white for the legend).
-export function iconMarkup(name, colour = "#fff") {
+export function iconMarkup(name, color = "#fff") {
   if (name.startsWith("letter-")) return `<span class="marker-letter" aria-hidden="true">${name.slice(7)}</span>`;
-  return SVG[name].replace(/<\?xml[^>]*>/, "").replace("<svg", `<svg fill="${colour}" aria-hidden="true" focusable="false"`);
+  return SVG[name].replace(/<\?xml[^>]*>/, "").replace("<svg", `<svg fill="${color}" aria-hidden="true" focusable="false"`);
 }
 
 // The path data of an icon, to draw it inside another SVG.
@@ -91,7 +91,7 @@ function addImage(map, name, draw) {
   if (!map.hasImage(mapIcon(name))) map.addImage(mapIcon(name), data, { sdf: true, pixelRatio: RATIO });
 }
 
-// Adds every icon to the map as an SDF image (one colour, set by icon-color in the layer).
+// Adds every icon to the map as an SDF image (one color, set by icon-color in the layer).
 export async function addIcons(map) {
   // the letters in Archivo (self-hosted), like the rest of the app
   await document.fonts.load(`700 ${PX * RATIO}px 'Archivo Variable'`).catch(() => {});

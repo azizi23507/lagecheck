@@ -1,10 +1,10 @@
-// Map markers: a coloured circle per place, with its white icon from zoom 15 and its name from zoom 17.
+// Map markers: a colored circle per place, with its white icon from zoom 15 and its name from zoom 17.
 import S from "../strings.js";
 import { iconOf, mapIcon } from "./icons.js";
 
-// Marker colours: the colour of their factor (factors.js). The icon inside is white, or dark on the light
-// circles, so it always has at least 3:1 contrast. U-Bahn, S-Bahn and bus have their own colours.
-export const COLOURS = {
+// Marker colors: the color of their factor (factors.js). The icon inside is white, or dark on the light
+// circles, so it always has at least 3:1 contrast. U-Bahn, S-Bahn and bus have their own colors.
+export const COLORS = {
   food: "#f29100",        // food and drink: orange
   shops: "#ffbf66",       // other shops and services: light orange
   competitors: "#d0402c", // competitors of the chosen type: red, larger
@@ -14,7 +14,7 @@ export const COLOURS = {
   magnets: "#8b3fa0",     // schools, universities, supermarkets, offices: purple
 };
 const INK = "#0d2236";
-export const ICON_COLOURS = { food: INK, shops: INK };       // all others: white
+export const ICON_COLORS = { food: INK, shops: INK };       // all others: white
 
 // Legend lines and map layers, in legend order. "on": shown at the start (all are; the legend switches them).
 // icon: the legend icon (competitors use the icon of the chosen type).
@@ -81,7 +81,7 @@ export function addMarkerLayers(map, font) {
       id, type: "circle", source: "points", filter: filter(id), layout: { visibility: visibility(id) },
       paint: {
         "circle-radius": ["step", ["zoom"], small, ICON_ZOOM, big],
-        "circle-color": COLOURS[id],
+        "circle-color": COLORS[id],
         "circle-pitch-scale": "viewport",
         "circle-stroke-color": "#ffffff",
         "circle-stroke-width": ["step", ["zoom"], competitor ? 1.5 : 1, ICON_ZOOM, competitor ? 2.5 : 1.5],
@@ -113,7 +113,7 @@ export function addMarkerLayers(map, font) {
         "icon-allow-overlap": true,          // every circle keeps its icon
         "icon-ignore-placement": false,      // icons keep names from covering them
       },
-      paint: { "icon-color": ICON_COLOURS[id] || "#ffffff" },
+      paint: { "icon-color": ICON_COLORS[id] || "#ffffff" },
     });
   }
 }

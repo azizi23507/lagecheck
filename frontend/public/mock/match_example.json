@@ -26,7 +26,7 @@
       "reasons": [
         "Many university buildings within 500 m",
         "Many bars and pubs within 200 m",
-        "Many vacant shops within 200 m"
+        "Many vacant stores within 200 m"
       ]
     },
     {
@@ -52,7 +52,7 @@
       "reasons": [
         "Many university buildings within 500 m",
         "Many offices within 500 m",
-        "Many book and culture shops within 200 m"
+        "Many book and culture stores within 200 m"
       ]
     },
     {
@@ -65,20 +65,20 @@
       "reasons": [
         "Residential building",
         "Many university buildings within 500 m",
-        "Many beauty and hair shops within 200 m"
+        "Many beauty and hair salons within 200 m"
       ]
     },
     {
       "type": "clothes",
-      "label": "Clothes shop",
+      "label": "Clothing store",
       "chance": 0.108,
       "vs_average": 1.94,
       "fit": "good",
       "area_score": 87,
       "reasons": [
-        "Many fashion shops within 200 m",
-        "Many book and culture shops within 200 m",
-        "Many beauty and hair shops within 200 m"
+        "Many fashion stores within 200 m",
+        "Many book and culture stores within 200 m",
+        "Many beauty and hair salons within 200 m"
       ]
     },
     {
@@ -89,9 +89,9 @@
       "fit": "good",
       "area_score": 87,
       "reasons": [
-        "Many vacant shops within 200 m",
+        "Many vacant stores within 200 m",
         "Many university buildings within 500 m",
-        "Good public transport"
+        "Good public transit"
       ]
     },
     {
@@ -103,7 +103,7 @@
       "area_score": 87,
       "reasons": [
         "Many bars and pubs within 200 m",
-        "Many vacant shops within 200 m",
+        "Many vacant stores within 200 m",
         "Many rail stations within 500 m"
       ]
     },
@@ -115,9 +115,9 @@
       "fit": "weak",
       "area_score": 86,
       "reasons": [
-        "Many vacant shops within 200 m",
-        "Many daily food shops within 200 m",
-        "Good public transport"
+        "Many vacant stores within 200 m",
+        "Many food stores within 200 m",
+        "Good public transit"
       ]
     },
     {
@@ -128,7 +128,7 @@
       "fit": "weak",
       "area_score": 87,
       "reasons": [
-        "Good public transport",
+        "Good public transit",
         "Many residents nearby",
         "Residential building"
       ]
@@ -141,8 +141,8 @@
       "fit": "weak",
       "area_score": 87,
       "reasons": [
-        "Many daily food shops within 200 m",
-        "Good public transport",
+        "Many food stores within 200 m",
+        "Good public transit",
         "Many residents nearby"
       ]
     },
@@ -154,9 +154,9 @@
       "fit": "weak",
       "area_score": 87,
       "reasons": [
-        "Many book and culture shops within 200 m",
-        "Many fashion shops within 200 m",
-        "Many daily food shops within 200 m"
+        "Many book and culture stores within 200 m",
+        "Many fashion stores within 200 m",
+        "Many food stores within 200 m"
       ]
     },
     {
@@ -174,15 +174,15 @@
     },
     {
       "type": "mobile_phone",
-      "label": "Mobile phone shop",
+      "label": "Cell phone store",
       "chance": 0.015,
       "vs_average": 0.26,
       "fit": "weak",
       "area_score": 87,
       "reasons": [
-        "Many beauty and hair shops within 200 m",
-        "Many fashion shops within 200 m",
-        "Many shops and restaurants within 200 m"
+        "Many beauty and hair salons within 200 m",
+        "Many fashion stores within 200 m",
+        "Many stores and restaurants within 200 m"
       ]
     },
     {
@@ -193,8 +193,8 @@
       "fit": "weak",
       "area_score": 92,
       "reasons": [
-        "Many vacant shops within 200 m",
-        "Many book and culture shops within 200 m",
+        "Many vacant stores within 200 m",
+        "Many book and culture stores within 200 m",
         "Many cafés and restaurants within 200 m"
       ]
     },
@@ -213,13 +213,13 @@
     },
     {
       "type": "bicycle",
-      "label": "Bicycle shop",
+      "label": "Bike shop",
       "chance": 0.012,
       "vs_average": 0.21,
       "fit": "weak",
       "area_score": 88,
       "reasons": [
-        "Many book and culture shops within 200 m",
+        "Many book and culture stores within 200 m",
         "Many offices within 500 m",
         "Many schools, universities, supermarkets and offices nearby"
       ]
@@ -232,14 +232,14 @@
       "fit": "weak",
       "area_score": 87,
       "reasons": [
-        "Many daily food shops within 200 m",
+        "Many food stores within 200 m",
         "Many cafés and restaurants within 200 m",
-        "Many book and culture shops within 200 m"
+        "Many book and culture stores within 200 m"
       ]
     },
     {
       "type": "car_repair",
-      "label": "Car repair",
+      "label": "Auto repair",
       "chance": 0.005,
       "vs_average": 0.09,
       "fit": "weak",
@@ -271,7 +271,7 @@
     },
     {
       "type": "books",
-      "label": "Bookshop",
+      "label": "Bookstore",
       "area_score": 87,
       "note": "too few openings to learn"
     }
@@ -1908,5 +1908,5 @@
   ],
   "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
   "disclaimer": "Estimate based on public data, no guarantee of business success.",
-  "note": "Map data as of 17 Dec 2026."
+  "note": "Map data as of Dec 17, 2026."
 }

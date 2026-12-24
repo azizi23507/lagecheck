@@ -3,7 +3,7 @@ import S from "../strings.js";
 import P from "../pages.js";
 import { api } from "../api.js";
 import { TOP_DOWN } from "../factors.js";
-import { number } from "../format.js";
+import { euro, number } from "../format.js";
 import { useLoad } from "../url.js";
 import Footer from "../components/Footer.jsx";
 import Histogram from "../components/Histogram.jsx";
@@ -13,9 +13,9 @@ import Shopfront from "../components/Shopfront.jsx";
 import TestBars from "../components/TestBars.jsx";
 import TypeSelect from "../components/TypeSelect.jsx";
 
-function Hero({ colour, title, lead, children }) {
+function Hero({ color, title, lead, children }) {
   return (
-    <section className={`hero ${colour}`}>
+    <section className={`hero ${color}`}>
       <h1>{title}</h1>
       <p className="lead">{lead}</p>
       {children}
@@ -35,7 +35,7 @@ export function HowScreen({ types }) {
   for (const s of city?.scores || []) bins[Math.min(bins.length - 1, Math.floor(s / BIN))]++;
   return (
     <main>
-      <Hero colour="orange" title={T.title} lead={T.lead} />
+      <Hero color="orange" title={T.title} lead={T.lead} />
       <section className="band two">
         <div>
           <h2 className="huge">{T.weightsBefore} <TypeSelect id="type" types={types} value={type} onChange={setType} sentence /></h2>
@@ -46,7 +46,7 @@ export function HowScreen({ types }) {
           <ul className="weights">
             {TOP_DOWN.map((f) => (
               <li key={f.id} style={{ flexGrow: weights[f.id] }}>
-                <i className={`storey-${f.id}`} />
+                <i className={`story-${f.id}`} />
                 <p><strong>{S.factors[f.id]}</strong><span>{T.radius[f.id]}</span></p>
                 <b>{weights[f.id]}</b>
               </li>
@@ -88,7 +88,7 @@ export function HowScreen({ types }) {
 
 // Planned prices for n empty shops a month: single reports, Starter, Pro.
 const costs = (n) => [["single", 49 * n], ["starter", 79 + 7 * Math.max(0, n - 10)], ["pro", 149 + 5 * Math.max(0, n - 40)]];
-const PLAN_COLOUR = { founders: "sky", landlords: "sun", brokers: "ink" };
+const PLAN_COLOR = { founders: "sky", landlords: "sun", brokers: "ink" };
 const PLAN_LINK = {
   founders: ["report", { address: S.examples[0], type: "cafe" }],
   landlords: ["report", { address: S.examples[0], previous_use: "none" }],
@@ -104,10 +104,10 @@ export function PricingScreen() {
   const cell = (v) => (["yes", "no", "planned"].includes(v) ? <span className={`is-${v}`}>{T[v]}</span> : v);
   return (
     <main>
-      <Hero colour="white" title={T.title} lead={T.lead} />
+      <Hero color="white" title={T.title} lead={T.lead} />
       <section className="plans">
         {T.plans.map((p) => (
-          <article key={p.id} className={PLAN_COLOUR[p.id]}>
+          <article key={p.id} className={PLAN_COLOR[p.id]}>
             <h2>{p.name}</h2>
             <p>{p.text}</p>
             <dl>{p.prices.map(([price, what]) => <div key={price}><dt>{price}</dt><dd>{what}</dd></div>)}</dl>
@@ -128,8 +128,8 @@ export function PricingScreen() {
               <li key={id} className={v === best ? "best" : undefined}>
                 <strong>{T[id]}</strong>
                 <span className="cost-bar"><i style={{ width: `${(v / max) * 100}%` }} /></span>
-                <b>{number(v)} €</b>
-                <small>{v === best ? T.best(`${number(v / n, 2)} €`) : ""}</small>
+                <b>{euro(v)}</b>
+                <small>{v === best ? T.best(euro(v / n, 2)) : ""}</small>
               </li>
             ))}
           </ul>
@@ -158,7 +158,7 @@ export function AboutScreen() {
   const T = P.about;
   return (
     <main>
-      <Hero colour="spring" title={T.title} lead={T.lead}>
+      <Hero color="spring" title={T.title} lead={T.lead}>
         <ul className="team">
           {T.team.map(([sign, name, role, type, floors]) => (
             <li key={name}><Shopfront type={type} sign={sign} floors={floors} /><p><strong>{name}</strong>{role}</p></li>
@@ -188,7 +188,7 @@ export function LegalScreen() {
   const T = P.legal;
   return (
     <main>
-      <Hero colour="silver" title={T.title} lead={T.lead} />
+      <Hero color="silver" title={T.title} lead={T.lead} />
       <div className="legal">
         {T.sections.map(([title, texts], i) => (
           <section key={title}>

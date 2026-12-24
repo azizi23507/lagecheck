@@ -1,9 +1,9 @@
 # API contract (backend <-> frontend)
 
 Base URL (local): `http://localhost:8000`. Interactive docs: `http://localhost:8000/docs`.
-If the format changes, update the mock files in `frontend/public/mock/` in the same pull request.
+If the format changes, update the mock files in `frontend/public/mock/` in the same commit.
 
-Data: Munich, OpenStreetMap map as of 17 Dec 2026 (Geofabrik extract; `note` gives the date) and Zensus 2022. Addresses must be within 150 m of a Munich reference square (200 m grid over the built-up city); others return 404 `outside`.
+Data: Munich, OpenStreetMap map as of Dec 17, 2026 (Geofabrik extract; `note` gives the date) and Zensus 2022. Addresses must be within 150 m of a Munich reference square (200 m grid over the built-up city); others return 404 `outside`.
 
 ## Language: `lang`
 `/score`, `/match`, `/compare`, `/business-types` and `/previous-uses` take an optional query parameter `lang`: `en` (default) or `de`. It changes only the texts: `label`, `reasons`, `reliability_note`, the `note` of rare types, `disclaimer` and `note`. Codes (`type`, `fit`, `kind`, error codes) and all numbers are the same in both languages. Any other value gets a 422. Error messages stay English; the frontend has its own text for each code. The texts are in `backend/app/texts.py`; German mocks: `*_example.de.json`.
@@ -51,7 +51,7 @@ A request with a missing or malformed parameter gets FastAPI's own 422, where `d
 [
   {"type": "cafe", "label": "Café", "reliability": "normal", "reliability_note": null, "weights": {"shops": 50, "residents": 7, "magnets": 18, "transit": 15, "competition": 10}},
   {"type": "bakery", "label": "Bakery", "reliability": "normal", "reliability_note": null, "weights": {"shops": 50, "residents": 20, "magnets": 7, "transit": 13, "competition": 10}},
-  {"type": "car_repair", "label": "Car repair", "reliability": "low", "reliability_note": "this type is hard to predict from location", "weights": {"shops": 50, "residents": 13, "magnets": 13, "transit": 14, "competition": 10}},
+  {"type": "car_repair", "label": "Auto repair", "reliability": "low", "reliability_note": "this type is hard to predict from location", "weights": {"shops": 50, "residents": 13, "magnets": 13, "transit": 14, "competition": 10}},
   "... 22 types: cafe, bakery, fast_food, hair_salon, restaurant, bar, pub, ice_cream, pharmacy, supermarket, kiosk, convenience, clothes, beauty, florist, optician, bicycle, car_repair, butcher, chemist, mobile_phone, books"
 ]
 ```
@@ -102,20 +102,20 @@ One address, one business type: the area score (service 1). Mock with all places
 
     score = 100 × (wR·R + wP·P + wM·M + wT·T + wD·(1 − D))
 
-- `factors`: each factor from 0 to 100, the percentile against all Munich reference squares (75 = higher than 75 % of squares).
-  `shops` (R): shops and gastronomy within 200 m, without the same type. `residents` (P): residents within 500 m (Zensus). `magnets` (M): schools, universities, supermarkets, offices within 500 m. `transit` (T): rail stations within 600 m, bus stops within 300 m. `competition` (D): same type within 300 m; high means many competitors (a minus).
+- `factors`: each factor from 0 to 100, the percentile against all Munich reference squares (75 = higher than 75% of squares).
+  `shops` (R): stores and gastronomy within 200 m, without the same type. `residents` (P): residents within 500 m (Zensus). `magnets` (M): schools, universities, supermarkets, offices within 500 m. `transit` (T): rail stations within 600 m, bus stops within 300 m. `competition` (D): same type within 300 m; high means many competitors (a minus).
   `local` is `null` for now (weight 0 until Munich open data is loaded).
 - `points`: what each factor adds to the score, rounded to 0.1. `reasons.good` names the factors with the most points.
 - `score`: the rounded sum of `points`, so the parts shown add up to the score.
-- `percentile`: share of the 6,108 Munich reference squares with a lower score for this type, from 0 to 100 (ties count half; compared with the exact, unrounded scores). 99.0 = higher than 99.0 % of Munich.
+- `percentile`: share of the 6,108 Munich reference squares with a lower score for this type, from 0 to 100 (ties count half; compared with the exact, unrounded scores). 99.0 = higher than 99.0% of Munich.
 - `counts`: raw numbers.
 - `distribution`: how the 6,108 squares are spread over the scores for this type: 50 numbers, the squares with 0 to 1, 2 to 3, ... and 98 to 100 points. Only in `/score`, not in `/compare`.
 - `verdict` is still sent but the UI does not show it.
 - `reliability`: `"low"` for types whose area score is hard to trust, with `reliability_note` `"this type is hard to predict from location"`; for now only car repair (in our Munich test the score separates its locations from others only weakly, AUC 0.60). All other types: `"normal"`, `reliability_note` `null`.
 - `places`: everything counted, with `kind` = `competitor`, `shop`, `magnet` or `transit`, and `distance_m` and `walk_min` (80 m per minute).
   - `name`: the OpenStreetMap name, `""` if the place has none.
-  - `type`: what the place is, for its map icon: one of the 22 business types; `school`, `university`, `supermarket` or `office` for magnets; `ubahn` (U-Bahn station, tagged as subway in OpenStreetMap), `sbahn` (every other rail station: in Munich these are S-Bahn stops) or `bus_stop`; for any other shop the OpenStreetMap `shop` or `amenity` value (for example `shoes`).
-  - `group`: its colour group on the map: `food` (restaurant, café, fast food, bar, pub, ice cream), `shop` (all other shops and services), `magnet` or `transit`. Competitors also have a group; the map draws them in their own colour.
+  - `type`: what the place is, for its map icon: one of the 22 business types; `school`, `university`, `supermarket` or `office` for magnets; `ubahn` (U-Bahn station, tagged as subway in OpenStreetMap), `sbahn` (every other rail station: in Munich these are S-Bahn stops) or `bus_stop`; for any other store the OpenStreetMap `shop` or `amenity` value (for example `shoes`).
+  - `group`: its color group on the map: `food` (restaurant, café, fast food, bar, pub, ice cream), `shop` (all other stores and services), `magnet` or `transit`. Competitors also have a group; the map draws them in their own color.
 - `note`: the date of the map data.
 ```json
 {
@@ -155,7 +155,7 @@ One address, one business type: the area score (service 1). Mock with all places
   },
   "reasons": {
     "good": [
-      "67 shops and restaurants within 200 m (+49 points)",
+      "67 stores and restaurants within 200 m (+49 points)",
       "65 schools, universities, supermarkets and offices within 500 m (+17 points)",
       "Station Giselastraße is a 2 min walk (168 m), 8 bus stops within 300 m (+15 points)"
     ],
@@ -179,7 +179,7 @@ One address, one business type: the area score (service 1). Mock with all places
   ],
   "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
   "disclaimer": "Estimate based on public data, no guarantee of business success.",
-  "note": "Map data as of 17 Dec 2026.",
+  "note": "Map data as of Dec 17, 2026.",
   "distribution": [0, 0, "... 50 numbers"]
 }
 ```
@@ -187,18 +187,18 @@ One address, one business type: the area score (service 1). Mock with all places
 Errors: 404 `not_found` or `outside`, 422 `unknown_type` (see Errors).
 
 ## GET /match?address=...&previous_use=...&lat=...&lon=...
-Empty-shop ranking (service 2). `previous_use` is optional (default `none`); allowed values come from `/previous-uses`. Mock: `match_example.json`.
+Empty-store ranking (service 2). `previous_use` is optional (default `none`); allowed values come from `/previous-uses`. Mock: `match_example.json`.
 
 - `ranking`: the 18 learned types, sorted by `chance` (the chances add up to 1). The model is trained on all Munich openings since 2020, including same-type takeovers, so a previous café makes a café more likely.
   - `chance`: average of the two trained models (logistic regression and random forest).
   - `vs_average`: chance ÷ (1/18), so 1.0 = an average type.
   - `fit`: `strong` (vs_average ≥ 2.5), `good` (≥ 1.5), `medium` (≥ 0.75) or `weak`.
   - `area_score`: the `/score` `score` for that type at this address.
-  - `reasons`: up to 3 factors that raise this type's chance the most here, only from: residents, magnets, transit, shops within 200 m, the shop mix within 200 m, university, school, office or station within 500 m, previous use, building kind and size. Only above-average values are reasons ("Many ...", previous use, building), never "Few ..."; a type can have fewer than 3.
+  - `reasons`: up to 3 factors that raise this type's chance the most here, only from: residents, magnets, transit, stores within 200 m, the store mix within 200 m, university, school, office or station within 500 m, previous use, building kind and size. Only above-average values are reasons ("Many ...", previous use, building), never "Few ..."; a type can have fewer than 3.
 - `rare`: the 4 types with too few openings in Munich to learn (pharmacy, butcher, chemist, books), with their `area_score` only.
 - `building`: the OpenStreetMap building at the address (`area_m2` of its outline box, `levels`, `kind` = residential, commercial, industrial, public, other, or none if no building was found).
 - `counts`: `shops`, `magnets`, `stations` and `bus_stops` as in `places`, and `residents` within 500 m. `shops` counts every type, so it can be higher than in `/score`, which leaves out the chosen type.
-- `places`: for the map, in the `/score` format: shops and gastronomy within 200 m (`kind` `shop`), schools, universities, supermarkets and offices within 500 m (`magnet`), rail stations within 600 m and bus stops within 300 m (`transit`). No `competitor`: the ranking covers every type, so there is no single type to count as competition.
+- `places`: for the map, in the `/score` format: stores and gastronomy within 200 m (`kind` `shop`), schools, universities, supermarkets and offices within 500 m (`magnet`), rail stations within 600 m and bus stops within 300 m (`transit`). No `competitor`: the ranking covers every type, so there is no single type to count as competition.
 ```json
 {
   "address": "Leopoldstraße 50, 80802 München",
@@ -221,7 +221,7 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
       "reasons": [
         "Many university buildings within 500 m",
         "Many bars and pubs within 200 m",
-        "Many vacant shops within 200 m"
+        "Many vacant stores within 200 m"
       ]
     },
     {
@@ -262,7 +262,7 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
   ],
   "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
   "disclaimer": "Estimate based on public data, no guarantee of business success.",
-  "note": "Map data as of 17 Dec 2026."
+  "note": "Map data as of Dec 17, 2026."
 }
 ```
 
@@ -274,8 +274,8 @@ The 25 allowed values for `previous_use` in `/match`, for a dropdown. Mock: `pre
 [
   {"value": "bakery", "label": "Bakery"},
   {"value": "none", "label": "No known previous use"},
-  {"value": "other_shop", "label": "Other shop"},
-  {"value": "vacant_shop", "label": "Vacant shop"},
+  {"value": "other_shop", "label": "Other store"},
+  {"value": "vacant_shop", "label": "Vacant store"},
   "... the 22 business types that occur as previous use, plus none, other_shop, vacant_shop"
 ]
 ```
@@ -295,7 +295,7 @@ If an address fails, the 404 `not_found` or `outside` names it in `address`, exa
 ```
 
 ## GET /heatmap?address=...&type=...&radius_m=600&lat=...&lon=...
-Area scores of the Munich reference squares (200 m) around the address, to show better spots nearby, rounded the same way as `/score`. `step_m` is always 200; `radius_m` from 200 to 1000, default 600. `dx` and `dy` are metres from the address. `better` is set if a square scores at least 3 points higher than the address, else `null`. Mock: `heatmap_example.json`.
+Area scores of the Munich reference squares (200 m) around the address, to show better spots nearby, rounded the same way as `/score`. `step_m` is always 200; `radius_m` from 200 to 1000, default 600. `dx` and `dy` are meters from the address. `better` is set if a square scores at least 3 points higher than the address, else `null`. Mock: `heatmap_example.json`.
 ```json
 {
   "address": "Herzogstraße 61, 80803 München",

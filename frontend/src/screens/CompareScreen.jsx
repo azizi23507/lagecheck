@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
-import { number } from "../format.js";
-import { TOP_DOWN } from "../factors.js";
+import { CLOSE, number, streetOf } from "../format.js";
+import { TOP_DOWN, maxPoints } from "../factors.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView, { scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
@@ -16,7 +16,6 @@ import { ErrorBlock } from "../components/StateBlock.jsx";
 
 const LETTERS = ["A", "B", "C"];
 const FACTOR_IDS = TOP_DOWN.map((f) => f.id);
-const CLOSE = 2;         // scores up to this many points apart count as practically equal
 const short = (address) => address.split(",")[0];
 
 // the address fields: {text, point}; point is the {lat, lon} of a picked suggestion
@@ -34,8 +33,8 @@ function headline(results) {
   const scores = results.map((r) => r.score).sort((a, b) => b - a);
   const near = results.filter((r) => scores[0] - r.score <= CLOSE);
   return near.length === 1
-    ? S.compare.ahead(short(near[0].address), scores[0] - scores[1])
-    : S.compare.level(near.map((r) => short(r.address)));
+    ? S.compare.ahead(streetOf(near[0].address), scores[0] - scores[1])
+    : S.compare.level(near.map((r) => streetOf(r.address)));
 }
 
 // For each address that is not close to the best one: the factor where it loses the most points.
@@ -67,6 +66,7 @@ export default function CompareScreen({ params, types }) {
   const key = asked.length >= 2 ? `${asked.join("|")}|${points.join("|")}|${type}` : null;
   const cmp = useLoad(() => api.compare(asked.map((address, i) => ({ address, point: readPoint(points[i]) })), type), key);
   const results = cmp.data?.results;
+  const max = maxPoints(types, type);
   // the address that the map shows (A at the start)
   const [active, setActive] = useState(0);
   const shown = results?.[active] || results?.[0];
@@ -174,7 +174,7 @@ export default function CompareScreen({ params, types }) {
                     const top = Math.max(...results.map((r) => r.points[id]));
                     return (
                       <tr key={id}>
-                        <th scope="row"><i className={`storey-${id}`} />{S.factors[id]}</th>
+                        <th scope="row"><i className={`story-${id}`} />{S.factors[id]}{max && <small>{S.score.upTo(max[id])}</small>}</th>
                         {results.map((r, i) => <td key={i} className={r.points[id] === top ? "top" : undefined}>{number(r.points[id], 1)}</td>)}
                       </tr>
                     );
@@ -204,7 +204,7 @@ export default function CompareScreen({ params, types }) {
             <div className="map-area">
               <MapView
                 label={S.legend.title}
-                centre={{ lat: shown.lat, lon: shown.lon }}
+                center={{ lat: shown.lat, lon: shown.lon }}
                 points={shown.points}
                 places={shown.places}
                 type={type}

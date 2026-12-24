@@ -5,7 +5,7 @@
 import { chromium } from "@playwright/test";
 
 const BASE = process.env.BASE_URL || "http://localhost:5173";
-const MIN_COLOURS = 20;          // an empty map is one plain colour; a drawn map has many
+const MIN_COLORS = 20;          // an empty map is one plain color; a drawn map has many
 const WAIT_MS = 20000;           // longest wait for the result and for the map to finish loading
 
 async function check(browser, lang) {
@@ -23,15 +23,15 @@ async function check(browser, lang) {
   const loaded = await page.locator('.map[data-map-idle="yes"]').first().waitFor({ timeout: WAIT_MS })
     .then(() => true, () => false);
 
-  // Count the colours in a picture of the map canvas (4 bits per channel). The search form,
+  // Count the colors in a picture of the map canvas (4 bits per channel). The search form,
   // legend and markers float over the map, so hide everything but the canvas first.
-  // Without a canvas (the map code did not arrive) there are 0 colours.
-  let colours = 0;
+  // Without a canvas (the map code did not arrive) there are 0 colors.
+  let colors = 0;
   const canvas = page.locator(".maplibregl-canvas").first();
   if (await canvas.count()) {
     await page.addStyleTag({ content: "body * { visibility: hidden !important; } .maplibregl-canvas { visibility: visible !important; }" });
     const png = await canvas.screenshot();
-    colours = await page.evaluate(async (b64) => {
+    colors = await page.evaluate(async (b64) => {
       const img = new Image();
       img.src = "data:image/png;base64," + b64;
       await img.decode();
@@ -53,11 +53,11 @@ async function check(browser, lang) {
     console.error(`FAIL (${lang}): the map did not finish loading within ${WAIT_MS / 1000} s`);
     failed = true;
   }
-  if (colours < MIN_COLOURS) {
-    console.error(`FAIL (${lang}): the map canvas looks empty (${colours} colours)`);
+  if (colors < MIN_COLORS) {
+    console.error(`FAIL (${lang}): the map canvas looks empty (${colors} colors)`);
     failed = true;
   } else {
-    console.log(`ok (${lang}): the map canvas shows ${colours} colours`);
+    console.log(`ok (${lang}): the map canvas shows ${colors} colors`);
   }
   if (errors.length) {
     console.error(`FAIL (${lang}): ${errors.length} console error(s):`);

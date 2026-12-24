@@ -29,7 +29,7 @@ export default {
     ],
   },
   pricing: {
-    title: "Heute kostenlos. Diese Preise haben wir im Kopf.",
+    title: "Heute kostenlos. So könnten die Preise später aussehen.",
     lead: "Geplante Preise, ohne MwSt. Noch steht nichts zum Verkauf: Lagecheck ist ein Studienprojekt, und alles in der App ist kostenlos.",
     plans: [
       { id: "founders", name: "Gründer", text: "Ein Geschäft eröffnet man einmal, deshalb gibt es kein Abo.", button: "Beispielbericht ansehen",

@@ -3,6 +3,9 @@
 .report-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 210mm; margin: 0 auto 18px; }
 .report-actions a { font-weight: 600; }
 .sheet { width: 210mm; max-width: 100%; min-height: 297mm; margin: 0 auto 22px; padding: 13mm 15mm; background: var(--white); font-size: 14px; line-height: 1.42; display: flex; flex-direction: column; }
+.report-empty { min-height: 0; margin-top: 40px; }
+.report-empty h1 { font-size: 36px; }
+.report-ways { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .sheet.sky { background: var(--sky); }
 .sheet.sun { background: var(--sun); }
 .sheet h2, .sheet h3 { font-size: 18px; margin: 18px 0 5px; }
@@ -10,6 +13,7 @@
 .sheet-head { display: flex; justify-content: space-between; align-items: center; text-align: right; line-height: 1.35; }
 .cover h1 { font-size: 42px; margin-top: 30px; }
 .cover-address { font-size: 17px; margin-top: 6px; }
+.cover-meaning { font-size: 16px; line-height: 1.4; margin-top: 14px; max-width: 34em; }
 .cover-score { display: flex; justify-content: space-between; height: 84mm; margin-top: 14px; }
 .cover-score > div:first-child { align-self: center; max-width: 105mm; }
 .cover-score p { margin-top: 8px; font-size: 16px; }
@@ -23,10 +27,13 @@
 .report-map .map-wrap.tilted .maplibregl-canvas-container::after { display: none; }
 .report-map-live, .report-map-image { position: absolute; inset: 0; width: 100%; height: 100%; }
 .report-map-image { object-fit: cover; display: none; }
-.sheet .storeys { margin-top: 4px; }
-.sheet .storey-text { padding: 5px 0; font-size: 14px; }
-.sheet .storey-text strong { display: inline-block; min-width: 13em; font-size: 14px; }
-.sheet .storey-points { font-size: 18px; }
+.sheet .stories { margin: 6px 0 0; }
+.sheet .stories li > * { grid-template-columns: 11em 1fr auto; padding: 5px 0 6px; }
+.sheet .story-text { grid-column: 2; grid-row: 1; font-size: 14px; }
+.sheet .story-points { grid-column: 3; font-size: 14px; }
+.sheet .story-points b { font-size: 18px; }
+.sheet .story-bar { margin: 3px 0 2px; }
+.sheet .missing { margin-top: 4px; }
 .sheet-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12mm; }
 .sheet-list li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
 .sheet-list b { white-space: nowrap; }
@@ -49,7 +56,15 @@
   .cover-score .tower { height: 260px; }
   .report-map { margin: 16px -16px -22px; min-height: 380px; }
   .sheet-columns { grid-template-columns: minmax(0, 1fr); }
-  .sheet .storey-text strong { display: block; }
+  .sheet .stories li > * { grid-template-columns: 1fr auto; }
+  .sheet .story-text { grid-column: 1 / -1; grid-row: auto; }
+  .sheet .story-points { grid-column: 2; }
+  .report-actions { gap: 20px; }
+  .report-actions .primary { white-space: normal; text-align: center; line-height: 1.25; }
+  /* the shop under its list, not on top of it */
+  .cover-shop { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cover-shop .shopfront { max-width: 260px; margin: 0 auto; }
+  .cover-shop strong { font-size: 40px; }
   .ranking, .ranking tbody { display: block; }
   .ranking thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
   .ranking tr { display: grid; grid-template-columns: 1fr auto auto; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }

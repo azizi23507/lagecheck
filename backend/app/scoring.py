@@ -84,7 +84,7 @@ def place_type(tags: dict, category: str) -> str:
 
 
 def place_group(kind: str, type_: str) -> str:
-    """Colour group on the map: food (places to eat and drink), shop (other shops and services), magnet, transit."""
+    """Color group on the map: food (places to eat and drink), shop (other stores and services), magnet, transit."""
     if kind in ("magnet", "transit"):
         return kind
     return "food" if type_ in GASTRO else "shop"
@@ -166,8 +166,8 @@ def verdict(s: float) -> str:
     return "risky"
 
 
-def walk_min(metres: float) -> int:
-    return max(1, round(metres / WALK_M_PER_MIN))
+def walk_min(meters: float) -> int:
+    return max(1, round(meters / WALK_M_PER_MIN))
 
 
 # ---------- reasons ----------

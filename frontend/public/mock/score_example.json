@@ -35,7 +35,7 @@
   },
   "reasons": {
     "good": [
-      "67 shops and restaurants within 200 m (+49 points)",
+      "67 stores and restaurants within 200 m (+49 points)",
       "65 schools, universities, supermarkets and offices within 500 m (+17 points)",
       "Station Giselastraße is a 2 min walk (168 m), 8 bus stops within 300 m (+15 points)"
     ],
@@ -1709,7 +1709,7 @@
   ],
   "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
   "disclaimer": "Estimate based on public data, no guarantee of business success.",
-  "note": "Map data as of 17 Dec 2026.",
+  "note": "Map data as of Dec 17, 2026.",
   "distribution": [
     0,
     0,

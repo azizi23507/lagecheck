@@ -34,8 +34,8 @@ export function mapStyle() {
       { id: "big-streets", type: "line", ...tiles, "source-layer": "transportation", filter: ["all", classes("motorway", "trunk", "primary", "secondary"), above], layout: round, paint: { "line-color": "#ffffff", "line-width": width(1.4, 44) } },
       // better spots nearby
       { id: "squares", type: "fill", source: "squares", paint: { "fill-color": "#ffcf33", "fill-opacity": ["match", ["get", "level"], 3, 0.75, 2, 0.5, 0.3], "fill-outline-color": "#0d2236" } },
-      { id: "ring-area", type: "fill", source: "rings", paint: { "fill-color": ["get", "colour"], "fill-opacity": ["get", "area"] } },
-      { id: "rings", type: "line", source: "rings", paint: { "line-color": ["get", "colour"], "line-width": 2.5 } },
+      { id: "ring-area", type: "fill", source: "rings", paint: { "fill-color": ["get", "color"], "fill-opacity": ["get", "area"] } },
+      { id: "rings", type: "line", source: "rings", paint: { "line-color": ["get", "color"], "line-width": 2.5 } },
       { id: "street-names", type: "symbol", ...tiles, "source-layer": "transportation_name", minzoom: 14.5, layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": MAP_FONT, "text-size": 12 }, paint: label },
       { id: "place-names", type: "symbol", ...tiles, "source-layer": "place", maxzoom: 14.5, filter: classes("city", "town", "suburb", "quarter"), layout: { "text-field": placeName, "text-font": MAP_FONT, "text-size": 13 }, paint: label },
       { id: "houses", type: "fill-extrusion", ...tiles, "source-layer": "building", minzoom: 13.5, filter: ["!=", ["get", "hide_3d"], true],
@@ -45,7 +45,7 @@ export function mapStyle() {
           "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
         } },
       // the house at the address
-      { id: "own", type: "fill-extrusion", source: "own", paint: { "fill-extrusion-color": ["get", "colour"], "fill-extrusion-height": ["get", "height"] } },
+      { id: "own", type: "fill-extrusion", source: "own", paint: { "fill-extrusion-color": ["get", "color"], "fill-extrusion-height": ["get", "height"] } },
     ],
   };
 }

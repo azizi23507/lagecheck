@@ -9,7 +9,7 @@ const INFO = ["how", "pricing", "about"];     // on phones only in the footer an
 
 export default function TopBar({ screen }) {
   const active = screen === "check" ? "home" : screen;
-  // on the coloured pages the bar gets a white background once something scrolls under it
+  // on the colored pages the bar gets a white background once something scrolls under it
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 8);

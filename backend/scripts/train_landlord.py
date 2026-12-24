@@ -74,7 +74,7 @@ def norm(s: str) -> str:
 
 
 def same_name(a: str, b: str) -> bool:
-    """Same business by name (normalised, first 6 letters)."""
+    """Same business by name (normalized, first 6 letters)."""
     a, b = norm(a), norm(b)
     return bool(a) and bool(b) and a[:6] == b[:6]
 

@@ -1,12 +1,13 @@
 import S from "../strings.js";
 import { direction } from "../map/geo.js";
-import { keepUnits } from "../format.js";
+import { CLOSE, keepUnits } from "../format.js";
 
-// Squares that score higher than the address, from /heatmap. Level 1 to 3 = how much higher.
+// Squares that clearly score higher than the address, from /heatmap: more than CLOSE points, the
+// same rule as in Compare. Level 1 to 3 = how much higher.
 export function betterSquares(heat) {
   if (!heat) return [];
   return heat.cells
-    .filter((c) => c.score > heat.score_here)
+    .filter((c) => c.score - heat.score_here > CLOSE)
     .map((c) => {
       const diff = c.score - heat.score_here;
       return {
@@ -25,7 +26,7 @@ export default function BetterSpots({ heat, onShow }) {
   return (
     <section>
       <h3>{S.better.title}</h3>
-      {squares.length === 0 ? <p>{S.better.none}</p> : (
+      {squares.length === 0 ? <p>{keepUnits(S.better.none(CLOSE))}</p> : (
         <ol className="better">
           {squares.map((s) => (
             <li key={`${s.lat},${s.lon}`}>

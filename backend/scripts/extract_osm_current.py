@@ -11,7 +11,7 @@ Munich box and the same OSM tags, in the same format:
     munich_buildings_current.json  building outlines as boxes          (Overpass "out tags bb")
     map_date.txt                   the date of the extract, e.g. "17 Dec 2026"
 
-As in Overpass: a node keeps its point, a way or relation gets the centre of its bounding
+As in Overpass: a node keeps its point, a way or relation gets the center of its bounding
 box; an element is kept if its box touches the Munich box.
 
 Run from backend/ (needs osmium, see scripts/requirements.txt):
@@ -47,7 +47,7 @@ def is_context(tags: dict, kind: str) -> bool:
 
     The 2020 download counted bus stops as node["highway"="bus_stop"]. Since then Munich mappers
     moved most bus stops onto platform ways (64 such ways on 1 Jan 2020, 2,045 in Dec 2026), so
-    nodes alone would lose more than half of the stops. Ways count with their centre, as above.
+    nodes alone would lose more than half of the stops. Ways count with their center, as above.
     """
     if tags.get("amenity") in ("school", "university") or tags.get("shop") == "supermarket":
         return True
@@ -82,7 +82,7 @@ def touches_munich(box: list[float]) -> bool:
     return box[0] <= N and box[2] >= S and box[1] <= E and box[3] >= W
 
 
-def centre(box: list[float]) -> dict:
+def center(box: list[float]) -> dict:
     return {"lat": round((box[0] + box[2]) / 2, 7), "lon": round((box[1] + box[3]) / 2, 7)}
 
 
@@ -150,11 +150,11 @@ def main(pbf: Path) -> None:
     member_ways = {w for r in rels.values() for w in r["ways"]}
     nodes, ways, node_pos, way_box = read_nodes_and_ways(pbf, member_nodes, member_ways)
 
-    elements = []                                   # (kind, id, centre or point, box, tags)
+    elements = []                                   # (kind, id, center or point, box, tags)
     for i, n in nodes.items():
         elements.append(("node", i, {"lat": round(n["pos"][0], 7), "lon": round(n["pos"][1], 7)}, None, n["tags"]))
     for i, w in ways.items():
-        elements.append(("way", i, centre(w["box"]), w["box"], w["tags"]))
+        elements.append(("way", i, center(w["box"]), w["box"], w["tags"]))
     for i, r in rels.items():
         corners = [node_pos[n] for n in r["nodes"] if n in node_pos]
         for w in r["ways"]:
@@ -163,7 +163,7 @@ def main(pbf: Path) -> None:
                 corners += [(b[0], b[1]), (b[2], b[3])]
         box = box_of(corners)
         if box is not None and touches_munich(box):
-            elements.append(("relation", i, centre(box), box, r["tags"]))
+            elements.append(("relation", i, center(box), box, r["tags"]))
 
     def point_file(name: str, keep) -> int:
         els = []

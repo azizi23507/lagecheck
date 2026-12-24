@@ -14,11 +14,11 @@ TYPE_LABELS = {
         "hair_salon": ("Hair salon", "hair salons"), "restaurant": ("Restaurant", "restaurants"), "bar": ("Bar", "bars"),
         "pub": ("Pub", "pubs"), "ice_cream": ("Ice cream", "ice cream shops"), "pharmacy": ("Pharmacy", "pharmacies"),
         "supermarket": ("Supermarket", "supermarkets"), "kiosk": ("Kiosk", "kiosks"),
-        "convenience": ("Convenience store", "convenience stores"), "clothes": ("Clothes shop", "clothes shops"),
+        "convenience": ("Convenience store", "convenience stores"), "clothes": ("Clothing store", "clothing stores"),
         "beauty": ("Beauty salon", "beauty salons"), "florist": ("Florist", "florists"), "optician": ("Optician", "opticians"),
-        "bicycle": ("Bicycle shop", "bicycle shops"), "car_repair": ("Car repair", "car repair shops"),
+        "bicycle": ("Bike shop", "bike shops"), "car_repair": ("Auto repair", "auto repair shops"),
         "butcher": ("Butcher", "butchers"), "chemist": ("Drugstore", "drugstores"),
-        "mobile_phone": ("Mobile phone shop", "mobile phone shops"), "books": ("Bookshop", "bookshops"),
+        "mobile_phone": ("Cell phone store", "cell phone stores"), "books": ("Bookstore", "bookstores"),
     },
     "de": {
         "cafe": ("Café", "Cafés"), "bakery": ("Bäckerei", "Bäckereien"), "fast_food": ("Imbiss", "Imbisse"),
@@ -59,7 +59,7 @@ TEXTS = {
         "low_reliability": "this type is hard to predict from location",
         "rare": "too few openings to learn",
         # reasons of service 1
-        "shops": "{n} shops and restaurants within {r} m",
+        "shops": "{n} stores and restaurants within {r} m",
         "residents": "About {n} residents within {r} m",
         "magnets": "{n} schools, universities, supermarkets and offices within {r} m",
         "bus": "{n} bus stops within {r} m",
@@ -73,19 +73,19 @@ TEXTS = {
         # reasons of service 2
         "many_residents": "Many residents nearby",
         "many_magnets": "Many schools, universities, supermarkets and offices nearby",
-        "good_transit": "Good public transport",
-        "many_shops": "Many shops and restaurants within 200 m",
+        "good_transit": "Good public transit",
+        "many_shops": "Many stores and restaurants within 200 m",
         "many": "Many {what} within {r} m",
         "previous": "Previous use: {use}",
         "large_building": "Large building",
-        "mix": {"fashion": "fashion shops", "daily food": "daily food shops", "beauty": "beauty and hair shops",
-                "nightlife": "bars and pubs", "gastro": "cafés and restaurants", "services": "service shops",
-                "culture": "book and culture shops", "cars": "car shops", "vacant": "vacant shops"},
+        "mix": {"fashion": "fashion stores", "daily food": "food stores", "beauty": "beauty and hair salons",
+                "nightlife": "bars and pubs", "gastro": "cafés and restaurants", "services": "service businesses",
+                "culture": "book and culture stores", "cars": "auto shops", "vacant": "vacant stores"},
         "near": {"uni": "university buildings", "school": "schools", "office": "offices", "station": "rail stations"},
         "kind": {"residential": "Residential building", "commercial": "Commercial building",
                  "industrial": "Industrial building", "public": "Public building"},
-        "previous_use": {"none": "No known previous use", "vacant shop": "Vacant shop", "other shop": "Other shop",
-                         "other gastro": "Other gastronomy"},
+        "previous_use": {"none": "No known previous use", "vacant shop": "Vacant store", "other shop": "Other store",
+                         "other gastro": "Other food and drink"},
     },
     "de": {
         "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
@@ -147,8 +147,6 @@ def number(n: float, lang: str = "en") -> str:
 
 
 def date(d: str, lang: str = "en") -> str:
-    """"17 Dec 2026" -> "17. Dez. 2026" in German."""
-    if lang == "en":
-        return d
+    """"17 Dec 2026" -> "Dec 17, 2026" or "17. Dez. 2026"."""
     day, month, year = d.split()
-    return f"{day}. {_MONTHS_DE[month]} {year}"
+    return f"{day}. {_MONTHS_DE[month]} {year}" if lang == "de" else f"{month} {day}, {year}"

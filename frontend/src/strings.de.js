@@ -39,17 +39,17 @@ const S = {
     placeholder: "Leopoldstraße 50",
     button: "Adresse prüfen",
     instead: "Ich habe einen leeren Laden",
-    examples: "Oder zum Ausprobieren",
     needAddress: "Geben Sie zuerst eine Münchner Adresse ein.",
     good: (type) => `von 6.108 Lagen in München erreichen 75 Punkte oder mehr für ${type}.`,
     cityAlt: (n, type) => `3D-Bild von München: 6.108 Lagen, jede so hoch wie ihr Score für ${type}. ${n} Lagen erreichen 75 Punkte oder mehr, die meisten nahe am Zentrum.`,
     hover: (score, type) => `${score} Punkte für ${type}`,
     turn: "Ziehen, um die Stadt zu drehen",
-    openTitle: "Ich möchte einen Laden eröffnen",
-    openText: "Eine Adresse, eine Branche: ein Score von 0 bis 100, woraus er besteht, und bessere Lagen in der Nähe.",
-    openButton: "Adresse prüfen",
+    promise: "Sie sehen den Score von 0 bis 100, woraus er besteht und welche Lagen in der Nähe besser abschneiden. Kostenlos, aus offenen Daten.",
+    openTitle: "Dasselbe Café an drei Adressen",
+    openText: "Wir zeichnen den Score als Gebäude. Jede Farbe steht für etwas, das wir rund um die Adresse zählen. Je höher, desto mehr Punkte.",
     shopTitle: "Ich habe einen leeren Laden",
-    shopText: "Die Branchen, die einziehen könnten, geordnet nach ihrer Chance, mit Gründen und einem Text für Ihr Inserat.",
+    shopText: "Sie sehen, welche Branchen an solchen Orten am häufigsten eröffnen, mit Gründen und einem Text für Ihr Inserat.",
+    shopExample: (address) => `Beispiel: ${address}`,
     shopButton: "Passende Branchen ansehen",
     hundredTitle: "Von 100 neuen Restaurants, Cafés und Bars gibt es nach fünf Jahren noch 36",
     hundredText: "Dafür gibt es viele Gründe. Die Lage ist der eine, den Sie nach dem Mietvertrag nicht mehr ändern können. Und die meisten wählen sie nach Bauchgefühl.",
@@ -109,9 +109,12 @@ const S = {
     points: "von 100 Punkten",
     higherThan: (p, type) => `Höher als in ${Math.min(99, Math.floor(p))}\u00a0% der Münchner Lagen für ${type}.`,
     context: "Verglichen mit allen Lagen in München. Keine Erfolgswahrscheinlichkeit.",
-    reliabilityNote: (note) => capitalise(note) + ".",
+    reliabilityNote: (note) => capitalize(note) + ".",
     builtFrom: "Woraus der Score besteht",
-    tapHint: "Tippen Sie auf ein Stockwerk, um es auf der Karte zu sehen.",
+    of: "von",
+    upTo: (n) => `max. ${n}`,
+    missing: (missing, gap, factor) => `Zu 100 fehlen ${missing} Punkte. Die größte Lücke: „${factor}“ (${gap}).`,
+    tapHint: "Je länger der Balken, desto wichtiger der Faktor. Antippen zeigt die Orte auf der Karte.",
     towerAlt: (score) => `Der Score als Turm: ${score} von 100 Punkten`,
     distributionAlt: (score) => `Alle 6.108 Münchner Lagen nach Score. Diese Adresse hat ${score} Punkte.`,
     distribution: "Alle Münchner Lagen nach Score",
@@ -124,17 +127,17 @@ const S = {
   },
 
   counts: {
-    shops: (n) => `${n === 1 ? "1 Geschäft oder Restaurant" : `${num(n)} Geschäfte und Restaurants`} bis 200 m`,
-    residents: (n) => `${num(n)} Menschen wohnen bis 500 m entfernt`,
-    magnets: (n) => `${num(n)} Schulen, Universitäten, Supermärkte und Büros bis 500 m`,
+    shops: (n) => `${n === 1 ? "1 Geschäft oder Restaurant" : `${num(n)} Geschäfte und Restaurants`} im Umkreis von 200 m`,
+    residents: (n) => `${num(n)} Menschen wohnen im Umkreis von 500 m`,
+    magnets: (n) => `${num(n)} Schulen, Universitäten, Supermärkte und Büros im Umkreis von 500 m`,
     transit: (stations, stops) =>
-      `${stations === 1 ? "1 Bahnhof" : `${stations || "Keine"} Bahnhöfe`} bis 600 m, ${stops === 1 ? "1 Bushaltestelle" : `${stops || "keine"} Bushaltestellen`} bis 300 m`,
-    competitors: (n, plural) => `${n ? `${n} der gleichen Branche` : `Keine ${plural}`} bis 300 m`,
+      `${stations === 1 ? "1 Bahnhof" : `${stations || "Keine"} Bahnhöfe`} im Umkreis von 600 m, ${stops === 1 ? "1 Bushaltestelle" : `${stops || "keine"} Bushaltestellen`} im Umkreis von 300 m`,
+    competitors: (n, plural) => `${n ? `${n} ${n === 1 ? "Betrieb" : "Betriebe"} derselben Branche` : `Keine ${plural}`} im Umkreis von 300 m`,
   },
 
   better: {
     title: "Bessere Lagen in der Nähe",
-    none: "Keine Lage im Umkreis von 600 m hat einen höheren Score als diese Adresse.",
+    none: (close) => `Im Umkreis von 600 m hat keine Lage einen deutlich höheren Score. Bis zu ${close} Punkte Unterschied sind praktisch gleich.`,
     row: (more, distance, direction) => `${more} ${more === 1 ? "Punkt" : "Punkte"} mehr, ${distance} m ${direction}`,
     show: "Auf der Karte",
   },
@@ -144,7 +147,7 @@ const S = {
     address: "Adresse",
     food: "Gastronomie, bis 200 m",
     shops: "Andere Geschäfte und Dienste, bis 200 m",
-    competitors: (plural) => `${capitalise(plural)}, bis 300 m`,
+    competitors: (plural) => `${capitalize(plural)}, bis 300 m`,
     ubahn: "U-Bahnhöfe, bis 600 m",
     sbahn: "S-Bahnhöfe, bis 600 m",
     busStops: "Bushaltestellen, bis 300 m",
@@ -152,6 +155,7 @@ const S = {
     ring: (m) => `${m} m um die Adresse`,
     better: "Lagen mit höherem Score",
   },
+  backUp: "Zurück zur Liste",
 
   report: {
     offerTitle: "Für das Gespräch mit Bank oder Vermieter",
@@ -160,12 +164,14 @@ const S = {
     shopOfferTitle: "Für das Gespräch mit dem Eigentümer",
     shopOfferText: "Der Bericht enthält die ganze Rangliste mit den Gründen, das Gebäude und den Text für das Inserat, auf zwei Seiten.",
     print: "Drucken oder als PDF speichern",
+    emptyTitle: "Ein Bericht beginnt mit einer Adresse",
+    emptyText: "Prüfen Sie zuerst eine Adresse oder einen leeren Laden. Den Bericht öffnen Sie dann im Ergebnis.",
     title: "Standortbericht",
     shopTitle: "Leerstandsbericht",
     back: "Zurück zum Ergebnis",
     printed: (date) => `Erstellt am ${date}`,
     mapAlt: (address) => `3D-Karte der Umgebung von ${address}`,
-    headline: (type, address) => `${capitalise(type)}, ${address}`,
+    headline: (type, address) => `${capitalize(type)}, ${address}`,
     shopHeadline: (address) => `Wer passt in den Laden ${address}?`,
     factors: "Die fünf Faktoren",
     competitors: "Konkurrenten bis 300 m",
@@ -173,7 +179,7 @@ const S = {
     noName: "Ohne Namen auf der Karte",
     moreCompetitors: (n) => `und ${n} weitere`,
     others: "Was hier sonst noch passt",
-    othersNote: "Chance, dass diese Branche hier eröffnet, wenn die vorherige Nutzung nicht bekannt ist.",
+    othersNote: "Anteil an den Neueröffnungen an solchen Orten, wenn die vorherige Nutzung nicht bekannt ist.",
     evidence: "Wie verlässlich ist das?",
     evidenceText: "Der Score vergleicht diese Adresse mit 6.108 Münchner Lagen. In unseren Tests haben neue Läden tatsächlich häufiger dort eröffnet, wo der Score hoch ist. Ihre Miete, Ihr Konzept und die Zahl der Passanten kennt er nicht.",
     shopEvidenceText: "Die Rangliste hat aus 4.449 Eröffnungen in München seit 2020 gelernt. In unserem Test war die Branche, die wirklich eröffnet hat, bei 50\u00a0% der Läden unter den ersten drei. Wer immer die drei häufigsten Branchen nennt, erreicht 39\u00a0%.",
@@ -196,7 +202,7 @@ const S = {
   },
 
   match: {
-    toLet: "Zu vermieten",
+    forRent: "Zu vermieten",
     signAlt: (sign) => `Ladenfront mit dem Schild ${sign}`,
     building: "Gebäude",
     buildingText: (b) => {
@@ -211,12 +217,14 @@ const S = {
       return parts.join(", ");
     },
     previousUse: (label) => `Vorherige Nutzung: ${label}`,
-    chance: (label, chance) => `${label}: ${chance} Chance`,
-    times: (n) => `Das ist ${n}-mal so viel wie der Durchschnitt.`,
-    areaScore: (n) => `Lage-Score ${n} von 100.`,
+    // n: Eröffnungen von 100
+    ofHundred: (plural, n) => `Auf ${plural} entfallen ${n < 1 ? "weniger als 1" : `etwa ${n}`} von 100 Neueröffnungen an solchen Orten.`,
+    context: "Wie oft diese Branche eröffnet, nicht wie gut sie läuft.",
+    times: (n) => `${n}-mal so oft wie der Durchschnitt`,
+    areaScore: (type, n) => `Score für ${type}: ${n}\u00a0von\u00a0100`,
     rankingTitle: "Alle Branchen, geordnet",
-    rankingNote: "Chance, dass diese Branche hier eröffnet, gelernt aus Eröffnungen in München seit 2020. Tippen Sie auf eine Branche, um sie auf das Schild zu setzen. Die Linie zeigt den Durchschnitt.",
-    col: { type: "Branche", chance: "Chance", vsAverage: "ggü. Schnitt", fit: "Eignung", areaScore: "Lage-Score", reasons: "Gründe" },
+    rankingNote: "Gelernt aus Eröffnungen in München seit 2020. Die Linie zeigt den Durchschnitt. Tippen Sie auf eine Branche, um die Gründe zu sehen.",
+    col: { type: "Branche", chance: "Anteil", vsAverage: "ggü. Schnitt", fit: "Eignung", areaScore: "Lage-Score", reasons: "Gründe" },
     rareTitle: "Zu selten für die Rangliste",
     rareNote: "Diese Branchen haben in München seit 2020 zu selten eröffnet, um daraus zu lernen. Ihr Lage-Score gilt trotzdem.",
     fit: { strong: "Passt sehr gut", good: "Passt gut", medium: "Passt mittel", weak: "Passt wenig" },
@@ -343,7 +351,7 @@ export const PLURALS = {
 
 const num = (n) => n.toLocaleString("de-DE");
 
-function capitalise(s) {
+function capitalize(s) {
   return s ? s[0].toUpperCase() + s.slice(1) : s;
 }
 

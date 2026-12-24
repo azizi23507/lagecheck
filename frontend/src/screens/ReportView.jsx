@@ -1,9 +1,10 @@
 import { useState } from "react";
-import S from "../strings.js";
+import S, { PLURALS } from "../strings.js";
 import { api } from "../api.js";
 import { LOCALE } from "../lang.js";
 import { listingText } from "../listing.js";
-import { keepUnits, percent } from "../format.js";
+import { maxPoints } from "../factors.js";
+import { keepUnits, percent, streetOf } from "../format.js";
 import { readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
 import BetterSpots from "../components/BetterSpots.jsx";
@@ -13,12 +14,11 @@ import Ranking from "../components/Ranking.jsx";
 import Reasons from "../components/Reasons.jsx";
 import Shopfront from "../components/Shopfront.jsx";
 import Sources from "../components/Sources.jsx";
-import Storeys from "../components/Storeys.jsx";
+import Stories, { MissingPoints } from "../components/Stories.jsx";
 import Tower from "../components/Tower.jsx";
 import { ErrorBlock, Skeleton } from "../components/StateBlock.jsx";
 
 const MAX_COMPETITORS = 12;
-const short = (address) => address.split(",")[0];
 const place = (params) => readPoint(params.point);
 
 function SheetHead({ title }) {
@@ -42,8 +42,9 @@ function MapPicture({ address, ...map }) {
   );
 }
 
-function FounderReport({ params, r }) {
+function FounderReport({ params, types, r }) {
   const type = r.type;
+  const max = maxPoints(types, type);
   const key = `${params.address}|${params.point || ""}|${type}`;
   const heat = useLoad(() => api.heatmap(params.address, type, place(params)), key).data;
   const match = useLoad(() => api.match(params.address, "none", place(params)), key).data;
@@ -52,7 +53,7 @@ function FounderReport({ params, r }) {
     <>
       <article className="sheet cover sky">
         <SheetHead title={S.report.title} />
-        <h1>{S.report.headline(r.label, short(r.address))}</h1>
+        <h1>{S.report.headline(r.label, streetOf(r.address))}</h1>
         <p className="cover-address">{r.address}</p>
         <div className="cover-score">
           <div>
@@ -63,11 +64,12 @@ function FounderReport({ params, r }) {
           </div>
           <div className="rise" style={{ "--s": r.score }}><Tower points={r.points} score={r.score} /></div>
         </div>
-        <MapPicture address={r.address} centre={{ lat: r.lat, lon: r.lon }} points={r.points} places={r.places} type={type} />
+        <MapPicture address={r.address} center={{ lat: r.lat, lon: r.lon }} points={r.points} places={r.places} type={type} />
       </article>
       <article className="sheet">
         <h2>{S.report.factors}</h2>
-        <Storeys result={r} />
+        <MissingPoints result={r} max={max} />
+        <Stories result={r} max={max} />
         <Reasons reasons={r.reasons} />
         <div className="sheet-columns">
           <section>
@@ -108,15 +110,16 @@ function ShopReport({ m }) {
     <>
       <article className="sheet cover sun">
         <SheetHead title={S.report.shopTitle} />
-        <h1>{S.report.shopHeadline(short(m.address))}</h1>
+        <h1>{S.report.shopHeadline(streetOf(m.address))}</h1>
         <p className="cover-address">{m.address}</p>
+        <p className="cover-meaning"><b>{S.match.ofHundred(PLURALS[best.type], Math.round(best.chance * 100))}</b> {S.match.context}</p>
         <div className="cover-shop">
           <ol>
             {m.ranking.slice(0, 3).map((r) => <li key={r.type}><strong>{percent(r.chance)}</strong><span>{r.label}</span></li>)}
           </ol>
           <Shopfront type={best.type} label={best.label} />
         </div>
-        <MapPicture address={m.address} centre={{ lat: m.lat, lon: m.lon }} sign={S.match.toLet} places={m.places} competitors={false} />
+        <MapPicture address={m.address} center={{ lat: m.lat, lon: m.lon }} sign={S.match.forRent} places={m.places} competitors={false} />
       </article>
       <article className="sheet">
         <h2>{S.match.rankingTitle}</h2>
@@ -140,7 +143,7 @@ function ShopReport({ m }) {
 }
 
 // Print layout (A4, two pages) of a score (type=...) or of an empty shop (previous_use=...).
-export default function ReportView({ params }) {
+export default function ReportView({ params, types }) {
   const shop = Boolean(params.previous_use);
   const type = params.type || "cafe";
   const key = params.address ? `${params.address}|${params.point || ""}|${params.previous_use || type}` : null;
@@ -148,6 +151,22 @@ export default function ReportView({ params }) {
     ? api.match(params.address, params.previous_use, place(params))
     : api.score(params.address, type, place(params))), key);
   const back = { address: params.address, point: params.point, ...(shop ? { previous_use: params.previous_use } : { type }) };
+
+  // a link without an address: say where a report comes from
+  if (!key) {
+    return (
+      <main className="report-page">
+        <div className="sheet report-empty">
+          <h1>{S.report.emptyTitle}</h1>
+          <p className="lead">{S.report.emptyText}</p>
+          <p className="report-ways">
+            <Link className="button" to="home">{S.modes.check}</Link>
+            <Link className="button" to="match">{S.modes.match}</Link>
+          </p>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="report-page">
@@ -157,7 +176,7 @@ export default function ReportView({ params }) {
       </div>
       {load.loading && <div className="sheet"><Skeleton /></div>}
       {load.error && <ErrorBlock error={load.error} onRetry={load.retry} />}
-      {load.data && (shop ? <ShopReport m={load.data} /> : <FounderReport params={params} r={load.data} />)}
+      {load.data && (shop ? <ShopReport m={load.data} /> : <FounderReport params={params} types={types} r={load.data} />)}
     </main>
   );
 }

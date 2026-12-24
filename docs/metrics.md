@@ -1,6 +1,6 @@
 # Metrics: performance, accessibility and usability
 
-Measured on 24 Dec 2026 on the live app with the new design, https://getlagecheck.duckdns.org. The sections "Before and after: three fixes" and "Map on phones" are the history of the old design, from 23 and 24 Dec. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
+Measured on Dec 24, 2026 on the live app with the new design, https://getlagecheck.duckdns.org. The sections "Before and after: three fixes" and "Map on phones" are the history of the old design, from Dec 23 and 24. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
 
 | What | Tool | Pages |
 |---|---|---|
@@ -28,7 +28,7 @@ The app got a new design with a 3D city on the home page, a 3D map and more page
 | Main script, with gzip | **94 kB** | 107 kB |
 
 - **The home page appears about 0.4 seconds later on a slow phone than before.** The new font (90 kB) loads early on purpose, so the page does not jump, and the main script is a bit larger. After that the page blocks less.
-- A first version of the home page had a score of only 60 in local Docker: the page jumped when the font arrived (CLS 0.18), and the browser laid out the whole long page at once (TBT 607 ms). Now the font loads early, the lower sections are laid out when they come near the screen, and the picture with 100 shops is one drawing instead of 100.
+- A first version of the home page had a score of only 60 in local Docker: the page jumped when the font arrived (CLS 0.18), and the browser laid out the whole long page at once (TBT 607 ms). Now the font loads early, the lower sections are laid out when they come near the screen, and the picture with 100 stores is one drawing instead of 100.
 - The space for a result is kept free on all screens, so nothing jumps when it arrives.
 - On a desktop the 3D map loads with the result, and its code still blocks the page for about a second.
 - **Without WebGL** the pages still work: the city, the tower and the map are missing, but the score, the reasons and the numbers are there.
@@ -132,7 +132,7 @@ Median and p95 are from 20 requests on an open connection. The first request ope
 | backend, model loaded | 540 MB |
 | database | 30 MB |
 | frontend | 5 MB |
-| **Total** | **about 575 MB of 1.86 GB (31 %)** |
+| **Total** | **about 575 MB of 1.86 GB (31%)** |
 
 Measured with `docker stats` 30 seconds after a restart, on the live server: AWS Lightsail with 2 GB RAM and 2 GB swap. Caddy and the system run outside the containers and are not included.
 
@@ -147,7 +147,7 @@ axe finds no problems on the 44 pages it checks (11 pages, 2 languages, 2 screen
 | serious | Some browsers could not scroll the result panel with the keyboard (`scrollable-region-focusable`) | Match, 1440 px | The panel can be focused on Check, Compare and Match, and has a name |
 | moderate | A heading level was skipped (`heading-order`) | Report | "Location report" is the h1, the address the h2 |
 
-axe cannot decide some cases (`needsReview` in `accessibility.json`), mostly text over a drawing or the map. We calculated the contrast of the colour pairs ourselves: dark text on every background colour has at least 6.8:1, the lighter text is only used on white and light grey and has at least 6.3:1, and the example text in the address field has 4.6:1 (needed: 4.5:1).
+axe cannot decide some cases (`needsReview` in `accessibility.json`), mostly text over a drawing or the map. We calculated the contrast of the color pairs ourselves: dark text on every background color has at least 6.8:1, the lighter text is only used on white and light gray and has at least 6.3:1, and the example text in the address field has 4.6:1 (needed: 4.5:1).
 
 **Keyboard only:** the whole flow works: choose a business type, reach the address, pick a suggestion, start the check, read and scroll the result. The focus is visible at all 19 stops. From the top of the home page it is 12 × Tab to the business type, then one each to the address and the button; "Skip to content" jumps over the navigation. The result needs 5 × Tab from the button. It is a live region, so screen readers should announce it.
 
@@ -184,7 +184,7 @@ Automatic tests find only part of all problems. We have not tested with a real s
    Done when the person names one reason for each.
 3. "You could also rent at Herzogstraße 61 or Siegfriedstraße 11. Which of the three areas is best for your café?"
    Done when the person uses Compare and gives an answer that fits the result.
-4. "You own an empty shop at Leopoldstraße 50 that used to be a café. Which types of business are most likely to open there?"
+4. "You own an empty store at Leopoldstraße 50 that used to be a café. Which types of business are most likely to open there?"
    Done when the person uses Match, sets the previous use and names one of the top 3.
 5. "Save the result for your café as a PDF, to show it to your bank."
    Done when the person opens the report and reaches the print dialog.

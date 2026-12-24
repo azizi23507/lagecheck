@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
-import { number } from "../format.js";
+import { FACTORS } from "../factors.js";
+import { euro, number } from "../format.js";
 import { navigate, pointParam, useLoad } from "../url.js";
 import CityView from "../city/CityView.jsx";
 import { STEPS } from "../city/cityScene.js";
 import AddressInput from "../components/AddressInput.jsx";
+import Examples from "../components/Examples.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
+import PlaceIcon from "../components/PlaceIcon.jsx";
 import Shopfront from "../components/Shopfront.jsx";
 import TestBars from "../components/TestBars.jsx";
 import Tower from "../components/Tower.jsx";
@@ -15,14 +18,17 @@ import TypeSelect from "../components/TypeSelect.jsx";
 
 const GOOD = 75;      // "of 6,108 areas score 75 or more"
 
-// A café at Geißblattstraße 4, Maria-Nindl-Platz 2 and Leopoldstraße 50, as drawn next to "I want to open a shop".
+// Real results for the examples below the city (the backend's values for the map of 17 Dec 2026):
+// a café at Geißblattstraße 4, Maria-Nindl-Platz 2 and Leopoldstraße 50 ...
 const TOWERS = [
-  { score: 47, points: { shops: 21.9, transit: 1.2, residents: 3.8, magnets: 13.5, competition: 6.6 } },
-  { score: 66, points: { shops: 45, transit: 4.6, residents: 6.3, magnets: 8.7, competition: 1.2 } },
-  { score: 87, points: { shops: 49.1, transit: 14.6, residents: 6, magnets: 17.4, competition: 0.2 } },
+  { example: 4, score: 47, points: { shops: 21.9, transit: 1.2, residents: 3.8, magnets: 13.5, competition: 6.6 } },
+  { example: 3, score: 66, points: { shops: 45, transit: 4.6, residents: 6.3, magnets: 8.7, competition: 1.2 } },
+  { example: 0, score: 87, points: { shops: 49.1, transit: 14.6, residents: 6, magnets: 17.4, competition: 0.2 } },
 ];
+// ... and the first three types for an empty shop at Leopoldstraße 50
+const FITS = ["restaurant", "hair_salon", "cafe"];
 
-// The "100 shops" picture: one path per colour, because 100 small drawings are slow on a phone.
+// The "100 shops" picture: one path per color, because 100 small drawings are slow on a phone.
 const SHOPS = Array.from({ length: 100 }, (_, i) => ({ open: (i * 37) % 100 < 36, at: `M${(i % 10) * 30} ${Math.floor(i / 10) * 30}` }));
 const draw = (open, shape) => SHOPS.filter((s) => s.open === open).map((s) => s.at + shape).join("");
 const WALL = "m3 10h18v13h-18z";
@@ -80,44 +86,54 @@ export default function HomeScreen({ params, types }) {
               onChange={(text, p) => { setAddress(text); setPoint(p); setWarning(""); }} />
           </div>
           {warning && <p className="field-warning" id="wish-warning" role="alert">{warning}</p>}
+          <p className="wish-promise">{S.home.promise}</p>
           <div className="wish-go">
             <button type="submit" className="primary big">{S.home.button}</button>
             <Link to="match">{S.home.instead}</Link>
           </div>
-          <p className="examples">
-            {S.home.examples}{" "}
-            {[0, 3, 4].map((i) => (
-              <Link key={i} to="check" params={{ address: S.examples[i], type }}>{S.exampleShort(S.examples[i])}</Link>
-            ))}
-          </p>
+          <Examples to="check" params={{ type }} pick={[0, 3, 4]} />
         </form>
         <div className="city-key" hidden={!city}>
           <p>{good !== null && <><strong>{number(good)}</strong> {S.home.good(S.aType[type])}</>}</p>
           <div className="city-steps" aria-hidden="true">
-            {STEPS.map(([from, colour]) => <span key={from}><i style={{ background: colour }} />{from}</span>)}
+            {STEPS.map(([from, color]) => <span key={from}><i style={{ background: color }} />{from}</span>)}
           </div>
         </div>
       </section>
 
       <section className="doors">
-        <Link to="check" className="door sky" onClick={(e) => {
-          e.preventDefault();
-          window.scrollTo({ top: 0 });
-          document.getElementById("address").focus();
-        }}>
+        <div className="door sky">
           <h2>{S.home.openTitle}</h2>
           <p>{S.home.openText}</p>
-          <span className="door-button">{S.home.openButton}</span>
-          <span className="door-picture door-towers" aria-hidden="true">
-            {TOWERS.map((t) => <span className="rise" key={t.score} style={{ "--s": t.score }}><Tower points={t.points} score={t.score} /></span>)}
-          </span>
-        </Link>
-        <Link to="match" className="door sun">
+          <ul className="door-key">
+            {FACTORS.map((f) => <li key={f.id}><i className={`story-${f.id}`} />{S.factors[f.id]}</li>)}
+          </ul>
+          <div className="door-towers">
+            {TOWERS.map((t) => {
+              const street = S.exampleShort(S.examples[t.example]);
+              return (
+                <Link key={t.score} to="check" params={{ address: S.examples[t.example], type: "cafe" }}>
+                  <strong>{t.score}<span className="visually-hidden"> {S.score.points}</span></strong>
+                  <span className="rise" aria-hidden="true" style={{ "--s": t.score }}><Tower points={t.points} score={t.score} /></span>
+                  <span className="ground">{street}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+        <div className="door sun">
           <h2>{S.home.shopTitle}</h2>
           <p>{S.home.shopText}</p>
-          <span className="door-button">{S.home.shopButton}</span>
-          <span className="door-picture" aria-hidden="true"><Shopfront /></span>
-        </Link>
+          <Link className="button" to="match">{S.home.shopButton}</Link>
+          <div className="door-shop">
+            <div>
+              <p>{S.home.shopExample(S.exampleShort(S.examples[0]))}</p>
+              <ol>{FITS.map((t) => <li key={t}><PlaceIcon type={t} />{S.placeTypes[t]}</li>)}</ol>
+            </div>
+            <Shopfront type={FITS[0]} label={S.placeTypes[FITS[0]]} />
+          </div>
+          <span className="ground" />
+        </div>
       </section>
 
       <section className="band two">
@@ -127,7 +143,7 @@ export default function HomeScreen({ params, types }) {
           <p className="source">{S.home.hundredSource}</p>
         </div>
         <svg className="hundred" viewBox="0 0 294 294" role="img" aria-label={S.home.hundredAlt}>
-          {HUNDRED.map(([colour, d]) => <path key={colour} fill={colour} d={d} />)}
+          {HUNDRED.map(([color, d]) => <path key={color} fill={color} d={d} />)}
         </svg>
       </section>
 
@@ -146,7 +162,7 @@ export default function HomeScreen({ params, types }) {
           <p>{S.home.priceText}</p>
           <p><Link to="pricing">{S.home.priceLink}</Link></p>
         </div>
-        <strong className="zero" aria-hidden="true">0 €</strong>
+        <strong className="zero" aria-hidden="true">{euro(0)}</strong>
       </section>
       <Footer />
     </main>

@@ -1,8 +1,8 @@
-/* Design tokens. The names of the colours come from a sunny day in Munich: sky for people who
+/* Design tokens. The names of the colors come from a sunny day in Munich: sky for people who
    look for a place, sun for people who have an empty one, spring for the comparison. */
 :root {
   color-scheme: light;
-  /* fields of colour; text on all of them is ink (at least 5:1) */
+  /* fields of color; text on all of them is ink (at least 5:1) */
   --sky: #58b7e3;
   --sun: #ffcf33;
   --spring: #a9d467;
@@ -18,7 +18,7 @@
   --edge: #6d7f8c;       /* borders of fields (at least 3:1 on white) */
   --error: #b3261e;
 
-  /* the five factors: storeys of the tower, circles on the map (as hex values: src/factors.js) */
+  /* the five factors: stories of the tower, circles on the map (as hex values: src/factors.js) */
   --shops: #f29100;
   --transit: #1f6fc4;
   --residents: #7ab51d;

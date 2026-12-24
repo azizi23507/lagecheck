@@ -1,6 +1,8 @@
 /* ---------- home: the city ---------- */
 .hero-city { position: relative; height: calc(100vh - 70px); height: calc(100svh - 70px); min-height: 640px; background: var(--sky); overflow: hidden; }
 .city-view, .city-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* lower than the text, so the skyline starts below the form */
+.hero-city .city-view { inset: 96px 0 -96px; height: auto; }
 .city-view canvas { cursor: grab; touch-action: pan-y; }
 .city-view canvas:active { cursor: grabbing; }
 .city-labels { position: absolute; inset: 0; pointer-events: none; }
@@ -12,7 +14,8 @@
 .city-tip { position: absolute; left: 0; top: 0; pointer-events: none; background: var(--ink); color: var(--white); padding: 5px 11px; white-space: nowrap; }
 .wish { position: relative; z-index: 2; padding: calc(var(--top) + 3vh) var(--edge-space) 0; pointer-events: none; }
 .wish > * { pointer-events: auto; width: fit-content; max-width: 100%; }
-.wish-line { font-size: var(--text-hero); line-height: 1.32; font-weight: 750; font-stretch: 92%; letter-spacing: -0.022em; max-width: 19em; }
+.wish-line { font-size: var(--text-hero); line-height: 1.32; font-weight: 750; font-stretch: 92%; letter-spacing: -0.022em; }
+.wish > .wish-line { max-width: min(19em, 100%); }
 .wish-line select, .huge select { font-weight: inherit; letter-spacing: inherit; line-height: 1.14; padding: 0 1.1em 0.04em 0.2em; background-position: right 0.32em center; background-size: 0.42em; field-sizing: content; max-width: 100%; text-overflow: ellipsis; }
 .wish-line select:hover, .huge select:hover { background-color: var(--silver); }
 .in-sentence { display: inline-block; vertical-align: baseline; width: 10.4em; max-width: 100%; }
@@ -22,8 +25,9 @@
 .in-sentence input::placeholder { color: #60788c; }
 .wish-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-top: 20px; }
 .wish-go a { padding: 12px 0; font-weight: 600; }
-.wish .examples { margin-top: 4px; }
-.wish-go a, .wish .examples { background: var(--sky); padding-right: 10px; }
+.wish-promise { margin-top: 18px; max-width: 32em; font-size: 20px; line-height: 1.4; text-wrap: pretty; }
+.wish .examples { margin-top: 0; }
+.wish-promise, .wish-go, .wish .examples { background: var(--sky); padding: 0 10px 4px 0; }
 .city-key { position: absolute; left: 0; bottom: 0; z-index: 2; pointer-events: none; background: var(--sky); padding: 18px 24px 20px var(--edge-space); }
 .city-key p { max-width: 250px; line-height: 1.35; margin-bottom: 10px; }
 .city-key strong { display: block; font-size: 40px; line-height: 1; font-weight: 780; }
@@ -47,16 +51,27 @@
 .hero h1 { max-width: 17em; }
 
 .doors { display: grid; grid-template-columns: 1fr 1fr; }
-.door { display: flex; flex-direction: column; align-items: flex-start; padding: 48px var(--edge-space) 0; text-decoration: none; overflow: hidden; }
+.door { display: flex; flex-direction: column; align-items: flex-start; padding-top: 48px; overflow: hidden; }
+.door > :is(h2, p, .button, .door-key) { margin-inline: var(--edge-space); }
 .door h2 { font-size: var(--text-huge); line-height: 1.12; font-stretch: 92%; font-weight: 750; letter-spacing: -0.02em; margin-bottom: 12px; }
-.door p { font-size: var(--text-l); max-width: 28em; }
-.door-button { margin-top: 20px; background: var(--ink); color: var(--white); padding: 14px 22px; font-weight: 650; }
-.door:hover .door-button { background: var(--ink-hover); }
-.door-picture { width: 100%; height: 300px; margin-top: 34px; display: flex; justify-content: center; align-items: flex-end; }
-.door-picture .shopfront { width: auto; height: 100%; }
-.door-towers { gap: 28px; }
-.door-towers .rise { width: 100px; height: calc(var(--s) * 3px); }
-.door-towers .tower { height: 300px; flex: none; }
+.door > p { font-size: var(--text-l); max-width: 30em; margin-bottom: 20px; }
+.door-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; font-size: 15px; }
+.door-key i { display: inline-block; width: 14px; height: 14px; margin-right: 7px; vertical-align: -1px; }
+.door .ground { display: grid; place-items: center; width: 100%; min-height: 60px; background: var(--ink); color: var(--white); font-weight: 600; text-align: center; line-height: 1.2; }
+/* three results as buildings on one street; each opens its result */
+.door-towers { width: 100%; margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; }
+.door-towers a { position: relative; display: grid; justify-items: center; text-decoration: none; }
+.door-towers strong { font-size: 60px; line-height: 1; font-weight: 800; font-stretch: 80%; letter-spacing: -0.02em; }
+.door-towers .rise { width: 52%; max-width: 116px; height: calc(var(--s) * 2.8px); }
+.door-towers .tower { height: 280px; flex: none; }
+.door-towers .ground { padding: 0 6px; text-decoration: underline; text-underline-offset: 4px; }
+.door-towers a:hover .ground { background: var(--ink-hover); }
+.door-towers a:focus-visible { outline-offset: -4px; }
+.door-shop { width: 100%; margin-top: auto; padding: 24px var(--edge-space) 0; display: grid; grid-template-columns: 1fr minmax(0, 340px); gap: 24px; align-items: end; }
+.door-shop p { margin-bottom: 6px; }
+.door-shop ol { padding-bottom: 28px; font-size: 24px; font-weight: 700; line-height: 1.2; counter-reset: fit; }
+.door-shop li { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+.door-shop .place-icon svg { width: 26px; height: 26px; }
 
 .hundred { display: block; width: 100%; }
 
@@ -74,7 +89,7 @@
 .weights b { font-size: 34px; font-weight: 780; font-stretch: 86%; }
 .sky .histogram .bins { height: 220px; }
 .score-head.score-head .bins { height: 74px; }
-.changes li { display: grid; grid-template-columns: 34px 1fr 60px 34px 1fr; gap: 14px; align-items: center; font-size: 20px; padding: 16px 0; }
+.changes li { display: grid; grid-template-columns: 34px 1fr 56px 34px 1fr; gap: 14px; align-items: center; font-size: 20px; padding: 16px 0; }
 .changes .place-icon svg { width: 32px; height: 32px; }
 .changes li > svg { width: 56px; fill: var(--ink); }
 .limits li { font-size: var(--text-l); padding-bottom: 22px; }
@@ -125,25 +140,42 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
 .legal p + p { margin-top: 10px; }
 
 @media (max-width: 1100px) { .team { --names: 124px; } }      /* long names need two lines */
+@media (max-width: 1100px) {
+  .changes li { grid-template-columns: 28px 1fr 34px 28px 1fr; gap: 9px; font-size: 16px; }
+  .changes li > svg { width: 34px; }
+  .door-towers .ground { font-size: 14px; font-stretch: 85%; }
+  .door-shop { grid-template-columns: 1fr 46%; gap: 14px; }
+  .door-shop ol { font-size: 19px; }
+  .door-shop li { gap: 9px; }
+  .door-shop .place-icon svg { width: 20px; height: 20px; }
+}
 @media (max-width: 860px) {
-  .hero-city { height: 860px; }
+  .hero-city { height: 950px; }
+  .hero-city .city-view { inset: 104px 0 -14px; }
+  .door.sun .ground { min-height: 16px; }
   .wish { padding-top: calc(var(--top) + 12px); }
   .wish-go { margin-top: 14px; }
+  .wish-line { font-size: min(34px, 8.7vw); }
+  :lang(en) .in-sentence { max-width: calc(100% - 1.4em); }     /* so "at" and the field share a line */
+  .wish-promise { margin-top: 12px; font-size: 17px; }
   .wish .examples { font-size: 15px; gap: 0 14px; }
   .flag:not(.chosen):nth-child(n + 4) { display: none; }
   .city-key { padding: 12px 14px 14px 16px; }
   .city-key strong { font-size: 30px; }
   .two, .doors, .plans { grid-template-columns: minmax(0, 1fr); }
   .door { padding-top: 36px; }
-  .door-picture { height: 240px; }
-  .door-towers .rise { height: calc(var(--s) * 2.4px); }
-  .door-towers .tower { height: 240px; }
+  .door-towers strong { font-size: 48px; }
+  .door-towers .rise { height: calc(var(--s) * 2.3px); }
+  .door-towers .tower { height: 230px; }
+  .door-towers .ground { font-size: 14px; font-stretch: 85%; }
+  .door-shop { grid-template-columns: 1fr 50%; gap: 12px; }
+  .door-shop ol { font-size: 18px; font-stretch: 92%; padding-bottom: 16px; }
   .test-bars li { grid-template-columns: 78px 1fr; }
   .test-bars strong { font-size: 30px; }
   .weights { height: 500px; }
   .weights li { grid-template-columns: 74px 1fr auto; gap: 12px; }
   .weights b { font-size: 26px; }
-  .changes li { grid-template-columns: 24px 1fr 34px 24px 1fr; gap: 8px; font-size: 15px; }
+  .changes li { grid-template-columns: 24px 1fr 34px 24px 1fr; gap: 8px; font-size: 15px; font-stretch: 88%; }
   .changes .place-icon svg { width: 24px; height: 24px; }
   .changes li > svg { width: 32px; }
   .plans p { min-height: 0; }

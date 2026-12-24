@@ -1,5 +1,5 @@
 // Draws many upright boxes with WebGL2: the city on the home page and the score tower on the map.
-// Every box has two states (heights and colours); t goes from 0 to 1 between them.
+// Every box has two states (heights and colors); t goes from 0 to 1 between them.
 
 const FACES = [   // six corners per face, then its direction; no bottom face
   [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, -1, 1], [1, 1, 1], [-1, 1, 1], [0, 0, 1]],
@@ -12,21 +12,21 @@ const CORNERS = 30;
 const CUBE = new Float32Array(FACES.flatMap((f) => f.slice(0, 6).flatMap((v) => [...v, ...f[6]])));
 
 const VERTEX = `#version 300 es
-in vec3 corner; in vec3 side; in vec4 place; in vec4 heights; in vec4 colour0; in vec4 colour1;
+in vec3 corner; in vec3 side; in vec4 place; in vec4 heights; in vec4 color0; in vec4 color1;
 uniform mat4 matrix; uniform float t; uniform vec3 shade;
-out vec4 colour; out float up;
+out vec4 color; out float up;
 void main() {
   float low = mix(heights.x, heights.z, t), high = mix(heights.y, heights.w, t);
   float light = side.z > .5 ? 1. : side.x > .5 ? .70 : side.x < -.5 ? .90 : side.y < -.5 ? .80 : .74;
-  vec4 c = mix(colour0, colour1, t);
-  colour = vec4(c.rgb * mix(shade, vec3(1.), (light - .7) / .3), c.a);
+  vec4 c = mix(color0, color1, t);
+  color = vec4(c.rgb * mix(shade, vec3(1.), (light - .7) / .3), c.a);
   up = corner.z;
   gl_Position = matrix * vec4(place.xy + corner.xy * place.zw, mix(low, high, corner.z), 1.);
 }`;
 const FRAGMENT = `#version 300 es
 precision mediump float;
-in vec4 colour; in float up; out vec4 result;
-void main() { result = vec4(colour.rgb * mix(.9, 1., up) * colour.a, colour.a); }`;
+in vec4 color; in float up; out vec4 result;
+void main() { result = vec4(color.rgb * mix(.9, 1., up) * color.a, color.a); }`;
 
 export const NUMBERS = 16;    // numbers per box: x, y, half width, half depth, low0, high0, low1, high1, rgba0, rgba1
 
@@ -80,7 +80,7 @@ export class Boxes {
     attribute("side", 3, 24, 12, 0);
     this.buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
-    ["place", "heights", "colour0", "colour1"].forEach((name, i) => attribute(name, 4, NUMBERS * 4, i * 16, 1));
+    ["place", "heights", "color0", "color1"].forEach((name, i) => attribute(name, 4, NUMBERS * 4, i * 16, 1));
     gl.bindVertexArray(null);
   }
 
@@ -92,7 +92,7 @@ export class Boxes {
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
   }
 
-  // shade: colour that the dark sides are multiplied with
+  // shade: color that the dark sides are multiplied with
   draw(matrix, t, shade) {
     if (!this.count) return;
     const { gl, program } = this;

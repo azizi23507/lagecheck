@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import S from "../strings.js";
+import { flushSync } from "react-dom";
+import S, { PLURALS } from "../strings.js";
 import { api } from "../api.js";
 import { keepUnits, number, percent } from "../format.js";
 import { listingText } from "../listing.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
+import Examples from "../components/Examples.jsx";
 import FitScale from "../components/FitScale.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
@@ -40,27 +42,44 @@ function Result({ m, useLabel, params }) {
   const row = m.ranking.find((r) => r.type === type);
   const max = m.ranking[0].chance;
   const listing = listingText(m);
+  // The reasons of the old type close above the tapped row: scroll by the same amount, so the row stays under the finger.
+  function pick(button, next) {
+    const before = button.getBoundingClientRect().top;
+    flushSync(() => setType(next));
+    const panel = button.closest(".panel");
+    const scroller = getComputedStyle(panel).overflowY === "visible" ? window : panel;
+    scroller.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: "instant" });
+  }
   return (
     <div className="result">
-      <div className="front-stage"><Shopfront type={type} label={row.label} /></div>
+      <header className="match-head">
+        <div>
+          <h2>{row.label}</h2>
+          <strong className="chance-number">{percent(row.chance)}</strong>
+        </div>
+        <Shopfront type={type} label={row.label} />
+        <p className="match-meaning">{S.match.ofHundred(PLURALS[type], Math.round(row.chance * 100))}</p>
+        <p className="score-context">{S.match.context}</p>
+      </header>
       <div className="panel-body">
-        <h2>{S.match.chance(row.label, percent(row.chance))}</h2>
-        <p className="match-facts"><FitScale fit={row.fit} /> {S.match.times(number(row.vs_average, 1))} {S.match.areaScore(row.area_score)}</p>
-        <ul className="why">
-          {row.reasons.length ? row.reasons.map((x) => <li key={x}>{keepUnits(x)}</li>) : <li>{S.match.noReasons}</li>}
-        </ul>
-
         <h2>{S.match.rankingTitle}</h2>
         <p className="muted">{S.match.rankingNote}</p>
         <ol className="rank" style={{ "--average": `${(AVERAGE / max) * 100}%` }}>
           {m.ranking.map((r) => (
-            <li key={r.type}>
-              <button type="button" aria-pressed={r.type === type} onClick={() => setType(r.type)}>
+            <li key={r.type} className={r.type === type ? "open" : undefined}>
+              <button type="button" aria-expanded={r.type === type} onClick={(e) => pick(e.currentTarget, r.type)}>
                 <PlaceIcon type={r.type} />
                 <span className="rank-name">{r.label}</span>
                 <span className="rank-bar"><i style={{ width: `${(r.chance / max) * 100}%` }} /></span>
                 <span className="rank-chance">{percent(r.chance)}</span>
               </button>
+              {r.type === type && (
+                <div className="rank-why">
+                  <p><FitScale fit={r.fit} /> {S.match.times(number(r.vs_average, 1))}</p>
+                  <ul>{(r.reasons.length ? r.reasons : [S.match.noReasons]).map((x) => <li key={x}>{keepUnits(x)}</li>)}</ul>
+                  <p><Link to="check" params={{ address: params.address, point: params.point, type }}>{S.match.areaScore(S.aType[type], r.area_score)}</Link></p>
+                </div>
+              )}
             </li>
           ))}
         </ol>
@@ -139,12 +158,7 @@ export default function MatchScreen({ params }) {
             <h1>{S.start.matchTitle}</h1>
             <p className="lead">{S.start.matchText}</p>
             {form}
-            <p className="examples">
-              {S.start.tryExample}{" "}
-              {S.examples.slice(0, 3).map((a) => (
-                <Link key={a} to="match" params={{ address: a, previous_use: previous }}>{S.exampleShort(a)}</Link>
-              ))}
-            </p>
+            <Examples to="match" params={{ previous_use: previous }} pick={[0, 1, 2]} />
             {unavailable && <ErrorBlock error={uses.error} onRetry={uses.retry} />}
           </div>
           <Shopfront floors={2} />
@@ -161,12 +175,13 @@ export default function MatchScreen({ params }) {
       <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
         {match.loading && <Skeleton />}
         {match.error && <ErrorBlock error={match.error} onRetry={match.retry} />}
+        {match.error && !unavailable && match.error.kind !== "unavailable" && <Examples to="match" params={{ previous_use: use }} pick={[0, 1, 2]} />}
         {m && <Result key={key} m={m} useLabel={useLabel} params={params} />}
         <Sources disclaimer={m?.disclaimer} />
       </aside>
       <div className={m ? "map-area" : "map-area no-map"}>
         {match.error && <Shopfront floors={3} />}
-        {m && <MapView label={S.legend.title} centre={{ lat: m.lat, lon: m.lon }} sign={S.match.toLet} places={m.places} competitors={false} />}
+        {m && <MapView label={S.legend.title} center={{ lat: m.lat, lon: m.lon }} sign={S.match.forRent} places={m.places} competitors={false} />}
       </div>
     </main>
   );

@@ -1,4 +1,4 @@
-"""API and scoring tests on the Munich data (current map, as of 17 Dec 2026)."""
+"""API and scoring tests on the Munich data (current map, as of Dec 17, 2026)."""
 import threading
 import time
 
@@ -83,14 +83,14 @@ def test_score_shape():
     assert body["verdict"] in ("good", "average", "risky")
     assert all("walk_min" in p for p in body["places"])
     assert body["reasons"]["good"]
-    assert body["note"] == "Map data as of 17 Dec 2026."
+    assert body["note"] == "Map data as of Dec 17, 2026."
 
 
 def test_reasons_name_the_factors_with_most_points():
     body = client.get("/score", params={"address": LEO, "type": "cafe"}).json()
     top = max(body["points"], key=body["points"].get)
     assert top == "shops"
-    assert "shops and restaurants" in body["reasons"]["good"][0]
+    assert "stores and restaurants" in body["reasons"]["good"][0]
 
 
 def test_business_types_endpoint():

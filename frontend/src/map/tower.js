@@ -2,14 +2,14 @@
 import { FACTORS } from "../factors.js";
 import { Boxes, animate, multiply, project, rgb } from "../gl/boxes.js";
 
-const METRES_PER_POINT = 1.9;
-const HALF = 19;                              // half the width of the tower in metres
+const METERS_PER_POINT = 1.9;
+const HALF = 19;                              // half the width of the tower in meters
 const INK = rgb("#0d2236");
 
 export function createTower(maplibregl, map, point) {
   const mercator = maplibregl.MercatorCoordinate.fromLngLat(point);
   const scale = mercator.meterInMercatorCoordinateUnits();
-  // metres east, north and up from the address -> the world of the map
+  // meters east, north and up from the address -> the world of the map
   const world = [scale, 0, 0, 0, 0, -scale, 0, 0, 0, 0, scale, 0, mercator.x, mercator.y, 0, 1];
   let boxes = null;
   let data = null;
@@ -17,7 +17,7 @@ export function createTower(maplibregl, map, point) {
   let t = 0;
   let hidden = false;
   let stop = () => {};
-  let storeys = [];
+  let stories = [];
 
   return {
     id: "tower", type: "custom", renderingMode: "3d",
@@ -33,27 +33,27 @@ export function createTower(maplibregl, map, point) {
     // factor: the chosen one, the others turn pale
     show(points, roof, factor, ms) {
       const list = [];
-      storeys = [];
+      stories = [];
       let z = roof;
       for (const f of FACTORS) {
-        const height = (points[f.id] || 0) * METRES_PER_POINT;
+        const height = (points[f.id] || 0) * METERS_PER_POINT;
         if (height < 0.1) continue;
         const pale = Boolean(factor) && factor !== f.id;
-        const colour = rgb(f.colour).map((v) => (pale ? v * 0.45 + 0.52 : v));
-        list.push(0, 0, HALF, HALF, z, z, z, z + Math.max(0.1, height - 0.7), ...colour, 1, ...colour, 1);
-        storeys.push({ id: f.id, colour: f.colour, points: points[f.id], pale, middle: z + height / 2 });
+        const color = rgb(f.color).map((v) => (pale ? v * 0.45 + 0.52 : v));
+        list.push(0, 0, HALF, HALF, z, z, z, z + Math.max(0.1, height - 0.7), ...color, 1, ...color, 1);
+        stories.push({ id: f.id, color: f.color, points: points[f.id], pale, middle: z + height / 2 });
         z += height;
       }
       // the points that are missing to 100, as glass
-      list.push(0, 0, HALF, HALF, z, z, z, roof + 100 * METRES_PER_POINT, ...INK, 0, ...INK, 0.13);
+      list.push(0, 0, HALF, HALF, z, z, z, roof + 100 * METERS_PER_POINT, ...INK, 0, ...INK, 0.13);
       data = new Float32Array(list);
       stop();
       stop = animate(ms, (p) => { t = p; map.triggerRepaint(); });
     },
-    // where the names of the storeys go: [{ id, colour, points, pale, x, y }]
+    // where the names of the stories go: [{ id, color, points, pale, x, y }]
     labels(width, height) {
       if (!matrix || t < 0.6) return [];
-      return storeys.filter((s) => s.points >= 0.5).flatMap((s) => {
+      return stories.filter((s) => s.points >= 0.5).flatMap((s) => {
         const q = project(matrix, 0, 0, s.middle, width, height);
         return q ? [{ ...s, x: q[0], y: q[1] }] : [];
       });

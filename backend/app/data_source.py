@@ -6,7 +6,7 @@ app/data/osm_2020/ holds the same tables from the map of 1 Jan 2020, the data of
 tests: the service 2 model is trained on it and test_against_scripts.py checks it.
 Next: PostGIS, keeping the same return formats.
 
-All distances are in metres in EPSG:3035, as in the test scripts.
+All distances are in meters in EPSG:3035, as in the test scripts.
 """
 from __future__ import annotations
 
@@ -252,7 +252,7 @@ def evaluate(lat: float, lon: float, business: str) -> dict:
             "places": places}
 
 
-# ---------- service 2: empty-shop ranking ----------
+# ---------- service 2: empty-store ranking ----------
 
 class NotBuilt(Exception):
     """The model or the building table is missing: run scripts/build_munich_data.py and scripts/train_landlord.py."""
@@ -278,10 +278,10 @@ def buildings() -> dict:
     with gzip.open(BUILDINGS_FILE, "rt", encoding="utf-8", newline="") as f:
         rs = list(csv.DictReader(f))
     box = np.array([[float(r["x0"]), float(r["y0"]), float(r["x1"]), float(r["y1"])] for r in rs])
-    centre = np.column_stack([(box[:, 0] + box[:, 2]) / 2, (box[:, 1] + box[:, 3]) / 2])
+    center = np.column_stack([(box[:, 0] + box[:, 2]) / 2, (box[:, 1] + box[:, 3]) / 2])
     return {"box": box, "area": np.array([float(r["area"]) for r in rs]),
             "levels": np.array([float(r["levels"]) if r["levels"] else np.nan for r in rs]),
-            "kind": [r["kind"] for r in rs], "tree": cKDTree(centre)}
+            "kind": [r["kind"] for r in rs], "tree": cKDTree(center)}
 
 
 def building_at(x: float, y: float) -> dict | None:

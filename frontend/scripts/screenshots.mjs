@@ -98,7 +98,7 @@ for (const [width, height] of WIDTHS) {
     }
     if (opt.zoom) {
       await page.evaluate((z) => {
-        // centre on the address: the middle of the 200 m ring
+        // center on the address: the middle of the 200 m ring
         const map = document.querySelector(".map").map;
         const ring = map.getSource("rings").serialize().data.features[0].geometry.coordinates[0];
         const mid = (i) => ring.reduce((s, c) => s + c[i], 0) / ring.length;
