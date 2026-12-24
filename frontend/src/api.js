@@ -19,7 +19,7 @@ const MOCK_FILES = {
 // endpoints whose answers contain texts: they get lang, and have a German mock (..._example.de.json)
 const WITH_TEXTS = ["/score", "/compare", "/match", "/business-types", "/previous-uses"];
 
-// kind: "notFound" | "outside" | "unavailable" | "invalid" | "network" | "server" | "mockOnly"
+// kind: "notFound" | "outside" | "differentCities" | "unavailable" | "invalid" | "network" | "server" | "mockOnly"
 export class ApiError extends Error {
   constructor(kind, status, message, address) {
     super(message || kind);
@@ -31,7 +31,7 @@ export class ApiError extends Error {
 
 // The backend's fixed error codes -> what the UI shows.
 const KINDS = {
-  not_found: "notFound", outside: "outside", model_not_built: "unavailable",
+  not_found: "notFound", outside: "outside", different_cities: "differentCities", model_not_built: "unavailable",
   unknown_type: "invalid", unknown_previous_use: "invalid",
 };
 
@@ -45,6 +45,7 @@ function sameAddress(a, b) {
 function mockFits(data, params = {}, body) {
   if (params.address && data.address && !sameAddress(params.address, data.address)) return false;
   if (params.type && data.type && params.type !== data.type) return false;
+  if (params.city && data.city && params.city !== data.city) return false;
   if (params.previous_use && data.previous_use && params.previous_use !== data.previous_use) return false;
   if (body) {
     if (body.type !== data.type) return false;
@@ -99,17 +100,19 @@ async function request(path, { params, body, signal } = {}) {
 // point: {lat, lon} of a picked suggestion, or null (then the backend looks the address up)
 const at = (point) => (point ? { lat: point.lat, lon: point.lon } : {});
 
+// city: "munich" or "berlin", where an address without a town is looked up
 export const api = {
-  suggest: (q, signal) => request("/suggest", { params: { q }, signal }),
-  score: (address, type, point) => request("/score", { params: { address, type, ...at(point) } }),
-  heatmap: (address, type, point) => request("/heatmap", { params: { address, type, ...at(point) } }),
+  suggest: (q, city, signal) => request("/suggest", { params: { q, city }, signal }),
+  score: (address, type, city, point) => request("/score", { params: { address, type, city, ...at(point) } }),
+  heatmap: (address, type, city, point) => request("/heatmap", { params: { address, type, city, ...at(point) } }),
   // items: [{address, point}]
-  compare: (items, type) => request("/compare", {
-    body: { addresses: items.map(({ address, point }) => (point ? { address, ...at(point) } : address)), type },
+  compare: (items, type, city) => request("/compare", {
+    body: { addresses: items.map(({ address, point }) => (point ? { address, ...at(point) } : address)), type, city },
   }),
-  match: (address, previousUse, point) =>
-    request("/match", { params: { address, previous_use: previousUse, ...at(point) } }),
+  match: (address, previousUse, city, point) =>
+    request("/match", { params: { address, previous_use: previousUse, city, ...at(point) } }),
   businessTypes: () => request("/business-types"),
-  city: (type) => request("/city", { params: { type } }),
+  city: (type, city) => request("/city", { params: { type, city } }),
+  // the same list for every city
   previousUses: () => request("/previous-uses"),
 };

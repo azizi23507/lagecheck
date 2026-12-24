@@ -21,6 +21,7 @@ export function ErrorBlock({ error, onRetry, letterOf }) {
   else if (error.kind === "notFound") {
     text = letter ? S.states.compareNotFound(letter, error.address) : letterOf ? S.states.compareFailed : S.states.notFound;
   }
+  else if (error.kind === "differentCities") text = S.states.differentCities;
   else if (error.kind === "unavailable") text = S.states.unavailable;
   else if (error.kind === "network") text = S.states.network;
   else if (error.kind === "mockOnly") text = S.states.mockOnly;

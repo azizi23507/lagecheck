@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
+import { CITIES, short, useCity } from "../cities.js";
 import { number, percent } from "../format.js";
-import { EXAMPLE, MAX_SHOPS, readShops, saveShops } from "../shops.js";
+import { EXAMPLES, MAX_SHOPS, readShops, saveShops } from "../shops.js";
 import { pointParam, readPoint, useLoad } from "../url.js";
-import AddressInput from "../components/AddressInput.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
 import PlaceIcon from "../components/PlaceIcon.jsx";
+import PlaceInput from "../components/PlaceInput.jsx";
 import Shopfront from "../components/Shopfront.jsx";
 import { ErrorBlock } from "../components/StateBlock.jsx";
 
-const keyOf = (s) => `${s.address}|${s.point}|${s.use}`;
+const keyOf = (s) => `${s.city}|${s.address}|${s.point}|${s.use}`;
 
 // Loads the ranking of every shop, one after another, so a long list does not flood the server.
 function useRankings(shops) {
@@ -22,7 +23,7 @@ function useRankings(shops) {
     if (!key) return undefined;
     let live = true;
     const save = (value) => live && setDone((d) => ({ ...d, [key]: value }));
-    api.match(next.address, next.use, readPoint(next.point)).then((data) => save({ data }), (error) => save({ error }));
+    api.match(next.address, next.use, next.city, readPoint(next.point)).then((data) => save({ data }), (error) => save({ error }));
     return () => { live = false; };
   }, [key]);
   const retry = (k) => setDone(({ [k]: _, ...rest }) => rest);
@@ -43,10 +44,11 @@ function download(rows) {
 
 export default function BrokersScreen() {
   const [own, setOwn] = useState(readShops);       // null: nothing added yet, the example is shown
-  const shops = own || EXAMPLE;
+  const c = useCity();
+  const shops = own || EXAMPLES[c.id];
+  const cities = new Set(shops.map((s) => s.city));
   const [rankings, retry] = useRankings(shops);
-  const [address, setAddress] = useState("");
-  const [point, setPoint] = useState(null);
+  const [place, setPlace] = useState({ city: c.id, text: "", point: null });
   const [use, setUse] = useState("none");
   const uses = useLoad(() => api.previousUses(), "uses").data || [{ value: "none", label: S.form.noPreviousUse }];
   const heading = useRef(null);
@@ -58,11 +60,10 @@ export default function BrokersScreen() {
   }
   function add(e) {
     e.preventDefault();
-    if (!address.trim() || full) return;
-    const shop = { address: address.trim(), point: pointParam(point), use };
+    if (!place.text.trim() || full) return;
+    const shop = { address: place.text.trim(), point: pointParam(place.point), use, city: place.city };
     change([shop, ...(own || []).filter((s) => keyOf(s) !== keyOf(shop))]);
-    setAddress("");
-    setPoint(null);
+    setPlace({ ...place, text: "", point: null });
     setUse("none");
   }
   function remove(shop) {
@@ -82,7 +83,7 @@ export default function BrokersScreen() {
       <h1 tabIndex={-1} ref={heading}>{S.brokers.title}</h1>
       <p className="lead">{own ? S.brokers.own(own.length, MAX_SHOPS) : S.brokers.example}</p>
       <form className="search" onSubmit={add} aria-label={S.brokers.add}>
-        <AddressInput id="address" label={S.form.address} value={address} onChange={(text, p) => { setAddress(text); setPoint(p); }} />
+        <PlaceInput value={place} onChange={setPlace} live />
         <div className="field">
           <label htmlFor="previous-use">{S.form.previousUse}</label>
           <select id="previous-use" value={use} onChange={(e) => setUse(e.target.value)}>
@@ -100,7 +101,8 @@ export default function BrokersScreen() {
           return (
             <li key={keyOf(s)}>
               <div className="street-text">
-                <h2>{(m?.address || s.address).split(",")[0]}</h2>
+                <h2>{short(m?.address || s.address)}</h2>
+                {cities.size > 1 && <p>{CITIES[s.city].name}</p>}
                 {error && <ErrorBlock error={error} onRetry={() => retry(keyOf(s))} />}
                 {!m && !error && <p className="muted" role="status">{S.states.loading}</p>}
                 {m && (
@@ -113,8 +115,8 @@ export default function BrokersScreen() {
               </div>
               <Shopfront type={m?.ranking[0].type} label={m?.ranking[0].label} />
               <div className="ground">
-                {m && <Link className="button light" to="match" params={{ address: s.address, point: s.point, previous_use: s.use }}
-                  aria-label={`${S.brokers.open}: ${s.address.split(",")[0]}`}>{S.brokers.open}</Link>}
+                {m && <Link className="button light" to="match" params={{ address: s.address, point: s.point, previous_use: s.use, city: s.city }}
+                  aria-label={`${S.brokers.open}: ${short(s.address)}`}>{S.brokers.open}</Link>}
                 {own && <button type="button" className="link" aria-label={S.brokers.remove(s.address)} onClick={() => remove(s)}>{S.brokers.removeShort}</button>}
               </div>
             </li>

@@ -1,46 +1,39 @@
 import { useEffect, useRef, useState } from "react";
 import S from "../strings.js";
+import { CITIES } from "../cities.js";
 import { createCity } from "./cityScene.js";
 
-// a few places people know, to find their way around; the first ones also on phones
-const LANDMARKS = [
-  ["Marienplatz", 48.1374, 11.5755], ["Pasing", 48.1497, 11.4614], ["Olympiapark", 48.1755, 11.5518],
-  ["Schwabing", 48.1647, 11.5867], ["Giesing", 48.1109, 11.5961], ["Sendling", 48.1181, 11.5447],
-  ["Riem", 48.1325, 11.694],
-];
-
-// city: the answer of /city (or null while it loads); point: a chosen address { lat, lon, label } or null
-export default function CityView({ city, type, point, good }) {
+// c: the chosen city; city: an answer of /city (null while it loads, or still that of the city before)
+export default function CityView({ c, city, type, good }) {
   const canvas = useRef(null);
   const labels = useRef(null);
   const scene = useRef(null);
   const [tip, setTip] = useState(null);
-  const heights = useRef([]);          // the score at each landmark, so its flag stands on the box
-  const pointRef = useRef(point);
-  pointRef.current = point;
+  const [standing, setStanding] = useState(null);      // the city that stands there now, for its place names
 
-  // the squares are the same for every type, so the scene is made once
+  // another city was chosen: the old one goes at once, the new one comes with its scores
   useEffect(() => {
-    if (!city || scene.current) return;
-    const flags = [...labels.current.children];
-    scene.current = createCity(canvas.current, city, (place) => {
-      LANDMARKS.forEach(([, lat, lon], i) => {
-        const q = place(lat, lon, (heights.current[i] || 0) + 12);
-        flags[i].style.transform = q ? `translate(${q[0].toFixed(1)}px, ${q[1].toFixed(1)}px)` : "translate(-999px, 0)";
-      });
-      const p = pointRef.current;
-      const q = p && place(p.lat, p.lon, 175);
-      flags[LANDMARKS.length].style.transform = q ? `translate(${q[0].toFixed(1)}px, ${q[1].toFixed(1)}px)` : "translate(-999px, 0)";
+    if (city && city.city !== c.id) scene.current?.leave();
+  }, [c.id]);
+  useEffect(() => {
+    if (city?.city !== c.id) return;
+    scene.current ??= createCity(canvas.current, {
+      onCity(id) {
+        setStanding(id);
+        setTip(null);
+        if (id) canvas.current.dataset.drawn = id;     // for the checks in scripts/
+      },
+      onDraw(id, place) {
+        CITIES[id].landmarks.forEach(([, lat, lon], i) => {
+          const q = place(lat, lon);
+          const flag = labels.current?.children[i];
+          if (flag) flag.style.transform = q ? `translate(${q[0].toFixed(1)}px, ${q[1].toFixed(1)}px)` : "translate(-999px, 0)";
+        });
+      },
     });
-    canvas.current.dataset.drawn = scene.current ? "yes" : "no";     // for the checks in scripts/
-  }, [city]);
-
-  useEffect(() => {
-    if (!city || !scene.current) return;
-    scene.current.show(city.scores, 1100);
-    heights.current = LANDMARKS.map(([, lat, lon]) => scene.current.scoreNear(lat, lon));
-  }, [city]);
-  useEffect(() => { scene.current?.pin(point); }, [city, point?.lat, point?.lon]);
+    scene.current?.show(city);
+  }, [city, c.id]);
+  useEffect(() => { scene.current?.redraw(); }, [standing]);      // puts the new names in their places
 
   useEffect(() => {
     const el = canvas.current;
@@ -79,10 +72,9 @@ export default function CityView({ city, type, point, good }) {
 
   return (
     <div className="city-view">
-      <canvas ref={canvas} role="img" aria-label={S.home.cityAlt(good ?? "", S.aType[type])} />
-      <div className="city-labels" ref={labels} aria-hidden="true" hidden={!city}>
-        {LANDMARKS.map(([name]) => <span className="flag" key={name}><b>{name}</b></span>)}
-        <span className="flag chosen" hidden={!point}><b>{point?.label}</b></span>
+      <canvas ref={canvas} role="img" aria-label={S.home.cityAlt(good ?? "", S.aType[type], c)} />
+      <div className="city-labels" ref={labels} aria-hidden="true" key={standing}>
+        {standing && CITIES[standing].landmarks.map(([name]) => <span className="flag" key={name}><b>{name}</b></span>)}
       </div>
       {tip && <div className="city-tip" aria-hidden="true" style={{ transform: `translate(${tip.x}px, ${tip.y}px) translate(-50%, -130%)` }}>{S.home.hover(tip.score, S.aType[type])}</div>}
     </div>

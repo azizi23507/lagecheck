@@ -5,8 +5,9 @@ import de, { PLURALS as pluralsDe } from "../src/strings.de.js";
 import pagesEn from "../src/pages.en.js";
 import pagesDe from "../src/pages.de.js";
 
-// only one language needs these: English shows the OpenStreetMap value itself
-const ONE_SIDED = new Set(["otherPlaceTypes"]);
+// only one language needs these: English shows the OpenStreetMap value itself, and only the German
+// sentence on the home page goes on after the city ("... in München eröffnen.")
+const ONE_SIDED = new Set(["otherPlaceTypes", "after"]);
 
 function shape(value, path = "", out = new Map()) {
   for (const [key, v] of Object.entries(value)) {

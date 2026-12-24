@@ -2,6 +2,7 @@ import { useState } from "react";
 import S from "../strings.js";
 import P from "../pages.js";
 import { api } from "../api.js";
+import { useCity } from "../cities.js";
 import { TOP_DOWN } from "../factors.js";
 import { euro, number } from "../format.js";
 import { useLoad } from "../url.js";
@@ -30,7 +31,8 @@ export function HowScreen({ types }) {
   const T = P.how;
   const [type, setType] = useState("cafe");
   const weights = (types.find((t) => t.type === type) || types[0]).weights;
-  const city = useLoad(() => api.city("cafe"), "cafe").data;
+  const c = useCity();
+  const city = useLoad(() => api.city("cafe", c.id), c.id).data;
   const bins = Array(100 / BIN).fill(0);
   for (const s of city?.scores || []) bins[Math.min(bins.length - 1, Math.floor(s / BIN))]++;
   return (
@@ -56,7 +58,7 @@ export function HowScreen({ types }) {
       </section>
       <section className="band two sky">
         <div><h2 className="huge">{T.scoreTitle}</h2><p>{T.scoreText}</p><p>{T.scoreNote}</p></div>
-        {city && <Histogram bins={bins} score={87} />}
+        {city && <Histogram bins={bins} score={87} c={c} />}
       </section>
       <section className="band two">
         <div><h2 className="huge">{T.matchTitle}</h2><p>{T.matchText}</p></div>
@@ -89,14 +91,12 @@ export function HowScreen({ types }) {
 // Planned prices for n empty shops a month: single reports, Starter, Pro.
 const costs = (n) => [["single", 49 * n], ["starter", 79 + 7 * Math.max(0, n - 10)], ["pro", 149 + 5 * Math.max(0, n - 40)]];
 const PLAN_COLOR = { founders: "sky", landlords: "sun", brokers: "ink" };
-const PLAN_LINK = {
-  founders: ["report", { address: S.examples[0], type: "cafe" }],
-  landlords: ["report", { address: S.examples[0], previous_use: "none" }],
-  brokers: ["brokers"],
-};
+const PLAN_LINK = { founders: ["report", { type: "cafe" }], landlords: ["report", { previous_use: "none" }], brokers: ["brokers"] };
 
 export function PricingScreen() {
   const T = P.pricing;
+  const c = useCity();
+  const example = (to, params) => ({ to, params: params && { address: c.examples[0], ...params } });
   const [n, setN] = useState(12);
   const list = costs(n);
   const best = Math.min(...list.map(([, v]) => v));
@@ -111,7 +111,7 @@ export function PricingScreen() {
             <h2>{p.name}</h2>
             <p>{p.text}</p>
             <dl>{p.prices.map(([price, what]) => <div key={price}><dt>{price}</dt><dd>{what}</dd></div>)}</dl>
-            <Link className="button" to={PLAN_LINK[p.id][0]} params={PLAN_LINK[p.id][1]}>{p.button}</Link>
+            <Link className="button" {...example(...PLAN_LINK[p.id])}>{p.button}</Link>
           </article>
         ))}
       </section>

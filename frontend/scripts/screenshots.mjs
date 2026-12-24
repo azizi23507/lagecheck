@@ -13,6 +13,7 @@ mkdirSync(OUT, { recursive: true });
 const LEO = "Leopoldstraße 50, München";
 const HERZOG = "Herzogstraße 61, München";
 const SIEGFRIED = "Siegfriedstraße 11, München";
+const ORANIEN = "Oranienstraße 188, Berlin";
 const UI_LANG = process.env.UI_LANG || "en";
 const SUFFIX = UI_LANG === "de" ? "-de" : "";
 const q = (params) => "?" + new URLSearchParams(params);
@@ -22,8 +23,11 @@ const q = (params) => "?" + new URLSearchParams(params);
 // options.zoom: map zoom to show; options.popup: open the popup of the nearest competitor (or shop)
 const SHOTS = [
   ["home", "/"],
-  ["home-suggest-leopoldstr", "/", { type: "Leopoldstr" }],
-  ["home-suggest-leopoldstrasse-50", "/", { type: "Leopoldstraße 50", keys: ["ArrowDown", "ArrowDown"] }],
+  ["home-berlin", "/" + q({ city: "berlin" })],
+  ["check-start", "/check"],
+  ["check-start-berlin", "/check" + q({ city: "berlin" })],
+  ["check-suggest-leopoldstr", "/check", { type: "Leopoldstr" }],
+  ["check-suggest-leopoldstrasse-50", "/check", { type: "Leopoldstraße 50", keys: ["ArrowDown", "ArrowDown"] }],
   ["check-leopold-cafe", "/check" + q({ address: LEO, type: "cafe" })],
   ["check-leopold-cafe-zoom14", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 14 }],
   ["check-leopold-cafe-zoom16", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 16 }],
@@ -36,8 +40,9 @@ const SHOTS = [
   ["check-herzog-cafe", "/check" + q({ address: HERZOG, type: "cafe" })],
   ["check-siegfried-hair-salon", "/check" + q({ address: SIEGFRIED, type: "hair_salon" })],
   ["check-leopold-car-repair", "/check" + q({ address: LEO, type: "car_repair" })],
+  ["check-berlin-cafe", "/check" + q({ address: ORANIEN, type: "cafe" })],
   ["check-loading", "/check" + q({ address: LEO, type: "cafe" }), { route: { path: "**/api/score**", hang: true } }],
-  ["check-outside-munich", "/check" + q({ address: "Marienplatz 1, Augsburg", type: "cafe" })],
+  ["check-outside", "/check" + q({ address: "Marienplatz 1, Augsburg", type: "cafe" })],
   ["check-not-found", "/check" + q({ address: "Marienplatz 1, Hamburg", type: "cafe" })],
   ["check-network-error", "/check" + q({ address: LEO, type: "cafe" }), { route: { path: "**/api/**", abort: true } }],
   ["compare-start", "/compare"],
@@ -45,6 +50,7 @@ const SHOTS = [
   ["compare-three-show-b", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" }), { click: ".map-choice button:nth-child(2)" }],
   ["match-start", "/match"],
   ["match-leopold", "/match" + q({ address: LEO, previous_use: "none" })],
+  ["match-berlin", "/match" + q({ address: ORANIEN, previous_use: "none" })],
   ["match-herzog-previous-cafe", "/match" + q({ address: HERZOG, previous_use: "cafe" })],
   ["match-unavailable", "/match" + q({ address: LEO, previous_use: "none" }), { route: { path: "**/api/{match,previous-uses}**", status: 503 } }],
   ["report-leopold-cafe", "/report" + q({ address: LEO, type: "cafe" })],

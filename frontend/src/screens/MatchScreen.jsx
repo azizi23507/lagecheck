@@ -2,22 +2,21 @@ import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import S, { PLURALS } from "../strings.js";
 import { api } from "../api.js";
+import { CITIES, useCity } from "../cities.js";
 import { keepUnits, number, percent } from "../format.js";
 import { markSeen, wasSeen } from "../grow.js";
 import { listingText } from "../listing.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView, { preloadMap } from "../map/MapView.jsx";
-import AddressInput from "../components/AddressInput.jsx";
 import Examples from "../components/Examples.jsx";
 import FitScale from "../components/FitScale.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
 import PlaceIcon from "../components/PlaceIcon.jsx";
+import PlaceInput from "../components/PlaceInput.jsx";
 import Shopfront from "../components/Shopfront.jsx";
 import Sources from "../components/Sources.jsx";
 import { ErrorBlock, Skeleton } from "../components/StateBlock.jsx";
-
-const AVERAGE = 1 / 18;      // the chance of each type if all 18 were equally likely
 
 function CopyButton({ text }) {
   const [done, setDone] = useState(false);
@@ -44,6 +43,8 @@ function Result({ id, m, useLabel, params }) {
   useEffect(() => markSeen(`match|${id}`), [id]);
   const row = m.ranking.find((r) => r.type === type);
   const max = m.ranking[0].chance;
+  const average = 1 / m.ranking.length;      // the chance of each type if all were equally likely
+  const c = CITIES[m.city];
   const listing = listingText(m);
   // The reasons of the old type close above the tapped row: scroll by the same amount, so the row stays under the finger.
   function pick(button, next) {
@@ -66,8 +67,8 @@ function Result({ id, m, useLabel, params }) {
       </header>
       <div className="panel-body">
         <h2>{S.match.rankingTitle}</h2>
-        <p className="muted">{S.match.rankingNote}</p>
-        <ol className="rank" style={{ "--average": `${(AVERAGE / max) * 100}%` }}>
+        <p className="muted">{S.match.rankingNote(c)}</p>
+        <ol className="rank" style={{ "--average": `${(average / max) * 100}%` }}>
           {m.ranking.map((r) => (
             <li key={r.type} className={r.type === type ? "open" : undefined}>
               <button type="button" aria-expanded={r.type === type} onClick={(e) => pick(e.currentTarget, r.type)}>
@@ -88,7 +89,7 @@ function Result({ id, m, useLabel, params }) {
         </ol>
 
         <h2>{S.match.rareTitle}</h2>
-        <p className="muted">{S.match.rareNote}</p>
+        <p className="muted">{S.match.rareNote(c, m.rare.length)}</p>
         <ul className="rare">
           {m.rare.map((r) => <li key={r.type}><PlaceIcon type={r.type} /><span>{r.label}</span><b>{r.area_score}</b></li>)}
         </ul>
@@ -113,21 +114,21 @@ function Result({ id, m, useLabel, params }) {
 }
 
 export default function MatchScreen({ params }) {
+  const c = useCity();
   const use = params.previous_use || "none";
-  const [address, setAddress] = useState(params.address || "");
-  const [point, setPoint] = useState(() => readPoint(params.point));
+  const asked = () => ({ city: c.id, text: params.address || "", point: readPoint(params.point) });
+  const [place, setPlace] = useState(asked);
   const [previous, setPrevious] = useState(use);
 
   useEffect(preloadMap, []);
   useEffect(() => {
-    setAddress(params.address || "");
-    setPoint(readPoint(params.point));
-    setPrevious(params.previous_use || "none");
-  }, [params.address, params.point, params.previous_use]);
+    setPlace(asked());
+    setPrevious(use);
+  }, [params.address, params.point, params.previous_use, c.id]);
 
   const uses = useLoad(() => api.previousUses(), "uses");
-  const key = params.address ? `${params.address}|${params.point || ""}|${use}` : null;
-  const match = useLoad(() => api.match(params.address, use, readPoint(params.point)), key);
+  const key = params.address ? `${c.id}|${params.address}|${params.point || ""}|${use}` : null;
+  const match = useLoad(() => api.match(params.address, use, c.id, readPoint(params.point)), key);
   const m = match.data;
   const unavailable = uses.error?.kind === "unavailable";
   const usesList = uses.data || [{ value: "none", label: S.form.noPreviousUse }];
@@ -135,28 +136,26 @@ export default function MatchScreen({ params }) {
 
   function submit(e) {
     e.preventDefault();
-    if (address.trim()) navigate("match", { address: address.trim(), point: pointParam(point), previous_use: previous });
+    const address = place.text.trim();
+    if (address) navigate("match", { address, point: pointParam(place.point), previous_use: previous, city: place.city });
   }
 
   const form = (
     <form className="search" onSubmit={submit}>
-      <AddressInput id="address" label={S.form.address} value={address}
-        onChange={(text, p) => { setAddress(text); setPoint(p); }} />
-      <div className="search-row">
-        <div className="field">
-          <label htmlFor="previous-use">{S.form.previousUse}</label>
-          <select id="previous-use" value={previous} onChange={(e) => setPrevious(e.target.value)} disabled={unavailable}>
-            {usesList.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
-          </select>
-        </div>
-        <button type="submit" className="primary" disabled={unavailable}>{S.form.matchButton}</button>
+      <PlaceInput value={place} onChange={setPlace} live={!key} />
+      <div className="field">
+        <label htmlFor="previous-use">{S.form.previousUse}</label>
+        <select id="previous-use" value={previous} onChange={(e) => setPrevious(e.target.value)} disabled={unavailable}>
+          {usesList.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
+        </select>
       </div>
+      <button type="submit" className="primary" disabled={unavailable}>{S.form.matchButton}</button>
     </form>
   );
 
   if (!key) {
     return (
-      <main className="start-match">
+      <main>
         <section className="sun start">
           <div>
             <h1>{S.start.matchTitle}</h1>

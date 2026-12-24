@@ -69,18 +69,24 @@ async function check(browser, lang) {
   return !failed;
 }
 
-// The home page: the city canvas sets data-drawn="yes" once WebGL and the scores of /city are there.
+// The home page: the city canvas sets data-drawn to the city once WebGL and the scores of /city are there.
+// Another city must take its place.
 async function checkHome(browser) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [];
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`${BASE}/?lang=en`, { waitUntil: "load" });
-  const drawn = await page.locator('.city-view canvas[data-drawn="yes"]').waitFor({ timeout: WAIT_MS }).then(() => true, () => false);
+  const stands = (city) => page.locator(`.city-view canvas[data-drawn="${city}"]`).waitFor({ timeout: WAIT_MS }).then(() => true, () => false);
+  let drawn = await stands("munich");
+  if (drawn) {
+    await page.selectOption("#city", "berlin");
+    drawn = await stands("berlin");
+  }
   await page.close();
-  if (!drawn) console.error("FAIL (home): the city did not appear");
+  if (!drawn) console.error("FAIL (home): a city did not appear");
   for (const e of errors) console.error("FAIL (home): console error: " + e.slice(0, 300));
-  if (drawn && !errors.length) console.log("ok (home): the city appears, no console errors");
+  if (drawn && !errors.length) console.log("ok (home): both cities appear, no console errors");
   return drawn && !errors.length;
 }
 

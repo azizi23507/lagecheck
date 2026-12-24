@@ -4,11 +4,10 @@ import LangSwitch from "./LangSwitch.jsx";
 import Link from "./Link.jsx";
 import Logo from "./Logo.jsx";
 
-const TOOLS = ["home", "match", "compare", "brokers"];
+const TOOLS = ["home", "check", "match", "compare", "brokers"];     // on phones the logo is the way home
 const INFO = ["how", "pricing", "about"];     // on phones only in the footer and in links on the home page
 
 export default function TopBar({ screen }) {
-  const active = screen === "check" ? "home" : screen;
   // on the colored pages the bar gets a white background once something scrolls under it
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -18,7 +17,7 @@ export default function TopBar({ screen }) {
     return () => window.removeEventListener("scroll", update);
   }, []);
   const item = (m) => (
-    <Link key={m} to={m} aria-current={active === m ? "page" : undefined}>
+    <Link key={m} to={m} className={`nav-${m}`} aria-current={screen === m ? "page" : undefined}>
       <span className="long">{S.modes[m]}</span>
       {S.modesShort[m] && <span className="short">{S.modesShort[m]}</span>}
     </Link>

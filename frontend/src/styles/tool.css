@@ -6,6 +6,10 @@
 .panel:focus-visible { outline-offset: -3px; }
 .map-area { grid-column: 1; grid-row: 1 / -1; position: relative; background: var(--silver); }
 .no-map { background: var(--sky); overflow: hidden; }
+/* the panel is narrow: more room for the address, and its suggestions as wide as the form */
+.tool .address-input > svg { display: none; }
+.tool .address-input > svg + input { padding-left: 12px; }
+.tool .suggestions { left: calc(-10px - var(--city)); }
 .sun .no-map { background: var(--sun); display: flex; align-items: end; justify-content: center; }
 .no-map .shopfront { max-width: 560px; }
 .map-wrap { position: absolute; inset: 0; }
@@ -151,7 +155,22 @@
 
 .start { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 5vw; align-items: end; min-height: calc(100vh - 40px); padding: calc(var(--top) + 5vh) var(--edge-space) 0; }
 .start > div { padding-bottom: 8vh; align-self: center; }
-.start .search { margin-top: 26px; max-width: 620px; }
+.start .search { --city: 150px; margin-top: 26px; max-width: 620px; }
+/* the examples of a city as buildings on one street */
+.start-check { background: linear-gradient(transparent calc(100% - 64px), var(--ink) calc(100% - 64px)) var(--sky); }
+.start-check > div { padding-bottom: calc(64px + 6vh); }
+.example-towers { --point: min(0.46vh, 4.6px); position: relative; align-self: end; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; min-height: calc(var(--point) * 100 + 112px); }
+.example-towers > p { position: absolute; left: 14px; top: 12px; font-weight: 600; }
+.example-towers a { display: grid; justify-items: center; text-decoration: none; }
+.example-towers strong { min-height: 1em; font-size: 54px; line-height: 1; font-weight: 800; font-stretch: 80%; letter-spacing: -0.02em; }
+.example-towers .rise { width: 58%; max-width: 132px; height: calc(var(--s) * var(--point)); }
+.example-towers .tower { height: calc(100 * var(--point)); flex: none; }
+.example-towers .ground { display: grid; place-items: center; width: 100%; height: 64px; padding: 0 6px; color: var(--white); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+.example-towers a:hover .ground { background: var(--ink-hover); }
+.example-towers a:focus-visible { outline-offset: -4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .example-towers :is(.rise, .tower i) { transition: height 0.6s cubic-bezier(0.2, 0.7, 0.3, 1); }
+}
 .start .shopfront { max-width: 620px; justify-self: center; }
 
 /* ---------- on the map ---------- */
@@ -211,11 +230,12 @@ button.map-flag::after { display: none; }
 .compare-top { padding: calc(var(--top) + 3vh) var(--edge-space) 0; min-height: calc(100vh - 60px); display: flex; flex-direction: column; }
 .compare-form { margin-top: 18px; }
 .compare-form summary { width: fit-content; padding: 10px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.compare-form .search { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 1180px; }
+.compare-form .search { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 1180px; }
+.compare-what { grid-column: 1 / -1; display: grid; grid-template-columns: 150px minmax(0, 280px); gap: 14px; }
 .compare-field { display: flex; align-items: flex-end; }
 .compare-field .field { flex: 1; }
 .compare-form .search .link { align-self: end; }
-.compare-form .search-row { grid-column: 1 / -1; margin: 0; max-width: 580px; }
+.compare-form .primary { grid-column: 1; justify-self: start; }
 /* --point: how high one point is */
 .skyline { --point: 0.48vh; flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; margin: 20px calc(-1 * var(--edge-space)) 0; padding: 0 var(--edge-space); background: linear-gradient(transparent calc(100% - 72px), var(--ink) calc(100% - 72px)); }
 .lot { display: grid; justify-items: center; align-content: end; }
@@ -254,7 +274,8 @@ th { font-weight: 600; }
 .brokers { min-height: 100vh; display: flex; flex-direction: column; }
 .brokers > h1 { padding: calc(var(--top) + 3vh) var(--edge-space) 0; }
 .brokers > .lead, .brokers > [role="status"], .street-empty { padding: 0 var(--edge-space); }
-.brokers > .search { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 10px; align-items: end; padding: 22px var(--edge-space) 0; max-width: 980px; }
+.brokers > .search { grid-template-columns: 150px minmax(0, 1.4fr) minmax(0, 1fr) auto; padding: 22px var(--edge-space) 0; max-width: 1120px; }
+.brokers > .search > .field { grid-column: auto; }
 .street { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 1fr); align-items: end; overflow-x: auto; padding: 30px var(--edge-space) 0; background: linear-gradient(transparent calc(100% - 84px), var(--ink) calc(100% - 84px)); }
 .street-text { padding: 0 14px 14px; }
 .street-text li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 3px 0; }
@@ -288,6 +309,7 @@ th { font-weight: 600; }
   .map-back { display: inline-flex; }
   .start { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: calc(var(--top) + 22px); }
   .start > div { padding-bottom: 20px; }
+  .start .search { --city: 112px; }
   .start .shopfront { max-width: 340px; }
   .skeleton { min-height: 100vh; }
   .compare-top { min-height: 0; padding-top: calc(var(--top) + 18px); }
@@ -306,6 +328,8 @@ th { font-weight: 600; }
   .compare-map { min-height: 0; }
   .map-choice span { display: none; }
   .map-choice button { text-align: center; }
-  .brokers > .search { grid-template-columns: minmax(0, 1fr); }
+  .brokers > .search { grid-template-columns: var(--city) minmax(0, 1fr) auto; }
+  .brokers > .search > .address-field { grid-column: 2 / -1; }
+  .brokers > .search > .address-field + .field { grid-column: 1 / 3; }
   .street { grid-auto-columns: 82%; }
 }

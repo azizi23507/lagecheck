@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
-import { FACTORS } from "../factors.js";
+import { short, useCity } from "../cities.js";
+import { TOP_DOWN, maxPoints } from "../factors.js";
 import { euro, number } from "../format.js";
-import { navigate, pointParam, useLoad } from "../url.js";
+import { navigate, switchCity, useLoad } from "../url.js";
 import CityView from "../city/CityView.jsx";
 import { STEPS } from "../city/cityScene.js";
-import AddressInput from "../components/AddressInput.jsx";
-import Examples from "../components/Examples.jsx";
+import CitySelect from "../components/CitySelect.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
 import PlaceIcon from "../components/PlaceIcon.jsx";
@@ -17,16 +17,6 @@ import Tower from "../components/Tower.jsx";
 import TypeSelect from "../components/TypeSelect.jsx";
 
 const GOOD = 75;      // "of 6,108 areas score 75 or more"
-
-// Real results for the examples below the city (the backend's values for the map of 17 Dec 2026):
-// a café at Geißblattstraße 4, Maria-Nindl-Platz 2 and Leopoldstraße 50 ...
-const TOWERS = [
-  { example: 4, score: 47, points: { shops: 21.9, transit: 1.2, residents: 3.8, magnets: 13.5, competition: 6.6 } },
-  { example: 3, score: 66, points: { shops: 45, transit: 4.6, residents: 6.3, magnets: 8.7, competition: 1.2 } },
-  { example: 0, score: 87, points: { shops: 49.1, transit: 14.6, residents: 6, magnets: 17.4, competition: 0.2 } },
-];
-// ... and the first three types for an empty shop at Leopoldstraße 50
-const FITS = ["restaurant", "hair_salon", "cafe"];
 
 // The "100 shops" picture: one path per color, because 100 small drawings are slow on a phone.
 const SHOPS = Array.from({ length: 100 }, (_, i) => ({ open: (i * 37) % 100 < 36, at: `M${(i % 10) * 30} ${Math.floor(i / 10) * 30}` }));
@@ -39,10 +29,9 @@ const HUNDRED = [
 ];
 
 export default function HomeScreen({ params, types }) {
+  const c = useCity();
   const [type, setType] = useState(params.type || "cafe");
-  const [address, setAddress] = useState("");
-  const [point, setPoint] = useState(null);
-  const [warning, setWarning] = useState("");
+  const max = maxPoints(types, type);
 
   // the form first, then the city
   const [idle, setIdle] = useState(false);
@@ -54,47 +43,41 @@ export default function HomeScreen({ params, types }) {
     const id = requestIdleCallback(() => setIdle(true), { timeout: 1500 });
     return () => cancelIdleCallback(id);
   }, []);
-  const load = useLoad(() => api.city(type), idle ? type : null);
-  // the old city stays until the new scores arrive
+  const load = useLoad(() => api.city(type, c.id), idle ? `${c.id}|${type}` : null);
+  // the old scores stay until the new ones arrive
   const last = useRef(null);
   if (load.data) last.current = load.data;
   const city = last.current;
-  const good = city ? city.scores.filter((s) => s >= GOOD).length : null;
+  const good = city?.city === c.id ? city.scores.filter((s) => s >= GOOD).length : null;
 
   function submit(e) {
     e.preventDefault();
-    if (address.trim()) {
-      navigate("check", { address: address.trim(), point: pointParam(point), type });
-    } else {
-      setWarning(S.home.needAddress);
-      document.getElementById("address").focus();
-    }
+    navigate("check", { type, city: c.id });
+    // with a mouse and keyboard, go on typing right away; on a phone the keyboard would hide the page
+    if (matchMedia("(pointer: fine)").matches) setTimeout(() => document.getElementById("address")?.focus());
   }
 
   return (
     <main className="home">
       <section className="hero-city">
-        <CityView city={city} type={type} good={good} point={point && { ...point, label: address.split(",")[0] }} />
+        <CityView c={c} city={city} type={type} good={good} />
         <h1 className="visually-hidden">{S.appName}: {S.slogan}</h1>
         <form className="wish" onSubmit={submit}>
           <div className="wish-line">
             <span>{S.home.before}</span>{" "}
             <TypeSelect id="type" types={types} value={type} onChange={setType} sentence />{" "}
-            <span>{S.home.after}</span>{" "}
-            <AddressInput id="address" label={S.form.address} value={address} placeholder={S.home.placeholder} sentence
-              describedBy={warning ? "wish-warning" : undefined}
-              onChange={(text, p) => { setAddress(text); setPoint(p); setWarning(""); }} />
+            <span>{S.home.middle}</span>{" "}
+            <CitySelect value={c.id} onChange={switchCity} sentence />{" "}
+            <span>{S.home.after}</span>
           </div>
-          {warning && <p className="field-warning" id="wish-warning" role="alert">{warning}</p>}
           <p className="wish-promise">{S.home.promise}</p>
           <div className="wish-go">
             <button type="submit" className="primary big">{S.home.button}</button>
             <Link to="match">{S.home.instead}</Link>
           </div>
-          <Examples to="check" params={{ type }} pick={[0, 3, 4]} />
         </form>
         <div className="city-key" hidden={!city}>
-          <p>{good !== null && <><strong>{number(good)}</strong> {S.home.good(S.aType[type])}</>}</p>
+          <p>{good !== null && <><strong>{number(good)}</strong> {S.home.good(S.aType[type], c)}</>}</p>
           <div className="city-steps" aria-hidden="true">
             {STEPS.map(([from, color]) => <span key={from}><i style={{ background: color }} />{from}</span>)}
           </div>
@@ -103,23 +86,18 @@ export default function HomeScreen({ params, types }) {
 
       <section className="doors">
         <div className="door sky">
-          <h2>{S.home.openTitle}</h2>
-          <p>{S.home.openText}</p>
-          <ul className="door-key">
-            {FACTORS.map((f) => <li key={f.id}><i className={`story-${f.id}`} />{S.factors[f.id]}</li>)}
-          </ul>
-          <div className="door-towers">
-            {TOWERS.map((t) => {
-              const street = S.exampleShort(S.examples[t.example]);
-              return (
-                <Link key={t.score} to="check" params={{ address: S.examples[t.example], type: "cafe" }}>
-                  <strong>{t.score}<span className="visually-hidden"> {S.score.points}</span></strong>
-                  <span className="rise" aria-hidden="true" style={{ "--s": t.score }}><Tower points={t.points} score={t.score} /></span>
-                  <span className="ground">{street}</span>
-                </Link>
-              );
-            })}
+          <h2>{S.home.buildTitle(S.aType[type])}</h2>
+          <p>{S.home.buildText}</p>
+          <Link className="button" to="check" params={{ type }}>{S.home.button}</Link>
+          <div className="door-score">
+            {max && (
+              <>
+                <Tower points={max} score={100} numbers />
+                <ul>{TOP_DOWN.map((f) => <li key={f.id} style={{ height: `${max[f.id]}%` }}>{S.factors[f.id]}</li>)}</ul>
+              </>
+            )}
           </div>
+          <span className="ground" />
         </div>
         <div className="door sun">
           <h2>{S.home.shopTitle}</h2>
@@ -127,10 +105,10 @@ export default function HomeScreen({ params, types }) {
           <Link className="button" to="match">{S.home.shopButton}</Link>
           <div className="door-shop">
             <div>
-              <p>{S.home.shopExample(S.exampleShort(S.examples[0]))}</p>
-              <ol>{FITS.map((t) => <li key={t}><PlaceIcon type={t} />{S.placeTypes[t]}</li>)}</ol>
+              <p>{S.home.shopExample(short(c.examples[0]))}</p>
+              <ol>{c.fits.map((t) => <li key={t}><PlaceIcon type={t} />{S.placeTypes[t]}</li>)}</ol>
             </div>
-            <Shopfront type={FITS[0]} label={S.placeTypes[FITS[0]]} />
+            <Shopfront type={c.fits[0]} label={S.placeTypes[c.fits[0]]} />
           </div>
           <span className="ground" />
         </div>
@@ -150,7 +128,7 @@ export default function HomeScreen({ params, types }) {
       <section className="band two orange">
         <div>
           <h2 className="huge">{S.home.testTitle}</h2>
-          <p>{S.home.testText}</p>
+          <p>{S.home.testText(c)}</p>
           <p><Link to="how">{S.home.testLink}</Link></p>
         </div>
         <TestBars />

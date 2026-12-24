@@ -75,8 +75,10 @@ option { font: 400 var(--text-m)/1.4 var(--font); letter-spacing: 0; }
 }
 .suggestions li { padding: 11px 12px; cursor: pointer; border-top: 1px solid var(--line); }
 .suggestions li:hover, .suggestions li.active { background: var(--ink); color: var(--white); }
-.search-row { display: flex; gap: 10px; align-items: flex-end; margin-top: 10px; }
-.search-row .field { flex: 1; }
+/* the form of all tools: city and address, below them the type (or the previous use) and the button */
+.search { --city: 122px; display: grid; grid-template-columns: var(--city) minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.search .address-field { grid-column: 2 / -1; }
+.search .address-field + .field { grid-column: 1 / 3; }
 .field-warning { font-weight: 650; background: var(--white); padding: 8px 12px; width: fit-content; margin-top: 12px; border-left: 6px solid var(--error); }
 .examples { display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: center; margin-top: 12px; }
 .examples a, .examples .link { padding: 8px 0; font-weight: 600; }
@@ -86,7 +88,7 @@ option { font: 400 var(--text-m)/1.4 var(--font); letter-spacing: 0; }
 .logo-mark { width: 31px; height: 36px; }
 .app-how .topbar:not(.scrolled) .logo-mark path + path { fill: var(--white); }   /* orange on orange */
 .topbar { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--top); display: flex; align-items: center; gap: 36px; padding: 0 var(--edge-space); }
-.topbar.scrolled, .app-check .topbar, .app-match .topbar, .app-report .topbar { background: var(--white); }
+.topbar.scrolled, .app-report .topbar, .app:has(.tool) .topbar { background: var(--white); }
 .brand { text-decoration: none; }
 .topbar nav { flex: 1; display: flex; }
 .topbar nav a { display: flex; align-items: center; min-height: 44px; padding: 0 13px; text-decoration: none; font-weight: 560; white-space: nowrap; }
@@ -108,7 +110,7 @@ option { font: 400 var(--text-m)/1.4 var(--font); letter-spacing: 0; }
 .foot a { display: block; padding: 6px 0; width: fit-content; }
 .foot p { max-width: 24em; margin-top: 8px; }
 
-@media (max-width: 1240px) and (min-width: 861px) {
+@media (max-width: 1360px) and (min-width: 861px) {
   .topbar { gap: 14px; }
   .topbar .long:has(+ .short) { display: none; }   /* the long names would overlap */
   .topbar .short { display: inline; }
@@ -121,8 +123,15 @@ option { font: 400 var(--text-m)/1.4 var(--font); letter-spacing: 0; }
   .brand { display: flex; align-items: center; min-height: 44px; }
   .topbar nav { flex: 0 0 calc(100% + 2 * var(--edge-space)); margin: 0 calc(-1 * var(--edge-space)); padding: 0 6px; order: 3; justify-content: space-between; }
   .topbar nav a { padding: 0 9px; font-size: 15px; }
-  .nav-info, .topbar .long { display: none; }
+  .nav-info, .topbar .nav-home, .topbar .long { display: none; }
   .topbar .short { display: inline; }
   .foot { grid-template-columns: 1fr 1fr; padding-top: 36px; }
+}
+/* little room: more of it for the address, and its suggestions as wide as the form */
+@media (max-width: 860px) {
+  .search { --city: 112px; }
+  .search > .address-field .address-input > svg { display: none; }
+  .search > .address-field .address-input > svg + input { padding-left: 12px; }
+  .search > .address-field .suggestions { left: calc(-10px - var(--city)); }
 }
 @media (max-width: 420px) { .topbar nav a { font-stretch: 90%; padding: 0 7px; } }

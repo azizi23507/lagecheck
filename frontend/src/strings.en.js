@@ -1,8 +1,8 @@
-// All text of the app in English. The same keys as strings.de.js.
+// All text of the app in English. The same keys as strings.de.js. c: a city (cities.js).
 
 const S = {
   appName: "Lagecheck",
-  description: "Lagecheck scores Munich addresses for small businesses, using open data.",
+  description: "Lagecheck scores addresses in Munich and Berlin for small businesses, using open data.",
   slogan: "find out what a location is worth to your business",
   skip: "Skip to content",
   result: "Result",
@@ -10,7 +10,7 @@ const S = {
 
   modes: {
     label: "Main menu",
-    home: "Find a location",
+    home: "Home",
     check: "Find a location",
     match: "Fill an empty store",
     compare: "Compare",
@@ -22,7 +22,7 @@ const S = {
     report: "Report",
   },
   // the same tabs on a phone
-  modesShort: { home: "Location", match: "Empty store", compare: "Compare", brokers: "Brokers" },
+  modesShort: { check: "Location", match: "Empty store", compare: "Compare", brokers: "Brokers" },
 
   // a type inside a sentence: "I want to open a café", "for a café"
   aType: {
@@ -36,18 +36,16 @@ const S = {
 
   home: {
     before: "I want to open",
-    after: "at",
-    placeholder: "Leopoldstraße 50",
-    button: "Check this address",
+    middle: "in",
+    button: "Check an address",
     instead: "I have an empty store instead",
-    needAddress: "Enter a Munich address first.",
-    good: (type) => `of 6,108 areas in Munich score 75 or more for ${type}.`,
-    cityAlt: (n, type) => `3D picture of Munich: 6,108 areas, each as high as its score for ${type}. ${n} areas score 75 or more, most of them near the center.`,
+    good: (type, c) => `of ${num(c.squares)} areas in ${c.name} score 75 or more for ${type}.`,
+    cityAlt: (n, type, c) => `3D picture of ${c.name}: ${num(c.squares)} areas, each as high as its score for ${type}. ${n} areas score 75 or more.`,
     hover: (score, type) => `${score} points for ${type}`,
     turn: "Drag to turn the city",
-    promise: "See its score from 0 to 100, what the score is built from, and better spots nearby. Free, from open data.",
-    openTitle: "The same café at three addresses",
-    openText: "We draw the score as a building. Each color is one thing we count around the address. The taller, the more points.",
+    promise: "For any address you see a score from 0 to 100, what it is built from, and better spots nearby. Free, from open data.",
+    buildTitle: (type) => `What 100 points for ${type} are made of`,
+    buildText: "We draw the score as a building. Each floor is one thing we count around an address, and the taller it is, the more it matters. Your address fills every floor from the bottom.",
     shopTitle: "I have an empty store",
     shopText: "You see which types of business open most often in places like yours, with the reasons and a text for your listing.",
     shopExample: (address) => `Example: ${address}`,
@@ -57,7 +55,7 @@ const S = {
     hundredSource: "Destatis, November 2025: new food service companies in Germany",
     hundredAlt: "100 small stores, 36 of them open",
     testTitle: "We tested it on what really opened",
-    testText: "We took stores in Munich where one business was replaced by a different one since 2020, and asked our model which types fit best. How often was the right one in the top 3?",
+    testText: (c) => `We took stores in ${c.name} where one business was replaced by a different one since 2020, and asked our model which types fit best. How often was the right one in the top 3?`,
     testLink: "How it works, and where it fails",
     priceTitle: "Everything is free while we test it",
     priceText: "Lagecheck is a student project. We have planned prices for later, but nothing is for sale yet.",
@@ -66,8 +64,9 @@ const S = {
   test: { us: "Lagecheck", guess: "Always naming the three most common types", chance: "Pure chance" },
 
   form: {
-    address: "Address in Munich",
-    addressPlaceholder: "Street and number, e.g. Leopoldstraße 50",
+    city: "City",
+    address: "Address",
+    addressPlaceholder: (example) => `e.g. ${example}`,
     type: "Business type",
     lessReliable: "less reliable",
     previousUse: "Previous use",
@@ -83,18 +82,14 @@ const S = {
     compareLabel: (letter) => `Address ${letter}`,
   },
 
-  // Example addresses the backend knows (also usable without internet look-up).
-  examples: [
-    "Leopoldstraße 50, München", "Herzogstraße 61, München", "Siegfriedstraße 11, München",
-    "Maria-Nindl-Platz 2, München", "Geißblattstraße 4, München",
-  ],
-  exampleShort: (a) => a.replace(", München", ""),
-
   start: {
+    checkTitle: (type) => `Where do you want to open ${type}?`,
+    checkText: (c) => `Enter an address in ${c.name}. You get its score from 0 to 100, what it is built from, and better spots nearby.`,
+    examples: (c) => `Three examples in ${c.name}`,
     matchTitle: "My store is empty. Who fits?",
     matchText: "Enter the address. Lagecheck ranks the types of business that opened most often in places like it.",
     compareTitle: "Which address is better?",
-    compareText: "Enter two or three Munich addresses and one business type.",
+    compareText: "Choose a city and a type of business, then enter two or three addresses.",
     tryExample: "Or try",
     compareExample: "Try it with three example addresses",
   },
@@ -109,9 +104,9 @@ const S = {
 
   score: {
     points: "of 100 points",
-    higherThan: (p, type) => `Higher than ${Math.min(99, Math.floor(p))}% of Munich for ${type}.`,
+    higherThan: (p, type, c) => `Higher than ${Math.min(99, Math.floor(p))}% of ${c.name} for ${type}.`,
     // shown with every score: what the number means and what it does not
-    context: "Compared with all areas of Munich. Not a chance of success.",
+    context: (c) => `Compared with ${num(c.squares)} areas of ${c.name}. Not a chance of success.`,
     reliabilityNote: (note) => capitalize(note) + ".",
     builtFrom: "What the score is built from",
     of: "of",
@@ -119,8 +114,8 @@ const S = {
     missing: (missing, gap, factor) => `${missing} points are missing from 100. The biggest gap: “${factor}” (${gap}).`,
     tapHint: "The longer the bar, the more the factor counts. Tap one to see its places on the map.",
     towerAlt: (score) => `The score as a tower: ${score} of 100 points`,
-    distributionAlt: (score) => `All 6,108 areas of Munich by score. This address has ${score} points.`,
-    distribution: "All areas of Munich, by score",
+    distributionAlt: (score, c) => `All ${num(c.squares)} areas of ${c.name} by score. This address has ${score} points.`,
+    distribution: (c) => `All areas of ${c.name}, by score`,
   },
 
   reasons: {
@@ -186,8 +181,8 @@ const S = {
     others: "What else fits here",
     othersNote: "Share of openings in places like this, if the previous use is not known.",
     evidence: "How far to trust it",
-    evidenceText: "The score compares this address with 6,108 areas of Munich. In our tests, new stores really did open more often where the score is high. It knows nothing about your rent, your concept or the people who walk past.",
-    shopEvidenceText: "The ranking learned from 4,449 openings in Munich since 2020. In our test, the type that really opened was in the top 3 for 50% of the stores. Always naming the three most common types gives 39%.",
+    evidenceText: (c) => `The score compares this address with ${num(c.squares)} areas of ${c.name}. In our tests, new stores really did open more often where the score is high. It knows nothing about your rent, your concept or the people who walk past.`,
+    shopEvidenceText: (c) => `The ranking learned from ${num(c.openings)} openings in ${c.name} since 2020. In our test, the type that really opened was in the top 3 for ${c.test.us}% of the stores. Always naming the three most common types gives ${c.test.guess}%.`,
   },
 
   compare: {
@@ -205,7 +200,7 @@ const S = {
     open: "Open this result",
     change: "Change the addresses",
     higher: "Higher than",
-    higherShare: (p) => `${Math.min(99, Math.floor(p))}% of Munich`,
+    higherShare: (p, c) => `${Math.min(99, Math.floor(p))}% of ${c.name}`,
   },
 
   match: {
@@ -226,10 +221,10 @@ const S = {
     times: (n) => `${n} times the average type`,
     areaScore: (type, n) => `Score for ${type}: ${n}\u00a0of\u00a0100`,
     rankingTitle: "All types, ranked",
-    rankingNote: "Learned from openings in Munich since 2020. The line marks the average type. Tap a type to see the reasons.",
+    rankingNote: (c) => `Learned from openings in ${c.name} since 2020. The line marks the average type. Tap a type to see the reasons.`,
     col: { type: "Type", chance: "Share of openings", vsAverage: "vs. average", fit: "Fit", areaScore: "Area score", reasons: "Reasons" },
     rareTitle: "Too rare to rank",
-    rareNote: "These types opened too rarely in Munich since 2020 to learn from. Their area score still applies.",
+    rareNote: (c, n) => `${n === 1 ? "This type" : "These types"} opened too rarely in ${c.name} since 2020 to learn from. The area score still applies.`,
     fit: { strong: "Strong fit", good: "Good fit", medium: "Medium fit", weak: "Weak fit" },
     noReasons: "No single factor stands out",
     listingTitle: "Text for your listing",
@@ -270,10 +265,11 @@ const S = {
     mapLoading: "Map is loading",
     mapFailed: "The map could not be loaded. Please reload the page.",
     notFound: "We could not find this address. Check the spelling and the house number.",
-    outside: "This address is outside Munich. Lagecheck covers Munich for now.",
-    compareFailed: "One of the addresses could not be checked. Check that each one is a Munich address with a house number.",
+    outside: "This address is outside the area we cover: Munich, and Berlin without its outer edge.",
+    compareFailed: "One of the addresses could not be checked. Check that each one has a street and a house number.",
     compareNotFound: (letter, address) => `We could not find address ${letter} (${address}). Check the spelling and the house number.`,
-    compareOutside: (letter, address) => `Address ${letter} (${address}) is outside Munich. Lagecheck covers Munich for now.`,
+    compareOutside: (letter, address) => `Address ${letter} (${address}) is outside the area we cover: Munich, and Berlin without its outer edge.`,
+    differentCities: "These addresses are in different cities. A score only compares areas within one city, so please choose addresses in the same one.",
     unavailable: "The empty-store ranking isn't available right now. Please try again later.",
     mockOnly: "This is the demo without a server. It only has the saved examples: Leopoldstraße 50 as a café in Check and Match, and Leopoldstraße 50 with Herzogstraße 61 in Compare.",
     network: "Lagecheck can't reach its server. Check your connection and try again.",
@@ -285,7 +281,7 @@ const S = {
   sources: {
     osm: "© OpenStreetMap contributors",
     zensus: "Zensus 2022: Destatis",
-    mapDate: "Map data as of Dec 17, 2026",
+    mapDate: (c) => `Map data for ${c.name} as of ${c.mapDate}`,
     tiles: "Map picture: OpenFreeMap © OpenMapTiles",
     disclaimer: "Estimate based on public data, no guarantee of business success.",
   },

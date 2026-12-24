@@ -9,27 +9,19 @@
 .flag { position: absolute; left: 0; top: 0; }
 .flag b { position: absolute; left: 0; bottom: 0; background: var(--white); font-weight: 560; font-size: 14px; line-height: 1; padding: 5px 8px; white-space: nowrap; }
 .flag::after { content: ""; position: absolute; left: 0; top: 0; height: 26px; border-left: 2px solid var(--white); }
-.flag.chosen b { background: var(--ink); color: var(--white); font-size: 16px; }
-.flag.chosen::after { border-color: var(--ink); }
 .city-tip { position: absolute; left: 0; top: 0; pointer-events: none; background: var(--ink); color: var(--white); padding: 5px 11px; white-space: nowrap; }
 .wish { position: relative; z-index: 2; padding: calc(var(--top) + 3vh) var(--edge-space) 0; pointer-events: none; }
 .wish > * { pointer-events: auto; width: fit-content; max-width: 100%; }
 .wish-line { font-size: var(--text-hero); line-height: 1.32; font-weight: 750; font-stretch: 92%; letter-spacing: -0.022em; }
-.wish > .wish-line { max-width: min(19em, 100%); }
+.wish > .wish-line { max-width: min(17em, 100%); }
 .wish-line select, .huge select { font-weight: inherit; letter-spacing: inherit; line-height: 1.14; padding: 0 1.1em 0.04em 0.2em; background-position: right 0.32em center; background-size: 0.42em; field-sizing: content; max-width: 100%; text-overflow: ellipsis; }
 .wish-line select:hover, .huge select:hover { background-color: var(--silver); }
-.in-sentence { display: inline-block; vertical-align: baseline; width: 10.4em; max-width: 100%; }
-.in-sentence .address-input { display: block; }
-.in-sentence .address-input { height: 1.22em; }
-.in-sentence input[type="text"] { height: 100%; padding: 0 0.2em; font-weight: inherit; letter-spacing: inherit; }
-.in-sentence input::placeholder { color: #60788c; }
 .wish-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; margin-top: 20px; }
 .wish-go a { padding: 12px 0; font-weight: 600; }
 .wish-promise { margin-top: 16px; max-width: 32em; font-size: 18px; line-height: 1.4; text-wrap: pretty; }
-.wish .examples { margin-top: 0; }
-.wish-promise, .wish-go, .wish .examples { background: var(--sky); padding: 0 10px 4px 0; }
+.wish-promise, .wish-go { background: var(--sky); padding: 0 10px 4px 0; }
 .city-key { position: absolute; left: 0; bottom: 0; z-index: 2; pointer-events: none; background: var(--sky); padding: 18px 24px 20px var(--edge-space); }
-.city-key p { max-width: 250px; line-height: 1.35; margin-bottom: 10px; }
+.city-key p { max-width: 250px; min-height: calc(32px + 2.7em); line-height: 1.35; margin-bottom: 10px; }
 .city-key strong { display: block; font-size: 32px; line-height: 1; font-weight: 780; }
 .city-steps { display: flex; }
 .city-steps span { width: 46px; font-size: 14px; }
@@ -52,21 +44,14 @@
 
 .doors { display: grid; grid-template-columns: 1fr 1fr; }
 .door { display: flex; flex-direction: column; align-items: flex-start; padding-top: 48px; overflow: hidden; }
-.door > :is(h2, p, .button, .door-key) { margin-inline: var(--edge-space); }
+.door > :is(h2, p, .button) { margin-inline: var(--edge-space); }
 .door h2 { font-size: var(--text-huge); line-height: 1.12; font-stretch: 92%; font-weight: 750; letter-spacing: -0.02em; margin-bottom: 12px; }
 .door > p { font-size: var(--text-l); max-width: 30em; margin-bottom: 20px; }
-.door-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; font-size: 15px; }
-.door-key i { display: inline-block; width: 14px; height: 14px; margin-right: 7px; vertical-align: -1px; }
 .door .ground { display: grid; place-items: center; width: 100%; min-height: 60px; background: var(--ink); color: var(--white); font-weight: 600; text-align: center; line-height: 1.2; }
-/* three results as buildings on one street; each opens its result */
-.door-towers { width: 100%; margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; }
-.door-towers a { position: relative; display: grid; justify-items: center; text-decoration: none; }
-.door-towers strong { font-size: 48px; line-height: 1; font-weight: 800; font-stretch: 80%; letter-spacing: -0.02em; }
-.door-towers .rise { width: 52%; max-width: 116px; height: calc(var(--s) * 2.8px); }
-.door-towers .tower { height: 280px; flex: none; }
-.door-towers .ground { padding: 0 6px; text-decoration: underline; text-underline-offset: 4px; }
-.door-towers a:hover .ground { background: var(--ink-hover); }
-.door-towers a:focus-visible { outline-offset: -4px; }
+/* 100 points as a building, each floor with its name */
+.door-score { width: 100%; height: 400px; margin-top: auto; padding: 24px var(--edge-space) 0; display: grid; grid-template-columns: 150px 1fr; gap: 18px; }
+.door-score li { display: flex; align-items: center; font-size: 20px; line-height: 1; font-weight: 650; }
+.door-score .tower b { font-size: 20px; }
 .door-shop { width: 100%; margin-top: auto; padding: 24px var(--edge-space) 0; display: grid; grid-template-columns: 1fr minmax(0, 340px); gap: 24px; align-items: end; }
 .door-shop p { margin-bottom: 6px; }
 .door-shop ol { padding-bottom: 28px; font-size: 20px; font-weight: 700; line-height: 1.2; counter-reset: fit; }
@@ -143,7 +128,6 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
 @media (max-width: 1100px) {
   .changes li { grid-template-columns: 28px 1fr 34px 28px 1fr; gap: 9px; font-size: 16px; }
   .changes li > svg { width: 34px; }
-  .door-towers .ground { font-size: 14px; font-stretch: 85%; }
   .door-shop { grid-template-columns: 1fr 46%; gap: 14px; }
   .door-shop ol { font-size: 19px; }
   .door-shop li { gap: 9px; }
@@ -156,18 +140,12 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
   .wish { padding-top: calc(var(--top) + 12px); }
   .wish-go { margin-top: 14px; }
   .wish-line { font-size: min(28px, 7.4vw); }
-  :lang(en) .in-sentence { max-width: calc(100% - 1.4em); }     /* so "at" and the field share a line */
   .wish-promise { margin-top: 12px; font-size: 17px; }
-  .wish .examples { font-size: 15px; gap: 0 14px; }
-  .flag:not(.chosen):nth-child(n + 4) { display: none; }
+  .flag:nth-child(n + 4) { display: none; }
   .city-key { padding: 12px 14px 14px 16px; }
   .city-key strong { font-size: 30px; }
   .two, .doors, .plans { grid-template-columns: minmax(0, 1fr); }
   .door { padding-top: 36px; }
-  .door-towers strong { font-size: 40px; }
-  .door-towers .rise { height: calc(var(--s) * 2.3px); }
-  .door-towers .tower { height: 230px; }
-  .door-towers .ground { font-size: 14px; font-stretch: 85%; }
   .door-shop { grid-template-columns: 1fr 50%; gap: 12px; }
   .door-shop ol { font-size: 18px; font-stretch: 92%; padding-bottom: 16px; }
   .test-bars li { grid-template-columns: 78px 1fr; }

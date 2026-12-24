@@ -1,6 +1,6 @@
 // Each screen and result has its own URL, so results can be shared:
-//   /                                       home (also /check without an address)
-//   /check?address=...&type=cafe
+//   /                                       home
+//   /check?address=...&type=cafe            (without an address: only the form)
 //   /match?address=...&previous_use=none    (without an address: only the form)
 //   /compare?a=...&b=...&c=...&type=cafe    (without addresses: only the form)
 //   /report?address=...&type=cafe           report for founders
@@ -8,8 +8,10 @@
 //   /brokers /how /pricing /about /legal
 // A picked suggestion adds its point, "lat,lon": point=... (compare: pa, pb, pc), so the
 // backend does not look the address up again, also when the link is shared.
+// city=munich or city=berlin is the chosen city, on every page; a city in the address comes first.
 // lang=en or lang=de keeps the language of a shared link.
 import { useEffect, useState } from "react";
+import { CITIES, DEFAULT_CITY, cityIn, lastCity } from "./cities.js";
 import { LANG } from "./lang.js";
 
 const SCREENS = ["home", "check", "match", "compare", "brokers", "how", "pricing", "about", "legal", "report"];
@@ -17,9 +19,9 @@ const SCREENS = ["home", "check", "match", "compare", "brokers", "how", "pricing
 function readRoute() {
   const name = window.location.pathname.replace(/^\/+|\/+$/g, "");
   const params = Object.fromEntries(new URLSearchParams(window.location.search));
-  let screen = SCREENS.includes(name) ? name : "home";
-  if (screen === "check" && !params.address) screen = "home";
-  return { screen, params };
+  const address = params.address || params.a;
+  const city = (address && cityIn(address)) || (CITIES[params.city] && params.city) || (address ? DEFAULT_CITY : lastCity());
+  return { screen: SCREENS.includes(name) ? name : "home", params, city };
 }
 
 export function pointParam(point) {
@@ -41,6 +43,14 @@ export function navigate(screen, params = {}) {
   window.history.pushState(null, "", link(screen, params));
   window.dispatchEvent(new Event("lagecheck:navigate"));
   window.scrollTo(0, 0);
+}
+
+// Another city for the page that is open: the same page and inputs, no new step in the history.
+export function switchCity(city) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("city", city);
+  window.history.replaceState(null, "", url);
+  window.dispatchEvent(new Event("lagecheck:navigate"));
 }
 
 export function useRoute() {

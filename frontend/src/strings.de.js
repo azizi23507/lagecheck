@@ -1,8 +1,8 @@
-// Alle Texte der Oberfläche auf Deutsch (Anrede: Sie). Gleiche Schlüssel wie strings.en.js.
+// Alle Texte der Oberfläche auf Deutsch (Anrede: Sie). Gleiche Schlüssel wie strings.en.js. c: eine Stadt (cities.js).
 
 const S = {
   appName: "Lagecheck",
-  description: "Lagecheck bewertet Münchner Adressen für kleine Unternehmen, auf Basis offener Daten.",
+  description: "Lagecheck bewertet Adressen in München und Berlin für kleine Unternehmen, auf Basis offener Daten.",
   slogan: "was eine Lage für Ihr Geschäft wert ist",
   skip: "Zum Inhalt springen",
   result: "Ergebnis",
@@ -10,7 +10,7 @@ const S = {
 
   modes: {
     label: "Hauptmenü",
-    home: "Lage finden",
+    home: "Start",
     check: "Lage finden",
     match: "Leerstand füllen",
     compare: "Vergleichen",
@@ -21,7 +21,7 @@ const S = {
     legal: "Impressum und Datenschutz",
     report: "Bericht",
   },
-  modesShort: { home: "Lage", match: "Leerstand", compare: "Vergleich", brokers: "Makler" },
+  modesShort: { check: "Lage", match: "Leerstand", compare: "Vergleich", brokers: "Makler" },
 
   // Branche im Satz, Akkusativ: "Ich möchte ein Café eröffnen", "für ein Café"
   aType: {
@@ -35,18 +35,17 @@ const S = {
 
   home: {
     before: "Ich möchte",
-    after: "eröffnen, und zwar hier:",
-    placeholder: "Leopoldstraße 50",
+    middle: "in",
+    after: "eröffnen.",
     button: "Adresse prüfen",
     instead: "Ich habe einen leeren Laden",
-    needAddress: "Geben Sie zuerst eine Münchner Adresse ein.",
-    good: (type) => `von 6.108 Lagen in München erreichen 75 Punkte oder mehr für ${type}.`,
-    cityAlt: (n, type) => `3D-Bild von München: 6.108 Lagen, jede so hoch wie ihr Score für ${type}. ${n} Lagen erreichen 75 Punkte oder mehr, die meisten nahe am Zentrum.`,
+    good: (type, c) => `von ${num(c.squares)} Lagen in ${c.name} erreichen 75 Punkte oder mehr für ${type}.`,
+    cityAlt: (n, type, c) => `3D-Bild von ${c.name}: ${num(c.squares)} Lagen, jede so hoch wie ihr Score für ${type}. ${n} Lagen erreichen 75 Punkte oder mehr.`,
     hover: (score, type) => `${score} Punkte für ${type}`,
     turn: "Ziehen, um die Stadt zu drehen",
-    promise: "Sie sehen den Score von 0 bis 100, woraus er besteht und welche Lagen in der Nähe besser abschneiden. Kostenlos, aus offenen Daten.",
-    openTitle: "Dasselbe Café an drei Adressen",
-    openText: "Wir zeichnen den Score als Gebäude. Jede Farbe steht für etwas, das wir rund um die Adresse zählen. Je höher, desto mehr Punkte.",
+    promise: "Für jede Adresse sehen Sie einen Score von 0 bis 100, woraus er besteht und welche Lagen in der Nähe besser abschneiden. Kostenlos, aus offenen Daten.",
+    buildTitle: (type) => `Woraus 100 Punkte für ${type} bestehen`,
+    buildText: "Wir zeichnen den Score als Gebäude. Jedes Stockwerk steht für etwas, das wir rund um eine Adresse zählen, und je höher es ist, desto mehr zählt es. Ihre Adresse füllt jedes Stockwerk von unten.",
     shopTitle: "Ich habe einen leeren Laden",
     shopText: "Sie sehen, welche Branchen an solchen Orten am häufigsten eröffnen, mit Gründen und einem Text für Ihr Inserat.",
     shopExample: (address) => `Beispiel: ${address}`,
@@ -56,7 +55,7 @@ const S = {
     hundredSource: "Destatis, November 2025: neue Unternehmen der Gastronomie in Deutschland",
     hundredAlt: "100 kleine Läden, 36 davon sind geöffnet",
     testTitle: "Geprüft an dem, was wirklich eröffnet hat",
-    testText: "Wir haben Läden in München genommen, in denen seit 2020 eine Branche eine andere abgelöst hat, und unser Modell nach den passenden Branchen gefragt. Wie oft war die richtige unter den ersten drei?",
+    testText: (c) => `Wir haben Läden in ${c.name} genommen, in denen seit 2020 eine Branche eine andere abgelöst hat, und unser Modell nach den passenden Branchen gefragt. Wie oft war die richtige unter den ersten drei?`,
     testLink: "So funktioniert es, und hier liegt es falsch",
     priceTitle: "Solange wir testen, ist alles kostenlos",
     priceText: "Lagecheck ist ein Studienprojekt. Für später haben wir Preise geplant, aber noch steht nichts zum Verkauf.",
@@ -65,8 +64,9 @@ const S = {
   test: { us: "Lagecheck", guess: "Immer die drei häufigsten Branchen nennen", chance: "Reiner Zufall" },
 
   form: {
-    address: "Adresse in München",
-    addressPlaceholder: "z. B. Leopoldstraße 50",
+    city: "Stadt",
+    address: "Adresse",
+    addressPlaceholder: (example) => `z. B. ${example}`,
     type: "Branche",
     lessReliable: "weniger zuverlässig",
     previousUse: "Vorherige Nutzung",
@@ -82,17 +82,14 @@ const S = {
     compareLabel: (letter) => `Adresse ${letter}`,
   },
 
-  examples: [
-    "Leopoldstraße 50, München", "Herzogstraße 61, München", "Siegfriedstraße 11, München",
-    "Maria-Nindl-Platz 2, München", "Geißblattstraße 4, München",
-  ],
-  exampleShort: (a) => a.replace(", München", ""),
-
   start: {
+    checkTitle: (type) => `Wo möchten Sie ${type} eröffnen?`,
+    checkText: (c) => `Geben Sie eine Adresse in ${c.name} ein. Sie sehen den Score von 0 bis 100, woraus er besteht und welche Lagen in der Nähe besser abschneiden.`,
+    examples: (c) => `Drei Beispiele in ${c.name}`,
     matchTitle: "Mein Laden steht leer. Wer passt?",
     matchText: "Geben Sie die Adresse ein. Lagecheck ordnet die Branchen danach, wie oft sie an ähnlichen Standorten eröffnet haben.",
     compareTitle: "Welche Adresse ist besser?",
-    compareText: "Geben Sie zwei oder drei Münchner Adressen und eine Branche ein.",
+    compareText: "Wählen Sie Stadt und Branche und geben Sie zwei oder drei Adressen ein.",
     tryExample: "Oder zum Ausprobieren",
     compareExample: "Mit drei Beispieladressen ausprobieren",
   },
@@ -107,8 +104,8 @@ const S = {
 
   score: {
     points: "von 100 Punkten",
-    higherThan: (p, type) => `Höher als in ${Math.min(99, Math.floor(p))}\u00a0% der Münchner Lagen für ${type}.`,
-    context: "Verglichen mit allen Lagen in München. Keine Erfolgswahrscheinlichkeit.",
+    higherThan: (p, type, c) => `Höher als in ${Math.min(99, Math.floor(p))}\u00a0% der ${c.adjective} Lagen für ${type}.`,
+    context: (c) => `Verglichen mit ${num(c.squares)} Lagen in ${c.name}. Keine Erfolgswahrscheinlichkeit.`,
     reliabilityNote: (note) => capitalize(note) + ".",
     builtFrom: "Woraus der Score besteht",
     of: "von",
@@ -116,8 +113,8 @@ const S = {
     missing: (missing, gap, factor) => `Zu 100 fehlen ${missing} Punkte. Die größte Lücke: „${factor}“ (${gap}).`,
     tapHint: "Je länger der Balken, desto wichtiger der Faktor. Antippen zeigt die Orte auf der Karte.",
     towerAlt: (score) => `Der Score als Turm: ${score} von 100 Punkten`,
-    distributionAlt: (score) => `Alle 6.108 Münchner Lagen nach Score. Diese Adresse hat ${score} Punkte.`,
-    distribution: "Alle Münchner Lagen nach Score",
+    distributionAlt: (score, c) => `Alle ${num(c.squares)} ${c.adjective} Lagen nach Score. Diese Adresse hat ${score} Punkte.`,
+    distribution: (c) => `Alle ${c.adjective} Lagen nach Score`,
   },
 
   reasons: {
@@ -183,8 +180,8 @@ const S = {
     others: "Was hier sonst noch passt",
     othersNote: "Anteil an den Neueröffnungen an solchen Orten, wenn die vorherige Nutzung nicht bekannt ist.",
     evidence: "Wie verlässlich ist das?",
-    evidenceText: "Der Score vergleicht diese Adresse mit 6.108 Münchner Lagen. In unseren Tests haben neue Läden tatsächlich häufiger dort eröffnet, wo der Score hoch ist. Ihre Miete, Ihr Konzept und die Zahl der Passanten kennt er nicht.",
-    shopEvidenceText: "Die Rangliste hat aus 4.449 Eröffnungen in München seit 2020 gelernt. In unserem Test war die Branche, die wirklich eröffnet hat, bei 50\u00a0% der Läden unter den ersten drei. Wer immer die drei häufigsten Branchen nennt, erreicht 39\u00a0%.",
+    evidenceText: (c) => `Der Score vergleicht diese Adresse mit ${num(c.squares)} ${c.adjective} Lagen. In unseren Tests haben neue Läden tatsächlich häufiger dort eröffnet, wo der Score hoch ist. Ihre Miete, Ihr Konzept und die Zahl der Passanten kennt er nicht.`,
+    shopEvidenceText: (c) => `Die Rangliste hat aus ${num(c.openings)} Eröffnungen in ${c.name} seit 2020 gelernt. In unserem Test war die Branche, die wirklich eröffnet hat, bei ${c.test.us}\u00a0% der Läden unter den ersten drei. Wer immer die drei häufigsten Branchen nennt, erreicht ${c.test.guess}\u00a0%.`,
   },
 
   compare: {
@@ -200,7 +197,7 @@ const S = {
     open: "Ergebnis öffnen",
     change: "Adressen ändern",
     higher: "Höher als in",
-    higherShare: (p) => `${Math.min(99, Math.floor(p))}\u00a0% der Lagen`,
+    higherShare: (p, c) => `${Math.min(99, Math.floor(p))}\u00a0% der Lagen in ${c.name}`,
   },
 
   match: {
@@ -225,10 +222,10 @@ const S = {
     times: (n) => `${n}-mal so oft wie der Durchschnitt`,
     areaScore: (type, n) => `Score für ${type}: ${n}\u00a0von\u00a0100`,
     rankingTitle: "Alle Branchen, geordnet",
-    rankingNote: "Gelernt aus Eröffnungen in München seit 2020. Die Linie zeigt den Durchschnitt. Tippen Sie auf eine Branche, um die Gründe zu sehen.",
+    rankingNote: (c) => `Gelernt aus Eröffnungen in ${c.name} seit 2020. Die Linie zeigt den Durchschnitt. Tippen Sie auf eine Branche, um die Gründe zu sehen.`,
     col: { type: "Branche", chance: "Anteil", vsAverage: "ggü. Schnitt", fit: "Eignung", areaScore: "Lage-Score", reasons: "Gründe" },
     rareTitle: "Zu selten für die Rangliste",
-    rareNote: "Diese Branchen haben in München seit 2020 zu selten eröffnet, um daraus zu lernen. Ihr Lage-Score gilt trotzdem.",
+    rareNote: (c, n) => `${n === 1 ? "Diese Branche hat" : "Diese Branchen haben"} in ${c.name} seit 2020 zu selten eröffnet, um daraus zu lernen. Der Lage-Score gilt trotzdem.`,
     fit: { strong: "Passt sehr gut", good: "Passt gut", medium: "Passt mittel", weak: "Passt wenig" },
     noReasons: "Kein einzelner Faktor sticht heraus",
     listingTitle: "Text für Ihr Inserat",
@@ -269,10 +266,11 @@ const S = {
     mapLoading: "Karte wird geladen",
     mapFailed: "Die Karte konnte nicht geladen werden. Bitte laden Sie die Seite neu.",
     notFound: "Wir konnten diese Adresse nicht finden. Prüfen Sie die Schreibweise und die Hausnummer.",
-    outside: "Diese Adresse liegt außerhalb von München. Lagecheck deckt vorerst nur München ab.",
-    compareFailed: "Eine der Adressen konnte nicht geprüft werden. Achten Sie darauf, dass jede eine Münchner Adresse mit Hausnummer ist.",
+    outside: "Diese Adresse liegt außerhalb des Gebiets, das wir abdecken: München und Berlin ohne den äußeren Stadtrand.",
+    compareFailed: "Eine der Adressen konnte nicht geprüft werden. Achten Sie darauf, dass jede eine Straße und eine Hausnummer hat.",
     compareNotFound: (letter, address) => `Wir konnten Adresse ${letter} (${address}) nicht finden. Prüfen Sie die Schreibweise und die Hausnummer.`,
-    compareOutside: (letter, address) => `Adresse ${letter} (${address}) liegt außerhalb von München. Lagecheck deckt vorerst nur München ab.`,
+    compareOutside: (letter, address) => `Adresse ${letter} (${address}) liegt außerhalb des Gebiets, das wir abdecken: München und Berlin ohne den äußeren Stadtrand.`,
+    differentCities: "Diese Adressen liegen in verschiedenen Städten. Ein Score vergleicht nur Lagen innerhalb einer Stadt. Bitte wählen Sie Adressen in derselben Stadt.",
     unavailable: "Die Branchenliste für Leerstände ist gerade nicht verfügbar. Bitte versuchen Sie es später erneut.",
     mockOnly: "Dies ist die Demo ohne Server. Sie enthält nur die gespeicherten Beispiele: Leopoldstraße 50 als Café unter „Adresse prüfen“ und „Leerstand“ sowie Leopoldstraße 50 mit Herzogstraße 61 unter „Vergleichen“.",
     network: "Lagecheck erreicht den Server nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
@@ -284,7 +282,7 @@ const S = {
   sources: {
     osm: "© OpenStreetMap contributors",
     zensus: "Zensus 2022: Destatis",
-    mapDate: "Kartendaten vom 17. Dez. 2026",
+    mapDate: (c) => `Kartendaten für ${c.name} vom ${c.mapDate}`,
     tiles: "Kartenbild: OpenFreeMap © OpenMapTiles",
     disclaimer: "Schätzung auf Basis öffentlicher Daten, keine Garantie für geschäftlichen Erfolg.",
   },

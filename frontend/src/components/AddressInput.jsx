@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
+import { CITIES, short } from "../cities.js";
 import { CloseIcon, SearchIcon } from "./Icons.jsx";
 
 const MIN_CHARS = 3;
 const DELAY_MS = 300;
 
-// Address field with suggestions while typing (an ARIA combobox).
+// Address field with suggestions in one city while typing (an ARIA combobox).
 // onChange(text, point): point is {lat, lon} of a picked suggestion, else null.
 // Picking a street (no house number yet) fills in the street and keeps suggesting.
-// sentence: without a visible label and icons, for use inside a sentence.
-export default function AddressInput({ id, label, value, onChange, sentence = false, placeholder = S.form.addressPlaceholder, describedBy }) {
+export default function AddressInput({ id, label, city, value, onChange }) {
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -25,7 +25,7 @@ export default function AddressInput({ id, label, value, onChange, sentence = fa
     }
     const request = new AbortController();
     const timer = setTimeout(() => {
-      api.suggest(q, request.signal).then(
+      api.suggest(q, city, request.signal).then(
         (list) => {
           // a street that is already in the field is no news
           setItems(list.filter((s) => !(s.kind === "street" && s.street.toLowerCase() === q.toLowerCase())));
@@ -39,7 +39,7 @@ export default function AddressInput({ id, label, value, onChange, sentence = fa
       clearTimeout(timer);
       request.abort();
     };
-  }, [value]);
+  }, [value, city]);
 
   function pick(s) {
     setOpen(false);
@@ -77,10 +77,10 @@ export default function AddressInput({ id, label, value, onChange, sentence = fa
   }
 
   return (
-    <div className={sentence ? "field in-sentence" : "field"}>
-      <label htmlFor={id} className={sentence ? "visually-hidden" : undefined}>{label}</label>
+    <div className="field address-field">
+      <label htmlFor={id}>{label}</label>
       <div className="address-input">
-        {!sentence && <SearchIcon />}
+        <SearchIcon />
         <input
           id={id}
           type="text"
@@ -90,9 +90,7 @@ export default function AddressInput({ id, label, value, onChange, sentence = fa
           aria-controls={listId}
           aria-activedescendant={shown && active >= 0 ? `${id}-option-${active}` : undefined}
           value={value}
-          style={sentence && value.length > 18 ? { fontSize: `${Math.max(0.5, 18 / value.length)}em` } : undefined}   // a long address stays readable
-          placeholder={placeholder}
-          aria-describedby={describedBy}
+          placeholder={S.form.addressPlaceholder(short(CITIES[city].examples[0]))}
           spellCheck={false}
           autoComplete="off"
           onChange={(e) => {
@@ -103,7 +101,7 @@ export default function AddressInput({ id, label, value, onChange, sentence = fa
           onFocus={() => items.length && setOpen(true)}
           onBlur={() => setOpen(false)}
         />
-        {value && !sentence && (
+        {value && (
           <button type="button" className="icon-button" aria-label={S.form.clear} onClick={() => onChange("", null)}>
             <CloseIcon />
           </button>

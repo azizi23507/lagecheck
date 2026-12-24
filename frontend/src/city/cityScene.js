@@ -1,50 +1,51 @@
-// The city picture on the home page: every 200 m square of Munich as a box, as high as its score.
+// The city picture on the home page: every 200 m square of a city as a box, as high as its score.
 // Drawn with our own WebGL code, not with the map: that saves about 1 MB, so it also runs on phones.
+import { CITIES } from "../cities.js";
 import { Boxes, NUMBERS, animate, multiply, project, rgb } from "../gl/boxes.js";
 
-const CENTER = { lat: 48.139, lon: 11.55 };
-const M_LAT = 111320;
-const M_LON = M_LAT * Math.cos((CENTER.lat * Math.PI) / 180);
+const M_LAT = 111320;                  // meters per degree
 const HALF = 92;                       // half a square in meters, with a small gap
 const METERS_PER_POINT = 24;
+const GROW_MS = 1100;
+const SINK_MS = 420;
 const SHADE = [0.3, 0.62, 0.8];        // the dark sides turn blue, like snow in the shade
 
 // the color steps, also shown in the legend
 export const STEPS = [[0, "#4aa9d8"], [20, "#69bfe6"], [40, "#93d2ee"], [60, "#c4e7f6"], [75, "#ffffff"]];
 const COLORS = STEPS.map(([from, hex]) => [from, rgb(hex)]);
 const colorOf = (score) => COLORS.findLast(([from]) => score >= from)[1];
-const PIN = rgb("#f29100");
 
-const toMeters = (lat, lon) => [(lon - CENTER.lon) * M_LON, (lat - CENTER.lat) * M_LAT];
-
-// Camera: looks at a point near the center from "distance" meters, turned by "turn", "tilt" above the ground.
-function camera(width, height, turn, narrow) {
+// Camera: looks at a point near the center from "distance" meters (times "far"), turned by "turn", "tilt" above the ground.
+function camera(width, height, turn, narrow, far) {
   const tilt = narrow ? 0.72 : 0.56;
-  const distance = narrow ? 36500 : 25500 * Math.max(1, 1.72 / (width / height));
+  const distance = far * (narrow ? 36500 : 25500 * Math.max(1, 1.72 / (width / height)));
   const eye = [Math.sin(turn) * Math.cos(tilt) * distance, -Math.cos(turn) * Math.cos(tilt) * distance, Math.sin(tilt) * distance];
   const back = eye.map((v) => v / distance);
   const right = [Math.cos(turn), Math.sin(turn), 0];
   const up = [back[1] * right[2] - back[2] * right[1], back[2] * right[0] - back[0] * right[2], back[0] * right[1] - back[1] * right[0]];
   const view = [right[0], up[0], back[0], 0, right[1], up[1], back[1], 0, right[2], up[2], back[2], 0, 0, 0, -distance, 1];
   const f = 1 / Math.tan(narrow ? 0.3 : 0.28);
-  const [near, far] = [distance / 4, distance * 3];
+  const [front, end] = [distance / 4, distance * 3];
   const wide = width / height;
   const [sx, sy] = narrow ? [f * 1.0, f * wide] : [f / wide, f];
   // moves the picture down and to the right, away from the headline (the numbers are negative depths)
   const [right0, down] = narrow ? [0, 0.4] : [-0.13, 0.42];
-  const lens = [sx, 0, 0, 0, 0, sy, 0, 0, right0, down, -(far + near) / (far - near), -1, 0, 0, (-2 * far * near) / (far - near), 0];
+  const lens = [sx, 0, 0, 0, 0, sy, 0, 0, right0, down, -(end + front) / (end - front), -1, 0, 0, (-2 * end * front) / (end - front), 0];
   return multiply(lens, view);
 }
 
-// Returns null without WebGL2. onDraw(place): called after each drawing, place(lat, lon, score) -> [x, y].
-export function createCity(canvas, city, onDraw) {
+// Returns null without WebGL2. onDraw(id, place): called after each drawing of a city; place(lat, lon) -> [x, y]
+// just above the box there. onCity(id): this city starts to grow, or null: the old one starts to sink.
+export function createCity(canvas, { onDraw, onCity }) {
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl) return null;
-  const n = city.lat.length;
-  const xy = city.lat.map((lat, i) => toMeters(lat, city.lon[i]));
   const hills = new Boxes(gl);
-  const pin = new Boxes(gl);
-  let scores = new Array(n).fill(0);
+  let id = null;             // the city that is shown
+  let xy = [];               // its squares in meters from the center
+  let scores = [];
+  let nearest = new Map();   // "lat,lon" -> number of the square there
+  let sinking = false;
+  let next = null;           // the answer of /city that waits until the old city is gone
   let t = 1;
   let turn = -0.3;
   let matrix = null;
@@ -52,9 +53,28 @@ export function createCity(canvas, city, onDraw) {
   let stop = () => {};
   let gone = false;
 
+  function toMeters(lat, lon) {
+    const { view } = CITIES[id];
+    return [(lon - view.lon) * M_LAT * Math.cos((view.lat * Math.PI) / 180), (lat - view.lat) * M_LAT];
+  }
+
+  function squareAt(lat, lon) {
+    const key = `${lat},${lon}`;
+    if (!nearest.has(key)) {
+      const [x, y] = toMeters(lat, lon);
+      let [best, near] = [0, Infinity];
+      xy.forEach((q, i) => {
+        const d = (q[0] - x) ** 2 + (q[1] - y) ** 2;
+        if (d < near) [best, near] = [i, d];
+      });
+      nearest.set(key, best);
+    }
+    return nearest.get(key);
+  }
+
   function draw() {
     frame = 0;
-    if (gone) return;
+    if (gone || !id) return;
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
@@ -64,35 +84,62 @@ export function createCity(canvas, city, onDraw) {
       canvas.width = w;
       canvas.height = h;
     }
-    matrix = camera(width, height, turn, width < 760);
+    matrix = camera(width, height, turn, width < 760, CITIES[id].view.far);
     gl.viewport(0, 0, w, h);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     hills.draw(matrix, t, SHADE);
-    pin.draw(matrix, 1, [0.72, 0.72, 0.72]);
-    onDraw?.((lat, lon, score) => project(matrix, ...toMeters(lat, lon), score * METERS_PER_POINT, width, height));
+    onDraw(id, (lat, lon) =>
+      project(matrix, ...toMeters(lat, lon), (scores[squareAt(lat, lon)] + 12) * METERS_PER_POINT, width, height));
   }
   const redraw = () => { frame ||= requestAnimationFrame(draw); };
 
+  // moves every box from its last score to the new one
+  function move(to, ms, ease, done) {
+    const data = new Float32Array(xy.length * NUMBERS);
+    xy.forEach(([x, y], i) => {
+      data.set([x, y, HALF, HALF, 0, scores[i] * METERS_PER_POINT, 0, to[i] * METERS_PER_POINT,
+        ...colorOf(scores[i]), 1, ...colorOf(to[i]), 1], i * NUMBERS);
+    });
+    hills.set(data);
+    scores = to;
+    stop();
+    stop = animate(ms, (p) => {
+      t = p;
+      redraw();
+      if (p === 1) done?.();
+    }, ease);
+  }
+
+  function build(city) {
+    id = city.city;
+    xy = city.lat.map((lat, i) => toMeters(lat, city.lon[i]));
+    scores = xy.map(() => 0);
+    nearest = new Map();
+    onCity(id);
+    move(city.scores, GROW_MS);
+  }
+
+  function leave() {
+    if (!id || sinking) return;
+    sinking = true;
+    onCity(null);
+    move(xy.map(() => 0), SINK_MS, (p) => p * p, () => {
+      sinking = false;
+      if (next) build(next);
+      next = null;
+    });
+  }
+
   return {
     redraw,
-    // moves every box from its last score to the new one
-    show(next, ms) {
-      const data = new Float32Array(n * NUMBERS);
-      for (let i = 0; i < n; i++) {
-        data.set([xy[i][0], xy[i][1], HALF, HALF, 0, scores[i] * METERS_PER_POINT, 0, next[i] * METERS_PER_POINT,
-          ...colorOf(scores[i]), 1, ...colorOf(next[i]), 1], i * NUMBERS);
-      }
-      hills.set(data);
-      scores = next;
-      stop();
-      stop = animate(ms, (p) => { t = p; redraw(); });
-    },
-    // an orange column at the chosen address
-    pin(point) {
-      const [x, y] = point ? toMeters(point.lat, point.lon) : [0, 0];
-      pin.set(new Float32Array(point ? [x, y, 130, 130, 0, 4200, 0, 4200, ...PIN, 1, ...PIN, 1] : []));
-      redraw();
+    leave,
+    show(city) {
+      if (!id) build(city);
+      else if (sinking || city.city !== id) {
+        next = city;
+        leave();
+      } else move(city.scores, GROW_MS);
     },
     turn(by) {
       turn += by;
@@ -100,23 +147,13 @@ export function createCity(canvas, city, onDraw) {
     },
     // the square under the mouse: { score, x, y } or null
     at(px, py) {
-      if (!matrix) return null;
+      if (!matrix || sinking) return null;
       let best = null;
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < xy.length; i++) {
         const q = project(matrix, xy[i][0], xy[i][1], scores[i] * METERS_PER_POINT, canvas.clientWidth, canvas.clientHeight);
         if (q && Math.abs(q[0] - px) < 7 && Math.abs(q[1] - py) < 7 && (!best || q[2] < best.depth)) {
           best = { score: scores[i], x: q[0], y: q[1], depth: q[2] };
         }
-      }
-      return best;
-    },
-    scoreNear(lat, lon) {
-      const [x, y] = toMeters(lat, lon);
-      let best = 0;
-      let near = Infinity;
-      for (let i = 0; i < n; i++) {
-        const d = (xy[i][0] - x) ** 2 + (xy[i][1] - y) ** 2;
-        if (d < near) { near = d; best = scores[i]; }
       }
       return best;
     },

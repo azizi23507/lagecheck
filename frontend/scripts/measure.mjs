@@ -31,7 +31,8 @@ const point = (a) => `${a.lat},${a.lon}`;
 const q = (params) => "?" + new URLSearchParams(params);
 
 const PAGES = {
-  "check-start": "/",
+  home: "/",
+  "check-start": "/check" + q({ city: "munich" }),
   "check-result": "/check" + q({ address: LEO.address, point: point(LEO), type: "cafe" }),
   compare: "/compare" + q({ a: LEO.address, pa: point(LEO), b: HERZOG.address, pb: point(HERZOG), c: SIEGFRIED.address, pc: point(SIEGFRIED), type: "cafe" }),
   match: "/match" + q({ address: LEO.address, point: point(LEO), previous_use: "none" }),
@@ -92,7 +93,7 @@ async function lighthouse(name, method) {
   console.log("full reports (not kept in git):", raw);
   const results = [];
   let chrome = "";
-  for (const page of ["check-start", "check-result"]) {
+  for (const page of ["home", "check-result"]) {
     for (const mode of ["mobile", "desktop"]) {
       const reports = [];
       for (let i = 1; i <= RUNS; i++) {
@@ -130,9 +131,10 @@ async function waitForPage(page) {
 }
 
 async function axeAll(browser) {
-  const results = [];
   let version = "";
-  for (const [size, viewport] of [["desktop", { width: 1440, height: 900 }], ["phone", { width: 375, height: 812 }]]) {
+  // both sizes at the same time
+  const both = await Promise.all([["desktop", { width: 1440, height: 900 }], ["phone", { width: 375, height: 812 }]].map(async ([size, viewport]) => {
+    const results = [];
     const context = await browser.newContext({ viewport });
     for (const lang of ["en", "de"]) {
       for (const [name, path] of Object.entries(PAGES)) {
@@ -151,11 +153,12 @@ async function axeAll(browser) {
       }
     }
     await context.close();
-  }
-  return { version, results };
+    return results;
+  }));
+  return { version, results: both.flat() };
 }
 
-// The main flow without a mouse, from the sentence on the home page: choose a type, type an address, pick, start, read the result.
+// The main flow without a mouse: choose a type and a city on the home page, go on, type an address, pick, start, read the result.
 async function keyboardFlow(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
@@ -165,7 +168,7 @@ async function keyboardFlow(browser) {
     const e = document.activeElement;
     const s = getComputedStyle(e);
     const label = e.getAttribute("aria-label") || e.labels?.[0]?.textContent || e.textContent || "";
-    return { id: e.id, tag: e.tagName.toLowerCase(), label: label.trim().slice(0, 50),
+    return { id: e.id, tag: e.tagName.toLowerCase(), submit: e.type === "submit", label: label.trim().slice(0, 50),
       visible: (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== "none", inPanel: Boolean(e.closest(".panel")) };
   });
   const stops = [];
@@ -179,13 +182,20 @@ async function keyboardFlow(browser) {
     return 0;
   }
 
-  await page.goto(withLang(PAGES["check-start"], "en"));
+  await page.goto(withLang(PAGES.home, "en"));
   await waitForPage(page);
   let n = await tabUntil((f) => f.id === "type");
   await page.keyboard.type("a bak", { delay: 50 });
   step("choose a business type", (await page.inputValue("#type")) === "bakery", `${n} x Tab, value: ${await page.inputValue("#type")}`);
-  n = await tabUntil((f) => f.id === "address");
-  step("reach the address field", n, `${n} x Tab`);
+  n = await tabUntil((f) => f.id === "city");
+  await page.keyboard.press("ArrowDown");
+  const berlin = await page.inputValue("#city");
+  await page.keyboard.press("ArrowUp");
+  step("choose a city", berlin === "berlin" && (await page.inputValue("#city")) === "munich", `${n} x Tab, value: ${berlin}, then ${await page.inputValue("#city")}`);
+  n = await tabUntil((f) => f.submit);
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(500);
+  step("go on to the address field", (await focused()).id === "address", `${n} x Tab, then Enter: the address field has the focus`);
   await page.keyboard.type("Leopoldstraße 50", { delay: 50 });
   const list = await page.locator('[role="listbox"]:not([hidden]) [role="option"]').first().waitFor({ timeout: 8000 }).then(() => true, () => false);
   if (list) {
@@ -193,7 +203,7 @@ async function keyboardFlow(browser) {
     await page.keyboard.press("Enter");
   }
   step("pick a suggestion", list && (await page.inputValue("#address")).includes("Leopoldstraße 50"), `field: ${await page.inputValue("#address")}`);
-  n = await tabUntil((f) => f.tag === "button");
+  n = await tabUntil((f) => f.submit);
   await page.keyboard.press("Enter");
   const score = page.locator(".score-number").first();
   const shown = await score.waitFor({ timeout: 15000 }).then(() => true, () => false);

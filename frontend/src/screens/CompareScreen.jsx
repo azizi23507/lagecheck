@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
+import { CITIES, short, useCity } from "../cities.js";
 import { CLOSE, number, streetOf } from "../format.js";
 import { TOP_DOWN, maxPoints } from "../factors.js";
 import { useGrow } from "../grow.js";
-import { navigate, pointParam, readPoint, useLoad } from "../url.js";
+import { navigate, pointParam, readPoint, switchCity, useLoad } from "../url.js";
 import MapView, { preloadMap, scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
+import CitySelect from "../components/CitySelect.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
 import Sources from "../components/Sources.jsx";
@@ -17,7 +19,6 @@ import { ErrorBlock } from "../components/StateBlock.jsx";
 
 const LETTERS = ["A", "B", "C"];
 const FACTOR_IDS = TOP_DOWN.map((f) => f.id);
-const short = (address) => address.split(",")[0];
 
 // the address fields: {text, point}; point is the {lat, lon} of a picked suggestion
 function fromParams(params) {
@@ -52,21 +53,24 @@ function differences(results) {
 }
 
 export default function CompareScreen({ params, types }) {
+  const c = useCity();
   const type = params.type || "cafe";
+  const [city, setCity] = useState(c.id);
   const [addresses, setAddresses] = useState(() => fromParams(params));
   const [chosen, setChosen] = useState(type);
   const [warning, setWarning] = useState("");
 
   useEffect(preloadMap, []);
   useEffect(() => {
+    setCity(c.id);
     setAddresses(fromParams(params));
-    setChosen(params.type || "cafe");
-  }, [params.a, params.b, params.c, params.pa, params.pb, params.pc, params.type]);
+  }, [params.a, params.b, params.c, params.pa, params.pb, params.pc, params.type, c.id]);
+  useEffect(() => setChosen(type), [params.a, params.b, params.c, type]);     // a new city keeps the chosen type
 
   const asked = [params.a, params.b, params.c].filter(Boolean);
   const points = [params.pa, params.pb, params.pc];
-  const key = asked.length >= 2 ? `${asked.join("|")}|${points.join("|")}|${type}` : null;
-  const cmp = useLoad(() => api.compare(asked.map((address, i) => ({ address, point: readPoint(points[i]) })), type), key);
+  const key = asked.length >= 2 ? `${c.id}|${asked.join("|")}|${points.join("|")}|${type}` : null;
+  const cmp = useLoad(() => api.compare(asked.map((address, i) => ({ address, point: readPoint(points[i]) })), type, c.id), key);
   const results = cmp.data?.results;
   const max = maxPoints(types, type);
   // all towers grow at the same speed: the one that grows longest is ahead
@@ -81,6 +85,13 @@ export default function CompareScreen({ params, types }) {
     setActive(0);
     if (form.current) form.current.open = !key || Boolean(cmp.error);
   }, [key, cmp.error]);
+
+  // another city empties the addresses; without a result the whole page follows
+  function changeCity(id) {
+    setCity(id);
+    setAddresses(fromParams({}));
+    if (!key) switchCity(id);
+  }
 
   function setAt(i, text, point) {
     setAddresses((list) => list.map((a, j) => (j === i ? { text, point } : a)));
@@ -99,6 +110,7 @@ export default function CompareScreen({ params, types }) {
       b: list[1].text, pb: pointParam(list[1].point),
       c: list[2]?.text, pc: pointParam(list[2]?.point),
       type: chosen,
+      city,
     });
   }
 
@@ -112,9 +124,13 @@ export default function CompareScreen({ params, types }) {
         <details className="compare-form" ref={form}>
           <summary hidden={!key}>{S.compare.change}</summary>
           <form className="search" onSubmit={submit}>
+            <div className="compare-what">
+              <CitySelect value={city} onChange={changeCity} />
+              <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
+            </div>
             {addresses.map((a, i) => (
               <div className="compare-field" key={i}>
-                <AddressInput id={`address-${i}`} label={S.form.compareLabel(LETTERS[i])} value={a.text}
+                <AddressInput id={`address-${i}`} label={S.form.compareLabel(LETTERS[i])} city={city} value={a.text}
                   onChange={(text, p) => setAt(i, text, p)} />
                 {i === 2 && (
                   <button type="button" className="icon-button" aria-label={S.form.removeAddress}
@@ -129,16 +145,13 @@ export default function CompareScreen({ params, types }) {
                 <PlusIcon /> {S.form.addAddress}
               </button>
             )}
-            <div className="search-row">
-              <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
-              <button type="submit" className="primary">{S.form.compareButton}</button>
-            </div>
+            <button type="submit" className="primary">{S.form.compareButton}</button>
             {warning && <p className="field-warning" role="alert">{warning}</p>}
           </form>
         </details>
         {!key && (
           <p className="examples">
-            <button type="button" className="link" onClick={() => navigate("compare", { a: S.examples[0], b: S.examples[3], c: S.examples[4], type: chosen })}>
+            <button type="button" className="link" onClick={() => navigate("compare", { a: c.examples[0], b: c.examples[3], c: c.examples[4], type: chosen, city: c.id })}>
               {S.start.compareExample}
             </button>
           </p>
@@ -185,7 +198,7 @@ export default function CompareScreen({ params, types }) {
                   })}
                   <tr className="higher">
                     <th scope="row">{S.compare.higher}</th>
-                    {results.map((r, i) => <td key={i}>{S.compare.higherShare(r.percentile)}</td>)}
+                    {results.map((r, i) => <td key={i}>{S.compare.higherShare(r.percentile, CITIES[r.city])}</td>)}
                   </tr>
                   <tr className="open-row">
                     <td />
@@ -194,7 +207,7 @@ export default function CompareScreen({ params, types }) {
                 </tbody>
               </table>
             </div>
-            <p className="score-context">{S.score.context}</p>
+            <p className="score-context">{S.score.context(CITIES[cmp.data.city])}</p>
             <Sources disclaimer={results[0].disclaimer} links={false} />
           </aside>
           <div className="compare-map">

@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect } from "react";
 import S from "./strings.js";
 import { api } from "./api.js";
+import { CityContext, saveCity } from "./cities.js";
 import { useLoad, useRoute } from "./url.js";
 import TopBar from "./components/TopBar.jsx";
 import HomeScreen from "./screens/HomeScreen.jsx";
@@ -26,7 +27,7 @@ const SCREENS = {
 const FALLBACK_TYPES = [{ type: "cafe", label: "Café", reliability: "normal" }];
 
 export default function App() {
-  const { screen, params } = useRoute();
+  const { screen, params, city } = useRoute();
   const types = useLoad(() => api.businessTypes(), "types").data || FALLBACK_TYPES;
   const Screen = SCREENS[screen];
 
@@ -34,15 +35,19 @@ export default function App() {
     document.title = screen === "home" ? `${S.appName}: ${S.slogan}` : `${S.modes[screen]} | ${S.appName}`;
   }, [screen]);
 
+  useEffect(() => saveCity(city), [city]);
+
   return (
-    <div className={`app app-${screen}`}>
-      <a className="skip" href="#content">{S.skip}</a>
-      <TopBar screen={screen === "report" ? (params.previous_use ? "match" : "check") : screen} />
-      <div id="content" className="content" tabIndex={-1}>
-        <Suspense fallback={<div className="page-wait" role="status" aria-label={S.states.loading} />}>
-          <Screen params={params} types={types} />
-        </Suspense>
+    <CityContext.Provider value={city}>
+      <div className={`app app-${screen}`}>
+        <a className="skip" href="#content">{S.skip}</a>
+        <TopBar screen={screen === "report" ? (params.previous_use ? "match" : "check") : screen} />
+        <div id="content" className="content" tabIndex={-1}>
+          <Suspense fallback={<div className="page-wait" role="status" aria-label={S.states.loading} />}>
+            <Screen params={params} types={types} />
+          </Suspense>
+        </div>
       </div>
-    </div>
+    </CityContext.Provider>
   );
 }

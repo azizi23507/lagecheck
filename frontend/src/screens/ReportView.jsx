@@ -1,6 +1,7 @@
 import { useState } from "react";
 import S, { PLURALS } from "../strings.js";
 import { api } from "../api.js";
+import { CITIES, useCity } from "../cities.js";
 import { LOCALE } from "../lang.js";
 import { listingText } from "../listing.js";
 import { maxPoints } from "../factors.js";
@@ -45,9 +46,10 @@ function MapPicture({ address, ...map }) {
 function FounderReport({ params, types, r }) {
   const type = r.type;
   const max = maxPoints(types, type);
-  const key = `${params.address}|${params.point || ""}|${type}`;
-  const heat = useLoad(() => api.heatmap(params.address, type, place(params)), key).data;
-  const match = useLoad(() => api.match(params.address, "none", place(params)), key).data;
+  const c = CITIES[r.city];
+  const key = `${c.id}|${params.address}|${params.point || ""}|${type}`;
+  const heat = useLoad(() => api.heatmap(params.address, type, c.id, place(params)), key).data;
+  const match = useLoad(() => api.match(params.address, "none", c.id, place(params)), key).data;
   const competitors = r.places.filter((p) => p.kind === "competitor").sort((a, b) => a.distance_m - b.distance_m);
   return (
     <>
@@ -58,8 +60,8 @@ function FounderReport({ params, types, r }) {
         <div className="cover-score">
           <div>
             <strong className="score-number">{r.score}</strong>
-            <p><b>{S.score.points}</b><br />{S.score.higherThan(r.percentile, S.aType[type])}</p>
-            <p>{S.score.context}</p>
+            <p><b>{S.score.points}</b><br />{S.score.higherThan(r.percentile, S.aType[type], c)}</p>
+            <p>{S.score.context(c)}</p>
             {r.reliability_note && <p>{S.score.reliabilityNote(r.reliability_note)}</p>}
           </div>
           <div className="rise" style={{ "--s": r.score }}><Tower points={r.points} score={r.score} /></div>
@@ -95,7 +97,7 @@ function FounderReport({ params, types, r }) {
           </div>
         </div>
         <h2>{S.report.evidence}</h2>
-        <p>{S.report.evidenceText}</p>
+        <p>{S.report.evidenceText(c)}</p>
         <Sources disclaimer={r.disclaimer} links={false} />
       </article>
     </>
@@ -133,7 +135,7 @@ function ShopReport({ m }) {
           </section>
           <section>
             <h2>{S.report.evidence}</h2>
-            <p>{S.report.shopEvidenceText}</p>
+            <p>{S.report.shopEvidenceText(CITIES[m.city])}</p>
           </section>
         </div>
         <Sources disclaimer={m.disclaimer} links={false} />
@@ -146,10 +148,11 @@ function ShopReport({ m }) {
 export default function ReportView({ params, types }) {
   const shop = Boolean(params.previous_use);
   const type = params.type || "cafe";
-  const key = params.address ? `${params.address}|${params.point || ""}|${params.previous_use || type}` : null;
+  const city = useCity().id;
+  const key = params.address ? `${city}|${params.address}|${params.point || ""}|${params.previous_use || type}` : null;
   const load = useLoad(() => (shop
-    ? api.match(params.address, params.previous_use, place(params))
-    : api.score(params.address, type, place(params))), key);
+    ? api.match(params.address, params.previous_use, city, place(params))
+    : api.score(params.address, type, city, place(params))), key);
   const back = { address: params.address, point: params.point, ...(shop ? { previous_use: params.previous_use } : { type }) };
 
   // a link without an address: say where a report comes from
@@ -160,7 +163,7 @@ export default function ReportView({ params, types }) {
           <h1>{S.report.emptyTitle}</h1>
           <p className="lead">{S.report.emptyText}</p>
           <p className="report-ways">
-            <Link className="button" to="home">{S.modes.check}</Link>
+            <Link className="button" to="check">{S.modes.check}</Link>
             <Link className="button" to="match">{S.modes.match}</Link>
           </p>
         </div>
