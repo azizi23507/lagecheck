@@ -56,7 +56,7 @@ export function useRoute() {
 
 // Loads data for the current parameters; returns { data, error, loading, retry }.
 export function useLoad(load, key) {
-  const [state, setState] = useState({ data: null, error: null, loading: false });
+  const [state, setState] = useState({ data: null, error: null, loading: Boolean(key) });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!key) {

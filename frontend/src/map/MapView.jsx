@@ -36,7 +36,7 @@ function squareFeatures(squares) {
 // the legend over the bottom left, so the address goes into the free part next to them.
 function padding(container) {
   const room = { top: 40, bottom: 40, left: 40, right: 56 };
-  const area = container.closest(".map-area");
+  const area = container.closest(".screen");
   const floats = (el) => el && getComputedStyle(el).position === "absolute";
   const form = area?.querySelector(".search");
   const legend = area?.querySelector(".legend");
@@ -49,20 +49,11 @@ function padding(container) {
   return room;
 }
 
-// Runs start() when the browser has nothing more important to do, after 2 seconds at the latest.
-// Safari has no requestIdleCallback: a short wait does the job there. Returns a function that cancels.
-function whenIdle(start) {
-  if (window.requestIdleCallback) {
-    const id = requestIdleCallback(start, { timeout: 2000 });
-    return () => cancelIdleCallback(id);
-  }
-  const id = setTimeout(start, 200);
-  return () => clearTimeout(id);
-}
+// Phones: the same width as in base.css, where the map comes after the result.
+const PHONE = "(max-width: 760px)";
 
-// Phones: the same width as in base.css, where the map goes between the form and the result.
 function useNarrow() {
-  const [query] = useState(() => window.matchMedia("(max-width: 760px)"));
+  const [query] = useState(() => window.matchMedia(PHONE));
   const [narrow, setNarrow] = useState(query.matches);
   useEffect(() => {
     const update = () => setNarrow(query.matches);
@@ -73,10 +64,9 @@ function useNarrow() {
   return narrow;
 }
 
-// Keyboard users jump from the form to the result, past the map controls and the legend.
-function skipMap(e) {
-  e.preventDefault();
-  document.getElementById("result").focus();
+// For "Show on map" and similar buttons: on phones the map is further down the page.
+export function scrollToMap() {
+  if (window.matchMedia(PHONE).matches) document.querySelector(".map-area").scrollIntoView();
 }
 
 function pinElement(label, title, dim) {
@@ -148,15 +138,24 @@ export default function MapView({ pins = [], places, type, competitors = true, r
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
 
-  // Starting the map blocks a slow phone for about 2 seconds. So on phones it starts only once there
-  // is a result, and after the result has been drawn. Wide screens show Munich until then.
+  // Starting the map blocks a slow phone for about 2 seconds. So on phones it starts only when there is
+  // a result and someone scrolls near the map. Wide screens show it at once (Munich until there is a
+  // result), and so does the report, because its map must be there for printing.
   const [started, setStarted] = useState(false);
   const narrow = useNarrow();
   const later = narrow && pins.length === 0;
   useEffect(() => {
     if (started || later) return;
-    return whenIdle(() => setStarted(true));
-  }, [started, later]);
+    if (!narrow || still) {
+      setStarted(true);
+      return;
+    }
+    const near = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) setStarted(true);
+    }, { rootMargin: "200px" });
+    near.observe(box.current);
+    return () => near.disconnect();
+  }, [started, later, narrow, still]);
 
   // create the map once
   useEffect(() => {
@@ -248,12 +247,9 @@ export default function MapView({ pins = [], places, type, competitors = true, r
   }, [ready, visible]);
 
   return (
-    <div className="map-wrap">
-      {!still && <a className="skip-map" href="#result" onClick={skipMap}>{S.skipMap}</a>}
+    <div className={!started && later ? "map-wrap later" : "map-wrap"}>
       {/* empty until MapLibre fills it; base.css shows data-note in the empty box */}
-      <div ref={box} className="map" role="region" aria-label={label}
-        data-start={!started && later ? "later" : undefined}
-        data-note={failed ? S.states.mapFailed : !started && later ? S.states.mapLater : S.states.mapLoading} />
+      <div ref={box} className="map" role="region" aria-label={label} data-note={failed ? S.states.mapFailed : S.states.mapLoading} />
       {legend && (
         <Legend
           places={places}

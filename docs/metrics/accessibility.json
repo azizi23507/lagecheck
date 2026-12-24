@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "url": "http://localhost:15173",
   "axeCore": "4.14.1",
   "chrome": "161.0.8219.4",
@@ -33,7 +33,7 @@
       {
         "name": "reach the result",
         "ok": true,
-        "detail": "1 x Tab from the button, then Enter on \"Skip the map\""
+        "detail": "1 x Tab from the button"
       },
       {
         "name": "scroll the result",
@@ -43,7 +43,7 @@
       {
         "name": "focus is always visible",
         "ok": true,
-        "detail": "13 stops"
+        "detail": "12 stops"
       }
     ],
     "tabStops": [
@@ -58,7 +58,6 @@
       "button: Clear address",
       "select: Business type",
       "button: Check address",
-      "a: Skip the map",
       "aside: Result"
     ]
   },
@@ -244,16 +243,7 @@
       "lang": "en",
       "size": "phone",
       "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "wcag": true,
-          "elements": 4,
-          "example": ".maplibregl-ctrl-attrib-inner"
-        }
-      ]
+      "needsReview": []
     },
     {
       "page": "check-result",
@@ -332,16 +322,7 @@
       "lang": "de",
       "size": "phone",
       "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "wcag": true,
-          "elements": 4,
-          "example": ".maplibregl-ctrl-attrib-inner"
-        }
-      ]
+      "needsReview": []
     },
     {
       "page": "check-result",

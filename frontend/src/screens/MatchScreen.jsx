@@ -3,7 +3,7 @@ import S from "../strings.js";
 import { api } from "../api.js";
 import { keepUnits } from "../format.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
-import MapView from "../map/MapView.jsx";
+import MapView, { scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import Ranking from "../components/Ranking.jsx";
 import Sources from "../components/Sources.jsx";
@@ -37,28 +37,19 @@ export default function MatchScreen({ params }) {
   return (
     <main className="screen wide">
       <h1 className="visually-hidden">{S.modes.match}</h1>
-      <div className="map-area">
-        <form className="search" onSubmit={submit}>
-          <AddressInput id="address" label={S.form.address} value={address}
-            onChange={(text, p) => { setAddress(text); setPoint(p); }} />
-          <div className="search-row">
-            <div className="field">
-              <label htmlFor="previous-use">{S.form.previousUse}</label>
-              <select id="previous-use" value={previous} onChange={(e) => setPrevious(e.target.value)} disabled={unavailable}>
-                {usesList.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
-              </select>
-            </div>
-            <button type="submit" className="primary" disabled={unavailable}>{S.form.matchButton}</button>
+      <form className="search" onSubmit={submit}>
+        <AddressInput id="address" label={S.form.address} value={address}
+          onChange={(text, p) => { setAddress(text); setPoint(p); }} />
+        <div className="search-row">
+          <div className="field">
+            <label htmlFor="previous-use">{S.form.previousUse}</label>
+            <select id="previous-use" value={previous} onChange={(e) => setPrevious(e.target.value)} disabled={unavailable}>
+              {usesList.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
+            </select>
           </div>
-        </form>
-        <MapView
-          label={S.legend.title}
-          pins={m ? [{ lat: m.lat, lon: m.lon, title: m.address }] : []}
-          places={m ? m.places : null}
-          competitors={false}
-          rings={m ? { lat: m.lat, lon: m.lon } : null}
-        />
-      </div>
+          <button type="submit" className="primary" disabled={unavailable}>{S.form.matchButton}</button>
+        </div>
+      </form>
 
       <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
         {unavailable && !key && <ErrorBlock error={uses.error} onRetry={uses.retry} />}
@@ -76,6 +67,7 @@ export default function MatchScreen({ params }) {
             <header className="result-head">
               <h2>{m.address}</h2>
               <p className="muted">{S.match.previousUse(useLabel)}</p>
+              <button type="button" className="link phone-only" onClick={scrollToMap}>{S.better.show}</button>
             </header>
             <dl className="building">
               <dt>{S.match.building}</dt>
@@ -108,6 +100,16 @@ export default function MatchScreen({ params }) {
         )}
         <Sources disclaimer={m?.disclaimer} />
       </aside>
+
+      <div className="map-area">
+        <MapView
+          label={S.legend.title}
+          pins={m ? [{ lat: m.lat, lon: m.lon, title: m.address }] : []}
+          places={m ? m.places : null}
+          competitors={false}
+          rings={m ? { lat: m.lat, lon: m.lon } : null}
+        />
+      </div>
     </main>
   );
 }

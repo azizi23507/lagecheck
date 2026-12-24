@@ -76,6 +76,13 @@ for (const [width, height] of WIDTHS) {
     if (opt.route?.hang) await page.waitForTimeout(1500);
     else {
       await page.waitForLoadState("networkidle").catch(() => {});
+      // on phones the map is below the result and starts when it comes into view (without a result it is hidden)
+      const map = page.locator(".map").first();
+      if (await map.isVisible()) {
+        await map.scrollIntoViewIfNeeded();
+        await page.locator('.map[data-map-idle="yes"]').first().waitFor({ timeout: 20000 }).catch(() => {});
+        await page.evaluate(() => window.scrollTo(0, 0));
+      }
       await page.waitForTimeout(3000);
     }
     if (opt.type) {
@@ -93,7 +100,7 @@ for (const [width, height] of WIDTHS) {
         const mid = (i) => ring.reduce((s, c) => s + c[i], 0) / ring.length;
         map.jumpTo({ zoom: z, center: [mid(0), mid(1)] });
       }, opt.zoom);
-      await page.locator('.map[data-map-idle="yes"], .map[data-start="later"]').first().waitFor({ timeout: 20000 }).catch(() => {});
+      await page.locator('.map[data-map-idle="yes"]').first().waitFor({ timeout: 20000 }).catch(() => {});
       await page.waitForTimeout(800);
     }
     if (opt.popup) {

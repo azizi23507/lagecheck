@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
-import MapView from "../map/MapView.jsx";
+import MapView, { scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import TypeSelect from "../components/TypeSelect.jsx";
 import Sources from "../components/Sources.jsx";
@@ -94,41 +94,30 @@ export default function CompareScreen({ params, types }) {
   return (
     <main className="screen wide">
       <h1 className="visually-hidden">{S.modes.compare}</h1>
-      <div className="map-area">
-        <form className="search" onSubmit={submit}>
-          {addresses.map((a, i) => (
-            <div className="compare-field" key={i}>
-              <AddressInput id={`address-${i}`} label={S.form.compareLabel(LETTERS[i])} value={a.text}
-                onChange={(text, p) => setAt(i, text, p)} />
-              {i === 2 && (
-                <button type="button" className="icon-button" aria-label={S.form.removeAddress}
-                  onClick={() => setAddresses((list) => list.slice(0, 2))}>
-                  <CloseIcon />
-                </button>
-              )}
-            </div>
-          ))}
-          {addresses.length < 3 && (
-            <button type="button" className="link with-icon" onClick={() => setAddresses((list) => [...list, { text: "", point: null }])}>
-              <PlusIcon /> {S.form.addAddress}
-            </button>
-          )}
-          <div className="search-row">
-            <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
-            <button type="submit" className="primary">{S.form.compareButton}</button>
+      <form className="search" onSubmit={submit}>
+        {addresses.map((a, i) => (
+          <div className="compare-field" key={i}>
+            <AddressInput id={`address-${i}`} label={S.form.compareLabel(LETTERS[i])} value={a.text}
+              onChange={(text, p) => setAt(i, text, p)} />
+            {i === 2 && (
+              <button type="button" className="icon-button" aria-label={S.form.removeAddress}
+                onClick={() => setAddresses((list) => list.slice(0, 2))}>
+                <CloseIcon />
+              </button>
+            )}
           </div>
-          {warning && <p className="field-warning" role="alert">{warning}</p>}
-        </form>
-        <MapView
-          label={S.legend.title}
-          pins={(results || []).map((r, i) => ({
-            lat: r.lat, lon: r.lon, label: LETTERS[i], title: `${LETTERS[i]}: ${r.address}`, dim: r !== shown,
-          }))}
-          places={shown ? shown.places : null}
-          type={type}
-          rings={shown ? { lat: shown.lat, lon: shown.lon } : null}
-        />
-      </div>
+        ))}
+        {addresses.length < 3 && (
+          <button type="button" className="link with-icon" onClick={() => setAddresses((list) => [...list, { text: "", point: null }])}>
+            <PlusIcon /> {S.form.addAddress}
+          </button>
+        )}
+        <div className="search-row">
+          <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
+          <button type="submit" className="primary">{S.form.compareButton}</button>
+        </div>
+        {warning && <p className="field-warning" role="alert">{warning}</p>}
+      </form>
 
       <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
         {!key && (
@@ -152,7 +141,7 @@ export default function CompareScreen({ params, types }) {
               <span className="map-choice-label" aria-hidden="true">{S.compare.onMap}</span>
               {results.map((r, i) => (
                 <button type="button" key={i} aria-pressed={r === shown} aria-label={S.compare.showOnMap(LETTERS[i], r.address)}
-                  onClick={() => setActive(i)}>
+                  onClick={() => { setActive(i); scrollToMap(); }}>
                   {LETTERS[i]}
                 </button>
               ))}
@@ -193,6 +182,18 @@ export default function CompareScreen({ params, types }) {
         )}
         <Sources disclaimer={cmp.data?.results?.[0]?.disclaimer} />
       </aside>
+
+      <div className="map-area">
+        <MapView
+          label={S.legend.title}
+          pins={(results || []).map((r, i) => ({
+            lat: r.lat, lon: r.lon, label: LETTERS[i], title: `${LETTERS[i]}: ${r.address}`, dim: r !== shown,
+          }))}
+          places={shown ? shown.places : null}
+          type={type}
+          rings={shown ? { lat: shown.lat, lon: shown.lon } : null}
+        />
+      </div>
     </main>
   );
 }

@@ -118,7 +118,10 @@ async function lighthouse(name, method) {
 
 async function waitForPage(page) {
   await page.waitForLoadState("networkidle").catch(() => {});
-  await page.locator('.map[data-map-idle="yes"], .map[data-start="later"]').first().waitFor({ timeout: 20000 }).catch(() => console.log("  map not idle"));
+  // on phones the map is below the result and starts when it comes into view
+  await page.locator(".map").first().scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
+  await page.locator('.map[data-map-idle="yes"], .map-wrap.later').first().waitFor({ state: "attached", timeout: 20000 }).catch(() => console.log("  map not idle"));
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(500);
 }
 
@@ -159,7 +162,7 @@ async function keyboardFlow(browser) {
     const s = getComputedStyle(e);
     const label = e.getAttribute("aria-label") || e.labels?.[0]?.textContent || e.textContent || "";
     return { id: e.id, tag: e.tagName.toLowerCase(), label: label.trim().slice(0, 50),
-      visible: (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== "none", inPanel: Boolean(e.closest(".panel")), skipMap: e.classList.contains("skip-map") };
+      visible: (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== "none", inPanel: Boolean(e.closest(".panel")) };
   });
   const stops = [];
   async function tabUntil(found, max = 40) {
@@ -193,12 +196,8 @@ async function keyboardFlow(browser) {
   step("start the check", shown, `${n} x Tab, then Enter; score ${shown ? await score.textContent() : "not shown"}`);
   await waitForPage(page);
   step("result sits in a live region", await page.locator(".panel").getAttribute("aria-live"), "aria-live is set on the result panel, so screen readers announce it");
-  n = await tabUntil((f) => f.skipMap || f.inPanel);
-  if (stops.at(-1).skipMap) {
-    await page.keyboard.press("Enter");
-    stops.push(await focused());
-  }
-  step("reach the result", stops.at(-1).inPanel, `${n} x Tab from the button, then Enter on "Skip the map"`);
+  n = await tabUntil((f) => f.inPanel);
+  step("reach the result", n, `${n} x Tab from the button`);
   const scrolled = () => page.locator(".panel").evaluate((e) => e.scrollTop);
   const before = await scrolled();
   await page.keyboard.press("PageDown");

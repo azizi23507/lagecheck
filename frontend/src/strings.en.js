@@ -4,7 +4,6 @@ const S = {
   appName: "Lagecheck",
   description: "Lagecheck scores Munich addresses for small businesses, using open data.",
   skip: "Skip to content",
-  skipMap: "Skip the map",
   result: "Result",
   language: "Language",
 
@@ -165,7 +164,6 @@ const S = {
   states: {
     loading: "Loading",
     mapLoading: "Map is loading",
-    mapLater: "The map appears with your result",
     mapFailed: "The map could not be loaded. Please reload the page.",
     notFound: "We could not find this address. Check the spelling and the house number.",
     outside: "This address is outside Munich. Lagecheck covers Munich for now.",

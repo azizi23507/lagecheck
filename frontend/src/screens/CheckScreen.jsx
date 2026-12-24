@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
-import MapView from "../map/MapView.jsx";
+import MapView, { scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
 import TypeSelect from "../components/TypeSelect.jsx";
 import ScoreBlock from "../components/ScoreBlock.jsx";
@@ -39,25 +39,14 @@ export default function CheckScreen({ params, types }) {
   return (
     <main className="screen">
       <h1 className="visually-hidden">{S.modes.check}</h1>
-      <div className="map-area">
-        <form className="search" onSubmit={submit}>
-          <AddressInput id="address" label={S.form.address} value={address}
-            onChange={(text, p) => { setAddress(text); setPoint(p); }} />
-          <div className="search-row">
-            <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
-            <button type="submit" className="primary">{S.form.checkButton}</button>
-          </div>
-        </form>
-        <MapView
-          label={S.legend.title}
-          pins={r ? [{ lat: r.lat, lon: r.lon, title: r.address }] : []}
-          places={r ? r.places : null}
-          type={type}
-          rings={r ? { lat: r.lat, lon: r.lon } : null}
-          squares={r ? betterSquares(heat.data) : []}
-          focus={focus}
-        />
-      </div>
+      <form className="search" onSubmit={submit}>
+        <AddressInput id="address" label={S.form.address} value={address}
+          onChange={(text, p) => { setAddress(text); setPoint(p); }} />
+        <div className="search-row">
+          <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
+          <button type="submit" className="primary">{S.form.checkButton}</button>
+        </div>
+      </form>
 
       <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
         {!params.address && (
@@ -74,11 +63,12 @@ export default function CheckScreen({ params, types }) {
             <header className="result-head">
               <h2>{r.address}</h2>
               <p className="muted">{r.label}</p>
+              <button type="button" className="link phone-only" onClick={scrollToMap}>{S.better.show}</button>
             </header>
             <ScoreBlock result={r} />
             <Reasons reasons={r.reasons} />
             <Counts result={r} />
-            <BetterSpots heat={heat.data} onShow={setFocus} />
+            <BetterSpots heat={heat.data} onShow={(s) => { setFocus(s); scrollToMap(); }} />
             <p>
               <button type="button" className="secondary" onClick={() => navigate("report", { address: params.address, point: params.point, type })}>
                 {S.report.open}
@@ -88,6 +78,18 @@ export default function CheckScreen({ params, types }) {
         )}
         <Sources disclaimer={r?.disclaimer} />
       </aside>
+
+      <div className="map-area">
+        <MapView
+          label={S.legend.title}
+          pins={r ? [{ lat: r.lat, lon: r.lon, title: r.address }] : []}
+          places={r ? r.places : null}
+          type={type}
+          rings={r ? { lat: r.lat, lon: r.lon } : null}
+          squares={r ? betterSquares(heat.data) : []}
+          focus={focus}
+        />
+      </div>
     </main>
   );
 }
