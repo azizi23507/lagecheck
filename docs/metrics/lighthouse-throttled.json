@@ -11,25 +11,25 @@
       "page": "check-start",
       "mode": "mobile",
       "performanceRuns": [
-        90,
-        91,
-        89
+        86,
+        85,
+        82
       ],
-      "performance": 90,
+      "performance": 85,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 2877,
-      "fcpMs": 2877,
-      "tbtMs": 117,
+      "lcpMs": 3244,
+      "fcpMs": 3244,
+      "tbtMs": 97,
       "cls": 0,
-      "speedIndexMs": 1884,
+      "speedIndexMs": 3084,
       "transferKb": 190,
       "findings": [
         {
-          "id": "max-potential-fid",
-          "title": "Max Potential First Input Delay",
-          "value": "160 ms"
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "value": "4.0 s"
         },
         {
           "id": "llms-txt",
@@ -55,7 +55,7 @@
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 140 ms"
+          "value": "Est savings of 130 ms"
         }
       ]
     },
@@ -63,25 +63,35 @@
       "page": "check-start",
       "mode": "desktop",
       "performanceRuns": [
-        75,
-        75,
-        72
+        68,
+        67,
+        69
       ],
-      "performance": 75,
+      "performance": 68,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 812,
-      "fcpMs": 812,
-      "tbtMs": 510,
+      "lcpMs": 917,
+      "fcpMs": 917,
+      "tbtMs": 703,
       "cls": 0,
-      "speedIndexMs": 1811,
+      "speedIndexMs": 2108,
       "transferKb": 1203,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "410 ms"
+          "value": "530 ms"
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "value": "2.5 s"
+        },
+        {
+          "id": "bootup-time",
+          "title": "Reduce JavaScript execution time",
+          "value": "1.5 s"
         },
         {
           "id": "valid-source-maps",
@@ -90,7 +100,7 @@
         {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 199 KiB"
+          "value": "Est savings of 201 KiB"
         },
         {
           "id": "llms-txt",
@@ -119,44 +129,30 @@
       "page": "check-result",
       "mode": "mobile",
       "performanceRuns": [
-        57,
-        55,
-        57
+        68,
+        67,
+        62
       ],
-      "performance": 57,
+      "performance": 67,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 2438,
-      "fcpMs": 2438,
-      "tbtMs": 2352,
-      "cls": 0.041,
-      "speedIndexMs": 9911,
-      "transferKb": 1155,
+      "lcpMs": 4468,
+      "fcpMs": 2667,
+      "tbtMs": 483,
+      "cls": 0,
+      "speedIndexMs": 3563,
+      "transferKb": 195,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "550 ms"
+          "value": "300 ms"
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "value": "14.0 s"
-        },
-        {
-          "id": "mainthread-work-breakdown",
-          "title": "Minimize main-thread work",
-          "value": "5.4 s"
-        },
-        {
-          "id": "bootup-time",
-          "title": "Reduce JavaScript execution time",
-          "value": "3.4 s"
-        },
-        {
-          "id": "valid-source-maps",
-          "title": "Missing source maps for large first-party JavaScript"
+          "value": "3.9 s"
         },
         {
           "id": "llms-txt",
@@ -176,13 +172,17 @@
           "title": "Forced reflow"
         },
         {
+          "id": "lcp-breakdown-insight",
+          "title": "LCP breakdown"
+        },
+        {
           "id": "network-dependency-tree-insight",
           "title": "Network dependency tree"
         },
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 170 ms"
+          "value": "Est savings of 140 ms"
         }
       ]
     },
@@ -191,34 +191,39 @@
       "mode": "desktop",
       "performanceRuns": [
         63,
-        68,
-        70
+        61,
+        68
       ],
-      "performance": 68,
+      "performance": 63,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 1081,
-      "fcpMs": 597,
-      "tbtMs": 695,
+      "lcpMs": 1153,
+      "fcpMs": 522,
+      "tbtMs": 1221,
       "cls": 0.013,
-      "speedIndexMs": 2042,
-      "transferKb": 2553,
+      "speedIndexMs": 2466,
+      "transferKb": 2573,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "420 ms"
+          "value": "550 ms"
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "value": "2.8 s"
+          "value": "3.3 s"
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "title": "Minimize main-thread work",
+          "value": "2.5 s"
         },
         {
           "id": "bootup-time",
           "title": "Reduce JavaScript execution time",
-          "value": "1.6 s"
+          "value": "2.1 s"
         },
         {
           "id": "valid-source-maps",
@@ -243,13 +248,16 @@
           "value": "Est savings of 0 KiB"
         },
         {
+          "id": "forced-reflow-insight",
+          "title": "Forced reflow"
+        },
+        {
           "id": "network-dependency-tree-insight",
           "title": "Network dependency tree"
         },
         {
           "id": "render-blocking-insight",
-          "title": "Render-blocking requests",
-          "value": "Est savings of 120 ms"
+          "title": "Render-blocking requests"
         }
       ]
     }

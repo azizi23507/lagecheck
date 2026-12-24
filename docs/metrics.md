@@ -1,6 +1,6 @@
 # Metrics: performance, accessibility and usability
 
-Measured on 23 Dec 2026 on the live app, https://getlagecheck.duckdns.org, before and after three fixes: compression, loading the map after the page, and loading the model at startup. Unless marked "before", all numbers are from after the fixes. On 24 Dec 2026 we changed when the map starts on phones and repeated the measurement with a slowed-down phone; the numbers marked "slowed down" and "measured" are from that day. The accessibility results are newer than the rest too: they come from the same version with the accessibility fixes, tested in local Docker. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
+Measured on 23 Dec 2026 on the live app, https://getlagecheck.duckdns.org, before and after three fixes: compression, loading the map after the page, and loading the model at startup. Unless marked "before", all numbers are from after the fixes. On 24 Dec 2026 we made two changes for phones (the map starts later, and the result comes before the map) and repeated the measurement with a slowed-down phone after each; the numbers marked "slowed down" and "measured" are from that day. The accessibility results are newer than the rest too: they come from the version with the result before the map, tested in local Docker. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
 
 | What | Tool | Pages |
 |---|---|---|
@@ -15,24 +15,27 @@ All requests used our saved demo addresses. This was not a load test: the number
 
 ## Before and after
 
-| | Before | After the three fixes | Map starts with the result (phones) |
-|---|---|---|---|
-| **Performance score, slowed-down phone:** start / result | 27 / 26 | 50 / 56 | **90** / 57 |
-| **TBT, slowed-down phone:** start / result | 2,053 / 2,760 ms | 2,385 / 2,582 ms | **117** / 2,352 ms |
-| **LCP, slowed-down phone:** start / result | 11.1 s / 10.6 s | **3.2 s / 2.6 s** | 2.9 s / 2.4 s |
-| Performance score, desktop, measured: start / result | 65 / 59 | 64 / 61 | 75 / 68 |
-| LCP, desktop, measured: start / result | 1.1 s / 1.5 s | 1.0 s / 1.5 s | 0.8 s / 1.1 s |
-| Performance score, default settings, mobile: start / result | 66 / 64 | 69 / 67 | not repeated |
-| Performance score, default settings, desktop: start / result | 69 / 55 | 72 / 68 | not repeated |
-| **JavaScript sent, all files** | 1,881 kB | **544 kB** | the same; on a phone's start page 95 kB |
-| JavaScript needed before the page shows | 1,368 kB | 95 kB | the same |
-| `/score` answer sent | 24.3 kB | 4.6 kB | the same |
-| **First `/match` after a start, local Docker** | 7.3 s | **0.2 s** | the same |
+| | Before | After the three fixes | Phones: map starts with the result | Phones: result before the map |
+|---|---|---|---|---|
+| **Performance score, slowed-down phone:** start / result | 27 / 26 | 50 / 56 | **90** / 57 | 85 / **67** |
+| **TBT, slowed-down phone:** start / result | 2,053 / 2,760 ms | 2,385 / 2,582 ms | **117** / 2,352 ms | 97 / **483** ms |
+| **LCP, slowed-down phone:** start / result | 11.1 s / 10.6 s | **3.2 s / 2.6 s** | 2.9 s / 2.4 s | 3.2 s / 4.5 s (see below) |
+| CLS, slowed-down phone: result | | 0.037 | 0.041 | **0** |
+| Performance score, desktop, measured: start / result | 65 / 59 | 64 / 61 | 75 / 68 | 68 / 63 |
+| LCP, desktop, measured: start / result | 1.1 s / 1.5 s | 1.0 s / 1.5 s | 0.8 s / 1.1 s | 0.9 s / 1.2 s |
+| Performance score, default settings, mobile: start / result | 66 / 64 | 69 / 67 | not repeated | not repeated |
+| Performance score, default settings, desktop: start / result | 69 / 55 | 72 / 68 | not repeated | not repeated |
+| **JavaScript sent, all files** | 1,881 kB | **544 kB** | the same; on a phone's start page 95 kB | the same; on a phone 95 kB until someone scrolls to the map |
+| JavaScript needed before the page shows | 1,368 kB | 95 kB | the same | the same |
+| `/score` answer sent | 24.3 kB | 4.6 kB | the same | the same |
+| **First `/match` after a start, local Docker** | 7.3 s | **0.2 s** | the same | the same |
 
 - The big gain of the three fixes is on slow connections: the first content shows about 8 seconds earlier. On a fast desktop little changes; differences of a few points are normal between runs.
 - **The three fixes did not shorten the blocking time (TBT).** The map code did the same work as before, only after the first content.
-- **Starting the map with the first result fixes this for the start page on phones, not for the result page.** The work is not gone: on a slow phone, the page still blocks for about 2 seconds after the first result has been drawn. The change on the result page is within the normal differences between runs.
-- Desktop still starts the map at once. Its better numbers on 24 Dec are not from this change.
+- **Starting the map with the first result fixed this for the start page on phones, not for the result page.**
+- **Showing the result before the map fixed the result page.** On phones the order is now form, result, map, and the map starts when someone scrolls near it or taps "Show on map". The work is not gone: on a slow phone, the page still blocks for about 2 seconds at that moment, but no longer while people read their score.
+- **The higher LCP on the result page is not a slower page.** Before, Lighthouse took the line with the sources as the largest content, which shows before the result. Now that line is further down, and Lighthouse takes the result itself. The score appears at the same time as before: after 3.5 s on a slowed-down phone in local Docker, median of 5 runs each.
+- The desktop layout did not change. The desktop numbers go up and down between the measurements, most likely because of the computer they ran on.
 - The first `/match` is fast once the model has loaded in the background, about 8 seconds after the start. A `/match` that comes earlier waits for it. On live, the first `/match` we sent after the update took 0.8 s, including a new connection. We have no live number from before the fix.
 
 **What we tried for the map on phones** (local Docker, slowed-down phone, median of 3 runs, TBT start / result):
@@ -43,7 +46,9 @@ All requests used our saved demo addresses. This was not a load test: the number
 | Start when the map scrolls into view | 1,802 / 2,384 ms | no: the map is already on the first screen, so it starts at once |
 | Start after the result, when the browser is idle; without a result, not at all | 113 / 2,301 ms | yes, for phones |
 
-Three smaller ideas were in the test builds too and are not kept, because the result page did not get clearly faster with them: opening the map directly at the address, skipping MapLibre's check of the map style, and a faster way to draw the icons.
+After that, the same comparison for the order on the page: result after the map 193 / 3,604 ms, result before the map 197 / 517 ms. The computer was slower in this comparison, so only compare numbers from the same one. A first version made the page jump (CLS 0.45), because the result pushed the empty map box down. Now the box is hidden until there is a result, and space for the result is kept free.
+
+Three smaller ideas were in the first test builds too and are not kept, because the result page did not get clearly faster with them: opening the map directly at the address, skipping MapLibre's check of the map style, and a faster way to draw the icons.
 
 ## Performance
 
@@ -61,21 +66,21 @@ Three smaller ideas were in the test builds too and are not kept, because the re
 | Page | Mode | Method | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|
 | Start | mobile | calculated | 1.1 s | 1.1 s | 3,101 ms | 0 |
-| Start | mobile | **slowed down** | **2.9 s** | **2.9 s** | 117 ms | 0 |
+| Start | mobile | **slowed down** | **3.2 s** | **3.2 s** | 97 ms | 0 |
 | Start | desktop | calculated | 0.4 s | 0.4 s | 723 ms | 0 |
-| Start | desktop | measured | 0.8 s | 0.8 s | 510 ms | 0 |
+| Start | desktop | measured | 0.9 s | 0.9 s | 703 ms | 0 |
 | Result | mobile | calculated | 1.0 s | 1.0 s | 3,823 ms | 0.007 |
-| Result | mobile | **slowed down** | **2.4 s** | **2.4 s** | 2,352 ms | 0.041 |
+| Result | mobile | **slowed down** | **2.7 s** | **4.5 s** | 483 ms | 0 |
 | Result | desktop | calculated | 0.4 s | 1.1 s | 803 ms | 0.015 |
-| Result | desktop | measured | 0.6 s | 1.1 s | 695 ms | 0.013 |
+| Result | desktop | measured | 0.5 s | 1.2 s | 1,221 ms | 0.013 |
 
 FCP: first content visible. LCP: largest content visible (good: up to 2.5 s). TBT: time the page is blocked by scripts (good: up to 200 ms). CLS: how much the page jumps (good: up to 0.1).
 
-The calculated rows and the scores above are from 23 Dec, before the change of the map start.
+The calculated rows and the scores above are from 23 Dec, before the two changes for phones.
 
-*Calculated* is the Lighthouse default: it loads the page fast and estimates the times on a slow network. For this app its FCP and LCP are too good, because nothing shows until the main script has arrived. So we also measured with network and processor really slowed down (slow 4G, processor 4 times slower). For desktop this method does not slow anything down. With it the mobile performance score is 90 (start) and 57 (result), and the desktop score 75 and 68.
+*Calculated* is the Lighthouse default: it loads the page fast and estimates the times on a slow network. For this app its FCP and LCP are too good, because nothing shows until the main script has arrived. So we also measured with network and processor really slowed down (slow 4G, processor 4 times slower). For desktop this method does not slow anything down. With it the mobile performance score is 85 (start) and 67 (result), and the desktop score 68 and 63.
 
-On the result page on a phone, the LCP is a line of text that shows before the score. The score follows when the API answers: in one of the slowed-down runs the answer arrived after 3.2 s, before the fixes after 11.5 s.
+On the result page on a phone, the LCP is a line of the result, so it depends on the answer of the API.
 
 **Build size**
 
@@ -129,7 +134,7 @@ axe cannot decide some cases (`needsReview` in `accessibility.json`). We checked
 - **S-Bahn icon:** white on green has 4.3:1. That is enough for an icon (3:1), and its name is next to it in the legend.
 - **Report on a phone:** the map covered the first reason. Fixed.
 
-**Keyboard only:** the whole flow works: reach the address field (8 × Tab), type, pick a suggestion, choose a business type, start the check, read and scroll the result. The focus is visible at all 13 stops. A link "Skip the map" leads from the form straight to the result: 1 × Tab and Enter instead of 15 × Tab. The result panel is a live region, so screen readers should announce it.
+**Keyboard only:** the whole flow works: reach the address field (8 × Tab), type, pick a suggestion, choose a business type, start the check, read and scroll the result. The focus is visible at all 12 stops. The result comes right after the form, before the map: 1 × Tab instead of 15 × Tab at first. The result panel is a live region, so screen readers should announce it.
 
 Automatic tests find only part of all problems. We have not tested with a real screen reader yet.
 
@@ -137,7 +142,7 @@ Automatic tests find only part of all problems. We have not tested with a real s
 
 **Good:** the API answers fast, also right after a restart once the model has loaded, the server has memory to spare, the layout hardly moves while loading, the app can be used without a mouse, and axe finds no problems.
 
-**Weak:** on a slow phone the first content still takes about 3 seconds, and after the first result the map code blocks the page for about 2 seconds. Nobody has tried the app with a real screen reader yet.
+**Weak:** on a slow phone the first content still takes about 3 seconds, and the result about 4.5 seconds. The map code blocks the page for about 2 seconds when someone scrolls to the map. Nobody has tried the app with a real screen reader yet.
 
 ## Fixes, by impact
 
@@ -146,14 +151,13 @@ Automatic tests find only part of all problems. We have not tested with a real s
 - Compress the files and the API answers (gzip in `frontend/nginx.conf`, so it works in all three environments)
 - Load the map after the page
 - Load the model in the background when the backend starts
-- The accessibility findings (see "Accessibility"), and a link that skips the map
+- The accessibility findings (see "Accessibility"), and the result right after the form for keyboard users
 - A real `robots.txt`. The SEO points in the table above are from before; with the file, both pages get 100 on live
-- On phones, start the map only when there is a result
+- On phones, show the result before the map, and start the map only when someone scrolls to it
 
 **Still to do:**
 
-1. **Shorten the blocking time on the result page on phones.** For example, show the result above the map, so the map can start when someone scrolls to it. Needs a test first.
-2. **Test with a real screen reader** (NVDA on Windows, VoiceOver on an iPhone).
+1. **Test with a real screen reader** (NVDA on Windows, VoiceOver on an iPhone).
 
 ## Usability test (planned)
 
