@@ -6,42 +6,28 @@
   "note": "cold: first request on a new connection; warm: same connection, one at a time",
   "live": {
     "/score": {
-      "coldMs": 381,
-      "warmMedianMs": 42,
-      "warmP95Ms": 50,
+      "coldMs": 361,
+      "warmMedianMs": 41,
+      "warmP95Ms": 49,
       "answerKb": 4.7
     },
     "/compare": {
-      "coldMs": 139,
-      "warmMedianMs": 48,
-      "warmP95Ms": 58,
+      "coldMs": 144,
+      "warmMedianMs": 55,
+      "warmP95Ms": 69,
       "answerKb": 11.8
     },
     "/match": {
-      "coldMs": 286,
-      "warmMedianMs": 191,
-      "warmP95Ms": 203,
+      "coldMs": 287,
+      "warmMedianMs": 193,
+      "warmP95Ms": 210,
       "answerKb": 4.9
     },
     "/heatmap": {
-      "coldMs": 130,
-      "warmMedianMs": 38,
-      "warmP95Ms": 45,
+      "coldMs": 144,
+      "warmMedianMs": 44,
+      "warmP95Ms": 48,
       "answerKb": 0.5
-    }
-  },
-  "local": {
-    "/score": {
-      "coldMs": 243,
-      "warmMedianMs": 13,
-      "warmP95Ms": 14,
-      "answerKb": 4.7
-    },
-    "/match": {
-      "coldMs": 256,
-      "warmMedianMs": 241,
-      "warmP95Ms": 246,
-      "answerKb": 4.9
     }
   }
 }

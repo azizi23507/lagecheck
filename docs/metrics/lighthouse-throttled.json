@@ -8,24 +8,29 @@
   "note": "median of the runs",
   "results": [
     {
-      "page": "check-start",
+      "page": "home",
       "mode": "mobile",
       "performanceRuns": [
-        80,
-        86,
-        81
+        79,
+        81,
+        82
       ],
       "performance": 81,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 3601,
-      "fcpMs": 3601,
-      "tbtMs": 72,
+      "lcpMs": 3547,
+      "fcpMs": 3547,
+      "tbtMs": 100,
       "cls": 0,
-      "speedIndexMs": 4021,
-      "transferKb": 242,
+      "speedIndexMs": 3892,
+      "transferKb": 247,
       "findings": [
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "value": "140 ms"
+        },
         {
           "id": "interactive",
           "title": "Time to Interactive",
@@ -34,7 +39,7 @@
         {
           "id": "mainthread-work-breakdown",
           "title": "Minimize main-thread work",
-          "value": "2.1 s"
+          "value": "2.5 s"
         },
         {
           "id": "llms-txt",
@@ -60,33 +65,33 @@
       ]
     },
     {
-      "page": "check-start",
+      "page": "home",
       "mode": "desktop",
       "performanceRuns": [
-        85,
-        79,
-        73
+        93,
+        77,
+        94
       ],
-      "performance": 79,
+      "performance": 93,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 617,
-      "fcpMs": 617,
-      "tbtMs": 475,
+      "lcpMs": 819,
+      "fcpMs": 819,
+      "tbtMs": 177,
       "cls": 0,
-      "speedIndexMs": 1294,
-      "transferKb": 242,
+      "speedIndexMs": 1117,
+      "transferKb": 247,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "560 ms"
+          "value": "220 ms"
         },
         {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 51 KiB"
+          "value": "Est savings of 56 KiB"
         },
         {
           "id": "llms-txt",
@@ -110,30 +115,35 @@
       "page": "check-result",
       "mode": "mobile",
       "performanceRuns": [
-        64,
-        71,
-        72
+        63,
+        60,
+        62
       ],
-      "performance": 71,
+      "performance": 62,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 4250,
-      "fcpMs": 3216,
-      "tbtMs": 363,
+      "lcpMs": 5673,
+      "fcpMs": 3237,
+      "tbtMs": 367,
       "cls": 0,
-      "speedIndexMs": 4476,
-      "transferKb": 212,
+      "speedIndexMs": 4222,
+      "transferKb": 217,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "350 ms"
+          "value": "370 ms"
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "value": "4.7 s"
+          "value": "4.4 s"
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "title": "Minimize main-thread work",
+          "value": "3.0 s"
         },
         {
           "id": "llms-txt",
@@ -142,11 +152,6 @@
         {
           "id": "ard-schema",
           "title": "ARD manifest is invalid"
-        },
-        {
-          "id": "bf-cache",
-          "title": "Page prevented back/forward cache restoration",
-          "value": "1 failure reason"
         },
         {
           "id": "forced-reflow-insight",
@@ -171,35 +176,35 @@
       "page": "check-result",
       "mode": "desktop",
       "performanceRuns": [
-        68,
-        69,
-        68
+        53,
+        56,
+        53
       ],
-      "performance": 68,
+      "performance": 53,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 603,
-      "fcpMs": 515,
-      "tbtMs": 1069,
-      "cls": 0.002,
-      "speedIndexMs": 1740,
-      "transferKb": 1860,
+      "lcpMs": 2417,
+      "fcpMs": 662,
+      "tbtMs": 1289,
+      "cls": 0,
+      "speedIndexMs": 2171,
+      "transferKb": 1881,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "310 ms"
+          "value": "430 ms"
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "value": "3.9 s"
+          "value": "4.5 s"
         },
         {
           "id": "mainthread-work-breakdown",
           "title": "Minimize main-thread work",
-          "value": "3.4 s"
+          "value": "3.9 s"
         },
         {
           "id": "bootup-time",
@@ -213,7 +218,7 @@
         {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 204 KiB"
+          "value": "Est savings of 193 KiB"
         },
         {
           "id": "llms-txt",
@@ -234,7 +239,7 @@
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 230 ms"
+          "value": "Est savings of 270 ms"
         }
       ]
     }

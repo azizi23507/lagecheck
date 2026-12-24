@@ -8,12 +8,17 @@
       {
         "name": "choose a business type",
         "ok": true,
-        "detail": "12 x Tab, value: bakery"
+        "detail": "13 x Tab, value: bakery"
       },
       {
-        "name": "reach the address field",
+        "name": "choose a city",
         "ok": true,
-        "detail": "1 x Tab"
+        "detail": "1 x Tab, value: berlin, then munich"
+      },
+      {
+        "name": "go on to the address field",
+        "ok": true,
+        "detail": "1 x Tab, then Enter: the address field has the focus"
       },
       {
         "name": "pick a suggestion",
@@ -23,7 +28,7 @@
       {
         "name": "start the check",
         "ok": true,
-        "detail": "1 x Tab, then Enter; score 86"
+        "detail": "3 x Tab, then Enter; score 86"
       },
       {
         "name": "result sits in a live region",
@@ -33,7 +38,7 @@
       {
         "name": "reach the result",
         "ok": true,
-        "detail": "5 x Tab from the button"
+        "detail": "6 x Tab from the button"
       },
       {
         "name": "scroll the result",
@@ -43,14 +48,15 @@
       {
         "name": "focus is always visible",
         "ok": true,
-        "detail": "19 stops"
+        "detail": "24 stops"
       }
     ],
     "tabStops": [
       "a: Skip to content",
       "a: Lagecheck",
+      "a: Home",
       "a: Find a locationLocation",
-      "a: Fill an empty shopEmpty shop",
+      "a: Fill an empty storeEmpty store",
       "a: CompareCompare",
       "a: For brokersBrokers",
       "a: How it works",
@@ -59,9 +65,13 @@
       "button: DE, Deutsch",
       "button: EN, English",
       "select: Business type",
-      "input: Address in Munich",
-      "button: Check this address",
-      "input: Address in Munich",
+      "select: City",
+      "button: Check an address",
+      "button: Clear address",
+      "select: Business type",
+      "button: Check",
+      "select: City",
+      "input: Address",
       "button: Clear address",
       "select: Business type",
       "button: Check",
@@ -70,6 +80,22 @@
   },
   "results": [
     {
+      "page": "home",
+      "lang": "en",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 22,
+          "example": ".brand > .logo > span"
+        }
+      ]
+    },
+    {
       "page": "check-start",
       "lang": "en",
       "size": "desktop",
@@ -80,8 +106,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 5,
-          "example": ".flag:nth-child(4) > b"
+          "elements": 24,
+          "example": ".brand > .logo > span"
         }
       ]
     },
@@ -96,8 +122,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 6,
-          "example": "#type"
+          "elements": 9,
+          "example": "#city"
         }
       ]
     },
@@ -112,8 +138,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 24,
-          "example": ".lot:nth-child(1) > strong"
+          "elements": 26,
+          "example": "strong[data-to=\"87\"]"
         },
         {
           "id": "label-content-name-mismatch",
@@ -136,8 +162,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 8,
-          "example": "#previous-use"
+          "elements": 9,
+          "example": "#city"
         }
       ]
     },
@@ -184,7 +210,7 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 34,
+          "elements": 36,
           "example": ".brand > .logo > span"
         }
       ]
@@ -216,7 +242,7 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 9,
+          "elements": 10,
           "example": ".brand > .logo > span"
         }
       ]
@@ -245,6 +271,22 @@
       "needsReview": []
     },
     {
+      "page": "home",
+      "lang": "de",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 23,
+          "example": ".brand > .logo > span"
+        }
+      ]
+    },
+    {
       "page": "check-start",
       "lang": "de",
       "size": "desktop",
@@ -255,7 +297,7 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 14,
+          "elements": 24,
           "example": ".brand > .logo > span"
         }
       ]
@@ -271,8 +313,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 6,
-          "example": "#type"
+          "elements": 9,
+          "example": "#city"
         }
       ]
     },
@@ -288,7 +330,7 @@
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
           "elements": 24,
-          "example": ".lot:nth-child(1) > strong"
+          "example": "strong[data-to=\"87\"]"
         },
         {
           "id": "label-content-name-mismatch",
@@ -311,8 +353,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 8,
-          "example": "#previous-use"
+          "elements": 9,
+          "example": "#city"
         }
       ]
     },
@@ -359,7 +401,7 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 34,
+          "elements": 36,
           "example": ".brand > .logo > span"
         }
       ]
@@ -385,7 +427,16 @@
       "lang": "de",
       "size": "desktop",
       "violations": [],
-      "needsReview": []
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 10,
+          "example": ".brand > .logo > span"
+        }
+      ]
     },
     {
       "page": "about",
@@ -411,6 +462,22 @@
       "needsReview": []
     },
     {
+      "page": "home",
+      "lang": "en",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 17,
+          "example": ".brand > .logo > span"
+        }
+      ]
+    },
+    {
       "page": "check-start",
       "lang": "en",
       "size": "phone",
@@ -421,7 +488,7 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 10,
+          "elements": 20,
           "example": ".brand > .logo > span"
         }
       ]
@@ -437,8 +504,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 6,
-          "example": "#type"
+          "elements": 9,
+          "example": "#city"
         }
       ]
     },
@@ -454,7 +521,7 @@
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
           "elements": 23,
-          "example": ".lot:nth-child(1) > strong"
+          "example": "strong[data-to=\"87\"]"
         },
         {
           "id": "label-content-name-mismatch",
@@ -477,8 +544,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 8,
-          "example": "#previous-use"
+          "elements": 9,
+          "example": "#city"
         }
       ]
     },
@@ -509,8 +576,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 9,
-          "example": "li:nth-child(1) > span"
+          "elements": 6,
+          "example": "text"
         }
       ]
     },
@@ -525,7 +592,7 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 31,
+          "elements": 32,
           "example": ".brand > .logo > span"
         }
       ]
@@ -577,6 +644,22 @@
       "needsReview": []
     },
     {
+      "page": "home",
+      "lang": "de",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 18,
+          "example": ".brand > .logo > span"
+        }
+      ]
+    },
+    {
       "page": "check-start",
       "lang": "de",
       "size": "phone",
@@ -587,7 +670,7 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 10,
+          "elements": 20,
           "example": ".brand > .logo > span"
         }
       ]
@@ -603,8 +686,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 6,
-          "example": "#type"
+          "elements": 9,
+          "example": "#city"
         }
       ]
     },
@@ -619,8 +702,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 23,
-          "example": ".lot:nth-child(1) > strong"
+          "elements": 25,
+          "example": "strong[data-to=\"87\"]"
         },
         {
           "id": "label-content-name-mismatch",
@@ -643,8 +726,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 8,
-          "example": "#previous-use"
+          "elements": 9,
+          "example": "#city"
         }
       ]
     },
@@ -659,8 +742,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 5,
-          "example": ".primary"
+          "elements": 4,
+          "example": ".maplibregl-ctrl-attrib-inner"
         }
       ]
     },
@@ -675,8 +758,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 10,
-          "example": ".primary"
+          "elements": 6,
+          "example": "text"
         }
       ]
     },
@@ -691,7 +774,7 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 31,
+          "elements": 32,
           "example": ".brand > .logo > span"
         }
       ]

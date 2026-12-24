@@ -4,38 +4,38 @@
     {
       "file": "BrokersScreen.js",
       "type": "js",
-      "rawKb": 4.3,
-      "gzipKb": 1.8
+      "rawKb": 4.5,
+      "gzipKb": 1.9
     },
     {
       "file": "index.js",
       "type": "js",
-      "rawKb": 327.1,
-      "gzipKb": 107.2
+      "rawKb": 337.4,
+      "gzipKb": 111
     },
     {
       "file": "index.css",
       "type": "css",
-      "rawKb": 35.6,
-      "gzipKb": 8.9
+      "rawKb": 42.2,
+      "gzipKb": 10.4
     },
     {
       "file": "InfoScreens.js",
       "type": "js",
-      "rawKb": 23,
-      "gzipKb": 8.7
-    },
-    {
-      "file": "maplibre.js",
-      "type": "js",
-      "rawKb": 1098.8,
-      "gzipKb": 298.3
+      "rawKb": 23.6,
+      "gzipKb": 9
     },
     {
       "file": "maplibre.css",
       "type": "css",
       "rawKb": 69.6,
       "gzipKb": 9.9
+    },
+    {
+      "file": "maplibre.js",
+      "type": "js",
+      "rawKb": 1098.8,
+      "gzipKb": 298.3
     },
     {
       "file": "maplibre-gl-worker.mjs",
@@ -46,16 +46,16 @@
     {
       "file": "ReportView.js",
       "type": "js",
-      "rawKb": 5.9,
-      "gzipKb": 1.9
+      "rawKb": 6.6,
+      "gzipKb": 2.1
     }
   ],
   "js": {
-    "rawKb": 1971.4,
-    "gzipKb": 566.3
+    "rawKb": 1983.2,
+    "gzipKb": 570.7
   },
   "css": {
-    "rawKb": 105.2,
-    "gzipKb": 18.8
+    "rawKb": 111.8,
+    "gzipKb": 20.3
   }
 }
