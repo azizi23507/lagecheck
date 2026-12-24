@@ -63,7 +63,7 @@ TEXTS = {
         "residents": "About {n} residents within {r} m",
         "magnets": "{n} schools, universities, supermarkets and offices within {r} m",
         "bus": "{n} bus stops within {r} m",
-        "bus_one": "{n} bus stops within {r} m",
+        "bus_one": "{n} bus stop within {r} m",
         "station": "Station {name} is a {min} min walk ({m} m), {bus}",
         "no_station": "No rail station within {r} m, {bus}",
         "competition": "{n} {type} within {r} m",

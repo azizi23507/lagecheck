@@ -4,7 +4,7 @@ Service 1, the area score for one business type:
 
     Score = 100 * (wR*R + wP*P + wM*M + wT*T + wD*(1 - D))      (+ wL*L, weight 0 for now)
 
-Each factor is a percentile from 0 to 1 against all Munich reference squares
+Each factor is a percentile from 0 to 1 against all reference squares of the city
 (200 m grid, ties count half). In the API the factors are shown from 0 to 100.
 
     R  shops and gastronomy within 200 m, without the same type
@@ -71,9 +71,10 @@ def context_category(tags: dict) -> str | None:
 def place_type(tags: dict, category: str) -> str:
     """The type of a place on the map (its icon): one of the 22 business types; school, university,
     supermarket or office for magnets; ubahn, sbahn or bus_stop; else the OSM shop or amenity value.
-    Rail stations: U-Bahn if tagged as subway, else S-Bahn (in Munich every other station is an S-Bahn stop)."""
+    Rail stations: U-Bahn if tagged as subway, else S-Bahn (in our cities every other station is an S-Bahn or regional stop)."""
     if category == "station":
-        return "ubahn" if tags.get("station") == "subway" or tags.get("subway") == "yes" else "sbahn"
+        subway = tags.get("station") == "subway" or tags.get("subway") == "yes" or tags.get("name", "").startswith("U ")
+        return "ubahn" if subway else "sbahn"
     if category == "bus_stop":
         return category
     if category == "magnet":
@@ -264,7 +265,7 @@ def factor_reason(name: str, z: float, lang: str = "en") -> str | None:
     Used: residents, magnets, transit, shops within 200 m, the 9 shop-mix groups,
     university/school/office/station within 500 m, previous use, building kind and size.
     Not used: each of the 22 types within 300 m, floors.
-    Only values above the Munich average (z > 0) are reasons, so a reason is always
+    Only values above the average of the city (z > 0) are reasons, so a reason is always
     "Many ...", a previous use or a building, never "Few ..." (negative weight x low value).
     """
     if z <= 0:

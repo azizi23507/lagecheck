@@ -11,7 +11,7 @@ from app.weights import BUSINESS_TYPES
 
 client = TestClient(app)
 LEO = "Leopoldstraße 50, München"
-needs_model = pytest.mark.skipif(not (ds.MODEL_FILE.exists() and ds.BUILDINGS_FILE.exists()),
+needs_model = pytest.mark.skipif(not (ds.model_file("munich").exists() and ds.table("munich", "buildings").exists()),
                                  reason="service 2 model or building table not built")
 
 

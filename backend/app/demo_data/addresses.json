@@ -1,7 +1,12 @@
 [
- {"address": "Leopoldstraße 50, 80802 München", "lat": 48.1578048, "lon": 11.5853266},
- {"address": "Siegfriedstraße 11, 80803 München", "lat": 48.1631897, "lon": 11.5840622},
- {"address": "Herzogstraße 61, 80803 München", "lat": 48.162454, "lon": 11.5759519},
- {"address": "Maria-Nindl-Platz 2, 81927 München", "lat": 48.1635963, "lon": 11.6303126},
- {"address": "Geißblattstraße 4, 80935 München", "lat": 48.1961537, "lon": 11.551592}
+ {"city": "munich", "address": "Leopoldstraße 50, 80802 München", "lat": 48.1578048, "lon": 11.5853266},
+ {"city": "munich", "address": "Siegfriedstraße 11, 80803 München", "lat": 48.1631897, "lon": 11.5840622},
+ {"city": "munich", "address": "Herzogstraße 61, 80803 München", "lat": 48.162454, "lon": 11.5759519},
+ {"city": "munich", "address": "Maria-Nindl-Platz 2, 81927 München", "lat": 48.1635963, "lon": 11.6303126},
+ {"city": "munich", "address": "Geißblattstraße 4, 80935 München", "lat": 48.1961537, "lon": 11.551592},
+ {"city": "berlin", "address": "Oranienstraße 188, 10999 Berlin", "lat": 52.5004453, "lon": 13.4217754},
+ {"city": "berlin", "address": "Kastanienallee 84, 10435 Berlin", "lat": 52.5372851, "lon": 13.4092191},
+ {"city": "berlin", "address": "Akazienstraße 27, 10823 Berlin", "lat": 52.4868316, "lon": 13.3548374},
+ {"city": "berlin", "address": "Blumberger Damm 12, 12683 Berlin", "lat": 52.5276813, "lon": 13.5674336},
+ {"city": "berlin", "address": "Waldowallee 102, 10318 Berlin", "lat": 52.483699, "lon": 13.5319268}
 ]

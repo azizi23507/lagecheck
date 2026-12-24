@@ -20,6 +20,8 @@ CLAUDE.md
 docs/interviews/
 # derived files over 5 MB (rebuild them, see README.md)
 backend/app/data/osm_2020/munich_buildings.csv.gz
+# Berlin in 2020: only needed to train the Berlin model
+backend/app/data/osm_2020/berlin_*
 # test data and results in analysis/
 analysis/*.json
 analysis/*.parquet

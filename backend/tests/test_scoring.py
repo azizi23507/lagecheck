@@ -158,11 +158,11 @@ def test_compare_picks_best():
 
 
 def test_error_codes(monkeypatch):
-    monkeypatch.setattr(main, "geocode", lambda a: None)
+    monkeypatch.setattr(main, "geocode", lambda a, city: None)
     r = client.get("/score", params={"address": "Nowhere 1", "type": "cafe"})
     assert r.status_code == 404
     assert r.json()["detail"]["code"] == "not_found" and r.json()["detail"]["address"] == "Nowhere 1"
-    monkeypatch.setattr(main, "geocode", lambda a: {"address": a, "lat": 48.3705, "lon": 10.8978})   # Augsburg
+    monkeypatch.setattr(main, "geocode", lambda a, city: {"address": a, "lat": 48.3705, "lon": 10.8978})   # Augsburg
     r = client.get("/score", params={"address": "Rathausplatz 1, Augsburg", "type": "cafe"})
     assert r.status_code == 404 and r.json()["detail"]["code"] == "outside"
     r = client.get("/score", params={"address": LEO, "type": "zoo"})
@@ -171,7 +171,7 @@ def test_error_codes(monkeypatch):
 
 def test_compare_names_the_failing_address(monkeypatch):
     real = main.geocode
-    monkeypatch.setattr(main, "geocode", lambda a: None if a.startswith("Nowhere") else real(a))
+    monkeypatch.setattr(main, "geocode", lambda a, city: None if a.startswith("Nowhere") else real(a, city))
     r = client.post("/compare", json={"addresses": [LEO, "Nowhere 1"], "type": "cafe"})
     assert r.status_code == 404
     assert r.json()["detail"] == {"code": "not_found", "address": "Nowhere 1",
@@ -198,7 +198,7 @@ def test_unknown_type_422():
 
 # ---------- service 2 (needs the model and the building table; both are in git) ----------
 
-needs_model = pytest.mark.skipif(not (ds.MODEL_FILE.exists() and ds.BUILDINGS_FILE.exists()),
+needs_model = pytest.mark.skipif(not (ds.model_file("munich").exists() and ds.table("munich", "buildings").exists()),
                                  reason="service 2 model not built (scripts/train_landlord.py)")
 
 
@@ -268,7 +268,7 @@ def test_reliability():
 
 
 def test_match_503_without_model(monkeypatch, tmp_path):
-    monkeypatch.setattr(ds, "MODEL_FILE", tmp_path / "missing.joblib")
+    monkeypatch.setattr(ds, "MODEL_DIR", tmp_path)
     ds.landlord_model.cache_clear()
     try:
         r = client.get("/match", params={"address": LEO})
@@ -282,10 +282,10 @@ def test_load_once_waits_instead_of_loading_twice():
     calls = []
 
     @ds.load_once
-    def slow():
-        calls.append(1)
+    def slow(city):
+        calls.append(city)
         time.sleep(0.2)
-        return "model"
+        return f"model {city}"
 
     results = []
     threads = [threading.Thread(target=lambda: results.append(slow())) for _ in range(4)]
@@ -293,7 +293,8 @@ def test_load_once_waits_instead_of_loading_twice():
         t.start()
     for t in threads:
         t.join()
-    assert results == ["model"] * 4 and len(calls) == 1
+    assert results == ["model munich"] * 4 and calls == ["munich"]
+    assert slow("berlin") == "model berlin" and calls == ["munich", "berlin"]
 
 
 def test_app_answers_while_the_model_loads(monkeypatch):
@@ -312,7 +313,7 @@ def test_app_answers_while_the_model_loads(monkeypatch):
 
 
 def test_start_without_model_does_not_fail(monkeypatch, tmp_path):
-    monkeypatch.setattr(ds, "MODEL_FILE", tmp_path / "missing.joblib")
+    monkeypatch.setattr(ds, "MODEL_DIR", tmp_path)
     ds.landlord_model.cache_clear()
     try:
         ds.warm_up_match()
@@ -326,11 +327,16 @@ def test_fit_label():
     assert scoring.fit_label(0.75) == "medium"
     assert scoring.fit_label(0.74) == "weak"
 
-# The two newer examples: a middle score and a quiet area (current map). Saved demo addresses,
-# so no look-up is needed.
+# Examples of the app (current map): a middle score and a quiet area in Munich, and all five in Berlin.
+# Saved demo addresses, so no look-up is needed.
 EXAMPLE_SCORES = {
     "Maria-Nindl-Platz 2, München": {"cafe": 66, "bakery": 73, "hair_salon": 82},
     "Geißblattstraße 4, München": {"cafe": 47, "bakery": 46, "hair_salon": 49},
+    "Oranienstraße 188, Berlin": {"cafe": 87, "bakery": 88, "hair_salon": 90},
+    "Kastanienallee 84, Berlin": {"cafe": 78, "bakery": 84, "hair_salon": 84},
+    "Akazienstraße 27, Berlin": {"cafe": 87, "bakery": 87, "hair_salon": 88},
+    "Blumberger Damm 12, Berlin": {"cafe": 64, "bakery": 60, "hair_salon": 59},
+    "Waldowallee 102, Berlin": {"cafe": 38, "bakery": 37, "hair_salon": 38},
 }
 
 

@@ -1,30 +1,31 @@
-"""Build the Munich data tables the API loads, from the files in Lagecheck_data.
+"""Build the data tables of one city the API loads, from the files in Lagecheck_data.
 
 Two maps (the Zensus 2022 grid population_0.parquet is the same for both):
     current  the app: files of scripts/extract_osm_current.py in Lagecheck_data/osm_current/
-             (munich_biz_current.json, munich_context_current.json, munich_places_current.json,
-             munich_buildings_current.json, map_date.txt); output in backend/app/data/
+             (<city>_biz_current.json, <city>_context_current.json, <city>_places_current.json,
+             <city>_buildings_current.json, <city>_map_date.txt); output in backend/app/data/
     2020     our tests: the OpenStreetMap snapshot of 1 Jan 2020 (download_more.py) and the
-             building outlines of download_buildings.py (munich_biz_2020.json,
-             munich_context_2020.json, munich_places_2020.json, munich_buildings.json);
+             building outlines of download_buildings.py (<city>_biz_2020.json,
+             <city>_context_2020.json, <city>_places_2020.json, <city>_buildings.json);
              output in backend/app/data/osm_2020/ (the service 2 model is trained on it)
 
-The 6,108 reference squares always come from the 2020 map, so they stay the same squares
-the weights were checked on; with the current map only their values are new.
+The reference squares (6,108 in Munich, 9,701 in Berlin) always come from the 2020 map, so they
+stay the same squares the weights were checked on; with the current map only their values are new.
 
 Output (in the folder of the map):
-    munich_points.csv.gz       shops, magnets, stations, bus stops, the 22 business types  (in git)
-    munich_population.csv.gz   residents per 100 m cell around Munich                     (in git)
-    munich_grid.json.gz        the 6,108 reference squares (200 m): raw values per factor
-                               and type (service 1), the 39 location factors (service 2) (in git)
-    munich_buildings.csv.gz    building boxes, floors and kind (service 2)               (12 MB; the 2020 one is NOT in git)
+    <city>_points.csv.gz       shops, magnets, stations, bus stops, the 22 business types
+    <city>_population.csv.gz   residents per 100 m cell in and around the city
+    <city>_grid.json.gz        the reference squares (200 m): raw values per factor
+                               and type (service 1), the 39 location factors (service 2)
+    <city>_buildings.csv.gz    building boxes, floors and kind (service 2)
+In git: the current tables of both cities and the small 2020 tables of Munich (for the tests).
 
 Reference squares and service 2 factors as in landlord_test.load_city; building
 table as in building_test.load_buildings.
 
 Run from backend/ (needs pandas and pyarrow, see scripts/requirements.txt):
-    python scripts/build_munich_data.py C:/Users/.../Documents/Lagecheck_data current
-    python scripts/build_munich_data.py C:/Users/.../Documents/Lagecheck_data 2020
+    python scripts/build_city_data.py C:/Users/.../Documents/Lagecheck_data munich current
+    python scripts/build_city_data.py C:/Users/.../Documents/Lagecheck_data munich 2020
 """
 from __future__ import annotations
 
@@ -43,6 +44,7 @@ from scipy.stats import rankdata
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import data_source as ds  # noqa: E402
 from app import scoring  # noqa: E402
+from app.cities import CITIES  # noqa: E402
 from app.weights import BUSINESS_TYPES  # noqa: E402
 
 GRID_STEP_M = 200
@@ -107,7 +109,7 @@ def load_points(path: Path, classify) -> pd.DataFrame:
         cat = classify(tags)
         if lat is None or cat is None:
             continue
-        rows.append({"key": f"{e['type']}/{e['id']}", "lat": lat, "lon": lon, "cat": cat, "name": tags.get("name", ""),
+        rows.append({"key": f"{e['type']}/{e['id']}", "lat": lat, "lon": lon, "cat": cat, "name": tags.get("name", "").removesuffix(" [site]"),
                      "type": scoring.place_type(tags, cat)})
     d = pd.DataFrame(rows, columns=["key", "lat", "lon", "cat", "name", "type"]).drop_duplicates(["key", "cat"])
     x, y = ds._to_xy.transform(d.lon.values, d.lat.values)
@@ -176,22 +178,22 @@ def write_csv(path: Path, header: list[str], rows) -> None:
         w.writerows(rows)
 
 
-def map_files(src: Path, osm: str) -> dict:
+def map_files(src: Path, city: str, osm: str) -> dict:
     """Input files and output folder of one map ("current" or "2020")."""
     if osm == "2020":
-        return {"biz": src / "munich_biz_2020.json", "context": src / "munich_context_2020.json",
-                "places": src / "munich_places_2020.json", "buildings": src / "munich_buildings.json",
+        return {"biz": src / f"{city}_biz_2020.json", "context": src / f"{city}_context_2020.json",
+                "places": src / f"{city}_places_2020.json", "buildings": src / f"{city}_buildings.json",
                 "date": "1 Jan 2020", "out": ds.DATA_2020_DIR}
     cur = src / "osm_current"
-    return {"biz": cur / "munich_biz_current.json", "context": cur / "munich_context_current.json",
-            "places": cur / "munich_places_current.json", "buildings": cur / "munich_buildings_current.json",
-            "date": (cur / "map_date.txt").read_text(encoding="utf-8").strip(), "out": ds.APP_DATA_DIR}
+    return {"biz": cur / f"{city}_biz_current.json", "context": cur / f"{city}_context_current.json",
+            "places": cur / f"{city}_places_current.json", "buildings": cur / f"{city}_buildings_current.json",
+            "date": (cur / f"{city}_map_date.txt").read_text(encoding="utf-8").strip(), "out": ds.APP_DATA_DIR}
 
 
-def main(src: Path, osm: str) -> None:
-    files = map_files(src, osm)
+def main(src: Path, city: str, osm: str) -> None:
+    files = map_files(src, city, osm)
     files["out"].mkdir(parents=True, exist_ok=True)
-    ds.use_data_dir(files["out"])                  # the output file names below
+    ds.use_data_dir(files["out"])                  # the output files below
 
     biz = load_points(files["biz"], scoring.business_type)
     ctx = load_points(files["context"], scoring.context_category)
@@ -203,8 +205,8 @@ def main(src: Path, osm: str) -> None:
                         biz.assign(layer=biz.cat)], ignore_index=True)
 
     # reference squares and the population window always from the 2020 map (the same squares as our tests)
-    biz_2020 = load_points(src / "munich_biz_2020.json", scoring.business_type)
-    places_2020 = load_points(src / "munich_places_2020.json", scoring.place_category)
+    biz_2020 = load_points(src / f"{city}_biz_2020.json", scoring.business_type)
+    places_2020 = load_points(src / f"{city}_places_2020.json", scoring.place_category)
     shops_2020 = places_2020[places_2020.cat == "shop"]
     pop_all = pd.read_parquet(src / "population_0.parquet")
     x0, y0 = biz_2020.x.min() - POP_MARGIN_M, biz_2020.y.min() - POP_MARGIN_M
@@ -228,21 +230,21 @@ def main(src: Path, osm: str) -> None:
     names, values = landlord_factors(grid, layers, pop, groups, parts)
     g["landlord_factors"] = {"names": names, "values": values.tolist()}
 
-    write_csv(ds.POINTS_FILE, ["layer", "name", "type", "lat", "lon", "x", "y"],
+    write_csv(ds.table(city, "points"), ["layer", "name", "type", "lat", "lon", "x", "y"],
               ([r.layer, r.name, r.type, r.lat, r.lon, r.x, r.y] for r in points.itertuples()))
-    write_csv(ds.POPULATION_FILE, ["x", "y", "value"], zip(pop_df.x, pop_df.y, pop_df["value"]))
-    with gzip_text(ds.GRID_FILE) as f:
+    write_csv(ds.table(city, "population"), ["x", "y", "value"], zip(pop_df.x, pop_df.y, pop_df["value"]))
+    with gzip_text(ds.table(city, "grid")) as f:
         json.dump(g, f)
     b = load_buildings(files["buildings"])
-    write_csv(ds.BUILDINGS_FILE, list(b.columns), b.itertuples(index=False))
+    write_csv(ds.table(city, "buildings"), list(b.columns), b.itertuples(index=False))
 
-    print(f"map {osm} ({files['date']}): points {len(points)}, population cells {len(pop_df)}, reference squares {len(grid)}, "
+    print(f"{city}, map {osm} ({files['date']}): points {len(points)}, population cells {len(pop_df)}, reference squares {len(grid)}, "
           f"service 2 factors {len(names)}, buildings {len(b)}")
-    for p in (ds.POINTS_FILE, ds.POPULATION_FILE, ds.GRID_FILE, ds.BUILDINGS_FILE):
+    for p in (ds.table(city, t) for t in ds.TABLES):
         print(f"  {p.name}: {p.stat().st_size / 1e6:.2f} MB")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[2] not in ("current", "2020"):
-        sys.exit("usage: python scripts/build_munich_data.py <path to Lagecheck_data> current|2020")
-    main(Path(sys.argv[1]), sys.argv[2])
+    if len(sys.argv) != 4 or sys.argv[2] not in CITIES or sys.argv[3] not in ("current", "2020"):
+        sys.exit(f"usage: python scripts/build_city_data.py <path to Lagecheck_data> {'|'.join(CITIES)} current|2020")
+    main(Path(sys.argv[1]), sys.argv[2], sys.argv[3])

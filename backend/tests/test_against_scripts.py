@@ -38,7 +38,7 @@ def test_same_reference_squares():
 
 @pytest.mark.parametrize("point", S1["points"], ids=[p["name"] for p in S1["points"]])
 def test_factors_and_scores_at_points(point):
-    assert ds.in_area(point["lat"], point["lon"])
+    assert ds.city_at(point["lat"], point["lon"]) == "munich"
     for t, expected in point["types"].items():
         ev = ds.evaluate(point["lat"], point["lon"], t)
         for k, v in expected["raw"].items():
@@ -54,7 +54,7 @@ def test_same_service2_location_factors():
     assert values.sum(0) == pytest.approx(S2["location_factor_sums"], abs=1e-6)
 
 
-@pytest.mark.skipif(not (ds.MODEL_FILE.exists() and (ds.DATA_2020_DIR / "munich_buildings.csv.gz").exists()),
+@pytest.mark.skipif(not (ds.model_file("munich").exists() and (ds.DATA_2020_DIR / "munich_buildings.csv.gz").exists()),
                     reason="service 2 model not built (scripts/train_landlord.py)")
 @pytest.mark.parametrize("shop", S2["shops"], ids=[s["key"] for s in S2["shops"]])
 def test_saved_model_gives_script_top3(shop):

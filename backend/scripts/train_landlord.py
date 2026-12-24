@@ -1,9 +1,12 @@
-"""Train the empty-shop ranking (service 2) on all Munich cases and save it.
+"""Train the empty-shop ranking (service 2) on all cases of one city and save it.
 
 Port of final_landlord_test_v2.py, trained on case set (b): every business that
 opened since 1 Jan 2020 at its own location, with its previous use, INCLUDING
-same-type takeovers of a map entry (4,449 Munich shops). Types with at least 40
+same-type takeovers of a map entry (4,449 shops in Munich). Types with at least 40
 cases are learned (18 in Munich).
+
+One model per city: in our Berlin test, a model trained in Berlin found the real type more often
+than the one trained in Munich (top 3: 49.9% against 47.1%, guess 41.4%).
 
 Why (b) for the app: in set (a) same-type takeovers are left out because of their
 outcome, so a model learns that a spot always changes type, and a previous café
@@ -22,9 +25,9 @@ The API only loads the saved file and never trains at request time.
 Trained on the 2020 tables in app/data/osm_2020/ (the data of our tests), also when the
 app runs on a current map: the model stays the one we tested.
 
-Run from backend/ after scripts/build_munich_data.py ... 2020 (needs pandas, see scripts/requirements.txt):
-    python scripts/train_landlord.py C:/Users/.../Documents/Lagecheck_data
-Writes app/models/landlord.joblib (about 13 MB, in git: commit a new one only when needed).
+Run from backend/ after scripts/build_city_data.py ... 2020 (needs pandas, see scripts/requirements.txt):
+    python scripts/train_landlord.py C:/Users/.../Documents/Lagecheck_data munich
+Writes app/models/landlord_<city>.joblib (in git: commit a new one only when needed).
 """
 from __future__ import annotations
 
@@ -46,9 +49,10 @@ from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build_munich_data import load_points  # noqa: E402
+from build_city_data import load_points  # noqa: E402
 from app import data_source as ds  # noqa: E402
 from app import scoring  # noqa: E402
+from app.cities import CITIES  # noqa: E402
 from app.weights import BUSINESS_TYPES  # noqa: E402
 
 MIN_CASES = 40          # types with fewer openings are not learned
@@ -118,25 +122,25 @@ def find_cases(b20: pd.DataFrame, now: pd.DataFrame, pl20: pd.DataFrame) -> pd.D
     return pd.DataFrame(rows, columns=["key", "cat", "x", "y", "prev", "same_entry"])
 
 
-def munich_cases(src: Path) -> tuple[pd.DataFrame, list[str]]:
+def city_cases(src: Path, city: str) -> tuple[pd.DataFrame, list[str]]:
     """Case set (b), all cases including same-type takeovers, on the reference squares, and the learned types."""
-    b20 = load_points(src / "munich_biz_2020.json", scoring.business_type)
-    now = load_points(src / "munich_biz_today.json", scoring.business_type)
-    pl20 = pd.concat([load_points(src / "munich_places_2020.json", prev_cat),
-                      load_points(src / "munich_biz_2020.json", prev_cat)]).drop_duplicates("key").reset_index(drop=True)
+    b20 = load_points(src / f"{city}_biz_2020.json", scoring.business_type)
+    now = load_points(src / f"{city}_biz_today.json", scoring.business_type)
+    pl20 = pd.concat([load_points(src / f"{city}_places_2020.json", prev_cat),
+                      load_points(src / f"{city}_biz_2020.json", prev_cat)]).drop_duplicates("key").reset_index(drop=True)
     cases = find_cases(b20, now, pl20)                         # set (b): same-type takeovers are kept
-    dist, sq = ds.grid()["tree"].query(cases[["x", "y"]].values)
+    dist, sq = ds.grid(city)["tree"].query(cases[["x", "y"]].values)
     cases = cases.assign(sq=sq)[dist <= MAX_SQUARE_M]
     types = [t for t in BUSINESS_TYPES if (cases.cat == t).sum() >= MIN_CASES]
     return cases[cases.cat.isin(types)].reset_index(drop=True), types
 
 
-def features(cases: pd.DataFrame) -> tuple[np.ndarray, list[str], list[str], float, float]:
+def features(cases: pd.DataFrame, city: str) -> tuple[np.ndarray, list[str], list[str], float, float]:
     """73 factors per case, as final_landlord_test_v2.features."""
-    g = ds.grid()["landlord_factors"]
+    g = ds.grid(city)["landlord_factors"]
     loc = np.array(g["values"])[cases.sq.values]
     prev_categories = sorted(cases.prev.unique())              # pd.get_dummies order
-    found = [ds.building_at(x, y) for x, y in zip(cases.x, cases.y)]
+    found = [ds.building_at(x, y, city) for x, y in zip(cases.x, cases.y)]
     area_median = float(np.nanmedian([b["area"] if b else np.nan for b in found]))
     levels_median = float(np.nanmedian([b["levels"] if b else np.nan for b in found]))
     X = np.array([scoring.landlord_vector(loc[i], cases.prev.iloc[i], prev_categories, found[i], area_median, levels_median)
@@ -146,24 +150,25 @@ def features(cases: pd.DataFrame) -> tuple[np.ndarray, list[str], list[str], flo
     return X, names, prev_categories, area_median, levels_median
 
 
-def main(src: Path) -> None:
+def main(src: Path, city: str) -> None:
     ds.use_data_dir(ds.DATA_2020_DIR)                          # train on the map of our tests
-    cases, types = munich_cases(src)
-    X, names, prev_categories, area_median, levels_median = features(cases)
+    cases, types = city_cases(src, city)
+    X, names, prev_categories, area_median, levels_median = features(cases, city)
     y = cases.cat.to_numpy(object)
-    print(f"cases {len(cases)}, learned types {len(types)}, factors {X.shape[1]} "
-          f"(location {len(ds.grid()['landlord_factors']['names'])}, previous use {len(prev_categories)}, building 9)")
+    print(f"{city}: cases {len(cases)}, learned types {len(types)}, factors {X.shape[1]} "
+          f"(location {len(ds.grid(city)['landlord_factors']['names'])}, previous use {len(prev_categories)}, building 9)")
     logistic = make_pipeline(StandardScaler(), LogisticRegression(C=0.003, max_iter=3000)).fit(X, y)
     forest = RandomForestClassifier(500, min_samples_leaf=8, max_features=0.3, n_jobs=-1, random_state=0).fit(X, y)
     bundle = {"logistic": logistic, "forest": forest, "types": types, "feature_names": names,
               "prev_categories": prev_categories, "area_median": area_median, "levels_median": levels_median,
-              "n_cases": int(len(cases)), "map_date": ds.map_date(), "sklearn_version": sklearn.__version__}
-    ds.MODEL_FILE.parent.mkdir(exist_ok=True)
-    joblib.dump(bundle, ds.MODEL_FILE, compress=3)
-    print(f"saved {ds.MODEL_FILE} ({ds.MODEL_FILE.stat().st_size / 1e6:.1f} MB)")
+              "n_cases": int(len(cases)), "map_date": ds.map_date(city), "sklearn_version": sklearn.__version__}
+    path = ds.model_file(city)
+    path.parent.mkdir(exist_ok=True)
+    joblib.dump(bundle, path, compress=("xz", 6))              # takes 2 minutes, but half as big as zlib
+    print(f"saved {path} ({path.stat().st_size / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("usage: python scripts/train_landlord.py <path to Lagecheck_data>")
-    main(Path(sys.argv[1]))
+    if len(sys.argv) != 3 or sys.argv[2] not in CITIES:
+        sys.exit(f"usage: python scripts/train_landlord.py <path to Lagecheck_data> {'|'.join(CITIES)}")
+    main(Path(sys.argv[1]), sys.argv[2])

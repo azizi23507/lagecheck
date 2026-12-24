@@ -1,10 +1,12 @@
 """Where the data around a point comes from.
 
-Now: tables in app/data/, built by scripts/build_munich_data.py from a current
+Now: tables per city in app/data/, built by scripts/build_city_data.py from a current
 OpenStreetMap extract (Geofabrik) and the Zensus 2022 grid (see README.md).
 app/data/osm_2020/ holds the same tables from the map of 1 Jan 2020, the data of our
-tests: the service 2 model is trained on it and test_against_scripts.py checks it.
+tests: the service 2 models are trained on it and test_against_scripts.py checks it.
 Next: PostGIS, keeping the same return formats.
+
+Every city has its own reference squares, so a score is always a comparison within its city.
 
 All distances are in meters in EPSG:3035, as in the test scripts.
 """
@@ -14,6 +16,8 @@ import csv
 import gzip
 import json
 import logging
+import sys
+from array import array
 from dataclasses import dataclass
 from functools import lru_cache, wraps
 from pathlib import Path
@@ -24,13 +28,15 @@ from pyproj import Transformer
 from scipy.spatial import cKDTree
 
 from . import scoring
+from .cities import CITIES, DEFAULT
 from .scoring import (BUS_RADIUS_M, COMPETITION_RADIUS_M, MAGNET_RADIUS_M, RESIDENT_RADIUS_M, SHOP_RADIUS_M,
                       STATION_RADIUS_M)
 from .weights import BUSINESS_TYPES
 
 APP_DATA_DIR = Path(__file__).parent / "data"                               # current map (the app)
 DATA_2020_DIR = APP_DATA_DIR / "osm_2020"                                   # map of 1 Jan 2020 (tests, training)
-MODEL_FILE = Path(__file__).parent / "models" / "landlord.joblib"           # scripts/train_landlord.py
+MODEL_DIR = Path(__file__).parent / "models"                                # scripts/train_landlord.py
+TABLES = {"points": "csv.gz", "population": "csv.gz", "grid": "json.gz", "buildings": "csv.gz"}
 MAX_SQUARE_M = 150         # an address must be this close to a reference square
 
 log = logging.getLogger(__name__)
@@ -38,20 +44,39 @@ log = logging.getLogger(__name__)
 
 def use_data_dir(path: Path) -> None:
     """Load the tables from this folder from now on (app/data or app/data/osm_2020)."""
-    global DATA_DIR, POINTS_FILE, POPULATION_FILE, GRID_FILE, BUILDINGS_FILE
+    global DATA_DIR
     DATA_DIR = Path(path)
-    POINTS_FILE = DATA_DIR / "munich_points.csv.gz"
-    POPULATION_FILE = DATA_DIR / "munich_population.csv.gz"
-    GRID_FILE = DATA_DIR / "munich_grid.json.gz"
-    BUILDINGS_FILE = DATA_DIR / "munich_buildings.csv.gz"                   # the 2020 one is not in git, see README.md
     for cached in (layers, population, grid, reference, square_scores, sorted_square_scores, shown_square_scores,
                    buildings):
         cached.cache_clear()
 
 
-def map_date() -> str:
+def table(city: str, name: str) -> Path:
+    """The file of one table, e.g. munich_points.csv.gz (the 2020 buildings are not in git, see README.md)."""
+    return DATA_DIR / f"{city}_{name}.{TABLES[name]}"
+
+
+def model_file(city: str) -> Path:
+    return MODEL_DIR / f"landlord_{city}.joblib"
+
+
+def load_once(load):
+    """Keeps what load(city) returns. A request that comes while another thread is loading the same
+    city waits for the result (lru_cache alone would load it a second time)."""
+    cached, locks = lru_cache(load), {c: Lock() for c in CITIES}
+
+    @wraps(load)
+    def get(city: str = DEFAULT):
+        with locks[city]:
+            return cached(city)
+    get.cache_clear = cached.cache_clear
+    return get
+
+
+def map_date(city: str = DEFAULT) -> str:
     """Date of the OpenStreetMap data of the loaded tables, e.g. '17 Dec 2026'."""
-    return grid()["map_date"]
+    return grid(city)["map_date"]
+
 
 _to_xy = Transformer.from_crs("EPSG:4326", "EPSG:3035", always_xy=True)
 
@@ -128,10 +153,10 @@ def raw_values(pts: np.ndarray, layers: dict, pop: Population, business: str) ->
     }
 
 
-@lru_cache
-def layers() -> dict:
+@load_once
+def layers(city: str) -> dict:
     rows: dict[str, list] = {}
-    with gzip.open(POINTS_FILE, "rt", encoding="utf-8", newline="") as f:
+    with gzip.open(table(city, "points"), "rt", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             rows.setdefault(r["layer"], []).append(r)
     out = {}
@@ -142,46 +167,52 @@ def layers() -> dict:
     return out
 
 
-@lru_cache
-def population() -> Population:
-    with gzip.open(POPULATION_FILE, "rt", encoding="utf-8", newline="") as f:
+@load_once
+def population(city: str) -> Population:
+    with gzip.open(table(city, "population"), "rt", encoding="utf-8", newline="") as f:
         rs = list(csv.DictReader(f))
     return Population(np.array([[float(r["x"]), float(r["y"])] for r in rs]), np.array([float(r["value"]) for r in rs]))
 
 
 # ---------- reference squares ----------
 
-@lru_cache
-def grid() -> dict:
-    """The 6,108 reference squares (200 m) with their raw values per factor and type."""
-    with gzip.open(GRID_FILE, "rt", encoding="utf-8") as f:
+@load_once
+def grid(city: str) -> dict:
+    """The reference squares (200 m; 6,108 in Munich, 9,701 in Berlin) with their raw values per factor and type."""
+    with gzip.open(table(city, "grid"), "rt", encoding="utf-8") as f:
         g = json.load(f)
     g["xy"] = np.array(g["xy"])
+    g["landlord_factors"]["values"] = np.array(g["landlord_factors"]["values"])
     g["tree"] = cKDTree(g["xy"])
     return g
 
 
 @lru_cache
-def reference(business: str) -> dict:
+def reference(business: str, city: str = DEFAULT) -> dict:
     """Sorted raw values at all reference squares, per factor, for one business type."""
-    g = grid()
+    g = grid(city)
     return {"shops": sorted(g["R"][business]), "residents": sorted(g["P"]), "magnets": sorted(g["M"]),
             "transit": sorted(g["T"]), "competition": sorted(g["D"][business])}
 
 
-def nearest_square(lat: float, lon: float) -> tuple[int, float]:
-    d, i = grid()["tree"].query(to_xy(lat, lon))
+def nearest_square(lat: float, lon: float, city: str = DEFAULT) -> tuple[int, float]:
+    d, i = grid(city)["tree"].query(to_xy(lat, lon))
     return int(i), float(d)
 
 
-def in_area(lat: float, lon: float) -> bool:
-    return nearest_square(lat, lon)[1] <= MAX_SQUARE_M
+def city_at(lat: float, lon: float) -> str | None:
+    """The city whose data covers this point, or None."""
+    for city, info in CITIES.items():
+        south, west, north, east = info["box"]
+        if south <= lat <= north and west <= lon <= east and nearest_square(lat, lon, city)[1] <= MAX_SQUARE_M:
+            return city
+    return None
 
 
 @lru_cache
-def square_scores(business: str) -> np.ndarray:
+def square_scores(business: str, city: str = DEFAULT) -> np.ndarray:
     """Area score of every reference square (for the heatmap)."""
-    g, ref = grid(), reference(business)
+    g, ref = grid(city), reference(business, city)
     raw = {"shops": g["R"][business], "residents": g["P"], "magnets": g["M"], "transit": g["T"],
            "competition": g["D"][business]}
     return np.array([scoring.score(scoring.factor_values({k: v[i] for k, v in raw.items()}, ref), business)
@@ -189,24 +220,24 @@ def square_scores(business: str) -> np.ndarray:
 
 
 @lru_cache
-def sorted_square_scores(business: str) -> list[float]:
+def sorted_square_scores(business: str, city: str = DEFAULT) -> list[float]:
     """Exact scores of all reference squares, sorted (for the percentile)."""
-    return sorted(float(s) for s in square_scores(business))
+    return sorted(float(s) for s in square_scores(business, city))
 
 
 @lru_cache
-def shown_square_scores(business: str) -> list[int]:
+def shown_square_scores(business: str, city: str = DEFAULT) -> list[int]:
     """Scores of all reference squares as the API shows them (for the heatmap)."""
-    g, ref = grid(), reference(business)
+    g, ref = grid(city), reference(business, city)
     raw = {"shops": g["R"][business], "residents": g["P"], "magnets": g["M"], "transit": g["T"],
            "competition": g["D"][business]}
     return [scoring.shown_score(scoring.factor_values({k: v[i] for k, v in raw.items()}, ref), business)
             for i in range(len(g["xy"]))]
 
 
-def squares_near(lat: float, lon: float, radius_m: float) -> list[dict]:
+def squares_near(lat: float, lon: float, radius_m: float, city: str = DEFAULT) -> list[dict]:
     x, y = to_xy(lat, lon)
-    g = grid()
+    g = grid(city)
     out = []
     for i in g["tree"].query_ball_point((x, y), radius_m):
         dx, dy = g["xy"][i] - (x, y)
@@ -216,11 +247,11 @@ def squares_near(lat: float, lon: float, radius_m: float) -> list[dict]:
 
 # ---------- one address ----------
 
-def area_places(lat: float, lon: float, skip: list[dict] = ()) -> list[dict]:
+def area_places(lat: float, lon: float, skip: list[dict] = (), city: str = DEFAULT) -> list[dict]:
     """Places for the map, for every business type: shops and gastronomy within 200 m, magnets within 500 m,
     rail stations within 600 m, bus stops within 300 m. Shops at the same spot as a place in skip are left out."""
     x, y = to_xy(lat, lon)
-    L = layers()
+    L = layers(city)
     same_spot = {(round(p["lat"], 6), round(p["lon"], 6)) for p in skip}
     shops = [p for p in L["shop"].within(x, y, SHOP_RADIUS_M) if (round(p["lat"], 6), round(p["lon"], 6)) not in same_spot]
     places = ([{**p, "kind": "shop", "category": "shop"} for p in shops]
@@ -230,64 +261,56 @@ def area_places(lat: float, lon: float, skip: list[dict] = ()) -> list[dict]:
     return sorted(places, key=lambda p: p["distance_m"])
 
 
-def evaluate(lat: float, lon: float, business: str) -> dict:
+def evaluate(lat: float, lon: float, business: str, city: str = DEFAULT) -> dict:
     """Everything the API needs for one point and one business type."""
     x, y = to_xy(lat, lon)
-    L = layers()
-    raw = {k: v[0].item() for k, v in raw_values(np.array([[x, y]]), L, population(), business).items()}
+    L = layers(city)
+    raw = {k: v[0].item() for k, v in raw_values(np.array([[x, y]]), L, population(city), business).items()}
     stations = L["station"].within(x, y, STATION_RADIUS_M)
     competitors = L[business].within(x, y, COMPETITION_RADIUS_M) if business in L else []
     raw["bus_stops"] = int(L["bus_stop"].count(np.array([[x, y]]), BUS_RADIUS_M)[0])
     raw["nearest_station"] = stations[0] if stations else None
     raw["competitors_within_100m"] = sum(1 for p in competitors if p["distance_m"] < 100)
-    values = scoring.factor_values(raw, reference(business))
+    values = scoring.factor_values(raw, reference(business, city))
     # a shop that is also a competitor is shown once, as a competitor
-    places = [{**p, "kind": "competitor", "category": business} for p in competitors] + area_places(lat, lon, competitors)
+    places = [{**p, "kind": "competitor", "category": business} for p in competitors] + area_places(lat, lon, competitors, city)
     places.sort(key=lambda p: p["distance_m"])
     exact = scoring.score(values, business)
     return {"raw": raw, "values": values, "points": scoring.points(values, business),
             "score": exact, "shown_score": scoring.shown_score(values, business),
-            # share of the Munich reference squares with a lower score for this type (ties count half)
-            "percentile": scoring.percentile(sorted_square_scores(business), exact),
+            # share of the reference squares of the city with a lower score for this type (ties count half)
+            "percentile": scoring.percentile(sorted_square_scores(business, city), exact),
             "places": places}
 
 
 # ---------- service 2: empty-store ranking ----------
 
 class NotBuilt(Exception):
-    """The model or the building table is missing: run scripts/build_munich_data.py and scripts/train_landlord.py."""
-
-
-def load_once(load):
-    """lru_cache for slow loads: a request that comes while another thread is loading waits for
-    the result (lru_cache alone would load it a second time)."""
-    cached, lock = lru_cache(load), Lock()
-
-    @wraps(load)
-    def get():
-        with lock:
-            return cached()
-    get.cache_clear = cached.cache_clear
-    return get
+    """The model or the building table is missing: run scripts/build_city_data.py and scripts/train_landlord.py."""
 
 
 @load_once
-def buildings() -> dict:
-    if not BUILDINGS_FILE.exists():
-        raise NotBuilt(BUILDINGS_FILE.name)
-    with gzip.open(BUILDINGS_FILE, "rt", encoding="utf-8", newline="") as f:
-        rs = list(csv.DictReader(f))
-    box = np.array([[float(r["x0"]), float(r["y0"]), float(r["x1"]), float(r["y1"])] for r in rs])
+def buildings(city: str) -> dict:
+    path = table(city, "buildings")
+    if not path.exists():
+        raise NotBuilt(path.name)
+    numbers, kind = array("d"), []                  # 400,000 rows in Berlin: no list of dicts, to save memory
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+        rows = csv.reader(f)
+        assert next(rows) == ["x0", "y0", "x1", "y1", "area", "levels", "kind"]
+        for *row, k in rows:
+            numbers.extend(float(v or "nan") for v in row)
+            kind.append(sys.intern(k))
+    columns = np.array(numbers).reshape(-1, 6)
+    box = columns[:, :4]
     center = np.column_stack([(box[:, 0] + box[:, 2]) / 2, (box[:, 1] + box[:, 3]) / 2])
-    return {"box": box, "area": np.array([float(r["area"]) for r in rs]),
-            "levels": np.array([float(r["levels"]) if r["levels"] else np.nan for r in rs]),
-            "kind": [r["kind"] for r in rs], "tree": cKDTree(center)}
+    return {"box": box, "area": columns[:, 4], "levels": columns[:, 5], "kind": kind, "tree": cKDTree(center)}
 
 
-def building_at(x: float, y: float) -> dict | None:
+def building_at(x: float, y: float, city: str = DEFAULT) -> dict | None:
     """Smallest building whose box contains the point; else the nearest within 30 m; else None
     (as building_test.building_of)."""
-    b = buildings()
+    b = buildings(city)
     idx = np.array(b["tree"].query_ball_point((x, y), 300), int)
     j = None
     if len(idx):
@@ -305,21 +328,22 @@ def building_at(x: float, y: float) -> dict | None:
 
 
 @load_once
-def landlord_model() -> dict:
+def landlord_model(city: str) -> dict:
     """The saved models of scripts/train_landlord.py (logistic regression and random forest)."""
-    if not MODEL_FILE.exists():
-        raise NotBuilt(MODEL_FILE.name)
+    path = model_file(city)
+    if not path.exists():
+        raise NotBuilt(path.name)
     import joblib                     # only needed for service 2
-    return joblib.load(MODEL_FILE)
+    return joblib.load(path)
 
 
-def match(lat: float, lon: float, previous_use: str = "none", lang: str = "en") -> dict:
+def match(lat: float, lon: float, previous_use: str = "none", lang: str = "en", city: str = DEFAULT) -> dict:
     """Chance of each learned type at this spot (average of both models), building and reasons."""
-    m = landlord_model()
-    square, _ = nearest_square(lat, lon)
+    m = landlord_model(city)
+    square, _ = nearest_square(lat, lon, city)
     x, y = to_xy(lat, lon)
-    building = building_at(x, y)
-    vec = scoring.landlord_vector(grid()["landlord_factors"]["values"][square], previous_use, m["prev_categories"],
+    building = building_at(x, y, city)
+    vec = scoring.landlord_vector(grid(city)["landlord_factors"]["values"][square], previous_use, m["prev_categories"],
                                   building, m["area_median"], m["levels_median"])
     X = np.array([vec])
     lr, rf, types = m["logistic"], m["forest"], m["types"]
@@ -337,16 +361,18 @@ use_data_dir(APP_DATA_DIR)
 
 
 def warm_up() -> None:
-    layers(), population(), grid()
-    for t in BUSINESS_TYPES:
-        reference(t)
-        sorted_square_scores(t)
+    for city in CITIES:
+        layers(city), population(city), grid(city)
+        for t in BUSINESS_TYPES:
+            reference(t, city)
+            sorted_square_scores(t, city)
 
 
 def warm_up_match() -> None:
-    """Load the service 2 model and the building table and rank one spot, so the first /match is fast.
+    """Load the service 2 models and the building tables and rank one spot, so the first /match is fast.
     Takes some seconds: main.py runs it in a background thread. Without the files, /match answers 503."""
-    try:
-        match(48.137, 11.575)          # Marienplatz
-    except NotBuilt as e:
-        log.warning("Service 2 is off, %s is missing.", e)
+    for city, info in CITIES.items():
+        try:
+            match(*info["center"], city=city)
+        except NotBuilt as e:
+            log.warning("Service 2 is off in %s, %s is missing.", info["name"]["en"], e)

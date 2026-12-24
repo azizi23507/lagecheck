@@ -51,7 +51,7 @@ def test_photon_filter():
 def test_suggest_calls_photon_once_per_query(monkeypatch):
     calls = []
 
-    def fake(q):
+    def fake(q, city):
         calls.append(q)
         return HOUSES
     monkeypatch.setattr(geocode, "_photon", fake)
@@ -62,7 +62,7 @@ def test_suggest_calls_photon_once_per_query(monkeypatch):
 
 
 def test_short_query_does_not_call_photon(monkeypatch):
-    monkeypatch.setattr(geocode, "_photon", lambda q: pytest.fail("Photon called for 2 characters"))
+    monkeypatch.setattr(geocode, "_photon", lambda q, city: pytest.fail("Photon called for 2 characters"))
     assert [s["label"] for s in client.get("/suggest", params={"q": "le"}).json()] == [LEO]
 
 
@@ -74,11 +74,11 @@ def test_suggest_falls_back_to_demo_addresses():
 
 
 def test_photon_errors_are_not_cached(monkeypatch):
-    def broken(q):
+    def broken(q, city):
         raise httpx.ReadTimeout("slow")
     monkeypatch.setattr(geocode, "_photon", broken)
     assert client.get("/suggest", params={"q": "Leopoldstraße 50"}).json()[0]["label"] == LEO   # demo fallback
-    monkeypatch.setattr(geocode, "_photon", lambda q: HOUSES)
+    monkeypatch.setattr(geocode, "_photon", lambda q, city: HOUSES)
     assert len(client.get("/suggest", params={"q": "Leopoldstraße 50"}).json()) == 3
 
 
@@ -95,7 +95,7 @@ def test_point_gives_the_same_score():
 
 def test_point_skips_the_lookup(monkeypatch):
     from app import main
-    monkeypatch.setattr(main, "geocode", lambda a: pytest.fail("address looked up although lat and lon were sent"))
+    monkeypatch.setattr(main, "geocode", lambda a, city: pytest.fail("address looked up although lat and lon were sent"))
     r = client.get("/score", params={"address": "Papa Benz, Leopoldstraße 50, 80802 München", "type": "cafe",
                                      **LEO_POINT})
     assert r.status_code == 200
@@ -116,7 +116,7 @@ def test_point_errors():
         "code": "outside", "message": r.json()["detail"]["message"], "address": "Rathausplatz 1, Augsburg"}
 
 
-@pytest.mark.skipif(not (ds.MODEL_FILE.exists() and ds.BUILDINGS_FILE.exists()),
+@pytest.mark.skipif(not (ds.model_file("munich").exists() and ds.table("munich", "buildings").exists()),
                     reason="service 2 model not built (scripts/train_landlord.py)")
 def test_match_with_point():
     by_address = client.get("/match", params={"address": LEO}).json()

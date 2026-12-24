@@ -16,17 +16,19 @@ from pydantic import BaseModel, Field
 
 from . import data_source as ds
 from . import db, scoring, texts
+from .cities import CITIES, DEFAULT
 from .geocode import geocode, suggest
 from .weights import BUSINESS_TYPES, FACTORS
 
 # language of the texts in the answer: labels, reasons, tips, notes (texts.py)
 Lang = Literal["en", "de"]
+City = Literal[tuple(CITIES)]
 
 
-def _footer(lang: Lang) -> dict:
+def _footer(city: City, lang: Lang) -> dict:
     T = texts.TEXTS[lang]
     return {"sources": T["sources"], "disclaimer": T["disclaimer"],
-            "note": T["map_date"].format(date=texts.date(ds.map_date(), lang))}
+            "note": T["map_date"].format(date=texts.date(ds.map_date(city), lang))}
 
 
 def _reliability_note(t: str, lang: Lang) -> str | None:
@@ -65,21 +67,24 @@ def _check_type(t: str) -> None:
         raise _error(422, "unknown_type", f"Unknown type. Use one of: {', '.join(BUSINESS_TYPES)}")
 
 
-def _locate(address: str, lat: float | None = None, lon: float | None = None) -> dict:
-    """The point of an address: lat and lon if sent (a picked suggestion), else geocoded.
+def _locate(address: str, lat: float | None = None, lon: float | None = None, city: City = DEFAULT) -> dict:
+    """The point of an address and its city: lat and lon if sent (a picked suggestion), else geocoded.
+    An address without a town is looked up in "city".
     422 invalid_point, 404 not_found or outside, naming the address that failed."""
     if (lat is None) != (lon is None):
         raise _error(422, "invalid_point", "Send both lat and lon, or neither.", address=address)
     if lat is not None:
         loc = {"address": address, "lat": lat, "lon": lon}
     else:
-        loc = geocode(address)
+        loc = geocode(address, city)
     if loc is None:
         raise _error(404, "not_found", "We could not find this address. Check the spelling, or try one of the suggestions.",
                      address=address)
-    if not ds.in_area(loc["lat"], loc["lon"]):
-        raise _error(404, "outside", "This address is outside our Munich data area for now.", address=address)
-    return loc
+    found = ds.city_at(loc["lat"], loc["lon"])
+    if found is None:
+        names = " and ".join(c["name"]["en"] for c in CITIES.values())
+        raise _error(404, "outside", f"This address is outside our data area ({names}) for now.", address=address)
+    return {**loc, "city": found}
 
 
 def _places(places: list[dict]) -> list[dict]:
@@ -90,11 +95,11 @@ def _places(places: list[dict]) -> list[dict]:
 
 
 def _result(loc: dict, t: str, lang: Lang) -> dict:
-    ev = ds.evaluate(loc["lat"], loc["lon"], t)
+    ev = ds.evaluate(loc["lat"], loc["lon"], t, loc["city"])
     raw = ev["raw"]
     places = _places(ev["places"])
     return {
-        "address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "type": t, "label": texts.label(t, lang),
+        "address": loc["address"], "city": loc["city"], "lat": loc["lat"], "lon": loc["lon"], "type": t, "label": texts.label(t, lang),
         "radius_m": RADIUS_M,
         "score": ev["shown_score"],
         "percentile": round(ev["percentile"], 1),
@@ -108,13 +113,13 @@ def _result(loc: dict, t: str, lang: Lang) -> dict:
                    "competitors": raw["competition"]},
         "reasons": scoring.reasons(raw, ev["values"], t, lang),
         "places": places,
-        **_footer(lang),
+        **_footer(loc["city"], lang),
     }
 
 
-def _model() -> dict:
+def _model(city: City) -> dict:
     try:
-        return ds.landlord_model()
+        return ds.landlord_model(city)
     except ds.NotBuilt:
         raise _error(503, "model_not_built", "model not built yet")
 
@@ -140,19 +145,19 @@ def business_types(lang: Lang = "en") -> list[dict]:
 
 
 @app.get("/city")
-def city(response: Response, type: str = Query(...)) -> dict:
-    """The score of every reference square of Munich for one type, for the city picture on the start page."""
+def city_scores(response: Response, type: str = Query(...), city: City = DEFAULT) -> dict:
+    """The score of every reference square of a city for one type, for the city picture on the start page."""
     _check_type(type)
-    g = ds.grid()
+    g = ds.grid(city)
     response.headers["Cache-Control"] = "public, max-age=3600"      # changes only with new map data
-    return {"type": type, "step_m": 200, "lat": [round(float(v), 5) for v in g["lat"]],
-            "lon": [round(float(v), 5) for v in g["lon"]], "scores": ds.shown_square_scores(type)}
+    return {"type": type, "city": city, "step_m": 200, "lat": [round(float(v), 5) for v in g["lat"]],
+            "lon": [round(float(v), 5) for v in g["lon"]], "scores": ds.shown_square_scores(type, city)}
 
 
 @app.get("/suggest")
-def suggest_addresses(q: str = "") -> list[dict]:
-    """Address suggestions while typing (Photon, Munich only; the demo addresses if Photon fails)."""
-    return suggest(q)
+def suggest_addresses(q: str = "", city: City = DEFAULT) -> list[dict]:
+    """Address suggestions while typing (Photon, one city; the demo addresses if Photon fails)."""
+    return suggest(q, city)
 
 
 # lat and lon (optional, both or neither): the point of a picked suggestion, so the address is not looked up again
@@ -161,37 +166,38 @@ LON = Query(None, ge=-180, le=180)
 
 
 @app.get("/score")
-def score(address: str = Query(..., min_length=3), type: str = Query(...),
+def score(address: str = Query(..., min_length=3), type: str = Query(...), city: City = DEFAULT,
           lat: float | None = LAT, lon: float | None = LON, lang: Lang = "en") -> dict:
     _check_type(type)
+    loc = _locate(address, lat, lon, city)
     bins = [0] * (100 // BIN)                 # how many reference squares score 0-1, 2-3, ... 98-100
-    for s in ds.shown_square_scores(type):
+    for s in ds.shown_square_scores(type, loc["city"]):
         bins[min(s // BIN, len(bins) - 1)] += 1
-    return {**_result(_locate(address, lat, lon), type, lang), "distribution": bins}
+    return {**_result(loc, type, lang), "distribution": bins}
 
 
 @app.get("/previous-uses")
-def previous_uses(lang: Lang = "en") -> list[dict]:
+def previous_uses(city: City = DEFAULT, lang: Lang = "en") -> list[dict]:
     """Allowed values for previous_use in /match (the previous uses the model has learned)."""
-    cats = _model()["prev_categories"]
+    cats = _model(city)["prev_categories"]
     return [{"value": scoring.previous_use_key(c), "label": scoring.previous_use_label(c, lang)} for c in cats]
 
 
 @app.get("/match")
 def match(address: str = Query(..., min_length=3), previous_use: str = Query("none"),
-          lat: float | None = LAT, lon: float | None = LON, lang: Lang = "en") -> dict:
+          city: City = DEFAULT, lat: float | None = LAT, lon: float | None = LON, lang: Lang = "en") -> dict:
     """Empty-store ranking: the learned types ranked by their chance at this spot, plus the rare types."""
-    m = _model()
+    loc = _locate(address, lat, lon, city)
+    m = _model(loc["city"])
     cats = {scoring.previous_use_key(c): c for c in m["prev_categories"]}
     if previous_use not in cats:
         raise _error(422, "unknown_previous_use", f"Unknown previous_use. Use one of: {', '.join(cats)}")
-    loc = _locate(address, lat, lon)
     try:
-        res = ds.match(loc["lat"], loc["lon"], cats[previous_use], lang)
+        res = ds.match(loc["lat"], loc["lon"], cats[previous_use], lang, loc["city"])
     except ds.NotBuilt:
         raise _error(503, "model_not_built", "model not built yet")
     n = len(res["types"])
-    area = {t: ds.evaluate(loc["lat"], loc["lon"], t)["shown_score"] for t in BUSINESS_TYPES}
+    area = {t: ds.evaluate(loc["lat"], loc["lon"], t, loc["city"])["shown_score"] for t in BUSINESS_TYPES}
     ranking = []
     for t, chance in zip(res["types"], res["chance"]):
         vs = chance * n                                   # chance / (1 / number of learned types)
@@ -206,14 +212,14 @@ def match(address: str = Query(..., min_length=3), previous_use: str = Query("no
                 "levels": None if not b or b["levels"] != b["levels"] else int(b["levels"]),
                 "kind": b["kind"] if b else "none"}
     # for the map: shops, magnets and transit around the address; no competitors (no single type here)
-    places = _places(ds.area_places(loc["lat"], loc["lon"]))
+    places = _places(ds.area_places(loc["lat"], loc["lon"], city=loc["city"]))
     count = lambda key, value: sum(1 for p in places if p[key] == value)
     counts = {"shops": count("kind", "shop"), "magnets": count("kind", "magnet"),
               "stations": count("category", "station"), "bus_stops": count("type", "bus_stop"),
-              "residents": round(ds.evaluate(loc["lat"], loc["lon"], "cafe")["raw"]["residents"])}
-    return {"address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "previous_use": previous_use,
+              "residents": round(ds.evaluate(loc["lat"], loc["lon"], "cafe", loc["city"])["raw"]["residents"])}
+    return {"address": loc["address"], "city": loc["city"], "lat": loc["lat"], "lon": loc["lon"], "previous_use": previous_use,
             "building": building, "counts": counts, "ranking": ranking, "rare": rare, "places": places,
-            **_footer(lang)}
+            **_footer(loc["city"], lang)}
 
 
 class PointIn(BaseModel):
@@ -226,28 +232,32 @@ class PointIn(BaseModel):
 class CompareIn(BaseModel):
     addresses: list[str | PointIn] = Field(..., min_length=2, max_length=3)
     type: str
+    city: City = DEFAULT
 
 
 @app.post("/compare")
 def compare(body: CompareIn, lang: Lang = "en") -> dict:
-    """2 or 3 addresses side by side for one business type."""
+    """2 or 3 addresses of one city side by side for one business type."""
     _check_type(body.type)
-    locs = [_locate(a) if isinstance(a, str) else _locate(a.address, a.lat, a.lon) for a in body.addresses]
+    locs = [_locate(a, city=body.city) if isinstance(a, str) else _locate(a.address, a.lat, a.lon) for a in body.addresses]
+    for loc in locs:
+        if loc["city"] != locs[0]["city"]:          # a score only compares squares of one city
+            raise _error(422, "different_cities", "Compare addresses in the same city.", address=loc["address"])
     results = [_result(loc, body.type, lang) for loc in locs]
     best = max(results, key=lambda r: r["score"])
-    return {"type": body.type, "results": results, "best": best["address"]}
+    return {"type": body.type, "city": locs[0]["city"], "results": results, "best": best["address"]}
 
 
 @app.get("/heatmap")
 def heatmap(address: str = Query(..., min_length=3), type: str = Query(...),
-            radius_m: int = Query(600, ge=200, le=1000), lat: float | None = LAT, lon: float | None = LON) -> dict:
+            radius_m: int = Query(600, ge=200, le=1000), city: City = DEFAULT, lat: float | None = LAT, lon: float | None = LON) -> dict:
     """Area score of the reference squares (200 m) around the address, to show better spots nearby."""
     _check_type(type)
-    loc = _locate(address, lat, lon)
-    here = ds.evaluate(loc["lat"], loc["lon"], type)["shown_score"]
-    scores = ds.shown_square_scores(type)
+    loc = _locate(address, lat, lon, city)
+    here = ds.evaluate(loc["lat"], loc["lon"], type, loc["city"])["shown_score"]
+    scores = ds.shown_square_scores(type, loc["city"])
     cells = [{"lat": c["lat"], "lon": c["lon"], "dx": c["dx"], "dy": c["dy"], "score": scores[c["index"]]}
-             for c in ds.squares_near(loc["lat"], loc["lon"], radius_m)]
+             for c in ds.squares_near(loc["lat"], loc["lon"], radius_m, loc["city"])]
     better = None
     if cells:
         best = max(cells, key=lambda c: c["score"])
@@ -255,4 +265,4 @@ def heatmap(address: str = Query(..., min_length=3), type: str = Query(...),
             dist = round((best["dx"] ** 2 + best["dy"] ** 2) ** 0.5)
             better = {"score": best["score"], "distance_m": dist, "direction": _direction(best["dx"], best["dy"]),
                       "lat": best["lat"], "lon": best["lon"]}
-    return {"address": loc["address"], "type": type, "score_here": here, "step_m": 200, "cells": cells, "better": better}
+    return {"address": loc["address"], "city": loc["city"], "type": type, "score_here": here, "step_m": 200, "cells": cells, "better": better}
