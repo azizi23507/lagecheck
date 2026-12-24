@@ -9,7 +9,8 @@ const DELAY_MS = 300;
 // Address field with suggestions while typing (an ARIA combobox).
 // onChange(text, point): point is {lat, lon} of a picked suggestion, else null.
 // Picking a street (no house number yet) fills in the street and keeps suggesting.
-export default function AddressInput({ id, label, value, onChange, autoFocus }) {
+// sentence: without a visible label and icons, for use inside a sentence.
+export default function AddressInput({ id, label, value, onChange, sentence = false, placeholder = S.form.addressPlaceholder, describedBy }) {
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -76,10 +77,10 @@ export default function AddressInput({ id, label, value, onChange, autoFocus }) 
   }
 
   return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
+    <div className={sentence ? "field in-sentence" : "field"}>
+      <label htmlFor={id} className={sentence ? "visually-hidden" : undefined}>{label}</label>
       <div className="address-input">
-        <SearchIcon />
+        {!sentence && <SearchIcon />}
         <input
           id={id}
           type="text"
@@ -89,9 +90,11 @@ export default function AddressInput({ id, label, value, onChange, autoFocus }) 
           aria-controls={listId}
           aria-activedescendant={shown && active >= 0 ? `${id}-option-${active}` : undefined}
           value={value}
-          placeholder={S.form.addressPlaceholder}
+          style={sentence && value.length > 18 ? { fontSize: `${Math.max(0.5, 18 / value.length)}em` } : undefined}   // a long address stays readable
+          placeholder={placeholder}
+          aria-describedby={describedBy}
+          spellCheck={false}
           autoComplete="off"
-          autoFocus={autoFocus}
           onChange={(e) => {
             typed.current = true;
             onChange(e.target.value, null);
@@ -100,7 +103,7 @@ export default function AddressInput({ id, label, value, onChange, autoFocus }) 
           onFocus={() => items.length && setOpen(true)}
           onBlur={() => setOpen(false)}
         />
-        {value && (
+        {value && !sentence && (
           <button type="button" className="icon-button" aria-label={S.form.clear} onClick={() => onChange("", null)}>
             <CloseIcon />
           </button>

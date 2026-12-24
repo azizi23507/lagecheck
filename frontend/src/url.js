@@ -1,22 +1,25 @@
 // Each screen and result has its own URL, so results can be shared:
+//   /                                       home (also /check without an address)
 //   /check?address=...&type=cafe
-//   /compare?a=...&b=...&c=...&type=cafe
-//   /match?address=...&previous_use=none
-//   /report?address=...&type=cafe
+//   /match?address=...&previous_use=none    (without an address: only the form)
+//   /compare?a=...&b=...&c=...&type=cafe    (without addresses: only the form)
+//   /report?address=...&type=cafe           report for founders
+//   /report?address=...&previous_use=none   report for landlords
+//   /brokers /how /pricing /about /legal
 // A picked suggestion adds its point, "lat,lon": point=... (compare: pa, pb, pc), so the
 // backend does not look the address up again, also when the link is shared.
 // lang=en or lang=de keeps the language of a shared link.
 import { useEffect, useState } from "react";
 import { LANG } from "./lang.js";
 
-const SCREENS = ["check", "compare", "match", "report"];
+const SCREENS = ["home", "check", "match", "compare", "brokers", "how", "pricing", "about", "legal", "report"];
 
 function readRoute() {
   const name = window.location.pathname.replace(/^\/+|\/+$/g, "");
-  return {
-    screen: SCREENS.includes(name) ? name : "check",
-    params: Object.fromEntries(new URLSearchParams(window.location.search)),
-  };
+  const params = Object.fromEntries(new URLSearchParams(window.location.search));
+  let screen = SCREENS.includes(name) ? name : "home";
+  if (screen === "check" && !params.address) screen = "home";
+  return { screen, params };
 }
 
 export function pointParam(point) {
@@ -31,7 +34,7 @@ export function readPoint(text) {
 
 export function link(screen, params = {}) {
   const query = new URLSearchParams(Object.entries({ ...params, lang: LANG }).filter(([, v]) => v));
-  return `/${screen}?${query}`;
+  return `/${screen === "home" ? "" : screen}?${query}`;
 }
 
 export function navigate(screen, params = {}) {

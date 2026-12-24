@@ -1,7 +1,9 @@
-// Fails if strings.en.js and strings.de.js do not have the same texts: same keys, same kind of
+// Fails if strings.en.js and strings.de.js (and pages.en.js, pages.de.js) do not have the same texts: same keys, same kind of
 // value (text, list or function).   npm run check:strings
 import en, { PLURALS as pluralsEn } from "../src/strings.en.js";
 import de, { PLURALS as pluralsDe } from "../src/strings.de.js";
+import pagesEn from "../src/pages.en.js";
+import pagesDe from "../src/pages.de.js";
 
 // only one language needs these: English shows the OpenStreetMap value itself
 const ONE_SIDED = new Set(["otherPlaceTypes"]);
@@ -16,8 +18,8 @@ function shape(value, path = "", out = new Map()) {
   return out;
 }
 
-const a = shape({ ...en, PLURALS: pluralsEn });
-const b = shape({ ...de, PLURALS: pluralsDe });
+const a = shape({ ...en, PLURALS: pluralsEn, pages: pagesEn });
+const b = shape({ ...de, PLURALS: pluralsDe, pages: pagesDe });
 const problems = [];
 for (const key of new Set([...a.keys(), ...b.keys()])) {
   if (!b.has(key)) problems.push(`missing in German: ${key}`);

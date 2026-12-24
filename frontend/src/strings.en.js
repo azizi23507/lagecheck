@@ -3,16 +3,67 @@
 const S = {
   appName: "Lagecheck",
   description: "Lagecheck scores Munich addresses for small businesses, using open data.",
+  slogan: "find out what a location is worth to your business",
   skip: "Skip to content",
   result: "Result",
   language: "Language",
 
   modes: {
-    label: "Modes",
-    check: "Check address",
+    label: "Main menu",
+    home: "Find a location",
+    check: "Find a location",
+    match: "Fill an empty shop",
     compare: "Compare",
-    match: "Match empty shop",
+    brokers: "For brokers",
+    how: "How it works",
+    pricing: "Pricing",
+    about: "About",
+    legal: "Legal notice and privacy",
+    report: "Report",
   },
+  // the same tabs on a phone
+  modesShort: { home: "Location", match: "Empty shop", compare: "Compare", brokers: "Brokers" },
+
+  // a type inside a sentence: "I want to open a café", "for a café"
+  aType: {
+    cafe: "a café", bakery: "a bakery", fast_food: "a fast food place", hair_salon: "a hair salon",
+    restaurant: "a restaurant", bar: "a bar", pub: "a pub", ice_cream: "an ice cream shop", pharmacy: "a pharmacy",
+    supermarket: "a supermarket", kiosk: "a kiosk", convenience: "a convenience store", clothes: "a clothes shop",
+    beauty: "a beauty salon", florist: "a florist", optician: "an optician", bicycle: "a bicycle shop",
+    car_repair: "a car repair shop", butcher: "a butcher", chemist: "a drugstore", mobile_phone: "a mobile phone shop",
+    books: "a bookshop",
+  },
+
+  home: {
+    before: "I want to open",
+    after: "at",
+    placeholder: "Leopoldstraße 50",
+    button: "Check this address",
+    instead: "I have an empty shop instead",
+    examples: "Or try",
+    needAddress: "Enter a Munich address first.",
+    good: (type) => `of 6,108 areas in Munich score 75 or more for ${type}.`,
+    cityAlt: (n, type) => `3D picture of Munich: 6,108 areas, each as high as its score for ${type}. ${n} areas score 75 or more, most of them near the centre.`,
+    hover: (score, type) => `${score} points for ${type}`,
+    turn: "Drag to turn the city",
+    openTitle: "I want to open a shop",
+    openText: "One address, one business type: a score from 0 to 100, what it is built from, and better spots nearby.",
+    openButton: "Check an address",
+    shopTitle: "I have an empty shop",
+    shopText: "The types of business that could move in, ranked by their chance, with the reasons and a text for your listing.",
+    shopButton: "See who fits",
+    hundredTitle: "Of 100 new restaurants, cafés and bars, 36 are still open after five years",
+    hundredText: "Many things decide that. The location is the one you can't change once the lease is signed, and most people choose it by gut feeling.",
+    hundredSource: "Destatis, November 2025: new gastronomy companies in Germany",
+    hundredAlt: "100 small shops, 36 of them open",
+    testTitle: "We tested it on what really opened",
+    testText: "We took shops in Munich where one business was replaced by a different one since 2020, and asked our model which types fit best. How often was the right one in the top 3?",
+    testLink: "How it works, and where it fails",
+    priceTitle: "Everything is free while we test it",
+    priceText: "Lagecheck is a student project. We have planned prices for later, but nothing is for sale yet.",
+    priceLink: "See the planned prices",
+  },
+  test: { us: "Lagecheck", guess: "Always naming the three most common types", chance: "Pure chance" },
 
   form: {
     address: "Address in Munich",
@@ -21,9 +72,9 @@ const S = {
     lessReliable: "less reliable",
     previousUse: "Previous use",
     noPreviousUse: "No known previous use",
-    checkButton: "Check address",
+    checkButton: "Check",
     compareButton: "Compare addresses",
-    matchButton: "Rank business types",
+    matchButton: "See who fits",
     addAddress: "Add a third address",
     removeAddress: "Remove this address",
     clear: "Clear address",
@@ -40,39 +91,33 @@ const S = {
   exampleShort: (a) => a.replace(", München", ""),
 
   start: {
-    checkTitle: "Check an address",
-    checkText: "Enter a Munich address and a business type. Lagecheck shows how the area scores for it and what the score is based on.",
-    compareTitle: "Compare addresses",
-    compareText: "Enter two or three Munich addresses and one business type to see their scores side by side.",
-    matchTitle: "Match an empty shop",
-    matchText: "Enter the address of an empty shop. Lagecheck ranks the business types that opened most often in places like it.",
-    tryExample: "Try an example:",
+    matchTitle: "My shop is empty. Who fits?",
+    matchText: "Enter the address. Lagecheck ranks the types of business that opened most often in places like it.",
+    compareTitle: "Which address is better?",
+    compareText: "Enter two or three Munich addresses and one business type.",
+    tryExample: "Or try",
+    compareExample: "Try it with three example addresses",
   },
 
   factors: {
-    shops: "Shops",
+    shops: "Shops nearby",
+    transit: "Public transport",
     residents: "Residents",
     magnets: "Schools and offices",
-    transit: "Transit",
     competition: "Low competition",   // few points = many competitors
-  },
-  factorHelp: {
-    shops: "Shops and restaurants within 200 m",
-    residents: "Residents within 500 m",
-    magnets: "Schools, universities, supermarkets and offices within 500 m",
-    transit: "Rail stations within 600 m and bus stops within 300 m",
-    competition: "Same type within 300 m (fewer gives more points)",
   },
 
   score: {
-    outOf: (label) => `Area score for ${article(label)} ${label.toLowerCase()}, out of 100`,
-    barLabel: "Points per factor",
-    // shown under every score: what the number means and what it does not
+    points: "of 100 points",
+    higherThan: (p, type) => `Higher than ${Math.min(99, Math.floor(p))}% of Munich for ${type}.`,
+    // shown with every score: what the number means and what it does not
     context: "Compared with all areas of Munich. Not a chance of success.",
-    rest: "Not reached",
-    // share of Munich reference squares with a lower score; never "100%"
-    higherThan: (p) => `Higher than ${Math.min(99, Math.floor(p))}% of Munich`,
     reliabilityNote: (note) => capitalise(note) + ".",
+    builtFrom: "What the score is built from",
+    tapHint: "Tap a storey to see it on the map.",
+    towerAlt: (score) => `The score as a tower: ${score} of 100 points`,
+    distributionAlt: (score) => `All 6,108 areas of Munich by score. This address has ${score} points.`,
+    distribution: "All areas of Munich, by score",
   },
 
   reasons: {
@@ -82,20 +127,18 @@ const S = {
   },
 
   counts: {
-    title: "Counted around the address",
-    shops: "Shops and restaurants within 200 m",
-    residents: "Residents within 500 m",
-    magnets: "Schools, universities, supermarkets and offices within 500 m",
-    busStops: "Bus stops within 300 m",
-    stations: "Rail stations within 600 m",
-    competitors: (plural) => `${capitalise(plural)} within 300 m`,
+    shops: (n) => `${n === 1 ? "1 shop or restaurant" : `${num(n)} shops and restaurants`} within 200 m`,
+    residents: (n) => `${num(n)} people live within 500 m`,
+    magnets: (n) => `${num(n)} schools, universities, supermarkets and offices within 500 m`,
+    transit: (stations, stops) =>
+      `${stations === 1 ? "1 station" : `${stations || "No"} stations`} within 600 m, ${stops === 1 ? "1 bus stop" : `${stops || "no"} bus stops`} within 300 m`,
+    competitors: (n, plural) => `${n ? `${n} of the same type` : `No ${plural}`} within 300 m`,
   },
 
   better: {
     title: "Better spots nearby",
-    intro: (here) => `Squares of 200 m within 600 m that score higher than this address (${here}).`,
-    none: "No square within 600 m scores higher than this address.",
-    row: (score, distance, direction) => `${score} points, ${distance} m ${direction}`,
+    none: "No area within 600 m scores higher than this address.",
+    row: (more, distance, direction) => `${more} ${more === 1 ? "point" : "points"} more, ${distance} m ${direction}`,
     show: "Show on map",
   },
 
@@ -109,56 +152,107 @@ const S = {
     sbahn: "S-Bahn stations, within 600 m",
     busStops: "Bus stops, within 300 m",
     magnets: "Schools, universities, supermarkets, offices, within 500 m",
-    ring200: "200 m: shops",
-    ring500: "500 m: residents, schools, offices",
-    better: "Squares that score higher",
+    ring: (m) => `${m} m around the address`,
+    better: "Areas that score higher",
   },
 
   report: {
-    open: "Open report",
+    offerTitle: "Take it to the bank or the landlord",
+    offerText: "The report has the score, every competitor by name, better spots and the evidence, on two pages.",
+    open: "Open the report",
+    shopOfferTitle: "Show it to the owner",
+    shopOfferText: "The report has the full ranking with the reasons, the building and the text for the listing, on two pages.",
     print: "Print or save as PDF",
     title: "Location report",
-    back: "Back to the map",
+    shopTitle: "Empty shop report",
+    back: "Back to the result",
     printed: (date) => `Created ${date}`,
-    mapAlt: (address) => `Map of the area around ${address}`,
+    mapAlt: (address) => `3D map of the area around ${address}`,
+    headline: (type, address) => `${capitalise(type)} at ${address}`,
+    shopHeadline: (address) => `Who fits into ${address}?`,
+    factors: "The five factors",
+    competitors: "Competitors within 300 m",
+    noCompetitors: "None on the map.",
+    noName: "Without a name on the map",
+    moreCompetitors: (n) => `and ${n} more`,
+    others: "What else fits here",
+    othersNote: "Chance that this type opens here, if the previous use is not known.",
+    evidence: "How far to trust it",
+    evidenceText: "The score compares this address with 6,108 areas of Munich. In our tests, new shops really did open more often where the score is high. It knows nothing about your rent, your concept or the people who walk past.",
+    shopEvidenceText: "The ranking learned from 4,449 openings in Munich since 2020. In our test, the type that really opened was in the top 3 for 50% of the shops. Always naming the three most common types gives 39%.",
   },
 
   compare: {
-    title: (label) => `${label}: scores side by side`,
-    factorColumn: "Factor",
-    score: "Area score",
-    highest: (letter, score) => `${letter} has the highest score (${score}).`,
-    tie: (letters, score) => `${list(letters)} share the highest score (${score}).`,
+    ahead: (address, gap) => `${address} is ${gap} points ahead`,
     // scores this close say the same about the areas
-    equal: (items) => `${list(items.map((i) => `${i.letter} (${i.score})`))} are practically equal.`,
+    level: (addresses) => `${list(addresses)} are practically level`,
+    question: (type) => `Scores for ${type}, out of 100`,
+    factorColumn: "Points per factor",
     // why an address scores less: the factor with the largest gap to the best address
     difference: (d) =>
       `${d.letter} scores ${d.gap} points less than ${d.best}. Biggest difference: ${S.compare.factor[d.factor]}, ${d.points} instead of ${d.bestPoints} points.`,
-    factor: { shops: "shops", residents: "residents", magnets: "schools and offices", transit: "transit", competition: "competition" },
+    factor: { shops: "shops", residents: "residents", magnets: "schools and offices", transit: "public transport", competition: "competition" },
     onMap: "On the map",
-    showOnMap: (letter, address) => `Show ${letter}, ${address}, on the map`,
+    showOnMap: (letter, address) => `${letter}: show ${address} on the map`,
+    open: "Open this result",
+    change: "Change the addresses",
+    higher: "Higher than",
+    higherShare: (p) => `${Math.min(99, Math.floor(p))}% of Munich`,
   },
 
   match: {
+    toLet: "To let",
+    signAlt: (sign) => `Shop front with the sign ${sign}`,
     building: "Building",
     buildingText: (b) => {
       if (b.kind === "none") return "No building outline found at this address.";
       const parts = [`${capitalise(b.kind)} building`];
-      if (b.area_m2) parts.push(`${b.area_m2.toLocaleString("en")} m² outline`);
+      if (b.area_m2) parts.push(`${num(b.area_m2)} m² outline`);
       if (b.levels) parts.push(`${b.levels} ${b.levels === 1 ? "level" : "levels"}`);
       return parts.join(", ");
     },
     previousUse: (label) => `Previous use: ${label}`,
-    rankingTitle: "Business types ranked by chance of opening here",
-    rankingNote: "Based on what opened in similar places in Munich since 2020. Chances add up to 100%.",
+    chance: (label, chance) => `${label}: ${chance} chance`,
+    times: (n) => `${n} times the average type.`,
+    areaScore: (n) => `Area score ${n} of 100.`,
+    rankingTitle: "All types, ranked",
+    rankingNote: "Chance that this type opens here, learned from openings in Munich since 2020. Tap a type to put it on the sign. The line marks the average.",
     col: { type: "Type", chance: "Chance", vsAverage: "vs. average", fit: "Fit", areaScore: "Area score", reasons: "Reasons" },
-    rareTitle: "Too few openings to learn",
-    rareNote: "These types opened too rarely in Munich since 2020 to rank them. Their area score still applies.",
-    rareCol: { type: "Type", areaScore: "Area score" },
-    fit: { strong: "Strong", good: "Good", medium: "Medium", weak: "Weak" },
+    rareTitle: "Too rare to rank",
+    rareNote: "These types opened too rarely in Munich since 2020 to learn from. Their area score still applies.",
+    fit: { strong: "Strong fit", good: "Good fit", medium: "Medium fit", weak: "Weak fit" },
     noReasons: "No single factor stands out",
-    showAll: (n) => `Show all ${n} types`,
-    showTop: (n) => `Show only the top ${n}`,
+    listingTitle: "Text for your listing",
+    listing: (d) =>
+      `Shop to let at ${d.address}. The location suits ${d.types[0]}, ${d.types[1]} or ${d.types[2]}: ${num(d.shops)} shops and restaurants within 200 m, ${num(d.residents)} residents within 500 m.${d.station ? ` ${d.station.kind} ${d.station.name} is a ${d.station.walk} min walk.` : ""}`,
+    copy: "Copy the text",
+    copied: "Copied",
+  },
+
+  brokers: {
+    title: "Every empty shop, with its best tenants",
+    example: "This is an example with our demo addresses. Add your first shop to start your own list.",
+    own: (n, max) => `${n} of ${max} shops. The list stays in this browser.`,
+    add: "Add a shop",
+    addButton: "Add",
+    full: (max) => `The list is full. ${max} shops fit in this test version.`,
+    open: "Open",
+    remove: (address) => `Remove ${address} from the list`,
+    removeShort: "Remove",
+    csv: "Download as a table (CSV)",
+    reset: "Delete my list",
+    empty: "Your list is empty.",
+    plans: "What brokers would pay later",
+    plansText: "79 € a month for 10 shops or 149 € a month for 40 shops. Nothing is for sale yet: use it for free while we test.",
+    plansLink: "Work out what it would cost",
+  },
+
+  footer: {
+    promise: "A decision aid, not a guarantee of success.",
+    use: "Use it",
+    more: "Know more",
+    data: "Data",
+    code: "Code on GitHub",
   },
 
   states: {
@@ -182,6 +276,7 @@ const S = {
     osm: "© OpenStreetMap contributors",
     zensus: "Zensus 2022: Destatis",
     mapDate: "Map data as of 17 Dec 2026",
+    tiles: "Map picture: OpenFreeMap © OpenMapTiles",
     disclaimer: "Estimate based on public data, no guarantee of business success.",
   },
 
@@ -213,7 +308,12 @@ const S = {
     "Map.Title": "Map",
     "NavigationControl.ZoomIn": "Zoom in",
     "NavigationControl.ZoomOut": "Zoom out",
+    "NavigationControl.ResetBearing": "Drag to turn the map, click to face north",
+    "CooperativeGesturesHandler.WindowsHelpText": "Use Ctrl + scroll to zoom the map",
+    "CooperativeGesturesHandler.MacHelpText": "Use ⌘ + scroll to zoom the map",
+    "CooperativeGesturesHandler.MobileHelpText": "Use two fingers to move the map",
   },
+  mapView: { above: "From above", tilted: "3D view" },
 };
 
 // Plural names for the competitor lines (the API sends the singular label only).
@@ -226,6 +326,8 @@ export const PLURALS = {
   mobile_phone: "mobile phone shops", books: "bookshops",
 };
 
+const num = (n) => n.toLocaleString("en-GB");
+
 function capitalise(s) {
   return s ? s[0].toUpperCase() + s.slice(1) : s;
 }
@@ -233,10 +335,6 @@ function capitalise(s) {
 // "A", "A and B", "A, B and C"
 function list(items) {
   return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-}
-
-function article(label) {
-  return /^[aeiou]/i.test(label) ? "an" : "a";
 }
 
 export default S;

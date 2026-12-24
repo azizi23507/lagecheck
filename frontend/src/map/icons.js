@@ -55,10 +55,15 @@ export function iconOf(type) {
 // (restaurant, shop, ...), so ours get a prefix.
 export const mapIcon = (name) => `lc-${name}`;
 
-// The icon as inline SVG markup in white (for the legend).
-export function iconMarkup(name) {
+// The icon as inline SVG markup (white for the legend).
+export function iconMarkup(name, colour = "#fff") {
   if (name.startsWith("letter-")) return `<span class="marker-letter" aria-hidden="true">${name.slice(7)}</span>`;
-  return SVG[name].replace(/<\?xml[^>]*>/, "").replace("<svg", '<svg fill="#fff" aria-hidden="true" focusable="false"');
+  return SVG[name].replace(/<\?xml[^>]*>/, "").replace("<svg", `<svg fill="${colour}" aria-hidden="true" focusable="false"`);
+}
+
+// The path data of an icon, to draw it inside another SVG.
+export function iconPaths(name) {
+  return [...SVG[name].matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((m) => m[1].replace(/&#x[0-9a-f]+;/gi, " "));   // line breaks in the file
 }
 
 const PX = 13;     // icon size on the map in CSS pixels
@@ -88,11 +93,11 @@ function addImage(map, name, draw) {
 
 // Adds every icon to the map as an SDF image (one colour, set by icon-color in the layer).
 export async function addIcons(map) {
-  // the letters in Barlow (self-hosted), like the rest of the app
-  await document.fonts.load(`600 ${PX * RATIO}px Barlow`).catch(() => {});
+  // the letters in Archivo (self-hosted), like the rest of the app
+  await document.fonts.load(`700 ${PX * RATIO}px 'Archivo Variable'`).catch(() => {});
   for (const letter of LETTERS) {
     addImage(map, `letter-${letter}`, (ctx, size) => {
-      ctx.font = `600 ${Math.round(size * 1.05)}px Barlow, sans-serif`;
+      ctx.font = `700 ${Math.round(size)}px 'Archivo Variable', sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#000";

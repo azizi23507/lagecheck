@@ -1,60 +1,41 @@
-/* Design tokens. Colours were checked for colour blindness (Machado simulation):
-   the factor colours stay at least delta E 17 apart in all four views. */
+/* Design tokens. The names of the colours come from a sunny day in Munich: sky for people who
+   look for a place, sun for people who have an empty one, spring for the comparison. */
 :root {
-  /* surfaces and text */
-  --paper: #f1f2ef;
-  --panel: #ffffff;
-  --ink: #1d2430;
-  --muted: #5f6875;
-  --line: #d8dbe0;
-  --control-edge: #b6bcc5;   /* input and button borders */
-  --placeholder: #6b737e;     /* 4.8:1 on white */
-  --skeleton: #e6e8e4;
+  color-scheme: light;
+  /* fields of colour; text on all of them is ink (at least 5:1) */
+  --sky: #58b7e3;
+  --sun: #ffcf33;
+  --spring: #a9d467;
+  --orange: #f29100;
+  --silver: #e4ece6;
+  --white: #ffffff;
 
-  /* Lagecheck (from the logo) */
-  --brand: #1a8c8c;       /* pin, score number, focus ring, active mode: large or non-text use only */
-  --brand-dark: #0f4c5c;  /* links and small brand text (9.5:1 on white) */
-  --brand-darker: #0b3a47;   /* primary button hover */
+  /* text and lines */
+  --ink: #0d2236;
+  --ink-hover: #1f4468;
+  --soft: #41566b;       /* small text on white (7.5:1) */
+  --line: #d3dcd9;
+  --edge: #6d7f8c;       /* borders of fields (at least 3:1 on white) */
+  --error: #b3261e;
 
-  /* factors: same colour on the map, in the bar and in the legend */
-  --shops: #d9921c;
-  --shops-edge: #8a5a0b;  /* outline for shop dots: ochre alone is too light on the map paper */
-  --residents: #8c6d5a;
-  --magnets: #8a7a9a;         /* grey-violet: green is the S-Bahn on the map */
-  --transit: #3a4a63;
-  --competition: #6f3b3a;     /* factor bar: muted, so it does not read as a warning */
-  --competitor-map: #c0392b;  /* competitor markers on the map only */
-  /* map markers (white icon inside, at least 3:1; colour-blind checked). MapLibre needs them as hex: src/map/markers.js */
-  --marker-food: #b8770f;     /* food and drink */
-  --marker-shop: #6b4708;     /* other shops and services */
-  --marker-magnet: #7a6a8a;   /* schools, universities, supermarkets, offices */
-  --marker-ubahn: #1f5fad;    /* U-Bahn, white U */
-  --marker-sbahn: #3a8a3e;    /* S-Bahn, white S */
-  --error-rule: #c0392b;
+  /* the five factors: storeys of the tower, circles on the map (as hex values: src/factors.js) */
+  --shops: #f29100;
+  --transit: #1f6fc4;
+  --residents: #7ab51d;
+  --magnets: #8b3fa0;
+  --competition: #e0503c;
 
-  /* type */
-  --font: "Barlow", system-ui, sans-serif;
-  --font-condensed: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
-  --text-map: 12px;   /* map labels and attribution only */
+  --font: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
   --text-s: 14px;
   --text-m: 16px;
-  --text-l: 20px;
-  --text-xl: 28px;
-  --text-score: 56px;
+  --text-l: 18px;
+  --text-huge: clamp(30px, 3.5vw, 50px);
+  --text-hero: clamp(34px, 4.4vw, 64px);
 
-  /* spacing */
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 24px;
-  --s6: 32px;
-  --s7: 48px;
-
-  /* layout */
-  --bar-height: 56px;
-  --panel-width: 420px;
-  --panel-wide: 640px;
-  --radius: 4px;
-  --search-shadow: 0 1px 3px rgba(29, 36, 48, 0.18);
+  --top: 68px;           /* height of the top bar */
+  --side: 460px;         /* width of the result next to the map */
+  --edge-space: 28px;    /* space at the sides of the page */
+}
+@media (max-width: 860px) {
+  :root { --top: 104px; --edge-space: 16px; }
 }

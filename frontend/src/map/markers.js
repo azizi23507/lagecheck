@@ -2,17 +2,19 @@
 import S from "../strings.js";
 import { iconOf, mapIcon } from "./icons.js";
 
-// Marker colours (the same as in tokens.css; MapLibre needs them here as hex). Darker than the factor bar colours where needed, so the white
-// icon has at least 3:1 contrast; checked for protan, deutan and tritan colour blindness.
+// Marker colours: the colour of their factor (factors.js). The icon inside is white, or dark on the light
+// circles, so it always has at least 3:1 contrast. U-Bahn, S-Bahn and bus have their own colours.
 export const COLOURS = {
-  food: "#b8770f",        // food and drink: ochre
-  shops: "#6b4708",       // other shops and services: darker ochre
-  competitors: "#c0392b", // competitors of the chosen type: brick red, larger, white ring
+  food: "#f29100",        // food and drink: orange
+  shops: "#ffbf66",       // other shops and services: light orange
+  competitors: "#d0402c", // competitors of the chosen type: red, larger
   ubahn: "#1f5fad",       // U-Bahn: blue, white U
-  sbahn: "#3a8a3e",       // S-Bahn: green, white S
-  busStops: "#3a4a63",    // bus stops: slate (transit)
-  magnets: "#7a6a8a",     // schools, universities, supermarkets, offices: grey-violet
+  sbahn: "#2f8038",       // S-Bahn: green, white S
+  busStops: "#3a4a63",    // bus stops: slate
+  magnets: "#8b3fa0",     // schools, universities, supermarkets, offices: purple
 };
+const INK = "#0d2236";
+export const ICON_COLOURS = { food: INK, shops: INK };       // all others: white
 
 // Legend lines and map layers, in legend order. "on": shown at the start (all are; the legend switches them).
 // icon: the legend icon (competitors use the icon of the chosen type).
@@ -80,6 +82,7 @@ export function addMarkerLayers(map, font) {
       paint: {
         "circle-radius": ["step", ["zoom"], small, ICON_ZOOM, big],
         "circle-color": COLOURS[id],
+        "circle-pitch-scale": "viewport",
         "circle-stroke-color": "#ffffff",
         "circle-stroke-width": ["step", ["zoom"], competitor ? 1.5 : 1, ICON_ZOOM, competitor ? 2.5 : 1.5],
       },
@@ -97,7 +100,7 @@ export function addMarkerLayers(map, font) {
         "text-offset": [0, 1.0],
         "text-max-width": 9,
       },
-      paint: { "text-color": "#1d2430", "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
+      paint: { "text-color": INK, "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
     });
   }
   for (const id of DRAW_ORDER) {
@@ -110,7 +113,7 @@ export function addMarkerLayers(map, font) {
         "icon-allow-overlap": true,          // every circle keeps its icon
         "icon-ignore-placement": false,      // icons keep names from covering them
       },
-      paint: { "icon-color": "#ffffff" },
+      paint: { "icon-color": ICON_COLOURS[id] || "#ffffff" },
     });
   }
 }

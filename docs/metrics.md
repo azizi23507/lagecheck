@@ -13,6 +13,24 @@ Measured on 23 Dec 2026 on the live app, https://getlagecheck.duckdns.org, befor
 
 All requests used our saved demo addresses. This was not a load test: the numbers say nothing about many users at the same time. They come from one computer and one internet connection, so other places will see other times.
 
+## New design (24 Dec 2026)
+
+The app got a new design with a 3D city on the home page, a 3D map and more pages. **Everything below this section is from before the new design**, on the live app. The new version was measured in local Docker with the same tools, so small differences to the live numbers say little. We repeat the full measurement on live after the release.
+
+| Slowed-down phone, median of 3 runs | Old design (live) | New design (local Docker) |
+|---|---|---|
+| Performance score: start / result | 85 / 67 | 85 / 70 |
+| LCP: start / result | 3.2 s / 4.5 s | 3.3 s / 4.2 s |
+| TBT: start / result | 97 / 483 ms | 93 / 357 ms |
+| CLS: start / result | 0 / 0 | 0 / 0 |
+| Main script, with gzip | 94 kB | 111 kB |
+
+- "Start" is now the home page with the 3D city. The first version of it had a score of only 60: the page jumped when the font arrived (CLS 0.18), and the browser laid out the whole long page at once (TBT 607 ms). Now the font loads early, the lower sections are laid out when they come near the screen, and the picture with 100 shops is one drawing instead of 100.
+- The space for a result is now kept free on all screens, so nothing jumps when it arrives.
+- **Accessibility:** axe finds no problems on 13 pages (home, all tools, both reports and the information pages), each at 1440 px in English and at 375 px in German.
+- **Keyboard only:** the whole flow works, with a visible focus at all 19 stops. From the top of the home page it is 12 × Tab to the business type, then one each to the address and the button. That is more than before (8 × Tab to the address), because the navigation has more links; "Skip to content" jumps over them. The result needs 5 × Tab.
+- **Without WebGL** the pages still work: the city, the tower and the map are missing, but the score, the reasons and the numbers are there.
+
 ## Before and after
 
 | | Before | After the three fixes | Phones: map starts with the result | Phones: result before the map |

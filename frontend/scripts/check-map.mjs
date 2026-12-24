@@ -1,6 +1,6 @@
 // Checks the built app in a real browser, for example the Docker app (nginx):
-// the map must draw something and the console must stay free of errors, in English and German.
-// Fails (exit code 1) if the map canvas stays empty or the console shows an error.
+// the map must draw something, the 3D city on the home page must appear and the console must stay
+// free of errors, in English and German. Fails (exit code 1) if not.
 //   npm run check:map                   BASE_URL=http://localhost:5173 by default
 import { chromium } from "@playwright/test";
 
@@ -69,8 +69,23 @@ async function check(browser, lang) {
   return !failed;
 }
 
+// The home page: the city canvas sets data-drawn="yes" once WebGL and the scores of /city are there.
+async function checkHome(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(`${BASE}/?lang=en`, { waitUntil: "load" });
+  const drawn = await page.locator('.city-view canvas[data-drawn="yes"]').waitFor({ timeout: WAIT_MS }).then(() => true, () => false);
+  await page.close();
+  if (!drawn) console.error("FAIL (home): the city did not appear");
+  for (const e of errors) console.error("FAIL (home): console error: " + e.slice(0, 300));
+  if (drawn && !errors.length) console.log("ok (home): the city appears, no console errors");
+  return drawn && !errors.length;
+}
+
 // On Windows the headless browser draws WebGL through the GPU (as in screenshots.mjs).
 const browser = await chromium.launch({ args: process.platform === "win32" ? ["--enable-gpu", "--use-angle=d3d11"] : [] });
-const results = [await check(browser, "en"), await check(browser, "de")];
+const results = [await check(browser, "en"), await check(browser, "de"), await checkHome(browser)];
 await browser.close();
 process.exit(results.every(Boolean) ? 0 : 1);

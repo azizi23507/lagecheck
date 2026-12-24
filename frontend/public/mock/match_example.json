@@ -8,6 +8,13 @@
     "levels": 4,
     "kind": "residential"
   },
+  "counts": {
+    "shops": 73,
+    "magnets": 65,
+    "stations": 2,
+    "bus_stops": 8,
+    "residents": 7710
+  },
   "ranking": [
     {
       "type": "restaurant",

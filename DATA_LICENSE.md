@@ -35,6 +35,10 @@ Used for residents per 100 m grid cell. Changed by us: cut to the Munich area an
 
 Only used in one comparison test, `analysis/final_landlord_test_v2_official.py`. The app does not use this data and it is not in this repository, only the test result is.
 
+## Survival of new businesses (one figure)
+
+The home page quotes one figure of the Statistisches Bundesamt (Destatis), published in November 2025: of 100 new gastronomy companies in Germany, 36 still exist after five years. It is text only; no Destatis table is in this repository.
+
 ## Planned, not used yet
 
 Timetables (GTFS from MVV or gtfs.de) and the open data of the city of Munich are mentioned in the documentation as next steps. No such data is in the app or in this repository. Their licences must be checked and added here before they are used.

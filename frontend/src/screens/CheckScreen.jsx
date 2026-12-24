@@ -2,31 +2,36 @@ import { useEffect, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
+import CityBackdrop from "../city/CityBackdrop.jsx";
 import MapView, { scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
-import TypeSelect from "../components/TypeSelect.jsx";
-import ScoreBlock from "../components/ScoreBlock.jsx";
-import Reasons from "../components/Reasons.jsx";
-import Counts from "../components/Counts.jsx";
 import BetterSpots, { betterSquares } from "../components/BetterSpots.jsx";
+import Histogram from "../components/Histogram.jsx";
+import Link from "../components/Link.jsx";
+import Reasons from "../components/Reasons.jsx";
 import Sources from "../components/Sources.jsx";
-import { ErrorBlock, Skeleton, StartBlock } from "../components/StateBlock.jsx";
+import Storeys from "../components/Storeys.jsx";
+import Tower from "../components/Tower.jsx";
+import TypeSelect from "../components/TypeSelect.jsx";
+import { ErrorBlock, Skeleton } from "../components/StateBlock.jsx";
 
 export default function CheckScreen({ params, types }) {
   const type = params.type || "cafe";
-  const [address, setAddress] = useState(params.address || "");
+  const [address, setAddress] = useState(params.address);
   const [point, setPoint] = useState(() => readPoint(params.point));
   const [chosen, setChosen] = useState(type);
   const [focus, setFocus] = useState(null);
+  const [factor, setFactor] = useState(null);      // the storey someone tapped
 
   useEffect(() => {
-    setAddress(params.address || "");
+    setAddress(params.address);
     setPoint(readPoint(params.point));
-    setChosen(params.type || "cafe");
+    setChosen(type);
     setFocus(null);
-  }, [params.address, params.point, params.type]);
+    setFactor(null);
+  }, [params.address, params.point, type]);
 
-  const key = params.address ? `${params.address}|${params.point || ""}|${type}` : null;
+  const key = `${params.address}|${params.point || ""}|${type}`;
   const score = useLoad(() => api.score(params.address, type, readPoint(params.point)), key);
   const heat = useLoad(() => api.heatmap(params.address, type, readPoint(params.point)), key);
   const r = score.data;
@@ -37,7 +42,7 @@ export default function CheckScreen({ params, types }) {
   }
 
   return (
-    <main className="screen">
+    <main className="tool sky">
       <h1 className="visually-hidden">{S.modes.check}</h1>
       <form className="search" onSubmit={submit}>
         <AddressInput id="address" label={S.form.address} value={address}
@@ -49,46 +54,54 @@ export default function CheckScreen({ params, types }) {
       </form>
 
       <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
-        {!params.address && (
-          <StartBlock
-            title={S.start.checkTitle}
-            text={S.start.checkText}
-            onExample={(a) => navigate("check", { address: a, type: chosen })}
-          />
-        )}
         {score.loading && <Skeleton />}
         {score.error && <ErrorBlock error={score.error} onRetry={score.retry} />}
         {r && (
           <div className="result" key={key}>
-            <header className="result-head">
-              <h2>{r.address}</h2>
-              <p className="muted">{r.label}</p>
-              <button type="button" className="link phone-only" onClick={scrollToMap}>{S.better.show}</button>
+            <header className="score-head">
+              <p className="score">
+                <strong className="score-number">{r.score}</strong>
+                <span>{S.score.points}</span>
+              </p>
+              <p className="score-place">{S.score.higherThan(r.percentile, S.aType[r.type])}</p>
+              <Histogram bins={r.distribution} score={r.score} />
+              <p className="score-context">{S.score.context}</p>
+              {r.reliability_note && <p className="score-note">{S.score.reliabilityNote(r.reliability_note)}</p>}
             </header>
-            <ScoreBlock result={r} />
-            <Reasons reasons={r.reasons} />
-            <Counts result={r} />
-            <BetterSpots heat={heat.data} onShow={(s) => { setFocus(s); scrollToMap(); }} />
-            <p>
-              <button type="button" className="secondary" onClick={() => navigate("report", { address: params.address, point: params.point, type })}>
-                {S.report.open}
-              </button>
-            </p>
+            <div className="panel-body">
+              <h2>{S.score.builtFrom}</h2>
+              <p className="muted">{S.score.tapHint}</p>
+              <Storeys result={r} picked={factor} onPick={(f) => { setFactor(f); if (f) scrollToMap(); }} />
+              <Reasons reasons={r.reasons} />
+              <BetterSpots heat={heat.data} onShow={(s) => { setFocus(s); scrollToMap(); }} />
+            </div>
+            <section className="offer">
+              <Tower points={r.points} score={r.score} />
+              <div>
+                <h2>{S.report.offerTitle}</h2>
+                <p>{S.report.offerText}</p>
+                <Link className="button" to="report" params={{ address: params.address, point: params.point, type }}>{S.report.open}</Link>
+              </div>
+            </section>
           </div>
         )}
         <Sources disclaimer={r?.disclaimer} />
       </aside>
 
-      <div className="map-area">
-        <MapView
-          label={S.legend.title}
-          pins={r ? [{ lat: r.lat, lon: r.lon, title: r.address }] : []}
-          places={r ? r.places : null}
-          type={type}
-          rings={r ? { lat: r.lat, lon: r.lon } : null}
-          squares={r ? betterSquares(heat.data) : []}
-          focus={focus}
-        />
+      <div className={r ? "map-area" : "map-area no-map"}>
+        {score.error && <CityBackdrop type={type} />}
+        {r && (
+          <MapView
+            label={S.legend.title}
+            centre={{ lat: r.lat, lon: r.lon }}
+            points={r.points}
+            factor={factor}
+            places={r.places}
+            type={type}
+            squares={betterSquares(heat.data)}
+            focus={focus}
+          />
+        )}
       </div>
     </main>
   );

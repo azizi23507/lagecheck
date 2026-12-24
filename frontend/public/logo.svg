@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 120" width="470" height="120">
-  <path d="M60 8C38.5 8 22 24.3 22 45.2c0 27.6 31.8 59.6 35.4 63.1a3.7 3.7 0 0 0 5.2 0C66.2 104.8 98 72.8 98 45.2 98 24.3 81.5 8 60 8z" fill="#0F4C5C"/>
-  <path d="M42 46.5l12.5 12.5L79 34.5" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="116" y="78" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#0F4C5C" letter-spacing="-1">Lage<tspan fill="#1A8C8C">check</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64" role="img" aria-label="Lagecheck">
+  <path d="M6 6h18v34h26v18H6z" fill="#0d2236"/>
+  <path d="M32 14h18v18H32z" fill="#f29100"/>
+  <text x="68" y="48" font-family="Archivo, Arial, Helvetica, sans-serif" font-size="44" font-weight="750" letter-spacing="-1.2" fill="#0d2236">Lagecheck</text>
 </svg>

@@ -1,5 +1,6 @@
 import S from "../strings.js";
 import { direction } from "../map/geo.js";
+import { keepUnits } from "../format.js";
 
 // Squares that score higher than the address, from /heatmap. Level 1 to 3 = how much higher.
 export function betterSquares(heat) {
@@ -24,20 +25,16 @@ export default function BetterSpots({ heat, onShow }) {
   return (
     <section>
       <h3>{S.better.title}</h3>
-      {squares.length === 0 ? (
-        <p className="muted">{S.better.none}</p>
-      ) : (
-        <>
-          <p className="muted">{S.better.intro(heat.score_here)}</p>
-          <ul className="better">
-            {squares.map((s) => (
-              <li key={`${s.lat},${s.lon}`}>
-                <span className="num">{S.better.row(s.score, s.distance, S.directions[s.direction])}</span>
-                <button type="button" className="link" onClick={() => onShow(s)}>{S.better.show}</button>
-              </li>
-            ))}
-          </ul>
-        </>
+      {squares.length === 0 ? <p>{S.better.none}</p> : (
+        <ol className="better">
+          {squares.map((s) => (
+            <li key={`${s.lat},${s.lon}`}>
+              <strong>{s.score}</strong>
+              <span>{keepUnits(S.better.row(s.score - heat.score_here, s.distance, S.directions[s.direction]))}</span>
+              {onShow && <button type="button" className="link" onClick={() => onShow(s)}>{S.better.show}</button>}
+            </li>
+          ))}
+        </ol>
       )}
     </section>
   );
