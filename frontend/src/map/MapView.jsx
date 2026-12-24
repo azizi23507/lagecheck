@@ -49,6 +49,30 @@ function padding(container) {
   return room;
 }
 
+// Runs start() when the browser has nothing more important to do, after 2 seconds at the latest.
+// Safari has no requestIdleCallback: a short wait does the job there. Returns a function that cancels.
+function whenIdle(start) {
+  if (window.requestIdleCallback) {
+    const id = requestIdleCallback(start, { timeout: 2000 });
+    return () => cancelIdleCallback(id);
+  }
+  const id = setTimeout(start, 200);
+  return () => clearTimeout(id);
+}
+
+// Phones: the same width as in base.css, where the map goes between the form and the result.
+function useNarrow() {
+  const [query] = useState(() => window.matchMedia("(max-width: 760px)"));
+  const [narrow, setNarrow] = useState(query.matches);
+  useEffect(() => {
+    const update = () => setNarrow(query.matches);
+    update();   // the size may have changed since the first render
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, [query]);
+  return narrow;
+}
+
 // Keyboard users jump from the form to the result, past the map controls and the legend.
 function skipMap(e) {
   e.preventDefault();
@@ -124,8 +148,19 @@ export default function MapView({ pins = [], places, type, competitors = true, r
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
 
+  // Starting the map blocks a slow phone for about 2 seconds. So on phones it starts only once there
+  // is a result, and after the result has been drawn. Wide screens show Munich until then.
+  const [started, setStarted] = useState(false);
+  const narrow = useNarrow();
+  const later = narrow && pins.length === 0;
+  useEffect(() => {
+    if (started || later) return;
+    return whenIdle(() => setStarted(true));
+  }, [started, later]);
+
   // create the map once
   useEffect(() => {
+    if (!started) return;
     let map;
     let cancelled = false;
     Promise.all([import("./maplibre.js"), loadStyle()]).then(([{ default: maplibregl }, style]) => {
@@ -174,7 +209,7 @@ export default function MapView({ pins = [], places, type, competitors = true, r
       if (map) map.remove();
       mapRef.current = null;
     };
-  }, [still]);
+  }, [still, started]);
 
   // data -> sources, pins and view
   const key = JSON.stringify([pins, places?.length, rings, squares]);
@@ -216,7 +251,9 @@ export default function MapView({ pins = [], places, type, competitors = true, r
     <div className="map-wrap">
       {!still && <a className="skip-map" href="#result" onClick={skipMap}>{S.skipMap}</a>}
       {/* empty until MapLibre fills it; base.css shows data-note in the empty box */}
-      <div ref={box} className="map" role="region" aria-label={label} data-note={failed ? S.states.mapFailed : S.states.mapLoading} />
+      <div ref={box} className="map" role="region" aria-label={label}
+        data-start={!started && later ? "later" : undefined}
+        data-note={failed ? S.states.mapFailed : !started && later ? S.states.mapLater : S.states.mapLoading} />
       {legend && (
         <Legend
           places={places}

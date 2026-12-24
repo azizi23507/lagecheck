@@ -93,7 +93,7 @@ for (const [width, height] of WIDTHS) {
         const mid = (i) => ring.reduce((s, c) => s + c[i], 0) / ring.length;
         map.jumpTo({ zoom: z, center: [mid(0), mid(1)] });
       }, opt.zoom);
-      await page.locator('.map[data-map-idle="yes"]').first().waitFor({ timeout: 20000 }).catch(() => {});
+      await page.locator('.map[data-map-idle="yes"], .map[data-start="later"]').first().waitFor({ timeout: 20000 }).catch(() => {});
       await page.waitForTimeout(800);
     }
     if (opt.popup) {
