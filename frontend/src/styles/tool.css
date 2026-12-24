@@ -155,16 +155,21 @@ button.map-flag::after { display: none; }
 .legend { position: absolute; left: 16px; bottom: 16px; width: 286px; background: var(--white); font-size: var(--text-s); line-height: 1.3; z-index: 2; }
 .legend:not([open]) { width: auto; }
 .legend summary { padding: 11px 14px; font-weight: 700; cursor: pointer; }
+.legend summary span { float: right; color: var(--soft); font-weight: 500; }
+.legend:not([open]) summary span { display: none; }
 .legend ul { padding: 0 14px 12px; }
 .legend li, .legend label { display: flex; align-items: center; gap: 9px; }
-.legend li { padding: 3px 0; }
-.legend label { cursor: pointer; min-height: 26px; }
+.legend li { padding: 1px 0; }
+.legend label { cursor: pointer; min-height: 26px; flex: 1; }
+.legend-radius { flex: none; margin-left: auto; color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.legend-dots { color: var(--soft); }
 .legend input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); flex: none; }
 .marker { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; }
 .marker svg { width: 13px; height: 13px; }
 .legend-pin, .ring-sample, .square-sample { flex: none; width: 20px; height: 20px; margin-left: 25px; }
 .legend-pin { background: var(--ink); height: 14px; }
 .tool.sun .legend-pin { background: var(--sun); }
+.dot-sample { flex: none; width: 9px; height: 9px; margin: 0 6px 0 30px; border-radius: 50%; background: var(--soft); }
 .ring-sample { border: 2px solid var(--ink); border-radius: 50%; }
 .square-sample { background: #ffcf33bf; border: 1px solid var(--ink); }
 

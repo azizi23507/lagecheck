@@ -1,5 +1,5 @@
 // Map icons: Maki (mapbox/maki, CC0) and two from Temaki (rapideditor/temaki, CC0, made to go with Maki).
-// All are 15 x 15 SVGs. They are drawn white inside a colored circle (see MapView and Legend).
+// All are 15 x 15 SVGs. They are drawn inside a colored circle (on the map and in the legend).
 import bakery from "@mapbox/maki/icons/bakery.svg?raw";
 import bar from "@mapbox/maki/icons/bar.svg?raw";
 import beer from "@mapbox/maki/icons/beer.svg?raw";
@@ -41,19 +41,13 @@ const ICON_OF = {
   kiosk: "convenience", convenience: "convenience", clothes: "clothing-store", beauty: "hairdresser",
   florist: "florist", optician: "optician", bicycle: "bicycle", car_repair: "car-repair",
   butcher: "meat", chemist: "detergent_bottle", mobile_phone: "mobile-phone", books: "library",
-  ubahn: "letter-U", sbahn: "letter-S", bus_stop: "bus", school: "school", university: "college", office: "building",
+  ubahn: "letter-U", sbahn: "letter-S",      // our own letters, not the official signs
+  bus_stop: "bus", school: "school", university: "college", office: "building",
 };
-
-// U-Bahn and S-Bahn: our own white letter in the circle (not the official signs)
-const LETTERS = ["U", "S"];
 
 export function iconOf(type) {
   return ICON_OF[type] || "shop";
 }
-
-// Name of an icon on the map. The base map's sprite has its own icons with the same names
-// (restaurant, shop, ...), so ours get a prefix.
-export const mapIcon = (name) => `lc-${name}`;
 
 // The icon as inline SVG markup (white for the legend).
 export function iconMarkup(name, color = "#fff") {
@@ -66,47 +60,56 @@ export function iconPaths(name) {
   return [...SVG[name].matchAll(/<path[^>]*\sd="([^"]+)"/g)].map((m) => m[1].replace(/&#x[0-9a-f]+;/gi, " "));   // line breaks in the file
 }
 
-const PX = 13;     // icon size on the map in CSS pixels
-const RATIO = 4;   // drawn at 4x, so it stays sharp when scaled and on high-density screens
+const RATIO = Math.max(2, Math.ceil(window.devicePixelRatio));      // images on the map stay sharp
+const FONT = "'Archivo Variable'";
+const images = {};         // icon name -> image, once loaded
 
 function loadImage(svgText) {
   // Maki sets width and height, Temaki does not: replace them, so the image has its size either way
-  const size = PX * RATIO;
-  const sized = svgText.replace(/<svg([^>]*)>/, (tag, attrs) =>
-    `<svg${attrs.replace(/\s(width|height)="[^"]*"/g, "")} width="${size}" height="${size}">`);
+  const sized = svgText.replace(/<svg([^>]*)>/, (tag, attrs) => `<svg${attrs.replace(/\s(width|height)="[^"]*"/g, "")} width="60" height="60">`);
   return new Promise((resolve, reject) => {
-    const img = new Image(PX * RATIO, PX * RATIO);
+    const img = new Image(60, 60);
     img.onload = () => resolve(img);
     img.onerror = reject;
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sized);
   });
 }
 
-function addImage(map, name, draw) {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = PX * RATIO;
-  const ctx = canvas.getContext("2d");
-  draw(ctx, PX * RATIO);
-  const data = ctx.getImageData(0, 0, PX * RATIO, PX * RATIO);
-  if (!map.hasImage(mapIcon(name))) map.addImage(mapIcon(name), data, { sdf: true, pixelRatio: RATIO });
+// Loads what addBadge draws: the icons, and Archivo (self-hosted) for the letters U and S.
+export async function loadIcons() {
+  await Promise.all([
+    document.fonts.load(`700 52px ${FONT}`).catch(() => {}),
+    ...Object.entries(SVG).map(async ([name, text]) => { images[name] ??= await loadImage(text); }),
+  ]);
 }
 
-// Adds every icon to the map as an SDF image (one color, set by icon-color in the layer).
-export async function addIcons(map) {
-  // the letters in Archivo (self-hosted), like the rest of the app
-  await document.fonts.load(`700 ${PX * RATIO}px 'Archivo Variable'`).catch(() => {});
-  for (const letter of LETTERS) {
-    addImage(map, `letter-${letter}`, (ctx, size) => {
-      ctx.font = `700 ${Math.round(size)}px 'Archivo Variable', sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = "#000";
-      ctx.fillText(letter, size / 2, size * 0.54);
-    });
+// Adds a circle with an icon to the images of the map. large: for competitors.
+export function addBadge(map, id, icon, { color, iconColor, large }) {
+  if (map.hasImage(id)) return;
+  const [radius, border, glyph] = (large ? [11, 2.5, 14] : [9, 1.5, 12]).map((px) => px * RATIO);
+  const size = 2 * (radius + border), middle = size / 2;
+  const context = () => Object.assign(document.createElement("canvas"), { width: size, height: size }).getContext("2d", { willReadFrequently: true });
+
+  const front = context();           // the icon in its color
+  front.fillStyle = iconColor;
+  if (icon.startsWith("letter-")) {
+    front.font = `700 ${glyph}px ${FONT}, sans-serif`;
+    front.textAlign = "center";
+    front.textBaseline = "middle";
+    front.fillText(icon.slice(7), middle, middle + glyph * 0.04);
+  } else {
+    front.drawImage(images[icon], middle - glyph / 2, middle - glyph / 2, glyph, glyph);
+    front.globalCompositeOperation = "source-in";
+    front.fillRect(0, 0, size, size);
   }
-  await Promise.all(Object.entries(SVG).map(async ([name, text]) => {
-    if (map.hasImage(mapIcon(name))) return;
-    const img = await loadImage(text);
-    addImage(map, name, (ctx, size) => ctx.drawImage(img, 0, 0, size, size));
-  }));
+
+  const circle = context();
+  for (const [r, fill] of [[radius + border, "#ffffff"], [radius, color]]) {
+    circle.fillStyle = fill;
+    circle.beginPath();
+    circle.arc(middle, middle, r, 0, 2 * Math.PI);
+    circle.fill();
+  }
+  circle.drawImage(front.canvas, 0, 0);
+  map.addImage(id, circle.getImageData(0, 0, size, size), { pixelRatio: RATIO });
 }

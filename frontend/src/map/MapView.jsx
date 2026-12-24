@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { EMPTY, MAP_FONT, mapStyle } from "./mapStyle.js";
 import { circle, square } from "./geo.js";
 import Legend from "./Legend.jsx";
-import { addIcons } from "./icons.js";
-import { GROUPS, addMarkerLayers, markerAt, pointFeatures, popupContent, setGroupVisible } from "./markers.js";
+import { loadIcons } from "./icons.js";
+import { GROUPS, addMarkerLayers, markerAt, popupContent, setPlaces, showGroups } from "./markers.js";
 import { createTower, houseAt } from "./tower.js";
 import { calm } from "../gl/boxes.js";
 import { FACTORS } from "../factors.js";
@@ -81,7 +81,7 @@ function camera(box, center, { factor, above, still, tower }) {
   };
 }
 
-// A small flag on the map: "To let", or the letter of an address in Compare.
+// A small flag on the map: "For rent", or the letter of an address in Compare.
 function flagElement(text, title, onClick) {
   const el = document.createElement(onClick ? "button" : "div");
   el.className = "map-flag";
@@ -119,7 +119,7 @@ class AboveControl {
 
 // center:   { lat, lon } the address the map shows
 // points:   the points per factor: draws the score tower on the house (Check, Compare, report)
-// sign:     a text over the house instead of a tower (Match: "To let")
+// sign:     a text over the house instead of a tower (Match: "For rent")
 // factor:   the chosen factor: only its places, its circle, the other stories pale
 // places:   the places list of a /score or /match result
 // type:     the chosen business type (competitor icon and legend line)
@@ -194,7 +194,7 @@ export default function MapView({
       }
       box.current.map = map;   // lets scripts/screenshots.mjs set the zoom and open a popup
       map.on("load", async () => {
-        await addIcons(map);
+        await loadIcons();
         if (canceled) return;
         addMarkerLayers(map, MAP_FONT);
         mapRef.current = map;
@@ -212,7 +212,7 @@ export default function MapView({
           setNames((old) => (JSON.stringify(old) === JSON.stringify(list) ? old : list));
         });
         // click or tap a marker: name, type and walking distance
-        const popup = new maplibregl.Popup({ closeButton: false, offset: 12, maxWidth: "240px", className: "map-popup" });
+        const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12, maxWidth: "240px", className: "map-popup" });
         map.on("click", (e) => {
           if (!mapRef.current) return;
           const f = markerAt(map, e.point, now.current.on);
@@ -319,7 +319,7 @@ export default function MapView({
   }, [ready, above]);
 
   // markers, better spots and the other addresses
-  useEffect(() => { if (ready) mapRef.current.getSource("points").setData(pointFeatures(places)); }, [ready, places]);
+  useEffect(() => { if (ready) setPlaces(mapRef.current, places); }, [ready, places]);
   const squaresKey = JSON.stringify(squares);
   useEffect(() => { if (ready) mapRef.current.getSource("squares").setData(squareFeatures(squares)); }, [ready, squaresKey]);
   const othersKey = JSON.stringify(others);
@@ -339,7 +339,7 @@ export default function MapView({
   const onKey = JSON.stringify(on);
   useEffect(() => {
     if (!ready) return;
-    for (const g of GROUPS) setGroupVisible(mapRef.current, g.id, on[g.id]);
+    showGroups(mapRef.current, on);
   }, [ready, onKey]);
 
   // names from the ground up, at least 25 px apart

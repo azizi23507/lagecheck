@@ -1,12 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import S from "../strings.js";
-import { keepUnits } from "../format.js";
 import { iconMarkup, iconOf } from "./icons.js";
 import { COLORS, GROUPS, ICON_COLORS } from "./markers.js";
-
-function name(id, competitorPlural) {
-  return keepUnits(id === "competitors" ? S.legend.competitors(competitorPlural) : S.legend[id]);
-}
 
 // The same circle with its icon as on the map.
 function Marker({ id, icon }) {
@@ -34,7 +29,7 @@ export default function Legend({ places, competitorType, competitorPlural, compe
   const groups = GROUPS.filter((g) => competitors || g.id !== "competitors");
   return (
     <details className="legend" ref={box}>
-      <summary>{S.legend.title}</summary>
+      <summary>{S.legend.title}<span aria-hidden="true">{S.legend.within}</span></summary>
       <ul>
         <li><span className="legend-pin" aria-hidden="true" />{S.legend.address}</li>
         {groups.map((g) => (
@@ -42,12 +37,14 @@ export default function Legend({ places, competitorType, competitorPlural, compe
             <label>
               <input type="checkbox" checked={visible[g.id]} onChange={() => onToggle(g.id)} />
               <Marker id={g.id} icon={g.icon || iconOf(competitorType)} />
-              {name(g.id, competitorPlural)}
+              {g.id === "competitors" ? S.legend.competitors(competitorPlural) : S.legend[g.id]}
+              <span className="legend-radius"><span className="visually-hidden">{S.legend.within} </span>{g.radius}&nbsp;m</span>
             </label>
           </li>
         ))}
         <li><span className="ring-sample" aria-hidden="true" />{S.legend.ring(ring)}</li>
         {squares && <li><span className="square-sample" aria-hidden="true" />{S.legend.better}</li>}
+        <li className="legend-dots"><span className="dot-sample" aria-hidden="true" />{S.legend.dots}</li>
       </ul>
     </details>
   );
