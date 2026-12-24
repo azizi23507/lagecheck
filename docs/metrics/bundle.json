@@ -1,23 +1,35 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "files": [
     {
-      "file": "index.css",
-      "type": "css",
-      "rawKb": 20.9,
-      "gzipKb": 4.9
+      "file": "BrokersScreen.js",
+      "type": "js",
+      "rawKb": 4.3,
+      "gzipKb": 1.8
     },
     {
       "file": "index.js",
       "type": "js",
-      "rawKb": 292.7,
-      "gzipKb": 94.1
+      "rawKb": 327.1,
+      "gzipKb": 107.2
+    },
+    {
+      "file": "index.css",
+      "type": "css",
+      "rawKb": 35.6,
+      "gzipKb": 8.9
+    },
+    {
+      "file": "InfoScreens.js",
+      "type": "js",
+      "rawKb": 23,
+      "gzipKb": 8.7
     },
     {
       "file": "maplibre.js",
       "type": "js",
       "rawKb": 1098.8,
-      "gzipKb": 298.2
+      "gzipKb": 298.3
     },
     {
       "file": "maplibre.css",
@@ -30,14 +42,20 @@
       "type": "js",
       "rawKb": 512.3,
       "gzipKb": 148.4
+    },
+    {
+      "file": "ReportView.js",
+      "type": "js",
+      "rawKb": 5.9,
+      "gzipKb": 1.9
     }
   ],
   "js": {
-    "rawKb": 1903.8,
-    "gzipKb": 540.7
+    "rawKb": 1971.4,
+    "gzipKb": 566.3
   },
   "css": {
-    "rawKb": 90.5,
-    "gzipKb": 14.8
+    "rawKb": 105.2,
+    "gzipKb": 18.8
   }
 }

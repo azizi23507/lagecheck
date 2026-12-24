@@ -1,46 +1,46 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "url": "https://getlagecheck.duckdns.org",
   "node": "v24.11.1",
   "warmRequests": 20,
   "note": "cold: first request on a new connection; warm: same connection, one at a time",
   "live": {
     "/score": {
-      "coldMs": 253,
-      "warmMedianMs": 44,
-      "warmP95Ms": 53,
-      "answerKb": 4.6
+      "coldMs": 381,
+      "warmMedianMs": 42,
+      "warmP95Ms": 50,
+      "answerKb": 4.7
     },
     "/compare": {
-      "coldMs": 167,
-      "warmMedianMs": 49,
-      "warmP95Ms": 62,
+      "coldMs": 139,
+      "warmMedianMs": 48,
+      "warmP95Ms": 58,
       "answerKb": 11.8
     },
     "/match": {
-      "coldMs": 408,
-      "warmMedianMs": 189,
-      "warmP95Ms": 201,
+      "coldMs": 286,
+      "warmMedianMs": 191,
+      "warmP95Ms": 203,
       "answerKb": 4.9
     },
     "/heatmap": {
-      "coldMs": 185,
+      "coldMs": 130,
       "warmMedianMs": 38,
-      "warmP95Ms": 46,
+      "warmP95Ms": 45,
       "answerKb": 0.5
     }
   },
   "local": {
     "/score": {
-      "coldMs": 166,
-      "warmMedianMs": 11,
-      "warmP95Ms": 12,
-      "answerKb": 4.6
+      "coldMs": 243,
+      "warmMedianMs": 13,
+      "warmP95Ms": 14,
+      "answerKb": 4.7
     },
     "/match": {
-      "coldMs": 246,
-      "warmMedianMs": 238,
-      "warmP95Ms": 269,
+      "coldMs": 256,
+      "warmMedianMs": 241,
+      "warmP95Ms": 246,
       "answerKb": 4.9
     }
   }

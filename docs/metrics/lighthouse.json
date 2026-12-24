@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "url": "https://getlagecheck.duckdns.org",
   "lighthouse": "13.9.1",
   "chrome": "159.0.0.0",
@@ -11,58 +11,30 @@
       "page": "check-start",
       "mode": "mobile",
       "performanceRuns": [
-        54,
-        69,
-        69
+        95,
+        74,
+        76
       ],
-      "performance": 69,
+      "performance": 76,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 92,
-      "lcpMs": 1057,
-      "fcpMs": 1057,
-      "tbtMs": 3101,
+      "seo": 100,
+      "lcpMs": 1545,
+      "fcpMs": 1545,
+      "tbtMs": 1143,
       "cls": 0,
-      "speedIndexMs": 3609,
-      "transferKb": 901,
+      "speedIndexMs": 2266,
+      "transferKb": 242,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "2,270 ms"
-        },
-        {
-          "id": "interactive",
-          "title": "Time to Interactive",
-          "value": "8.9 s"
-        },
-        {
-          "id": "mainthread-work-breakdown",
-          "title": "Minimize main-thread work",
-          "value": "7.7 s"
-        },
-        {
-          "id": "bootup-time",
-          "title": "Reduce JavaScript execution time",
-          "value": "6.5 s"
-        },
-        {
-          "id": "valid-source-maps",
-          "title": "Missing source maps for large first-party JavaScript"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "title": "Elements with visible text labels do not have matching accessible names."
+          "value": "240 ms"
         },
         {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 199 KiB"
-        },
-        {
-          "id": "robots-txt",
-          "title": "robots.txt is not valid",
-          "value": "15 errors found"
+          "value": "Est savings of 51 KiB"
         },
         {
           "id": "llms-txt",
@@ -71,11 +43,6 @@
         {
           "id": "ard-schema",
           "title": "ARD manifest is invalid"
-        },
-        {
-          "id": "cache-insight",
-          "title": "Use efficient cache lifetimes",
-          "value": "Est savings of 0 KiB"
         },
         {
           "id": "network-dependency-tree-insight",
@@ -91,48 +58,30 @@
       "page": "check-start",
       "mode": "desktop",
       "performanceRuns": [
-        72,
-        72,
-        69
+        87,
+        82,
+        93
       ],
-      "performance": 72,
+      "performance": 87,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 92,
-      "lcpMs": 379,
-      "fcpMs": 379,
-      "tbtMs": 723,
+      "seo": 100,
+      "lcpMs": 246,
+      "fcpMs": 246,
+      "tbtMs": 316,
       "cls": 0,
-      "speedIndexMs": 1768,
-      "transferKb": 1202,
+      "speedIndexMs": 900,
+      "transferKb": 242,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "550 ms"
-        },
-        {
-          "id": "bootup-time",
-          "title": "Reduce JavaScript execution time",
-          "value": "1.5 s"
-        },
-        {
-          "id": "valid-source-maps",
-          "title": "Missing source maps for large first-party JavaScript"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "title": "Elements with visible text labels do not have matching accessible names."
+          "value": "370 ms"
         },
         {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 210 KiB"
-        },
-        {
-          "id": "robots-txt",
-          "title": "robots.txt is not valid",
-          "value": "15 errors found"
+          "value": "Est savings of 43 KiB"
         },
         {
           "id": "llms-txt",
@@ -143,18 +92,12 @@
           "title": "ARD manifest is invalid"
         },
         {
-          "id": "cache-insight",
-          "title": "Use efficient cache lifetimes",
-          "value": "Est savings of 0 KiB"
-        },
-        {
           "id": "network-dependency-tree-insight",
           "title": "Network dependency tree"
         },
         {
           "id": "render-blocking-insight",
-          "title": "Render-blocking requests",
-          "value": "Est savings of 60 ms"
+          "title": "Render-blocking requests"
         }
       ]
     },
@@ -162,58 +105,30 @@
       "page": "check-result",
       "mode": "mobile",
       "performanceRuns": [
-        67,
-        68,
-        67
+        98,
+        97,
+        99
       ],
-      "performance": 67,
+      "performance": 98,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 92,
-      "lcpMs": 1049,
-      "fcpMs": 1049,
-      "tbtMs": 3823,
-      "cls": 0.007,
-      "speedIndexMs": 4524,
-      "transferKb": 1021,
+      "seo": 100,
+      "lcpMs": 2049,
+      "fcpMs": 921,
+      "tbtMs": 126,
+      "cls": 0,
+      "speedIndexMs": 1571,
+      "transferKb": 212,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "1,860 ms"
-        },
-        {
-          "id": "interactive",
-          "title": "Time to Interactive",
-          "value": "8.5 s"
-        },
-        {
-          "id": "mainthread-work-breakdown",
-          "title": "Minimize main-thread work",
-          "value": "8.2 s"
-        },
-        {
-          "id": "bootup-time",
-          "title": "Reduce JavaScript execution time",
-          "value": "6.8 s"
-        },
-        {
-          "id": "valid-source-maps",
-          "title": "Missing source maps for large first-party JavaScript"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "title": "Elements with visible text labels do not have matching accessible names."
+          "value": "150 ms"
         },
         {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 200 KiB"
-        },
-        {
-          "id": "robots-txt",
-          "title": "robots.txt is not valid",
-          "value": "15 errors found"
+          "value": "Est savings of 43 KiB"
         },
         {
           "id": "llms-txt",
@@ -224,9 +139,13 @@
           "title": "ARD manifest is invalid"
         },
         {
-          "id": "cache-insight",
-          "title": "Use efficient cache lifetimes",
-          "value": "Est savings of 0 KiB"
+          "id": "bf-cache",
+          "title": "Page prevented back/forward cache restoration",
+          "value": "1 failure reason"
+        },
+        {
+          "id": "forced-reflow-insight",
+          "title": "Forced reflow"
         },
         {
           "id": "network-dependency-tree-insight",
@@ -235,7 +154,7 @@
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 80 ms"
+          "value": "Est savings of 120 ms"
         }
       ]
     },
@@ -243,48 +162,49 @@
       "page": "check-result",
       "mode": "desktop",
       "performanceRuns": [
-        73,
+        69,
         68,
         68
       ],
       "performance": 68,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 92,
-      "lcpMs": 1074,
-      "fcpMs": 357,
-      "tbtMs": 803,
-      "cls": 0.015,
-      "speedIndexMs": 1727,
-      "transferKb": 2573,
+      "seo": 100,
+      "lcpMs": 685,
+      "fcpMs": 380,
+      "tbtMs": 1165,
+      "cls": 0.002,
+      "speedIndexMs": 1758,
+      "transferKb": 1860,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "510 ms"
+          "value": "350 ms"
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "value": "2.6 s"
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "title": "Minimize main-thread work",
+          "value": "3.6 s"
         },
         {
           "id": "bootup-time",
           "title": "Reduce JavaScript execution time",
-          "value": "1.6 s"
+          "value": "3.1 s"
         },
         {
           "id": "valid-source-maps",
           "title": "Missing source maps for large first-party JavaScript"
         },
         {
-          "id": "label-content-name-mismatch",
-          "title": "Elements with visible text labels do not have matching accessible names."
-        },
-        {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 189 KiB"
-        },
-        {
-          "id": "robots-txt",
-          "title": "robots.txt is not valid",
-          "value": "15 errors found"
+          "value": "Est savings of 210 KiB"
         },
         {
           "id": "llms-txt",
@@ -295,9 +215,8 @@
           "title": "ARD manifest is invalid"
         },
         {
-          "id": "cache-insight",
-          "title": "Use efficient cache lifetimes",
-          "value": "Est savings of 0 KiB"
+          "id": "forced-reflow-insight",
+          "title": "Forced reflow"
         },
         {
           "id": "network-dependency-tree-insight",
@@ -306,7 +225,7 @@
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 70 ms"
+          "value": "Est savings of 50 ms"
         }
       ]
     }

@@ -1,24 +1,24 @@
 {
   "date": "2026-12-24",
-  "url": "http://localhost:15173",
+  "url": "https://getlagecheck.duckdns.org",
   "axeCore": "4.14.1",
   "chrome": "161.0.8219.4",
   "keyboard": {
     "steps": [
       {
+        "name": "choose a business type",
+        "ok": true,
+        "detail": "12 x Tab, value: bakery"
+      },
+      {
         "name": "reach the address field",
         "ok": true,
-        "detail": "8 x Tab"
+        "detail": "1 x Tab"
       },
       {
         "name": "pick a suggestion",
         "ok": true,
         "detail": "field: Leopoldstraße 50, 80802 München"
-      },
-      {
-        "name": "choose a business type",
-        "ok": true,
-        "detail": "2 x Tab, value: bakery"
       },
       {
         "name": "start the check",
@@ -33,7 +33,7 @@
       {
         "name": "reach the result",
         "ok": true,
-        "detail": "1 x Tab from the button"
+        "detail": "5 x Tab from the button"
       },
       {
         "name": "scroll the result",
@@ -43,21 +43,28 @@
       {
         "name": "focus is always visible",
         "ok": true,
-        "detail": "12 stops"
+        "detail": "19 stops"
       }
     ],
     "tabStops": [
       "a: Skip to content",
-      "a: ",
-      "a: Check address",
-      "a: Compare",
-      "a: Match empty shop",
+      "a: Lagecheck",
+      "a: Find a locationLocation",
+      "a: Fill an empty shopEmpty shop",
+      "a: CompareCompare",
+      "a: For brokersBrokers",
+      "a: How it works",
+      "a: Pricing",
+      "a: About",
       "button: DE, Deutsch",
       "button: EN, English",
+      "select: Business type",
+      "input: Address in Munich",
+      "button: Check this address",
       "input: Address in Munich",
       "button: Clear address",
       "select: Business type",
-      "button: Check address",
+      "button: Check",
       "aside: Result"
     ]
   },
@@ -73,8 +80,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 4,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "elements": 5,
+          "example": ".flag:nth-child(4) > b"
         }
       ]
     },
@@ -89,13 +96,37 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 5,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "elements": 6,
+          "example": "#type"
         }
       ]
     },
     {
       "page": "compare",
+      "lang": "en",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 24,
+          "example": ".lot:nth-child(1) > strong"
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "wcag": true,
+          "elements": 2,
+          "example": ".map-flag.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)"
+        }
+      ]
+    },
+    {
+      "page": "match",
       "lang": "en",
       "size": "desktop",
       "violations": [],
@@ -106,31 +137,7 @@
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
           "elements": 8,
-          "example": "div[aria-label=\"A: Leopoldstraße 50, München\"] > svg[viewBox=\"22 8 76 102\"][width=\"28\"][height=\"38\"] > text"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 3,
-          "example": ".map-choice > button[type=\"button\"]:nth-child(2)"
-        }
-      ]
-    },
-    {
-      "page": "match",
-      "lang": "en",
-      "size": "desktop",
-      "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "wcag": true,
-          "elements": 5,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "example": "#previous-use"
         }
       ]
     },
@@ -151,6 +158,93 @@
       ]
     },
     {
+      "page": "shop-report",
+      "lang": "en",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 6,
+          "example": "text"
+        }
+      ]
+    },
+    {
+      "page": "brokers",
+      "lang": "en",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 34,
+          "example": ".brand > .logo > span"
+        }
+      ]
+    },
+    {
+      "page": "how",
+      "lang": "en",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 1,
+          "example": "#type"
+        }
+      ]
+    },
+    {
+      "page": "pricing",
+      "lang": "en",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 9,
+          "example": ".brand > .logo > span"
+        }
+      ]
+    },
+    {
+      "page": "about",
+      "lang": "en",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 12,
+          "example": "svg[viewBox=\"0 -104 320 354\"] > text"
+        }
+      ]
+    },
+    {
+      "page": "legal",
+      "lang": "en",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": []
+    },
+    {
       "page": "check-start",
       "lang": "de",
       "size": "desktop",
@@ -161,8 +255,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 4,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "elements": 14,
+          "example": ".brand > .logo > span"
         }
       ]
     },
@@ -177,13 +271,37 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 5,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "elements": 6,
+          "example": "#type"
         }
       ]
     },
     {
       "page": "compare",
+      "lang": "de",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 24,
+          "example": ".lot:nth-child(1) > strong"
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "wcag": true,
+          "elements": 2,
+          "example": ".map-flag.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(2)"
+        }
+      ]
+    },
+    {
+      "page": "match",
       "lang": "de",
       "size": "desktop",
       "violations": [],
@@ -194,31 +312,7 @@
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
           "elements": 8,
-          "example": "div[aria-label=\"A: Leopoldstraße 50, München\"] > svg[viewBox=\"22 8 76 102\"][width=\"28\"][height=\"38\"] > text"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "help": "Elements must have their visible text as part of their accessible name",
-          "wcag": true,
-          "elements": 3,
-          "example": ".map-choice > button[type=\"button\"]:nth-child(2)"
-        }
-      ]
-    },
-    {
-      "page": "match",
-      "lang": "de",
-      "size": "desktop",
-      "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "impact": "serious",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "wcag": true,
-          "elements": 5,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "example": "#previous-use"
         }
       ]
     },
@@ -239,11 +333,98 @@
       ]
     },
     {
+      "page": "shop-report",
+      "lang": "de",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 6,
+          "example": "text"
+        }
+      ]
+    },
+    {
+      "page": "brokers",
+      "lang": "de",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 34,
+          "example": ".brand > .logo > span"
+        }
+      ]
+    },
+    {
+      "page": "how",
+      "lang": "de",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 1,
+          "example": "#type"
+        }
+      ]
+    },
+    {
+      "page": "pricing",
+      "lang": "de",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "page": "about",
+      "lang": "de",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 12,
+          "example": "svg[viewBox=\"0 -104 320 354\"] > text"
+        }
+      ]
+    },
+    {
+      "page": "legal",
+      "lang": "de",
+      "size": "desktop",
+      "violations": [],
+      "needsReview": []
+    },
+    {
       "page": "check-start",
       "lang": "en",
       "size": "phone",
       "violations": [],
-      "needsReview": []
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 10,
+          "example": ".brand > .logo > span"
+        }
+      ]
     },
     {
       "page": "check-result",
@@ -256,8 +437,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 4,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "elements": 6,
+          "example": "#type"
         }
       ]
     },
@@ -272,16 +453,16 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 7,
-          "example": "div[aria-label=\"A: Leopoldstraße 50, München\"] > svg[viewBox=\"22 8 76 102\"][width=\"28\"][height=\"38\"] > text"
+          "elements": 23,
+          "example": ".lot:nth-child(1) > strong"
         },
         {
           "id": "label-content-name-mismatch",
           "impact": "serious",
           "help": "Elements must have their visible text as part of their accessible name",
           "wcag": true,
-          "elements": 3,
-          "example": ".map-choice > button[type=\"button\"]:nth-child(2)"
+          "elements": 1,
+          "example": ".map-flag.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(4)"
         }
       ]
     },
@@ -296,8 +477,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 4,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "elements": 8,
+          "example": "#previous-use"
         }
       ]
     },
@@ -318,11 +499,98 @@
       ]
     },
     {
+      "page": "shop-report",
+      "lang": "en",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 9,
+          "example": "li:nth-child(1) > span"
+        }
+      ]
+    },
+    {
+      "page": "brokers",
+      "lang": "en",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 31,
+          "example": ".brand > .logo > span"
+        }
+      ]
+    },
+    {
+      "page": "how",
+      "lang": "en",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 2,
+          "example": "#type"
+        }
+      ]
+    },
+    {
+      "page": "pricing",
+      "lang": "en",
+      "size": "phone",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "page": "about",
+      "lang": "en",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 4,
+          "example": "svg[viewBox=\"0 -104 320 354\"] > text"
+        }
+      ]
+    },
+    {
+      "page": "legal",
+      "lang": "en",
+      "size": "phone",
+      "violations": [],
+      "needsReview": []
+    },
+    {
       "page": "check-start",
       "lang": "de",
       "size": "phone",
       "violations": [],
-      "needsReview": []
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 10,
+          "example": ".brand > .logo > span"
+        }
+      ]
     },
     {
       "page": "check-result",
@@ -335,8 +603,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 4,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "elements": 6,
+          "example": "#type"
         }
       ]
     },
@@ -351,16 +619,16 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 7,
-          "example": "div[aria-label=\"A: Leopoldstraße 50, München\"] > svg[viewBox=\"22 8 76 102\"][width=\"28\"][height=\"38\"] > text"
+          "elements": 23,
+          "example": ".lot:nth-child(1) > strong"
         },
         {
           "id": "label-content-name-mismatch",
           "impact": "serious",
           "help": "Elements must have their visible text as part of their accessible name",
           "wcag": true,
-          "elements": 3,
-          "example": ".map-choice > button[type=\"button\"]:nth-child(2)"
+          "elements": 1,
+          "example": ".map-flag.maplibregl-marker.maplibregl-marker-anchor-bottom:nth-child(4)"
         }
       ]
     },
@@ -375,8 +643,8 @@
           "impact": "serious",
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
-          "elements": 4,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "elements": 8,
+          "example": "#previous-use"
         }
       ]
     },
@@ -392,9 +660,87 @@
           "help": "Elements must meet minimum color contrast ratio thresholds",
           "wcag": true,
           "elements": 5,
-          "example": ".maplibregl-ctrl-attrib-inner"
+          "example": ".primary"
         }
       ]
+    },
+    {
+      "page": "shop-report",
+      "lang": "de",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 10,
+          "example": ".primary"
+        }
+      ]
+    },
+    {
+      "page": "brokers",
+      "lang": "de",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 31,
+          "example": ".brand > .logo > span"
+        }
+      ]
+    },
+    {
+      "page": "how",
+      "lang": "de",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 2,
+          "example": "#type"
+        }
+      ]
+    },
+    {
+      "page": "pricing",
+      "lang": "de",
+      "size": "phone",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "page": "about",
+      "lang": "de",
+      "size": "phone",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "wcag": true,
+          "elements": 4,
+          "example": "svg[viewBox=\"0 -104 320 354\"] > text"
+        }
+      ]
+    },
+    {
+      "page": "legal",
+      "lang": "de",
+      "size": "phone",
+      "violations": [],
+      "needsReview": []
     }
   ]
 }

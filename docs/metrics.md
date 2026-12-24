@@ -1,37 +1,39 @@
 # Metrics: performance, accessibility and usability
 
-Measured on 23 Dec 2026 on the live app, https://getlagecheck.duckdns.org, before and after three fixes: compression, loading the map after the page, and loading the model at startup. Unless marked "before", all numbers are from after the fixes. On 24 Dec 2026 we made two changes for phones (the map starts later, and the result comes before the map) and repeated the measurement with a slowed-down phone after each; the numbers marked "slowed down" and "measured" are from that day. The accessibility results are newer than the rest too: they come from the version with the result before the map, tested in local Docker. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
+Measured on 24 Dec 2026 on the live app with the new design, https://getlagecheck.duckdns.org. The sections "Before and after: three fixes" and "Map on phones" are the history of the old design, from 23 and 24 Dec. The raw summaries are in [docs/metrics/](metrics/), written by `frontend/scripts/measure.mjs` (`npm run metrics`).
 
 | What | Tool | Pages |
 |---|---|---|
-| Performance, SEO, best practices | Lighthouse 13.9.1, Chrome 159, median of 3 runs | Check: start page and result (café, Leopoldstraße 50) |
-| Accessibility | axe-core 4.14.1, Chromium 161 | Check (start and result), Compare, Match and Report, in English and German, at 1440 and 375 px |
-| Keyboard | Playwright, Chromium 161 | Check, from the start page to the result |
+| Performance, SEO, best practices | Lighthouse 13.9.1, Chrome 159, median of 3 runs | Home, and the result in Check (café, Leopoldstraße 50) |
+| Accessibility | axe-core 4.14.1, Chromium 161 | 11 pages (home, result, Compare, Match, both reports, For brokers, How it works, Pricing, About, Legal), in English and German, at 1440 and 375 px |
+| Keyboard | Playwright, Chromium 161 | From the home page to the result |
 | API times | Node.js 24, one request at a time | `/score`, `/compare` (3 addresses), `/match`, `/heatmap` |
 | Build size | Vite production build | JavaScript and CSS |
 | Server memory | `docker stats` on the live server | the three containers |
 
 All requests used our saved demo addresses. This was not a load test: the numbers say nothing about many users at the same time. They come from one computer and one internet connection, so other places will see other times.
 
-## New design (24 Dec 2026)
+## New design
 
-The app got a new design with a 3D city on the home page, a 3D map and more pages. **Everything below this section is from before the new design**, on the live app. The new version was measured in local Docker with the same tools, so small differences to the live numbers say little. We repeat the full measurement on live after the release.
+The app got a new design with a 3D city on the home page, a 3D map and more pages. Both columns are from the live app.
 
-| Slowed-down phone, median of 3 runs | Old design (live) | New design (local Docker) |
+| | Old design | New design |
 |---|---|---|
-| Performance score: start / result | 85 / 67 | 85 / 70 |
-| LCP: start / result | 3.2 s / 4.5 s | 3.3 s / 4.2 s |
-| TBT: start / result | 97 / 483 ms | 93 / 357 ms |
-| CLS: start / result | 0 / 0 | 0 / 0 |
-| Main script, with gzip | 94 kB | 111 kB |
+| Performance score, slowed-down phone: home / result | **85** / 67 | 81 / **71** |
+| LCP, slowed-down phone: home / result | **3.2 s** / 4.5 s | 3.6 s / **4.2 s** |
+| TBT, slowed-down phone: home / result | 97 / 483 ms | **72** / **363** ms |
+| CLS, slowed-down phone: home / result | 0 / 0 | 0 / 0 |
+| Performance score, desktop, measured: home / result | 68 / 63 | **79** / **68** |
+| Sent on a phone before the map: home / result | **190 / 195 kB** | 242 / 212 kB |
+| Main script, with gzip | **94 kB** | 107 kB |
 
-- "Start" is now the home page with the 3D city. The first version of it had a score of only 60: the page jumped when the font arrived (CLS 0.18), and the browser laid out the whole long page at once (TBT 607 ms). Now the font loads early, the lower sections are laid out when they come near the screen, and the picture with 100 shops is one drawing instead of 100.
-- The space for a result is now kept free on all screens, so nothing jumps when it arrives.
-- **Accessibility:** axe finds no problems on 13 pages (home, all tools, both reports and the information pages), each at 1440 px in English and at 375 px in German.
-- **Keyboard only:** the whole flow works, with a visible focus at all 19 stops. From the top of the home page it is 12 × Tab to the business type, then one each to the address and the button. That is more than before (8 × Tab to the address), because the navigation has more links; "Skip to content" jumps over them. The result needs 5 × Tab.
+- **The home page appears about 0.4 seconds later on a slow phone than before.** The new font (90 kB) loads early on purpose, so the page does not jump, and the main script is a bit larger. After that the page blocks less.
+- A first version of the home page had a score of only 60 in local Docker: the page jumped when the font arrived (CLS 0.18), and the browser laid out the whole long page at once (TBT 607 ms). Now the font loads early, the lower sections are laid out when they come near the screen, and the picture with 100 shops is one drawing instead of 100.
+- The space for a result is kept free on all screens, so nothing jumps when it arrives.
+- On a desktop the 3D map loads with the result, and its code still blocks the page for about a second.
 - **Without WebGL** the pages still work: the city, the tower and the map are missing, but the score, the reasons and the numbers are there.
 
-## Before and after
+## Before and after: three fixes (old design)
 
 | | Before | After the three fixes | Phones: map starts with the result | Phones: result before the map |
 |---|---|---|---|---|
@@ -56,7 +58,9 @@ The app got a new design with a 3D city on the home page, a 3D map and more page
 - The desktop layout did not change. The desktop numbers go up and down between the measurements, most likely because of the computer they ran on.
 - The first `/match` is fast once the model has loaded in the background, about 8 seconds after the start. A `/match` that comes earlier waits for it. On live, the first `/match` we sent after the update took 0.8 s, including a new connection. We have no live number from before the fix.
 
-**What we tried for the map on phones** (local Docker, slowed-down phone, median of 3 runs, TBT start / result):
+### Map on phones
+
+What we tried (local Docker, slowed-down phone, median of 3 runs, TBT start / result):
 
 | Variant | TBT | Kept |
 |---|---|---|
@@ -74,40 +78,39 @@ Three smaller ideas were in the first test builds too and are not kept, because 
 
 | Page | Mode | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|---|
-| Start | mobile | 69 | 100 | 100 | 92 |
-| Start | desktop | 72 | 100 | 100 | 92 |
-| Result | mobile | 67 | 100 | 100 | 92 |
-| Result | desktop | 68 | 100 | 100 | 92 |
+| Home | mobile | 76 | 100 | 100 | 100 |
+| Home | desktop | 87 | 100 | 100 | 100 |
+| Result | mobile | 98 | 100 | 100 | 100 |
+| Result | desktop | 68 | 100 | 100 | 100 |
 
 **Loading times**
 
 | Page | Mode | Method | FCP | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|
-| Start | mobile | calculated | 1.1 s | 1.1 s | 3,101 ms | 0 |
-| Start | mobile | **slowed down** | **3.2 s** | **3.2 s** | 97 ms | 0 |
-| Start | desktop | calculated | 0.4 s | 0.4 s | 723 ms | 0 |
-| Start | desktop | measured | 0.9 s | 0.9 s | 703 ms | 0 |
-| Result | mobile | calculated | 1.0 s | 1.0 s | 3,823 ms | 0.007 |
-| Result | mobile | **slowed down** | **2.7 s** | **4.5 s** | 483 ms | 0 |
-| Result | desktop | calculated | 0.4 s | 1.1 s | 803 ms | 0.015 |
-| Result | desktop | measured | 0.5 s | 1.2 s | 1,221 ms | 0.013 |
+| Home | mobile | calculated | 1.5 s | 1.5 s | 1,143 ms | 0 |
+| Home | mobile | **slowed down** | **3.6 s** | **3.6 s** | 72 ms | 0 |
+| Home | desktop | calculated | 0.2 s | 0.2 s | 316 ms | 0 |
+| Home | desktop | measured | 0.6 s | 0.6 s | 475 ms | 0 |
+| Result | mobile | calculated | 0.9 s | 2.0 s | 126 ms | 0 |
+| Result | mobile | **slowed down** | **3.2 s** | **4.2 s** | 363 ms | 0 |
+| Result | desktop | calculated | 0.4 s | 0.7 s | 1,165 ms | 0.002 |
+| Result | desktop | measured | 0.5 s | 0.6 s | 1,069 ms | 0.002 |
 
 FCP: first content visible. LCP: largest content visible (good: up to 2.5 s). TBT: time the page is blocked by scripts (good: up to 200 ms). CLS: how much the page jumps (good: up to 0.1).
 
-The calculated rows and the scores above are from 23 Dec, before the two changes for phones.
+*Calculated* is the Lighthouse default: it loads the page fast and estimates the times on a slow network. For this app its FCP and LCP are too good, because nothing shows until the main script has arrived. So we also measured with network and processor really slowed down (slow 4G, processor 4 times slower). For desktop this method does not slow anything down. With it the mobile performance score is 81 (home) and 71 (result), and the desktop score 79 and 68.
 
-*Calculated* is the Lighthouse default: it loads the page fast and estimates the times on a slow network. For this app its FCP and LCP are too good, because nothing shows until the main script has arrived. So we also measured with network and processor really slowed down (slow 4G, processor 4 times slower). For desktop this method does not slow anything down. With it the mobile performance score is 85 (start) and 67 (result), and the desktop score 68 and 63.
-
-On the result page on a phone, the LCP is a line of the result, so it depends on the answer of the API.
+The scores go up and down between runs: the three runs for the home page on a phone had 74, 76 and 95 with the default settings, and 80, 81 and 86 slowed down. The tables show the median. On the result page on a phone, the LCP is a part of the result, so it depends on the answer of the API.
 
 **Build size**
 
 | Part | Raw | With gzip |
 |---|---|---|
-| Main script (React, our code) | 293 kB | 94 kB |
+| Main script (React, our code, 3D city) | 327 kB | 107 kB |
+| Information pages, For brokers, report: loaded when opened | 33 kB | 12 kB |
 | MapLibre, loaded after the page | 1,099 kB | 298 kB |
 | MapLibre worker, loaded with the map | 512 kB | 148 kB |
-| CSS | 91 kB | 15 kB |
+| CSS | 105 kB | 19 kB |
 
 nginx in the frontend container compresses these files and the API answers with gzip.
 
@@ -115,10 +118,10 @@ nginx in the frontend container compresses these files and the API answers with 
 
 | Endpoint | Live: first request | Live: median | Live: p95 | Local Docker: first request | Local Docker: median | Local Docker: p95 |
 |---|---|---|---|---|---|---|
-| `/score` | 253 | 44 | 53 | 166 | 11 | 12 |
-| `/compare` | 167 | 49 | 62 | | | |
-| `/match` | 408 | 189 | 201 | 246 | 238 | 269 |
-| `/heatmap` | 185 | 38 | 46 | | | |
+| `/score` | 381 | 42 | 50 | 243 | 13 | 14 |
+| `/compare` | 139 | 48 | 58 | | | |
+| `/match` | 286 | 191 | 203 | 256 | 241 | 246 |
+| `/heatmap` | 130 | 38 | 45 | | | |
 
 Median and p95 are from 20 requests on an open connection. The first request opens a new connection. The live server was already running with its data in memory; the local app had just been started, and its model had already loaded in the background.
 
@@ -135,7 +138,7 @@ Measured with `docker stats` 30 seconds after a restart, on the live server: AWS
 
 ## Accessibility
 
-axe finds no problems any more on the 20 pages it checks (5 pages, 2 languages, 2 screen sizes). The first measurement had four findings, all fixed:
+axe finds no problems on the 44 pages it checks (11 pages, 2 languages, 2 screen sizes). The first measurement of the old design had four findings, all fixed:
 
 | Impact | Finding | Where | Fix |
 |---|---|---|---|
@@ -144,15 +147,9 @@ axe finds no problems any more on the 20 pages it checks (5 pages, 2 languages, 
 | serious | Some browsers could not scroll the result panel with the keyboard (`scrollable-region-focusable`) | Match, 1440 px | The panel can be focused on Check, Compare and Match, and has a name |
 | moderate | A heading level was skipped (`heading-order`) | Report | "Location report" is the h1, the address the h2 |
 
-axe cannot decide some cases (`needsReview` in `accessibility.json`). We checked them by hand:
+axe cannot decide some cases (`needsReview` in `accessibility.json`), mostly text over a drawing or the map. We calculated the contrast of the colour pairs ourselves: dark text on every background colour has at least 6.8:1, the lighter text is only used on white and light grey and has at least 6.3:1, and the example text in the address field has 4.6:1 (needed: 4.5:1).
 
-- **Letters in the Compare pins:** white on teal had only 4.1:1, and the pins not selected were half see-through. Now 4.7:1 and 9.5:1 (needed: 4.5:1).
-- **Map sources at the bottom of the map:** at least 5.8:1, also over the dark markers.
-- **Buttons A, B, C in Compare:** their names contain the letter ("Show A, ...").
-- **S-Bahn icon:** white on green has 4.3:1. That is enough for an icon (3:1), and its name is next to it in the legend.
-- **Report on a phone:** the map covered the first reason. Fixed.
-
-**Keyboard only:** the whole flow works: reach the address field (8 × Tab), type, pick a suggestion, choose a business type, start the check, read and scroll the result. The focus is visible at all 12 stops. The result comes right after the form, before the map: 1 × Tab instead of 15 × Tab at first. The result panel is a live region, so screen readers should announce it.
+**Keyboard only:** the whole flow works: choose a business type, reach the address, pick a suggestion, start the check, read and scroll the result. The focus is visible at all 19 stops. From the top of the home page it is 12 × Tab to the business type, then one each to the address and the button; "Skip to content" jumps over the navigation. The result needs 5 × Tab from the button. It is a live region, so screen readers should announce it.
 
 Automatic tests find only part of all problems. We have not tested with a real screen reader yet.
 
@@ -160,17 +157,17 @@ Automatic tests find only part of all problems. We have not tested with a real s
 
 **Good:** the API answers fast, also right after a restart once the model has loaded, the server has memory to spare, the layout hardly moves while loading, the app can be used without a mouse, and axe finds no problems.
 
-**Weak:** on a slow phone the first content still takes about 3 seconds, and the result about 4.5 seconds. The map code blocks the page for about 2 seconds when someone scrolls to the map. Nobody has tried the app with a real screen reader yet.
+**Weak:** on a slow phone the first content takes 3 to 4 seconds, and the result about 4 seconds. The map code blocks the page when it starts: for about a second on a desktop, longer on a slow phone when someone scrolls to the map. Nobody has tried the app with a real screen reader yet.
 
 ## Fixes, by impact
 
-**Done**, with the results under "Before and after":
+**Done**, most with the results under "Before and after":
 
 - Compress the files and the API answers (gzip in `frontend/nginx.conf`, so it works in all three environments)
 - Load the map after the page
 - Load the model in the background when the backend starts
 - The accessibility findings (see "Accessibility"), and the result right after the form for keyboard users
-- A real `robots.txt`. The SEO points in the table above are from before; with the file, both pages get 100 on live
+- A real `robots.txt`.
 - On phones, show the result before the map, and start the map only when someone scrolls to it
 
 **Still to do:**

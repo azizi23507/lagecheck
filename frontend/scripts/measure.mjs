@@ -120,6 +120,8 @@ async function lighthouse(name, method) {
 
 async function waitForPage(page) {
   await page.waitForLoadState("networkidle").catch(() => {});
+  await page.waitForTimeout(500);
+  if (!await page.locator(".map, .map-wrap").count()) return;      // a page without a map
   // on phones the map is below the result and starts when it comes into view
   await page.locator(".map").first().scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
   await page.locator('.map[data-map-idle="yes"], .map-wrap.later').first().waitFor({ state: "attached", timeout: 20000 }).catch(() => console.log("  map not idle"));
