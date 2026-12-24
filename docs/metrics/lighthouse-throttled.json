@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "url": "https://getlagecheck.duckdns.org",
   "lighthouse": "13.9.1",
   "chrome": "159.0.0.0",
@@ -11,53 +11,25 @@
       "page": "check-start",
       "mode": "mobile",
       "performanceRuns": [
-        50,
-        53,
-        50
+        90,
+        91,
+        89
       ],
-      "performance": 50,
+      "performance": 90,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 92,
-      "lcpMs": 3242,
-      "fcpMs": 3242,
-      "tbtMs": 2385,
+      "seo": 100,
+      "lcpMs": 2877,
+      "fcpMs": 2877,
+      "tbtMs": 117,
       "cls": 0,
-      "speedIndexMs": 8273,
-      "transferKb": 1050,
+      "speedIndexMs": 1884,
+      "transferKb": 190,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "600 ms"
-        },
-        {
-          "id": "interactive",
-          "title": "Time to Interactive",
-          "value": "12.4 s"
-        },
-        {
-          "id": "mainthread-work-breakdown",
-          "title": "Minimize main-thread work",
-          "value": "5.5 s"
-        },
-        {
-          "id": "bootup-time",
-          "title": "Reduce JavaScript execution time",
-          "value": "3.2 s"
-        },
-        {
-          "id": "valid-source-maps",
-          "title": "Missing source maps for large first-party JavaScript"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "title": "Elements with visible text labels do not have matching accessible names."
-        },
-        {
-          "id": "robots-txt",
-          "title": "robots.txt is not valid",
-          "value": "15 errors found"
+          "value": "160 ms"
         },
         {
           "id": "llms-txt",
@@ -83,7 +55,7 @@
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 170 ms"
+          "value": "Est savings of 140 ms"
         }
       ]
     },
@@ -91,48 +63,34 @@
       "page": "check-start",
       "mode": "desktop",
       "performanceRuns": [
-        70,
-        61,
-        64
+        75,
+        75,
+        72
       ],
-      "performance": 64,
+      "performance": 75,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 92,
-      "lcpMs": 950,
-      "fcpMs": 950,
-      "tbtMs": 868,
+      "seo": 100,
+      "lcpMs": 812,
+      "fcpMs": 812,
+      "tbtMs": 510,
       "cls": 0,
-      "speedIndexMs": 2420,
-      "transferKb": 1202,
+      "speedIndexMs": 1811,
+      "transferKb": 1203,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "590 ms"
-        },
-        {
-          "id": "bootup-time",
-          "title": "Reduce JavaScript execution time",
-          "value": "1.4 s"
+          "value": "410 ms"
         },
         {
           "id": "valid-source-maps",
           "title": "Missing source maps for large first-party JavaScript"
         },
         {
-          "id": "label-content-name-mismatch",
-          "title": "Elements with visible text labels do not have matching accessible names."
-        },
-        {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 210 KiB"
-        },
-        {
-          "id": "robots-txt",
-          "title": "robots.txt is not valid",
-          "value": "15 errors found"
+          "value": "Est savings of 199 KiB"
         },
         {
           "id": "llms-txt",
@@ -153,8 +111,7 @@
         },
         {
           "id": "render-blocking-insight",
-          "title": "Render-blocking requests",
-          "value": "Est savings of 110 ms"
+          "title": "Render-blocking requests"
         }
       ]
     },
@@ -162,30 +119,30 @@
       "page": "check-result",
       "mode": "mobile",
       "performanceRuns": [
-        58,
-        56,
-        54
+        57,
+        55,
+        57
       ],
-      "performance": 56,
+      "performance": 57,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 92,
-      "lcpMs": 2581,
-      "fcpMs": 2581,
-      "tbtMs": 2582,
-      "cls": 0.037,
-      "speedIndexMs": 9562,
+      "seo": 100,
+      "lcpMs": 2438,
+      "fcpMs": 2438,
+      "tbtMs": 2352,
+      "cls": 0.041,
+      "speedIndexMs": 9911,
       "transferKb": 1155,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "520 ms"
+          "value": "550 ms"
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "value": "12.1 s"
+          "value": "14.0 s"
         },
         {
           "id": "mainthread-work-breakdown",
@@ -195,20 +152,11 @@
         {
           "id": "bootup-time",
           "title": "Reduce JavaScript execution time",
-          "value": "3.3 s"
+          "value": "3.4 s"
         },
         {
           "id": "valid-source-maps",
           "title": "Missing source maps for large first-party JavaScript"
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "title": "Elements with visible text labels do not have matching accessible names."
-        },
-        {
-          "id": "robots-txt",
-          "title": "robots.txt is not valid",
-          "value": "15 errors found"
         },
         {
           "id": "llms-txt",
@@ -242,58 +190,44 @@
       "page": "check-result",
       "mode": "desktop",
       "performanceRuns": [
-        58,
-        61,
-        63
+        63,
+        68,
+        70
       ],
-      "performance": 61,
+      "performance": 68,
       "accessibility": 100,
       "bestPractices": 100,
-      "seo": 92,
-      "lcpMs": 1478,
-      "fcpMs": 653,
-      "tbtMs": 1147,
-      "cls": 0.015,
-      "speedIndexMs": 2395,
-      "transferKb": 2569,
+      "seo": 100,
+      "lcpMs": 1081,
+      "fcpMs": 597,
+      "tbtMs": 695,
+      "cls": 0.013,
+      "speedIndexMs": 2042,
+      "transferKb": 2553,
       "findings": [
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "value": "580 ms"
+          "value": "420 ms"
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "value": "3.6 s"
-        },
-        {
-          "id": "mainthread-work-breakdown",
-          "title": "Minimize main-thread work",
-          "value": "2.7 s"
+          "value": "2.8 s"
         },
         {
           "id": "bootup-time",
           "title": "Reduce JavaScript execution time",
-          "value": "2.2 s"
+          "value": "1.6 s"
         },
         {
           "id": "valid-source-maps",
           "title": "Missing source maps for large first-party JavaScript"
         },
         {
-          "id": "label-content-name-mismatch",
-          "title": "Elements with visible text labels do not have matching accessible names."
-        },
-        {
           "id": "unused-javascript",
           "title": "Reduce unused JavaScript",
-          "value": "Est savings of 189 KiB"
-        },
-        {
-          "id": "robots-txt",
-          "title": "robots.txt is not valid",
-          "value": "15 errors found"
+          "value": "Est savings of 200 KiB"
         },
         {
           "id": "llms-txt",
@@ -309,17 +243,13 @@
           "value": "Est savings of 0 KiB"
         },
         {
-          "id": "forced-reflow-insight",
-          "title": "Forced reflow"
-        },
-        {
           "id": "network-dependency-tree-insight",
           "title": "Network dependency tree"
         },
         {
           "id": "render-blocking-insight",
           "title": "Render-blocking requests",
-          "value": "Est savings of 130 ms"
+          "value": "Est savings of 120 ms"
         }
       ]
     }
