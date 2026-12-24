@@ -46,14 +46,20 @@ A request with a missing or malformed parameter gets FastAPI's own 422, where `d
 - `db`: `"ok"` if the PostGIS database answers, else `"off"`. The database only caches geocoded addresses, so with `"off"` every endpoint still works; found addresses are then forgotten on a restart.
 
 ## GET /business-types
-22 types, each with `reliability` and `reliability_note` (as in `/score`). Mock: `business_types_example.json`.
+22 types, each with `reliability` and `reliability_note` (as in `/score`) and `weights`: the most points each factor can give this type; they add up to 100. Mock: `business_types_example.json`.
 ```json
 [
-  {"type": "cafe", "label": "Café", "reliability": "normal", "reliability_note": null},
-  {"type": "bakery", "label": "Bakery", "reliability": "normal", "reliability_note": null},
-  {"type": "car_repair", "label": "Car repair", "reliability": "low", "reliability_note": "this type is hard to predict from location"},
+  {"type": "cafe", "label": "Café", "reliability": "normal", "reliability_note": null, "weights": {"shops": 50, "residents": 7, "magnets": 18, "transit": 15, "competition": 10}},
+  {"type": "bakery", "label": "Bakery", "reliability": "normal", "reliability_note": null, "weights": {"shops": 50, "residents": 20, "magnets": 7, "transit": 13, "competition": 10}},
+  {"type": "car_repair", "label": "Car repair", "reliability": "low", "reliability_note": "this type is hard to predict from location", "weights": {"shops": 50, "residents": 13, "magnets": 13, "transit": 14, "competition": 10}},
   "... 22 types: cafe, bakery, fast_food, hair_salon, restaurant, bar, pub, ice_cream, pharmacy, supermarket, kiosk, convenience, clothes, beauty, florist, optician, bicycle, car_repair, butcher, chemist, mobile_phone, books"
 ]
+```
+
+## GET /city?type=...
+The score of all 6,108 Munich reference squares (200 m) for one type, for the city picture on the start page: `lat`, `lon` and `scores` are lists in the same order. Rounded the same way as `/score`. About 36 kB compressed; browsers may keep it for an hour. Mock: `city_example.json`. Error: 422 `unknown_type`.
+```json
+{"type": "cafe", "step_m": 200, "lat": [48.07497, "..."], "lon": [11.37832, "..."], "scores": [35, "..."]}
 ```
 
 ## GET /suggest?q=...
@@ -103,6 +109,7 @@ One address, one business type: the area score (service 1). Mock with all places
 - `score`: the rounded sum of `points`, so the parts shown add up to the score.
 - `percentile`: share of the 6,108 Munich reference squares with a lower score for this type, from 0 to 100 (ties count half; compared with the exact, unrounded scores). 99.0 = higher than 99.0 % of Munich.
 - `counts`: raw numbers.
+- `distribution`: how the 6,108 squares are spread over the scores for this type: 50 numbers, the squares with 0 to 1, 2 to 3, ... and 98 to 100 points. Only in `/score`, not in `/compare`.
 - `verdict` is still sent but the UI does not show it.
 - `reliability`: `"low"` for types whose area score is hard to trust, with `reliability_note` `"this type is hard to predict from location"`; for now only car repair (in our Munich test the score separates its locations from others only weakly, AUC 0.60). All other types: `"normal"`, `reliability_note` `null`.
 - `places`: everything counted, with `kind` = `competitor`, `shop`, `magnet` or `transit`, and `distance_m` and `walk_min` (80 m per minute).
@@ -172,7 +179,8 @@ One address, one business type: the area score (service 1). Mock with all places
   ],
   "sources": "© OpenStreetMap contributors, Destatis (Zensus 2022)",
   "disclaimer": "Estimate based on public data, no guarantee of business success.",
-  "note": "Map data as of 17 Dec 2026."
+  "note": "Map data as of 17 Dec 2026.",
+  "distribution": [0, 0, "... 50 numbers"]
 }
 ```
 
@@ -189,6 +197,7 @@ Empty-shop ranking (service 2). `previous_use` is optional (default `none`); all
   - `reasons`: up to 3 factors that raise this type's chance the most here, only from: residents, magnets, transit, shops within 200 m, the shop mix within 200 m, university, school, office or station within 500 m, previous use, building kind and size. Only above-average values are reasons ("Many ...", previous use, building), never "Few ..."; a type can have fewer than 3.
 - `rare`: the 4 types with too few openings in Munich to learn (pharmacy, butcher, chemist, books), with their `area_score` only.
 - `building`: the OpenStreetMap building at the address (`area_m2` of its outline box, `levels`, `kind` = residential, commercial, industrial, public, other, or none if no building was found).
+- `counts`: `shops`, `magnets`, `stations` and `bus_stops` as in `places`, and `residents` within 500 m. `shops` counts every type, so it can be higher than in `/score`, which leaves out the chosen type.
 - `places`: for the map, in the `/score` format: shops and gastronomy within 200 m (`kind` `shop`), schools, universities, supermarkets and offices within 500 m (`magnet`), rail stations within 600 m and bus stops within 300 m (`transit`). No `competitor`: the ranking covers every type, so there is no single type to count as competition.
 ```json
 {
@@ -272,7 +281,7 @@ The 25 allowed values for `previous_use` in `/match`, for a dropdown. Mock: `pre
 ```
 
 ## POST /compare
-Body: `{"addresses": ["...", {"address": "...", "lat": 48.16, "lon": 11.58}], "type": "cafe"}`, 2 or 3 addresses, each a string or an address with the point of a picked suggestion. Mock: `compare_example.json`. Each result has the `/score` format.
+Body: `{"addresses": ["...", {"address": "...", "lat": 48.16, "lon": 11.58}], "type": "cafe"}`, 2 or 3 addresses, each a string or an address with the point of a picked suggestion. Mock: `compare_example.json`. Each result has the `/score` format, without `distribution`.
 If an address fails, the 404 `not_found` or `outside` names it in `address`, exactly as it was sent, so the frontend can say which one (A, B or C).
 ```json
 {

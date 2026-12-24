@@ -31,11 +31,13 @@ const point = (a) => `${a.lat},${a.lon}`;
 const q = (params) => "?" + new URLSearchParams(params);
 
 const PAGES = {
-  "check-start": "/check",
+  "check-start": "/",
   "check-result": "/check" + q({ address: LEO.address, point: point(LEO), type: "cafe" }),
   compare: "/compare" + q({ a: LEO.address, pa: point(LEO), b: HERZOG.address, pb: point(HERZOG), c: SIEGFRIED.address, pc: point(SIEGFRIED), type: "cafe" }),
   match: "/match" + q({ address: LEO.address, point: point(LEO), previous_use: "none" }),
   report: "/report" + q({ address: LEO.address, point: point(LEO), type: "cafe" }),
+  "shop-report": "/report" + q({ address: LEO.address, point: point(LEO), previous_use: "none" }),
+  brokers: "/brokers", how: "/how", pricing: "/pricing", about: "/about", legal: "/legal",
 };
 const withLang = (path, lang) => `${BASE}${path}${path.includes("?") ? "&" : "?"}lang=${lang}`;
 
@@ -151,7 +153,7 @@ async function axeAll(browser) {
   return { version, results };
 }
 
-// The main flow without a mouse: reach the address field, type, pick, choose a type, start, read the result.
+// The main flow without a mouse, from the sentence on the home page: choose a type, type an address, pick, start, read the result.
 async function keyboardFlow(browser) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
@@ -177,7 +179,10 @@ async function keyboardFlow(browser) {
 
   await page.goto(withLang(PAGES["check-start"], "en"));
   await waitForPage(page);
-  let n = await tabUntil((f) => f.id === "address");
+  let n = await tabUntil((f) => f.id === "type");
+  await page.keyboard.type("a bak", { delay: 50 });
+  step("choose a business type", (await page.inputValue("#type")) === "bakery", `${n} x Tab, value: ${await page.inputValue("#type")}`);
+  n = await tabUntil((f) => f.id === "address");
   step("reach the address field", n, `${n} x Tab`);
   await page.keyboard.type("Leopoldstraße 50", { delay: 50 });
   const list = await page.locator('[role="listbox"]:not([hidden]) [role="option"]').first().waitFor({ timeout: 8000 }).then(() => true, () => false);
@@ -186,9 +191,6 @@ async function keyboardFlow(browser) {
     await page.keyboard.press("Enter");
   }
   step("pick a suggestion", list && (await page.inputValue("#address")).includes("Leopoldstraße 50"), `field: ${await page.inputValue("#address")}`);
-  n = await tabUntil((f) => f.id === "type");
-  await page.keyboard.type("Bak", { delay: 50 });
-  step("choose a business type", (await page.inputValue("#type")) === "bakery", `${n} x Tab, value: ${await page.inputValue("#type")}`);
   n = await tabUntil((f) => f.tag === "button");
   await page.keyboard.press("Enter");
   const score = page.locator(".score-number").first();

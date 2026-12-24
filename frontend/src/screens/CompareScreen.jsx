@@ -1,17 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
+import { number } from "../format.js";
+import { TOP_DOWN } from "../factors.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView, { scrollToMap } from "../map/MapView.jsx";
 import AddressInput from "../components/AddressInput.jsx";
-import TypeSelect from "../components/TypeSelect.jsx";
+import Footer from "../components/Footer.jsx";
+import Link from "../components/Link.jsx";
 import Sources from "../components/Sources.jsx";
+import Tower from "../components/Tower.jsx";
+import TypeSelect from "../components/TypeSelect.jsx";
 import { CloseIcon, PlusIcon } from "../components/Icons.jsx";
-import { ErrorBlock, Skeleton, StartBlock } from "../components/StateBlock.jsx";
-import { number } from "../format.js";
+import { ErrorBlock } from "../components/StateBlock.jsx";
 
 const LETTERS = ["A", "B", "C"];
-const FACTORS = ["shops", "residents", "magnets", "transit", "competition"];
+const FACTOR_IDS = TOP_DOWN.map((f) => f.id);
+const CLOSE = 2;         // scores up to this many points apart count as practically equal
+const short = (address) => address.split(",")[0];
 
 // the address fields: {text, point}; point is the {lat, lon} of a picked suggestion
 function fromParams(params) {
@@ -23,16 +29,13 @@ function fromParams(params) {
   return list;
 }
 
-// Scores up to this many points apart count as practically equal.
-const CLOSE = 2;
-
-// The summary is a fact about the scores, not a recommendation.
-function summary(results) {
-  const top = Math.max(...results.map((r) => r.score));
-  const near = results.map((r, i) => ({ letter: LETTERS[i], score: r.score })).filter((r) => top - r.score <= CLOSE);
-  if (near.length === 1) return S.compare.highest(near[0].letter, top);
-  if (near.every((r) => r.score === top)) return S.compare.tie(near.map((r) => r.letter), top);
-  return S.compare.equal(near);
+// The headline is a fact about the scores, not a recommendation.
+function headline(results) {
+  const scores = results.map((r) => r.score).sort((a, b) => b - a);
+  const near = results.filter((r) => scores[0] - r.score <= CLOSE);
+  return near.length === 1
+    ? S.compare.ahead(short(near[0].address), scores[0] - scores[1])
+    : S.compare.level(near.map((r) => short(r.address)));
 }
 
 // For each address that is not close to the best one: the factor where it loses the most points.
@@ -40,7 +43,7 @@ function differences(results) {
   const best = results.reduce((a, b) => (b.score > a.score ? b : a));
   return results.filter((r) => best.score - r.score > CLOSE).map((r) => {
     const gap = (f) => best.points[f] - r.points[f];
-    const factor = FACTORS.reduce((a, b) => (gap(b) > gap(a) ? b : a));
+    const factor = FACTOR_IDS.reduce((a, b) => (gap(b) > gap(a) ? b : a));
     return S.compare.difference({
       letter: LETTERS[results.indexOf(r)], best: LETTERS[results.indexOf(best)], gap: best.score - r.score,
       factor, points: number(r.points[factor], 1), bestPoints: number(best.points[factor], 1),
@@ -64,10 +67,16 @@ export default function CompareScreen({ params, types }) {
   const key = asked.length >= 2 ? `${asked.join("|")}|${points.join("|")}|${type}` : null;
   const cmp = useLoad(() => api.compare(asked.map((address, i) => ({ address, point: readPoint(points[i]) })), type), key);
   const results = cmp.data?.results;
-  // the address whose shops, stations and rings the map shows (A at the start)
+  // the address that the map shows (A at the start)
   const [active, setActive] = useState(0);
-  useEffect(() => setActive(0), [key]);
   const shown = results?.[active] || results?.[0];
+
+  // with a result the form folds up, so the towers come first
+  const form = useRef(null);
+  useEffect(() => {
+    setActive(0);
+    if (form.current) form.current.open = !key || Boolean(cmp.error);
+  }, [key, cmp.error]);
 
   function setAt(i, text, point) {
     setAddresses((list) => list.map((a, j) => (j === i ? { text, point } : a)));
@@ -89,111 +98,124 @@ export default function CompareScreen({ params, types }) {
     });
   }
 
-  const label = results ? types.find((t) => t.type === type)?.label || type : "";
+  const show = (i) => { setActive(i); scrollToMap(); };
 
   return (
-    <main className="screen wide">
-      <h1 className="visually-hidden">{S.modes.compare}</h1>
-      <form className="search" onSubmit={submit}>
-        {addresses.map((a, i) => (
-          <div className="compare-field" key={i}>
-            <AddressInput id={`address-${i}`} label={S.form.compareLabel(LETTERS[i])} value={a.text}
-              onChange={(text, p) => setAt(i, text, p)} />
-            {i === 2 && (
-              <button type="button" className="icon-button" aria-label={S.form.removeAddress}
-                onClick={() => setAddresses((list) => list.slice(0, 2))}>
-                <CloseIcon />
+    <main className="compare">
+      <section className="spring compare-top">
+        <h1>{results ? headline(results) : S.start.compareTitle}</h1>
+        <p className="lead">{key ? S.compare.question(S.aType[type]) : S.start.compareText}</p>
+        <details className="compare-form" ref={form}>
+          <summary hidden={!key}>{S.compare.change}</summary>
+          <form className="search" onSubmit={submit}>
+            {addresses.map((a, i) => (
+              <div className="compare-field" key={i}>
+                <AddressInput id={`address-${i}`} label={S.form.compareLabel(LETTERS[i])} value={a.text}
+                  onChange={(text, p) => setAt(i, text, p)} />
+                {i === 2 && (
+                  <button type="button" className="icon-button" aria-label={S.form.removeAddress}
+                    onClick={() => setAddresses((list) => list.slice(0, 2))}>
+                    <CloseIcon />
+                  </button>
+                )}
+              </div>
+            ))}
+            {addresses.length < 3 && (
+              <button type="button" className="link with-icon" onClick={() => setAddresses((list) => [...list, { text: "", point: null }])}>
+                <PlusIcon /> {S.form.addAddress}
               </button>
             )}
-          </div>
-        ))}
-        {addresses.length < 3 && (
-          <button type="button" className="link with-icon" onClick={() => setAddresses((list) => [...list, { text: "", point: null }])}>
-            <PlusIcon /> {S.form.addAddress}
-          </button>
-        )}
-        <div className="search-row">
-          <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
-          <button type="submit" className="primary">{S.form.compareButton}</button>
-        </div>
-        {warning && <p className="field-warning" role="alert">{warning}</p>}
-      </form>
-
-      <aside id="result" className="panel" tabIndex={0} aria-label={S.result} aria-live="polite">
-        {!key && (
-          <StartBlock
-            title={S.start.compareTitle}
-            text={S.start.compareText}
-            onExample={() => navigate("compare", { a: S.examples[0], b: S.examples[1], c: S.examples[2], type: chosen })}
-          />
-        )}
-        {cmp.loading && <Skeleton />}
-        {cmp.error && (
-          <ErrorBlock error={cmp.error} onRetry={cmp.retry} letterOf={(a) => LETTERS[asked.indexOf(a)] || null} />
-        )}
-        {results && (
-          <div className="result" key={key}>
-            <h2>{S.compare.title(label)}</h2>
-            <p className="summary">{summary(results)}</p>
-            {differences(results).map((text) => <p className="difference" key={text}>{text}</p>)}
-            <p className="score-context">{S.score.context}</p>
-            <div className="map-choice" role="group" aria-label={S.compare.onMap}>
-              <span className="map-choice-label" aria-hidden="true">{S.compare.onMap}</span>
-              {results.map((r, i) => (
-                <button type="button" key={i} aria-pressed={r === shown} aria-label={S.compare.showOnMap(LETTERS[i], r.address)}
-                  onClick={() => { setActive(i); scrollToMap(); }}>
-                  {LETTERS[i]}
-                </button>
-              ))}
+            <div className="search-row">
+              <TypeSelect id="type" types={types} value={chosen} onChange={setChosen} />
+              <button type="submit" className="primary">{S.form.compareButton}</button>
             </div>
-            <div className="table-scroll">
+            {warning && <p className="field-warning" role="alert">{warning}</p>}
+          </form>
+        </details>
+        {!key && (
+          <p className="examples">
+            <button type="button" className="link" onClick={() => navigate("compare", { a: S.examples[0], b: S.examples[3], c: S.examples[4], type: chosen })}>
+              {S.start.compareExample}
+            </button>
+          </p>
+        )}
+        {cmp.loading && <p className="visually-hidden" role="status">{S.states.loading}</p>}
+        {cmp.error && <ErrorBlock error={cmp.error} onRetry={cmp.retry} letterOf={(a) => LETTERS[asked.indexOf(a)] || null} />}
+        <div className={cmp.loading ? "skyline waiting" : "skyline"} aria-hidden={!results}>
+          {results ? results.map((r, i) => (
+            <div className="lot" key={i}>
+              <strong>{r.score}</strong>
+              <div className="rise" style={{ "--s": r.score }}><Tower points={r.points} score={r.score} numbers /></div>
+              <div className="ground"><b>{LETTERS[i]}</b> {short(r.address)}</div>
+            </div>
+          )) : LETTERS.slice(0, asked.length || 3).map((letter, i) => (
+            <div className="lot" key={letter}>
+              <div className="rise ghost" style={{ "--s": [62, 78, 44][i] }} />
+              <div className="ground"><b>{letter}</b></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {results && (
+        <section className="compare-more">
+          <aside id="result" className="compare-text" aria-label={S.result}>
+            {differences(results).map((text) => <p className="difference" key={text}>{text}</p>)}
+            <div className="table-scroll" tabIndex={0} role="region" aria-label={S.compare.factorColumn}>
               <table className="compare-table">
                 <thead>
                   <tr>
-                    <th scope="col"><span className="visually-hidden">{S.compare.factorColumn}</span></th>
-                    {results.map((r, i) => (
-                      <th scope="col" key={i} className="num">
-                        <span className="letter">{LETTERS[i]}</span>
-                        <span className="address-short">{r.address.split(",")[0]}</span>
-                      </th>
-                    ))}
+                    <th scope="col">{S.compare.factorColumn}</th>
+                    {results.map((r, i) => <th scope="col" key={i}><b>{LETTERS[i]}</b><span>{short(r.address)}</span></th>)}
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="score-row">
-                    <th scope="row">{S.compare.score}</th>
-                    {results.map((r, i) => (
-                      <td key={i} className="num">
-                        {r.score}
-                        <span className="cell-note">{S.score.higherThan(r.percentile)}</span>
-                      </td>
-                    ))}
+                  {TOP_DOWN.map(({ id }) => {
+                    const top = Math.max(...results.map((r) => r.points[id]));
+                    return (
+                      <tr key={id}>
+                        <th scope="row"><i className={`storey-${id}`} />{S.factors[id]}</th>
+                        {results.map((r, i) => <td key={i} className={r.points[id] === top ? "top" : undefined}>{number(r.points[id], 1)}</td>)}
+                      </tr>
+                    );
+                  })}
+                  <tr className="higher">
+                    <th scope="row">{S.compare.higher}</th>
+                    {results.map((r, i) => <td key={i}>{S.compare.higherShare(r.percentile)}</td>)}
                   </tr>
-                  {FACTORS.map((f) => (
-                    <tr key={f}>
-                      <th scope="row">{S.factors[f]}</th>
-                      {results.map((r, i) => <td key={i} className="num">{number(r.points[f], 1)}</td>)}
-                    </tr>
-                  ))}
+                  <tr className="open-row">
+                    <td />
+                    {results.map((r, i) => <td key={i}><Link to="check" params={{ address: asked[i], point: points[i], type }} aria-label={`${LETTERS[i]}: ${S.compare.open}`}>{S.compare.open}</Link></td>)}
+                  </tr>
                 </tbody>
               </table>
             </div>
+            <p className="score-context">{S.score.context}</p>
+            <Sources disclaimer={results[0].disclaimer} links={false} />
+          </aside>
+          <div className="compare-map">
+            <div className="map-choice" role="group" aria-label={S.compare.onMap}>
+              {results.map((r, i) => (
+                <button type="button" key={i} aria-pressed={r === shown} title={S.compare.showOnMap(LETTERS[i], r.address)} onClick={() => show(i)}>
+                  <b>{LETTERS[i]}</b> <span>{short(r.address)}</span>
+                </button>
+              ))}
+            </div>
+            <div className="map-area">
+              <MapView
+                label={S.legend.title}
+                centre={{ lat: shown.lat, lon: shown.lon }}
+                points={shown.points}
+                places={shown.places}
+                type={type}
+                others={results.map((r, i) => ({ lat: r.lat, lon: r.lon, text: LETTERS[i], title: S.compare.showOnMap(LETTERS[i], r.address), i }))
+                  .filter((o) => results[o.i] !== shown).map((o) => ({ ...o, onClick: () => show(o.i) }))}
+              />
+            </div>
           </div>
-        )}
-        <Sources disclaimer={cmp.data?.results?.[0]?.disclaimer} />
-      </aside>
-
-      <div className="map-area">
-        <MapView
-          label={S.legend.title}
-          pins={(results || []).map((r, i) => ({
-            lat: r.lat, lon: r.lon, label: LETTERS[i], title: `${LETTERS[i]}: ${r.address}`, dim: r !== shown,
-          }))}
-          places={shown ? shown.places : null}
-          type={type}
-          rings={shown ? { lat: shown.lat, lon: shown.lon } : null}
-        />
-      </div>
+        </section>
+      )}
+      <Footer />
     </main>
   );
 }

@@ -1,27 +1,16 @@
 import S from "../strings.js";
 import { keepUnits } from "../format.js";
 
+const stop = (text) => keepUnits(/[.!?]$/.test(text) ? text : text + ".");
+
+// What to watch and the tip. What helps is already in the list of factors.
 export default function Reasons({ reasons }) {
+  if (!reasons.risk.length && !reasons.tip) return null;
   return (
     <section className="reasons">
-      {reasons.good.length > 0 && (
-        <>
-          <h3>{S.reasons.good}</h3>
-          <ul>{reasons.good.map((r) => <li key={r}>{keepUnits(r)}</li>)}</ul>
-        </>
-      )}
-      {reasons.risk.length > 0 && (
-        <>
-          <h3>{S.reasons.risk}</h3>
-          <ul>{reasons.risk.map((r) => <li key={r}>{keepUnits(r)}</li>)}</ul>
-        </>
-      )}
-      {reasons.tip && (
-        <>
-          <h3>{S.reasons.tip}</h3>
-          <p>{keepUnits(reasons.tip)}</p>
-        </>
-      )}
+      <h3>{reasons.risk.length ? S.reasons.risk : S.reasons.tip}</h3>
+      {reasons.risk.map((r) => <p key={r}>{stop(r)}</p>)}
+      {reasons.tip && <p>{stop(reasons.tip)}</p>}
     </section>
   );
 }

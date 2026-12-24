@@ -14,7 +14,9 @@ Team: Aziz (backend, frontend, data), Derrick Emmanuel Otieno (frontend), Sammy 
 ## Two services
 
 - **Check my address**, for business owners: an address and a business type give a score from 0 to 100, the points of each factor, the reasons, a map and better spots nearby. Two or three addresses can be compared.
-- **Match my empty shop**, for landlords and brokers: the address of an empty shop gives a ranking of the business types most likely to open there, with reasons.
+- **Match my empty shop**, for landlords and brokers: the address of an empty shop gives a ranking of the business types most likely to open there, with reasons and a text for the listing. Brokers can keep a list of shops, which stays in their browser.
+
+Both results can be saved as a two-page PDF report. The score is drawn as a tower on the 3D map, one storey per factor; tapping a storey shows only what it counts. Everything is free: the prices in the app are planned, nothing is for sale.
 
 ## How it works
 
@@ -30,7 +32,7 @@ Team: Aziz (backend, frontend, data), Derrick Emmanuel Otieno (frontend), Sammy 
 
 Each factor is ranked against 6,108 reference squares across the city, so the score says how an address compares with the rest of Munich. It is a weighted sum. Nearby shops count for about half, because they were the strongest sign of new openings in our tests. The other weights depend on the business type.
 
-**The empty-shop ranking** is a learned model: the average of a logistic regression and a random forest. It was trained on 4,449 shops that opened in Munich since 2020 and uses 73 factors about the location, the previous use and the building. In our test on Munich, the type that really opened was among the top 3 in 50.2 % of cases, against 37.1 % when always guessing the most common types. Four rare types have too few openings to learn from and only get their area score.
+**The empty-shop ranking** is a learned model: the average of a logistic regression and a random forest. It was trained on 4,449 shops that opened in Munich since 2020 and uses 73 factors about the location, the previous use and the building. In our test on Munich, the type that really opened was among the top 3 in 50.2 % of cases, against 39.4 % when always guessing the most common types of the city (37.1 % with the simpler guess in the table below). Four rare types have too few openings to learn from and only get their area score.
 
 The tests behind both are under [Validation](#validation).
 
@@ -46,7 +48,7 @@ flowchart TD
     C --> N
 ```
 
-- **Frontend:** React and MapLibre, in German and English, served by nginx.
+- **Frontend:** React and MapLibre, in German and English, served by nginx. The 3D city on the home page and the score towers are drawn with our own small WebGL code (`frontend/src/gl/`).
 - **Backend:** FastAPI. It loads the prepared map tables and the trained model from files, and looks up addresses with Nominatim. PostGIS stores found addresses, so none is looked up twice.
 - **Environments:** everything runs in Docker Compose (`docker compose up --build`). Stage is a GitHub Codespace, live is a server on AWS Lightsail behind Caddy.
 - **CI:** GitHub Actions runs the backend tests, builds the frontend and checks the whole app in a real browser.
@@ -122,7 +124,7 @@ More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Metrics](docs/metri
 
 | Service | Used for | Terms |
 |---|---|---|
-| [OpenFreeMap](https://openfreemap.org/) | map tiles (Positron style) | free to use, credit required: OpenFreeMap © [OpenMapTiles](https://www.openmaptiles.org/), data from OpenStreetMap |
+| [OpenFreeMap](https://openfreemap.org/) | map tiles, with our own 3D style | free to use, credit required: OpenFreeMap © [OpenMapTiles](https://www.openmaptiles.org/), data from OpenStreetMap |
 | [Nominatim](https://nominatim.org/) | address to point | [usage policy](https://operations.osmfoundation.org/policies/nominatim/): at most 1 request per second, no autocomplete, cache results |
 | [Photon](https://photon.komoot.io/) | address suggestions | fair use, heavy use is throttled; for the demo only |
 
@@ -132,12 +134,12 @@ More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Metrics](docs/metri
 |---|---|
 | [MapLibre GL JS](https://maplibre.org/) | BSD-3-Clause |
 | [React](https://react.dev/) | MIT |
-| [Barlow and Barlow Semi Condensed](https://github.com/jpt/barlow) fonts (via Fontsource) | OFL-1.1 |
+| [Archivo](https://github.com/Omnibus-Type/Archivo) font (via Fontsource) | OFL-1.1 |
 | [Maki](https://github.com/mapbox/maki) and [Temaki](https://github.com/rapideditor/temaki) icons | CC0-1.0 |
 | [Vite](https://vite.dev/) (build) | MIT |
 | [Playwright](https://playwright.dev/) (tests) | Apache-2.0 |
 
-The U-Bahn and S-Bahn markers are our own drawings, not the official signs.
+The U-Bahn and S-Bahn markers, the logo and the shop fronts are our own drawings. The two markers are not the official signs.
 
 **Backend**
 

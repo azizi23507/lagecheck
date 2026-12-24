@@ -10,7 +10,7 @@ from math import atan2, degrees
 from threading import Thread
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -34,6 +34,7 @@ def _reliability_note(t: str, lang: Lang) -> str | None:
 
 
 RADIUS_M = 500
+BIN = 2                   # width in points of one bar in the score distribution
 
 app = FastAPI(title="Lagecheck API", version="0.3.0")
 app.add_middleware(
@@ -132,8 +133,20 @@ def health() -> dict:
 
 @app.get("/business-types")
 def business_types(lang: Lang = "en") -> list[dict]:
-    return [{"type": k, "label": texts.label(k, lang), "reliability": v["reliability"], "reliability_note": _reliability_note(k, lang)}
+    return [{"type": k, "label": texts.label(k, lang), "reliability": v["reliability"], "reliability_note": _reliability_note(k, lang),
+             # the most points each factor can give; they add up to 100
+             "weights": {f: round(w * 100) for f, w in v["weights"].items() if w > 0}}
             for k, v in BUSINESS_TYPES.items()]
+
+
+@app.get("/city")
+def city(response: Response, type: str = Query(...)) -> dict:
+    """The score of every reference square of Munich for one type, for the city picture on the start page."""
+    _check_type(type)
+    g = ds.grid()
+    response.headers["Cache-Control"] = "public, max-age=3600"      # changes only with new map data
+    return {"type": type, "step_m": 200, "lat": [round(float(v), 5) for v in g["lat"]],
+            "lon": [round(float(v), 5) for v in g["lon"]], "scores": ds.shown_square_scores(type)}
 
 
 @app.get("/suggest")
@@ -151,7 +164,10 @@ LON = Query(None, ge=-180, le=180)
 def score(address: str = Query(..., min_length=3), type: str = Query(...),
           lat: float | None = LAT, lon: float | None = LON, lang: Lang = "en") -> dict:
     _check_type(type)
-    return _result(_locate(address, lat, lon), type, lang)
+    bins = [0] * (100 // BIN)                 # how many reference squares score 0-1, 2-3, ... 98-100
+    for s in ds.shown_square_scores(type):
+        bins[min(s // BIN, len(bins) - 1)] += 1
+    return {**_result(_locate(address, lat, lon), type, lang), "distribution": bins}
 
 
 @app.get("/previous-uses")
@@ -189,10 +205,14 @@ def match(address: str = Query(..., min_length=3), previous_use: str = Query("no
     building = {"area_m2": round(b["area"]) if b else None,
                 "levels": None if not b or b["levels"] != b["levels"] else int(b["levels"]),
                 "kind": b["kind"] if b else "none"}
+    # for the map: shops, magnets and transit around the address; no competitors (no single type here)
+    places = _places(ds.area_places(loc["lat"], loc["lon"]))
+    count = lambda key, value: sum(1 for p in places if p[key] == value)
+    counts = {"shops": count("kind", "shop"), "magnets": count("kind", "magnet"),
+              "stations": count("category", "station"), "bus_stops": count("type", "bus_stop"),
+              "residents": round(ds.evaluate(loc["lat"], loc["lon"], "cafe")["raw"]["residents"])}
     return {"address": loc["address"], "lat": loc["lat"], "lon": loc["lon"], "previous_use": previous_use,
-            "building": building, "ranking": ranking, "rare": rare,
-            # for the map: shops, magnets and transit around the address; no competitors (no single type here)
-            "places": _places(ds.area_places(loc["lat"], loc["lon"])),
+            "building": building, "counts": counts, "ranking": ranking, "rare": rare, "places": places,
             **_footer(lang)}
 
 

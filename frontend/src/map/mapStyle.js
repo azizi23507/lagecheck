@@ -1,50 +1,51 @@
-// OpenFreeMap "positron" (free, no API key), recoloured to the Lagecheck map paper:
-// light paper, white streets with grey edges, grey-blue water, muted labels.
-
+// Our own drawing of the map, on the free vector tiles of OpenFreeMap (OpenStreetMap data, no API key):
+// quiet ground, white streets and white 3D houses, so the score tower and the markers stand out.
 import { LANG } from "../lang.js";
 
-const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
-
-const PAPER = "#f1f2ef";
-const COLOURS = {
-  background: { "background-color": PAPER },
-  park: { "fill-color": "#e5e9e1" },
-  water: { "fill-color": "#cfd6d9" },
-  waterway: { "line-color": "#cfd6d9" },
-  landuse_residential: { "fill-color": "#eceee9" },
-  landcover_wood: { "fill-color": "#e1e6de" },
-  building: { "fill-color": "#e3e5e0", "fill-outline-color": "#d8dbe0" },
-  road_area_pier: { "fill-color": PAPER },
-  road_pier: { "line-color": PAPER },
-  highway_path: { "line-color": "#e6e8e4" },
-  highway_minor: { "line-color": "#ffffff" },
-  highway_major_casing: { "line-color": "#d8dbe0" },
-  highway_major_inner: { "line-color": "#ffffff" },
-  highway_motorway_casing: { "line-color": "#d8dbe0" },
-  railway_transit: { "line-color": "#cfd3d8" },
-  railway_service: { "line-color": "#cfd3d8" },
-  railway: { "line-color": "#c6cbd1" },
-};
-
-const LABEL = { "text-color": "#5f6875", "text-halo-color": PAPER };
-
-let cached = null;
-
-export async function loadStyle() {
-  if (cached) return structuredClone(cached);
-  let text = await (await fetch(STYLE_URL)).text();
-  // the style asks for English place names ("Munich"); the German page takes the German ones
-  if (LANG === "de") text = text.replaceAll('"name_en"', '"name:de"');
-  const style = JSON.parse(text);
-  for (const layer of style.layers) {
-    const paint = COLOURS[layer.id];
-    if (paint) layer.paint = { ...layer.paint, ...paint };
-    if (layer.type === "symbol" && layer.paint && "text-color" in layer.paint) {
-      layer.paint = { ...layer.paint, ...LABEL };
-    }
-  }
-  cached = style;
-  return structuredClone(style);
-}
-
 export const MAP_FONT = ["Noto Sans Regular"];
+export const EMPTY = { type: "FeatureCollection", features: [] };
+
+const tiles = { source: "tiles" };
+const width = (at11, at18) => ["interpolate", ["exponential", 1.6], ["zoom"], 11, at11, 18, at18];
+const classes = (...names) => ["match", ["get", "class"], names, true, false];
+const above = ["!=", ["get", "brunnel"], "tunnel"];
+const round = { "line-cap": "round", "line-join": "round" };
+const label = { "text-color": "#41566b", "text-halo-color": "#ffffff", "text-halo-width": 1.5 };
+const placeName = ["coalesce", ["get", LANG === "de" ? "name:de" : "name_en"], ["get", "name"]];
+const geojson = () => ({ type: "geojson", data: EMPTY });
+
+export function mapStyle() {
+  return {
+    version: 8,
+    glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+    light: { anchor: "map", color: "#ffffff", intensity: 0.22, position: [1.2, 215, 35] },
+    sources: {
+      tiles: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
+      squares: geojson(), rings: geojson(), own: geojson(), points: geojson(),
+    },
+    layers: [
+      { id: "ground", type: "background", paint: { "background-color": "#e4ece6" } },
+      { id: "green", type: "fill", ...tiles, "source-layer": "landcover", filter: classes("grass", "wood"), paint: { "fill-color": "#b9dda0" } },
+      { id: "water", type: "fill", ...tiles, "source-layer": "water", paint: { "fill-color": "#83cbea" } },
+      { id: "stream", type: "line", ...tiles, "source-layer": "waterway", filter: above, paint: { "line-color": "#83cbea", "line-width": width(0.5, 5) } },
+      { id: "rail", type: "line", ...tiles, "source-layer": "transportation", filter: ["all", classes("rail"), above], paint: { "line-color": "#c3cec8", "line-width": width(0.5, 4) } },
+      { id: "paths", type: "line", ...tiles, "source-layer": "transportation", minzoom: 15, filter: ["all", classes("path"), above], paint: { "line-color": "#f3f7f3", "line-width": width(0.2, 5) } },
+      { id: "small-streets", type: "line", ...tiles, "source-layer": "transportation", filter: ["all", classes("minor", "service", "tertiary"), above], layout: round, paint: { "line-color": "#ffffff", "line-width": width(0.3, 26) } },
+      { id: "big-streets", type: "line", ...tiles, "source-layer": "transportation", filter: ["all", classes("motorway", "trunk", "primary", "secondary"), above], layout: round, paint: { "line-color": "#ffffff", "line-width": width(1.4, 44) } },
+      // better spots nearby
+      { id: "squares", type: "fill", source: "squares", paint: { "fill-color": "#ffcf33", "fill-opacity": ["match", ["get", "level"], 3, 0.75, 2, 0.5, 0.3], "fill-outline-color": "#0d2236" } },
+      { id: "ring-area", type: "fill", source: "rings", paint: { "fill-color": ["get", "colour"], "fill-opacity": ["get", "area"] } },
+      { id: "rings", type: "line", source: "rings", paint: { "line-color": ["get", "colour"], "line-width": 2.5 } },
+      { id: "street-names", type: "symbol", ...tiles, "source-layer": "transportation_name", minzoom: 14.5, layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": MAP_FONT, "text-size": 12 }, paint: label },
+      { id: "place-names", type: "symbol", ...tiles, "source-layer": "place", maxzoom: 14.5, filter: classes("city", "town", "suburb", "quarter"), layout: { "text-field": placeName, "text-font": MAP_FONT, "text-size": 13 }, paint: label },
+      { id: "houses", type: "fill-extrusion", ...tiles, "source-layer": "building", minzoom: 13.5, filter: ["!=", ["get", "hide_3d"], true],
+        paint: {
+          "fill-extrusion-color": "#ffffff",
+          "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13.5, 0, 15, ["coalesce", ["get", "render_height"], 8]],
+          "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+        } },
+      // the house at the address
+      { id: "own", type: "fill-extrusion", source: "own", paint: { "fill-extrusion-color": ["get", "colour"], "fill-extrusion-height": ["get", "height"] } },
+    ],
+  };
+}

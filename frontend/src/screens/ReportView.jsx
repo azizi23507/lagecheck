@@ -2,71 +2,162 @@ import { useState } from "react";
 import S from "../strings.js";
 import { api } from "../api.js";
 import { LOCALE } from "../lang.js";
-import { navigate, readPoint, useLoad } from "../url.js";
+import { listingText } from "../listing.js";
+import { keepUnits, percent } from "../format.js";
+import { readPoint, useLoad } from "../url.js";
 import MapView from "../map/MapView.jsx";
-import ScoreBlock from "../components/ScoreBlock.jsx";
+import BetterSpots from "../components/BetterSpots.jsx";
+import Link from "../components/Link.jsx";
+import Logo from "../components/Logo.jsx";
+import Ranking from "../components/Ranking.jsx";
 import Reasons from "../components/Reasons.jsx";
-import Counts from "../components/Counts.jsx";
+import Shopfront from "../components/Shopfront.jsx";
 import Sources from "../components/Sources.jsx";
+import Storeys from "../components/Storeys.jsx";
+import Tower from "../components/Tower.jsx";
 import { ErrorBlock, Skeleton } from "../components/StateBlock.jsx";
 
-// Print layout of a result (A4), like the paid PDF report. The map is drawn once and
-// kept as an image, because a live WebGL map does not print reliably.
-export default function ReportView({ params }) {
-  const type = params.type || "cafe";
-  const key = params.address ? `${params.address}|${params.point || ""}|${type}` : null;
-  const score = useLoad(() => api.score(params.address, type, readPoint(params.point)), key);
-  const [image, setImage] = useState(null);
-  const r = score.data;
+const MAX_COMPETITORS = 12;
+const short = (address) => address.split(",")[0];
+const place = (params) => readPoint(params.point);
+
+function SheetHead({ title }) {
   const today = new Date().toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <header className="sheet-head">
+      <Logo />
+      <p>{title}<br />{S.report.printed(today)}</p>
+    </header>
+  );
+}
+
+// The map is drawn once and kept as a picture, because a live 3D map does not print reliably.
+function MapPicture({ address, ...map }) {
+  const [image, setImage] = useState(null);
+  return (
+    <figure className="report-map">
+      <div className="report-map-live"><MapView still legend={false} label={S.report.mapAlt(address)} onImage={setImage} {...map} /></div>
+      {image && <img className="report-map-image" src={image} alt={S.report.mapAlt(address)} />}
+    </figure>
+  );
+}
+
+function FounderReport({ params, r }) {
+  const type = r.type;
+  const key = `${params.address}|${params.point || ""}|${type}`;
+  const heat = useLoad(() => api.heatmap(params.address, type, place(params)), key).data;
+  const match = useLoad(() => api.match(params.address, "none", place(params)), key).data;
+  const competitors = r.places.filter((p) => p.kind === "competitor").sort((a, b) => a.distance_m - b.distance_m);
+  return (
+    <>
+      <article className="sheet cover sky">
+        <SheetHead title={S.report.title} />
+        <h1>{S.report.headline(r.label, short(r.address))}</h1>
+        <p className="cover-address">{r.address}</p>
+        <div className="cover-score">
+          <div>
+            <strong className="score-number">{r.score}</strong>
+            <p><b>{S.score.points}</b><br />{S.score.higherThan(r.percentile, S.aType[type])}</p>
+            <p>{S.score.context}</p>
+            {r.reliability_note && <p>{S.score.reliabilityNote(r.reliability_note)}</p>}
+          </div>
+          <div className="rise" style={{ "--s": r.score }}><Tower points={r.points} score={r.score} /></div>
+        </div>
+        <MapPicture address={r.address} centre={{ lat: r.lat, lon: r.lon }} points={r.points} places={r.places} type={type} />
+      </article>
+      <article className="sheet">
+        <h2>{S.report.factors}</h2>
+        <Storeys result={r} />
+        <Reasons reasons={r.reasons} />
+        <div className="sheet-columns">
+          <section>
+            <h2>{S.report.competitors}</h2>
+            {competitors.length === 0 ? <p>{S.report.noCompetitors}</p> : (
+              <ul className="sheet-list">
+                {competitors.slice(0, MAX_COMPETITORS).map((c, i) => <li key={i}><span>{c.name || S.report.noName}</span><b>{c.distance_m} m</b></li>)}
+                {competitors.length > MAX_COMPETITORS && <li>{S.report.moreCompetitors(competitors.length - MAX_COMPETITORS)}</li>}
+              </ul>
+            )}
+          </section>
+          <div>
+            <BetterSpots heat={heat} />
+            {match && (
+              <section>
+                <h2>{S.report.others}</h2>
+                <ul className="sheet-list">
+                  {match.ranking.filter((x) => x.type !== type).slice(0, 5).map((x) => <li key={x.type}><span>{x.label}</span><b>{percent(x.chance)}</b></li>)}
+                </ul>
+                <p className="muted">{S.report.othersNote}</p>
+              </section>
+            )}
+          </div>
+        </div>
+        <h2>{S.report.evidence}</h2>
+        <p>{S.report.evidenceText}</p>
+        <Sources disclaimer={r.disclaimer} links={false} />
+      </article>
+    </>
+  );
+}
+
+function ShopReport({ m }) {
+  const uses = useLoad(() => api.previousUses(), "uses").data || [];
+  const best = m.ranking[0];
+  const useLabel = uses.find((u) => u.value === m.previous_use)?.label || m.previous_use;
+  return (
+    <>
+      <article className="sheet cover sun">
+        <SheetHead title={S.report.shopTitle} />
+        <h1>{S.report.shopHeadline(short(m.address))}</h1>
+        <p className="cover-address">{m.address}</p>
+        <div className="cover-shop">
+          <ol>
+            {m.ranking.slice(0, 3).map((r) => <li key={r.type}><strong>{percent(r.chance)}</strong><span>{r.label}</span></li>)}
+          </ol>
+          <Shopfront type={best.type} label={best.label} />
+        </div>
+        <MapPicture address={m.address} centre={{ lat: m.lat, lon: m.lon }} sign={S.match.toLet} places={m.places} competitors={false} />
+      </article>
+      <article className="sheet">
+        <h2>{S.match.rankingTitle}</h2>
+        <Ranking rows={m.ranking} />
+        <h2>{S.match.listingTitle}</h2>
+        <p className="listing">{listingText(m)}</p>
+        <div className="sheet-columns">
+          <section>
+            <h2>{S.match.building}</h2>
+            <p>{keepUnits(S.match.buildingText(m.building))}. {S.match.previousUse(useLabel)}.</p>
+          </section>
+          <section>
+            <h2>{S.report.evidence}</h2>
+            <p>{S.report.shopEvidenceText}</p>
+          </section>
+        </div>
+        <Sources disclaimer={m.disclaimer} links={false} />
+      </article>
+    </>
+  );
+}
+
+// Print layout (A4, two pages) of a score (type=...) or of an empty shop (previous_use=...).
+export default function ReportView({ params }) {
+  const shop = Boolean(params.previous_use);
+  const type = params.type || "cafe";
+  const key = params.address ? `${params.address}|${params.point || ""}|${params.previous_use || type}` : null;
+  const load = useLoad(() => (shop
+    ? api.match(params.address, params.previous_use, place(params))
+    : api.score(params.address, type, place(params))), key);
+  const back = { address: params.address, point: params.point, ...(shop ? { previous_use: params.previous_use } : { type }) };
 
   return (
     <main className="report-page">
       <div className="report-actions">
-        <button type="button" className="secondary" onClick={() => navigate("check", { address: params.address, point: params.point, type })}>
-          {S.report.back}
-        </button>
-        <button type="button" className="primary" onClick={() => window.print()} disabled={!r}>
-          {S.report.print}
-        </button>
+        <Link to={shop ? "match" : "check"} params={back}>{S.report.back}</Link>
+        <button type="button" className="primary" onClick={() => window.print()} disabled={!load.data}>{S.report.print}</button>
       </div>
-
-      <article className="report">
-        <header className="report-head">
-          <img src="/logo.svg" alt={S.appName} width="141" height="36" />
-          <h1>{S.report.title}</h1>
-        </header>
-        {score.loading && <Skeleton />}
-        {score.error && <ErrorBlock error={score.error} onRetry={score.retry} />}
-        {r && (
-          <>
-            <h2>{r.address}</h2>
-            <p className="muted">{r.label}</p>
-            <ScoreBlock result={r} />
-            <div className="report-grid">
-              <figure className="report-map">
-                <div className="report-map-live">
-                  <MapView
-                    still
-                    legend={false}
-                    label={S.report.mapAlt(r.address)}
-                    pins={[{ lat: r.lat, lon: r.lon, title: r.address }]}
-                    places={r.places}
-                    type={type}
-                    rings={{ lat: r.lat, lon: r.lon }}
-                    onImage={setImage}
-                  />
-                </div>
-                {image && <img className="report-map-image" src={image} alt={S.report.mapAlt(r.address)} />}
-              </figure>
-              <Reasons reasons={r.reasons} />
-            </div>
-            <Counts result={r} />
-            <Sources disclaimer={r.disclaimer} />
-            <p className="muted printed">{S.report.printed(today)}</p>
-          </>
-        )}
-      </article>
+      {load.loading && <div className="sheet"><Skeleton /></div>}
+      {load.error && <ErrorBlock error={load.error} onRetry={load.retry} />}
+      {load.data && (shop ? <ShopReport m={load.data} /> : <FounderReport params={params} r={load.data} />)}
     </main>
   );
 }

@@ -12,6 +12,7 @@ const MOCK_FILES = {
   "/compare": "compare_example.json",
   "/match": "match_example.json",
   "/business-types": "business_types_example.json",
+  "/city": "city_example.json",
   "/previous-uses": "previous_uses_example.json",
   "/suggest": "suggest_example.json",
 };
@@ -109,5 +110,6 @@ export const api = {
   match: (address, previousUse, point) =>
     request("/match", { params: { address, previous_use: previousUse, ...at(point) } }),
   businessTypes: () => request("/business-types"),
+  city: (type) => request("/city", { params: { type } }),
   previousUses: () => request("/previous-uses"),
 };

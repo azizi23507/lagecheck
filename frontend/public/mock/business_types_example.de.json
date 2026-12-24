@@ -3,132 +3,286 @@
     "type": "cafe",
     "label": "Café",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 7,
+      "magnets": 18,
+      "transit": 15,
+      "competition": 10
+    }
   },
   {
     "type": "bakery",
     "label": "Bäckerei",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 20,
+      "magnets": 7,
+      "transit": 13,
+      "competition": 10
+    }
   },
   {
     "type": "fast_food",
     "label": "Imbiss",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 49,
+      "residents": 7,
+      "magnets": 17,
+      "transit": 17,
+      "competition": 10
+    }
   },
   {
     "type": "hair_salon",
     "label": "Friseursalon",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 49,
+      "residents": 27,
+      "magnets": 7,
+      "transit": 7,
+      "competition": 10
+    }
   },
   {
     "type": "restaurant",
     "label": "Restaurant",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "bar",
     "label": "Bar",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "pub",
     "label": "Kneipe",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "ice_cream",
     "label": "Eisdiele",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "pharmacy",
     "label": "Apotheke",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "supermarket",
     "label": "Supermarkt",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "kiosk",
     "label": "Kiosk",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "convenience",
     "label": "Minimarkt",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "clothes",
     "label": "Modegeschäft",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "beauty",
     "label": "Kosmetikstudio",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "florist",
     "label": "Blumenladen",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "optician",
     "label": "Optiker",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "bicycle",
     "label": "Fahrradladen",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "car_repair",
     "label": "Kfz-Werkstatt",
     "reliability": "low",
-    "reliability_note": "diese Branche lässt sich aus der Lage nur schwer vorhersagen"
+    "reliability_note": "diese Branche lässt sich aus der Lage nur schwer vorhersagen",
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "butcher",
     "label": "Metzgerei",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "chemist",
     "label": "Drogerie",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "mobile_phone",
     "label": "Handyshop",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   },
   {
     "type": "books",
     "label": "Buchhandlung",
     "reliability": "normal",
-    "reliability_note": null
+    "reliability_note": null,
+    "weights": {
+      "shops": 50,
+      "residents": 13,
+      "magnets": 13,
+      "transit": 14,
+      "competition": 10
+    }
   }
 ]

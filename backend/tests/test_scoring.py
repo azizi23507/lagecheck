@@ -341,3 +341,36 @@ def test_example_addresses(address, monkeypatch):
         r = client.get("/score", params={"address": address, "type": t})
         assert r.status_code == 200, r.text
         assert r.json()["score"] == s, t
+
+
+# ---------- start page and result page ----------
+
+def test_city_has_every_square():
+    r = client.get("/city", params={"type": "cafe"})
+    d = r.json()
+    assert len(d["lat"]) == len(d["lon"]) == len(d["scores"]) == 6108
+    assert all(0 <= s <= 100 for s in d["scores"])
+    assert "max-age" in r.headers["cache-control"]
+    assert client.get("/city", params={"type": "zoo"}).status_code == 422
+
+
+def test_distribution_counts_the_city_scores():
+    d = client.get("/score", params={"address": "Leopoldstraße 50, München", "type": "cafe"}).json()["distribution"]
+    scores = client.get("/city", params={"type": "cafe"}).json()["scores"]
+    assert len(d) == 50 and sum(d) == 6108
+    assert d[43] == sum(1 for s in scores if s in (86, 87))
+
+
+def test_business_types_have_weights_that_add_up_to_100():
+    for t in client.get("/business-types").json():
+        assert set(t["weights"]) == {"shops", "residents", "magnets", "transit", "competition"}
+        assert sum(t["weights"].values()) == 100
+
+
+@needs_model
+def test_match_counts_fit_the_places():
+    m = client.get("/match", params={"address": "Leopoldstraße 50, München"}).json()
+    s = client.get("/score", params={"address": "Leopoldstraße 50, München", "type": "cafe"}).json()["counts"]
+    c = m["counts"]
+    assert sum(c[k] for k in ("shops", "magnets", "stations", "bus_stops")) == len(m["places"])
+    assert (c["residents"], c["magnets"], c["stations"], c["bus_stops"]) == (s["residents"], s["magnets"], s["stations"], s["bus_stops"])

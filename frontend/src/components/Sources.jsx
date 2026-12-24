@@ -1,11 +1,13 @@
 import S from "../strings.js";
+import Link from "./Link.jsx";
 
-// Always visible: data sources, map date and the disclaimer.
-export default function Sources({ disclaimer }) {
+// Always visible with a result: data sources, map date and the disclaimer.
+// links = false: for the printed report, where the map is a picture and needs its credit here.
+export default function Sources({ disclaimer, links = true }) {
   return (
     <footer className="sources">
-      <p>{S.sources.osm}. {S.sources.zensus}. {S.sources.mapDate}.</p>
-      <p>{disclaimer || S.sources.disclaimer}</p>
+      <p>{disclaimer || S.sources.disclaimer} {S.sources.osm}. {S.sources.zensus}. {S.sources.mapDate}.{!links && ` ${S.sources.tiles}.`}</p>
+      {links && <p><Link to="how">{S.modes.how}</Link> <Link to="legal">{S.modes.legal}</Link></p>}
     </footer>
   );
 }

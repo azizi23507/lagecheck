@@ -18,12 +18,12 @@ const SUFFIX = UI_LANG === "de" ? "-de" : "";
 const q = (params) => "?" + new URLSearchParams(params);
 
 // [name, path, options]  options.route: fake an API answer; options.type: text to type into the
-// address field (suggestions); options.keys: keys to press after that; options.click: button text to click;
-// options.phone: only at 375 px; options.zoom: map zoom to show; options.popup: open the popup of the nearest competitor (or shop)
+// address field (suggestions); options.keys: keys to press after that; options.click: a button to click (CSS);
+// options.zoom: map zoom to show; options.popup: open the popup of the nearest competitor (or shop)
 const SHOTS = [
-  ["check-start", "/check"],
-  ["check-suggest-leopoldstr", "/check", { type: "Leopoldstr" }],
-  ["check-suggest-leopoldstrasse-50", "/check", { type: "Leopoldstraße 50", keys: ["ArrowDown", "ArrowDown"] }],
+  ["home", "/"],
+  ["home-suggest-leopoldstr", "/", { type: "Leopoldstr" }],
+  ["home-suggest-leopoldstrasse-50", "/", { type: "Leopoldstraße 50", keys: ["ArrowDown", "ArrowDown"] }],
   ["check-leopold-cafe", "/check" + q({ address: LEO, type: "cafe" })],
   ["check-leopold-cafe-zoom14", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 14 }],
   ["check-leopold-cafe-zoom16", "/check" + q({ address: LEO, type: "cafe" }), { zoom: 16 }],
@@ -42,13 +42,18 @@ const SHOTS = [
   ["check-network-error", "/check" + q({ address: LEO, type: "cafe" }), { route: { path: "**/api/**", abort: true } }],
   ["compare-start", "/compare"],
   ["compare-three", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" })],
-  ["compare-three-show-b", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" }), { click: "B" }],
+  ["compare-three-show-b", "/compare" + q({ a: LEO, b: HERZOG, c: SIEGFRIED, type: "cafe" }), { click: ".map-choice button:nth-child(2)" }],
   ["match-start", "/match"],
   ["match-leopold", "/match" + q({ address: LEO, previous_use: "none" })],
-  ["match-leopold-all", "/match" + q({ address: LEO, previous_use: "none" }), { click: UI_LANG === "de" ? "Alle 18 Branchen anzeigen" : "Show all 18 types", phone: true }],
   ["match-herzog-previous-cafe", "/match" + q({ address: HERZOG, previous_use: "cafe" })],
   ["match-unavailable", "/match" + q({ address: LEO, previous_use: "none" }), { route: { path: "**/api/{match,previous-uses}**", status: 503 } }],
   ["report-leopold-cafe", "/report" + q({ address: LEO, type: "cafe" })],
+  ["report-shop-leopold", "/report" + q({ address: LEO, previous_use: "none" })],
+  ["brokers", "/brokers"],
+  ["how", "/how"],
+  ["pricing", "/pricing"],
+  ["about", "/about"],
+  ["legal", "/legal"],
 ];
 
 const WIDTHS = [[1440, 900], [375, 812]];
@@ -62,7 +67,6 @@ for (const [width, height] of WIDTHS) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   for (const [name, path, opt = {}] of SHOTS) {
     if (ONLY && !ONLY.some((w) => name.includes(w))) continue;
-    if (opt.phone && width > 800) continue;
     const page = await context.newPage();
     page.on("console", (m) => { if (m.type() === "error") console.log(`  console (${name}): ${m.text()}`); });
     if (opt.route) {
@@ -96,7 +100,7 @@ for (const [width, height] of WIDTHS) {
       await page.evaluate((z) => {
         // centre on the address: the middle of the 200 m ring
         const map = document.querySelector(".map").map;
-        const ring = map.getSource("rings").serialize().data.features[0].geometry.coordinates;
+        const ring = map.getSource("rings").serialize().data.features[0].geometry.coordinates[0];
         const mid = (i) => ring.reduce((s, c) => s + c[i], 0) / ring.length;
         map.jumpTo({ zoom: z, center: [mid(0), mid(1)] });
       }, opt.zoom);
@@ -119,9 +123,11 @@ for (const [width, height] of WIDTHS) {
       await page.waitForTimeout(600);
     }
     if (opt.click) {
-      await page.getByRole("button", { name: opt.click, exact: false }).filter({ hasText: new RegExp(`^${opt.click}$`) }).click();
+      await page.locator(opt.click).click();
       await page.waitForTimeout(2000);
     }
+    // the home page lays out its lower sections only when they come near: a full-page picture needs all
+    await page.addStyleTag({ content: "* { content-visibility: visible !important; }" });
     const file = `${OUT}${name}${SUFFIX}-${width}.png`;
     await page.screenshot({ path: file, fullPage: width < 800 });
     console.log("saved", file);

@@ -1,56 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { loadStyle, MAP_FONT } from "./mapStyle.js";
-import { bounds, circle, square } from "./geo.js";
+import { EMPTY, MAP_FONT, mapStyle } from "./mapStyle.js";
+import { circle, square } from "./geo.js";
 import Legend from "./Legend.jsx";
 import { addIcons } from "./icons.js";
 import { GROUPS, addMarkerLayers, markerAt, pointFeatures, popupContent, setGroupVisible } from "./markers.js";
+import { createTower, houseAt } from "./tower.js";
+import { calm } from "../gl/boxes.js";
+import { FACTORS } from "../factors.js";
 import S, { PLURALS } from "../strings.js";
+import { number } from "../format.js";
 
-const MUNICH = [11.575, 48.137];
-const EMPTY = { type: "FeatureCollection", features: [] };
-
-function ringFeatures(centre) {
-  if (!centre) return EMPTY;
-  return {
-    type: "FeatureCollection",
-    features: [200, 500].map((r) => ({
-      type: "Feature",
-      properties: { radius: r, label: `${r} m` },
-      geometry: { type: "LineString", coordinates: circle(centre.lat, centre.lon, r) },
-    })),
-  };
-}
-
-function squareFeatures(squares) {
-  return {
-    type: "FeatureCollection",
-    features: (squares || []).map((s) => ({
-      type: "Feature",
-      properties: { level: s.level },
-      geometry: { type: "Polygon", coordinates: [square(s.lat, s.lon, 200)] },
-    })),
-  };
-}
-
-// Room around the fitted area. On large screens the search form floats over the top of the map and
-// the legend over the bottom left, so the address goes into the free part next to them.
-function padding(container) {
-  const room = { top: 40, bottom: 40, left: 40, right: 56 };
-  const area = container.closest(".screen");
-  const floats = (el) => el && getComputedStyle(el).position === "absolute";
-  const form = area?.querySelector(".search");
-  const legend = area?.querySelector(".legend");
-  if (floats(form)) room.top = form.offsetTop + form.offsetHeight + 24;
-  if (floats(legend)) {
-    const left = legend.offsetLeft + legend.offsetWidth + 24;
-    if (!legend.open) room.bottom = container.clientHeight - legend.offsetTop + 16;
-    else if (container.clientWidth - left - room.right >= 240) room.left = left;
-  }
-  return room;
-}
-
-// Phones: the same width as in base.css, where the map comes after the result.
-const PHONE = "(max-width: 760px)";
+const INK = "#0d2236";
+const PHONE = "(max-width: 860px)";    // as in the styles
 
 function useNarrow() {
   const [query] = useState(() => window.matchMedia(PHONE));
@@ -64,139 +25,192 @@ function useNarrow() {
   return narrow;
 }
 
-// For "Show on map" and similar buttons: on phones the map is further down the page.
+// For "Show on map" and the storey buttons: on phones the map is further down the page.
 export function scrollToMap() {
-  if (window.matchMedia(PHONE).matches) document.querySelector(".map-area").scrollIntoView();
+  if (window.matchMedia(PHONE).matches) {
+    document.querySelector(".map-area").scrollIntoView({ behavior: calm() ? "auto" : "smooth" });
+  }
 }
 
-function pinElement(label, title, dim) {
-  // letters need 4.5:1: white on a slightly darker teal, or dark on white for the pins not shown in detail
-  const fill = dim ? "#fff" : label ? "#178080" : "#1A8C8C";
-  const el = document.createElement("div");
-  el.className = "pin";
-  el.setAttribute("role", "img");
-  el.setAttribute("aria-label", title);
-  el.innerHTML =
-    '<svg viewBox="22 8 76 102" width="28" height="38" aria-hidden="true">' +
-    '<path d="M60 8C38.5 8 22 24.3 22 45.2c0 27.6 31.8 59.6 35.4 63.1a3.7 3.7 0 0 0 5.2 0C66.2 104.8 98 72.8 98 45.2 98 24.3 81.5 8 60 8z" fill="' + fill + '" stroke="#0F4C5C" stroke-width="' + (dim ? 5 : 3) + '"/>' +
-    (label
-      ? `<text x="60" y="58" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="600" font-size="40" fill="${dim ? "#0F4C5C" : "#fff"}">${label}</text>`
-      : '<circle cx="60" cy="45" r="12" fill="#fff"/>') +
-    "</svg>";
+const collection = (features) => ({ type: "FeatureCollection", features });
+
+// The circle around the address: 200 m, or the one of the chosen factor in its colour.
+function ringFeatures(centre, factor) {
+  const f = FACTORS.find((x) => x.id === factor);
+  const ring = circle(centre.lat, centre.lon, f ? f.radius : 200);
+  return collection([{
+    type: "Feature",
+    properties: { colour: f ? f.colour : INK, area: f ? 0.16 : 0.05 },
+    geometry: { type: "Polygon", coordinates: [ring] },
+  }]);
+}
+
+function squareFeatures(squares) {
+  return collection((squares || []).map((s) => ({
+    type: "Feature",
+    properties: { level: s.level },
+    geometry: { type: "Polygon", coordinates: [square(s.lat, s.lon, 200)] },
+  })));
+}
+
+// How the camera looks at the address: from the side, with room above it for the tower.
+function camera(box, centre, { factor, above, still, tower }) {
+  const f = FACTORS.find((x) => x.id === factor);
+  const [w, h] = [box.clientWidth, box.clientHeight];
+  // legend.open: the legend covers the left side of a large map
+  const legend = box.parentElement.querySelector(".legend");
+  const covered = legend?.open && getComputedStyle(legend).position === "absolute" ? legend.offsetLeft + legend.offsetWidth : 0;
+  const base = Math.max(13.8, Math.min(16.4, 16.35 + Math.log2(Math.min(w - covered / 2, h * 1.35) / 900)));
+  const wider = !f || f.radius <= 300 ? 0 : f.radius >= 600 ? 0.75 : 0.5;
+  return {
+    center: [centre.lon, centre.lat],
+    zoom: (above ? base - 0.3 : base) - wider - (still ? 0.1 : 0),
+    pitch: above ? 0 : 60,
+    bearing: above ? 0 : -24,
+    // on a phone the tower stands left of the middle, so the names of its storeys fit beside it
+    padding: { left: w - covered > 420 ? covered : 0, right: tower && !above && !still && w < 520 ? w * 0.3 : 0, top: above ? 0 : h * 0.36, bottom: 0 },
+  };
+}
+
+// A small flag on the map: "To let", or the letter of an address in Compare.
+function flagElement(text, title, onClick) {
+  const el = document.createElement(onClick ? "button" : "div");
+  el.className = "map-flag";
+  if (onClick) {
+    el.type = "button";
+    el.setAttribute("aria-label", title);
+    el.addEventListener("click", (e) => { e.stopPropagation(); onClick(); });
+  }
+  el.textContent = text;
   return el;
 }
 
-function addLayers(map) {
-  map.addSource("squares", { type: "geojson", data: EMPTY });
-  map.addSource("rings", { type: "geojson", data: EMPTY });
-  map.addSource("points", { type: "geojson", data: EMPTY });
-
-  map.addLayer({
-    id: "squares", type: "fill", source: "squares",
-    paint: {
-      "fill-color": "#1a8c8c",
-      "fill-opacity": ["match", ["get", "level"], 3, 0.42, 2, 0.26, 0.13],
-      "fill-outline-color": "#0f4c5c",
-    },
-  });
-  map.addLayer({
-    id: "rings", type: "line", source: "rings",
-    paint: {
-      "line-color": "#5f6875",
-      "line-width": ["match", ["get", "radius"], 200, 1.5, 1],
-      "line-dasharray": ["match", ["get", "radius"], 200, ["literal", [1, 0]], ["literal", [4, 3]]],
-    },
-  });
-  map.addLayer({
-    id: "ring-labels", type: "symbol", source: "rings",
-    layout: {
-      "symbol-placement": "line", "text-field": ["get", "label"], "text-font": MAP_FONT,
-      "text-size": 12, "symbol-spacing": 400,
-    },
-    paint: { "text-color": "#5f6875", "text-halo-color": "#f1f2ef", "text-halo-width": 2 },
-  });
-
-  addMarkerLayers(map, MAP_FONT);
+// Switches between the 3D view and a look from straight above.
+class AboveControl {
+  constructor(onChange) { this.onChange = onChange; }
+  onAdd() {
+    this.box = document.createElement("div");
+    this.box.className = "maplibregl-ctrl maplibregl-ctrl-group";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "above-button";
+    let above = false;
+    const write = () => {
+      button.textContent = above ? "3D" : "2D";
+      button.title = above ? S.mapView.tilted : S.mapView.above;
+      button.setAttribute("aria-label", `${button.textContent}, ${button.title}`);
+    };
+    write();
+    button.addEventListener("click", () => { above = !above; write(); this.onChange(above); });
+    this.box.append(button);
+    return this.box;
+  }
+  onRemove() { this.box.remove(); }
 }
 
-// pins:     [{ lat, lon, label?, title, dim? }] (dim: a pin whose places are not shown)
-// places:   the places list of a /score or /match result (points on the map)
+// centre:   { lat, lon } the address the map shows
+// points:   the points per factor: draws the score tower on the house (Check, Compare, report)
+// sign:     a text over the house instead of a tower (Match: "To let")
+// factor:   the chosen factor: only its places, its circle, the other storeys pale
+// places:   the places list of a /score or /match result
 // type:     the chosen business type (competitor icon and legend line)
 // competitors: false where there is no single business type (Match), so the legend leaves them out
-// rings:    { lat, lon } to draw the 200 m and 500 m rings around
-// squares:  [{ lat, lon, level }] better-spot squares (level 1 to 3)
+// others:   [{ lat, lon, text, title, onClick }] the other addresses in Compare
+// squares:  [{ lat, lon, level }] better spots nearby (level 1 to 3)
 // focus:    { lat, lon } to move the map to
-// still:    report mode: no interaction, keeps the image for printing (onImage)
-export default function MapView({ pins = [], places, type, competitors = true, rings, squares, focus, legend = true, still = false, onImage, label }) {
+// still:    report mode: no interaction, gives its picture to onImage for printing
+export default function MapView({
+  centre, points, sign, factor = null, places, type, competitors = true, others, squares, focus,
+  legend = true, still = false, onImage, label,
+}) {
   const box = useRef(null);
   const mapRef = useRef(null);
   const libRef = useRef(null);         // MapLibre, once its code has arrived
-  const markers = useRef([]);
+  const towerRef = useRef(null);
+  const roof = useRef(15);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [above, setAbove] = useState(false);
+  const [names, setNames] = useState([]);      // the names next to the storeys
   const [visible, setVisible] = useState(() => Object.fromEntries(GROUPS.map((g) => [g.id, g.on])));
-  const visibleRef = useRef(visible);
-  visibleRef.current = visible;
-
-  // Starting the map blocks a slow phone for about 2 seconds. So on phones it starts only when there is
-  // a result and someone scrolls near the map. Wide screens show it at once (Munich until there is a
-  // result), and so does the report, because its map must be there for printing.
-  const [started, setStarted] = useState(false);
   const narrow = useNarrow();
-  const later = narrow && pins.length === 0;
+
+  // what the map shows right now, for the code that MapLibre calls later
+  const now = useRef({});
+  const shownGroups = factor ? FACTORS.find((f) => f.id === factor).groups : null;
+  const groupOn = (id) => visible[id] && (!shownGroups || shownGroups.includes(id));
+  const on = Object.fromEntries(GROUPS.map((g) => [g.id, groupOn(g.id)]));
+  now.current = { points, factor, on, above, centre };
+
+  // Starting the map blocks a slow phone for a moment. So on phones it starts only when someone
+  // scrolls near it. Wide screens show it at once, and so does the report, which prints it.
+  const [started, setStarted] = useState(false);
   useEffect(() => {
-    if (started || later) return;
+    if (started) return undefined;
     if (!narrow || still) {
       setStarted(true);
-      return;
+      return undefined;
     }
     const near = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) setStarted(true);
     }, { rootMargin: "200px" });
     near.observe(box.current);
     return () => near.disconnect();
-  }, [started, later, narrow, still]);
+  }, [started, narrow, still]);
+
+  const mark = (done) => { if (box.current) box.current.dataset.mapIdle = done ? "yes" : "no"; };
 
   // create the map once
   useEffect(() => {
-    if (!started) return;
+    if (!started) return undefined;
     let map;
     let cancelled = false;
-    Promise.all([import("./maplibre.js"), loadStyle()]).then(([{ default: maplibregl }, style]) => {
+    import("./maplibre.js").then(({ default: maplibregl }) => {
       if (cancelled) return;
       libRef.current = maplibregl;
       map = new maplibregl.Map({
-        container: box.current, style, center: MUNICH, zoom: 12,
-        attributionControl: false, interactive: !still, canvasContextAttributes: { preserveDrawingBuffer: still },
+        container: box.current, style: mapStyle(), maxPitch: 75,
+        ...camera(box.current, now.current.centre, { still, tower: Boolean(points) }), padding: undefined,
+        attributionControl: false, interactive: !still, cooperativeGestures: !still && window.matchMedia(PHONE).matches,
+        canvasContextAttributes: { antialias: true, preserveDrawingBuffer: still },
         fadeDuration: 0, locale: S.mapControls,
       });
+      map.jumpTo(camera(box.current, now.current.centre, { still, tower: Boolean(points) }));
       map.addControl(new maplibregl.AttributionControl({ compact: false }), "bottom-right");
-      if (!still) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+      if (!still) {
+        map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+        map.addControl(new AboveControl(setAbove), "top-right");
+      }
       box.current.map = map;   // lets scripts/screenshots.mjs set the zoom and open a popup
       map.on("load", async () => {
         await addIcons(map);
         if (cancelled) return;
-        addLayers(map);
+        addMarkerLayers(map, MAP_FONT);
         mapRef.current = map;
         setReady(true);
       });
       // data-map-idle="yes" once the map has drawn everything (used by scripts/check-map.mjs)
-      const mark = (done) => { if (box.current) box.current.dataset.mapIdle = done ? "yes" : "no"; };
       map.on("dataloading", () => mark(false));
       map.on("movestart", () => mark(false));
       map.on("idle", () => mark(map.areTilesLoaded()));
       if (!still) {
+        // the names of the storeys follow the tower
+        map.on("render", () => {
+          const list = towerRef.current && now.current.points
+            ? towerRef.current.labels(box.current.clientWidth, box.current.clientHeight) : [];
+          setNames((old) => (JSON.stringify(old) === JSON.stringify(list) ? old : list));
+        });
         // click or tap a marker: name, type and walking distance
         const popup = new maplibregl.Popup({ closeButton: false, offset: 12, maxWidth: "240px", className: "map-popup" });
         map.on("click", (e) => {
           if (!mapRef.current) return;
-          const f = markerAt(map, e.point, visibleRef.current);
+          const f = markerAt(map, e.point, now.current.on);
           if (f) popup.setLngLat(f.geometry.coordinates).setDOMContent(popupContent(f.properties)).addTo(map);
           else popup.remove();
         });
         map.on("mousemove", (e) => {
           if (!mapRef.current) return;
-          map.getCanvas().style.cursor = markerAt(map, e.point, visibleRef.current) ? "pointer" : "";
+          map.getCanvas().style.cursor = markerAt(map, e.point, now.current.on) ? "pointer" : "";
         });
       }
     }).catch((error) => {
@@ -205,58 +219,145 @@ export default function MapView({ pins = [], places, type, competitors = true, r
     });
     return () => {
       cancelled = true;
+      towerRef.current?.stop();
+      towerRef.current = null;
       if (map) map.remove();
       mapRef.current = null;
+      setReady(false);
     };
   }, [still, started]);
 
-  // data -> sources, pins and view
-  const key = JSON.stringify([pins, places?.length, rings, squares]);
+  // a new address: fly there, then mark its house and build the tower on the roof
+  const here = `${centre.lat},${centre.lon}`;
+  const first = useRef(true);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return undefined;
+    towerRef.current?.stop();
+    if (map.getLayer("tower")) map.removeLayer("tower");
+    towerRef.current = null;
+    map.getSource("own").setData(EMPTY);
+
+    const view = camera(box.current, centre, { factor: now.current.factor, above: now.current.above, still, tower: Boolean(points) });
+    const jump = first.current || still || calm();
+    first.current = false;
+    if (jump) map.jumpTo(view);
+    else map.flyTo({ ...view, duration: 2400, curve: 1.35 });
+
+    const flag = sign
+      ? new libRef.current.Marker({ element: flagElement(sign), anchor: "bottom", offset: [0, -34] }).setLngLat([centre.lon, centre.lat]).addTo(map)
+      : null;
+
+    let done = false;
+    const build = () => {
+      if (done) return;
+      done = true;
+      const house = houseAt(map, centre.lat, centre.lon);
+      roof.current = house ? house.height + 1 : 1;
+      if (house) {
+        map.getSource("own").setData(collection([{
+          type: "Feature",
+          properties: { colour: sign ? "#ffcf33" : INK, height: house.height + (sign ? 1 : 0.5) },
+          geometry: { type: "Polygon", coordinates: house.polygon },
+        }]));
+      }
+      if (now.current.points) {
+        mark(false);
+        towerRef.current = createTower(libRef.current, map, [centre.lon, centre.lat]);
+        map.addLayer(towerRef.current);
+        towerRef.current.hide(now.current.above);
+        towerRef.current.show(now.current.points, roof.current, now.current.factor, still ? 0 : 1000);
+      }
+      if (still && onImage) map.once("idle", () => onImage(map.getCanvas().toDataURL("image/png")));
+    };
+    // when the houses are loaded, but do not wait for ever on a slow connection
+    map.once("idle", build);
+    const late = setTimeout(build, 6000);
+    return () => {
+      done = true;
+      map.off("idle", build);
+      clearTimeout(late);
+      flag?.remove();
+    };
+  }, [ready, here, sign]);
+
+  // other points at the same address (another business type) or another chosen factor
+  const shownPoints = JSON.stringify(points);
+  const lastFactor = useRef(factor);
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
-    map.getSource("points").setData(pointFeatures(places));
-    map.getSource("rings").setData(ringFeatures(rings));
-    map.getSource("squares").setData(squareFeatures(squares));
-
-    markers.current.forEach((m) => m.remove());
-    markers.current = pins.map((p) =>
-      new libRef.current.Marker({ element: pinElement(p.label, p.title, p.dim), anchor: "bottom" }).setLngLat([p.lon, p.lat]).addTo(map));
-
-    const coords = pins.map((p) => [p.lon, p.lat]);
-    if (rings) coords.push(...circle(rings.lat, rings.lon, 520, 8));
-    for (const s of squares || []) coords.push([s.lon, s.lat]);
-    if (coords.length === 1) map.jumpTo({ center: coords[0], zoom: 15, padding: padding(box.current) });
-    else if (coords.length > 1) map.fitBounds(bounds(coords, 60), { padding: padding(box.current), maxZoom: 15.5, duration: 0 });
-
-    if (still && onImage) {
-      map.once("idle", () => onImage(map.getCanvas().toDataURL("image/png")));
+    towerRef.current?.show(points, roof.current, factor, lastFactor.current === factor ? 700 : 0);
+    map.getSource("rings").setData(ringFeatures(centre, factor));
+    map.setPaintProperty("houses", "fill-extrusion-color", factor === "residents"
+      ? ["case", ["<", ["distance", { type: "Point", coordinates: [centre.lon, centre.lat] }], 500], "#b5dc74", "#ffffff"]
+      : "#ffffff");
+    if (lastFactor.current !== factor) {
+      map.easeTo({ ...camera(box.current, centre, { factor, above, still, tower: Boolean(points) }), duration: calm() ? 0 : 700 });
+      lastFactor.current = factor;
     }
-  }, [ready, key]); // key covers pins, places, rings and squares
+  }, [ready, here, shownPoints, factor]);
+
+  // from above or from the side
+  const lastAbove = useRef(above);
+  useEffect(() => {
+    if (!ready || lastAbove.current === above) return;
+    lastAbove.current = above;
+    towerRef.current?.hide(above);   // from above, its roof would only cover the house
+    mapRef.current.easeTo({ ...camera(box.current, centre, { factor, above, still, tower: Boolean(points) }), duration: calm() ? 0 : 900 });
+  }, [ready, above]);
+
+  // markers, better spots and the other addresses
+  useEffect(() => { if (ready) mapRef.current.getSource("points").setData(pointFeatures(places)); }, [ready, places]);
+  const squaresKey = JSON.stringify(squares);
+  useEffect(() => { if (ready) mapRef.current.getSource("squares").setData(squareFeatures(squares)); }, [ready, squaresKey]);
+  const othersKey = JSON.stringify(others);
+  useEffect(() => {
+    if (!ready || !others) return undefined;
+    const flags = others.map((o) => new libRef.current.Marker({ element: flagElement(o.text, o.title, o.onClick), anchor: "bottom" })
+      .setLngLat([o.lon, o.lat]).addTo(mapRef.current));
+    return () => flags.forEach((f) => f.remove());
+  }, [ready, othersKey]);
 
   // focus on a point (better spot)
   useEffect(() => {
-    if (ready && focus) mapRef.current.jumpTo({ center: [focus.lon, focus.lat], zoom: 16 });
+    if (ready && focus) mapRef.current.easeTo({ center: [focus.lon, focus.lat], duration: calm() ? 0 : 900 });
   }, [ready, focus]);
 
-  // legend toggles
+  // legend toggles and the chosen factor
+  const onKey = JSON.stringify(on);
   useEffect(() => {
-    const map = mapRef.current;
-    if (!ready || !map) return;
-    for (const [id, on] of Object.entries(visible)) setGroupVisible(map, id, on);
-  }, [ready, visible]);
+    if (!ready) return;
+    for (const g of GROUPS) setGroupVisible(mapRef.current, g.id, on[g.id]);
+  }, [ready, onKey]);
+
+  // names from the ground up, at least 25 px apart
+  let last = Infinity;
+  const spread = names.map((n) => {
+    last = Math.min(n.y, last - 25);
+    return { ...n, y: last };
+  });
 
   return (
-    <div className={!started && later ? "map-wrap later" : "map-wrap"}>
-      {/* empty until MapLibre fills it; base.css shows data-note in the empty box */}
+    <div className={above ? "map-wrap" : "map-wrap tilted"}>
+      {/* empty until MapLibre fills it; the style shows data-note in the empty box */}
       <div ref={box} className="map" role="region" aria-label={label} data-note={failed ? S.states.mapFailed : S.states.mapLoading} />
-      {legend && (
+      {!above && (
+        <div className="tower-names" aria-hidden="true">
+          {spread.map((n) => (
+            <span key={n.id} className={n.pale ? "pale" : undefined} style={{ transform: `translate(${(n.x + (narrow ? 20 : 32)).toFixed(1)}px, ${(n.y - 12).toFixed(1)}px)` }}>
+              <i className={`storey-${n.id}`} />{S.factors[n.id]} <b>{number(n.points, 0)}</b>
+            </span>
+          ))}
+        </div>
+      )}
+      {legend && !failed && (
         <Legend
           places={places}
           competitorType={type}
           competitorPlural={PLURALS[type]}
           competitors={competitors}
-          rings={!!rings}
+          ring={factor ? FACTORS.find((f) => f.id === factor).radius : 200}
           squares={squares && squares.length > 0}
           visible={visible}
           onToggle={(id) => setVisible((v) => ({ ...v, [id]: !v[id] }))}

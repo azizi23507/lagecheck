@@ -32,20 +32,3 @@ export function ErrorBlock({ error, onRetry, letterOf }) {
     </div>
   );
 }
-
-export function StartBlock({ title, text, onExample }) {
-  return (
-    <div className="start">
-      <h2>{title}</h2>
-      <p>{text}</p>
-      <p className="muted">{S.start.tryExample}</p>
-      <ul className="examples">
-        {S.examples.map((a) => (
-          <li key={a}>
-            <button type="button" className="link" onClick={() => onExample(a)}>{S.exampleShort(a)}</button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
