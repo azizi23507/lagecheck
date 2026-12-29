@@ -159,7 +159,7 @@ const S = {
   backUp: "Back to the list",
 
   report: {
-    offerTitle: "Take it to the bank or the landlord",
+    offerTitle: "Take it to your next viewing",
     offerText: "The report has the score, every competitor by name, better spots and the evidence, on two pages.",
     open: "Open the report",
     shopOfferTitle: "Show it to the owner",

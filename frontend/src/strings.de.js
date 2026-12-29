@@ -158,7 +158,7 @@ const S = {
   backUp: "Zurück zur Liste",
 
   report: {
-    offerTitle: "Für das Gespräch mit Bank oder Vermieter",
+    offerTitle: "Für Ihre nächste Besichtigung",
     offerText: "Der Bericht enthält den Score, alle Konkurrenten mit Namen, bessere Lagen und die Belege, auf zwei Seiten.",
     open: "Bericht öffnen",
     shopOfferTitle: "Für das Gespräch mit dem Eigentümer",
