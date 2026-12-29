@@ -10,10 +10,24 @@ The score is the System Usability Scale (SUS): 10 statements, rated from 1 to 5,
 
 |  | Online | Face to face |
 | --- | ---: | ---: |
-| People | 0 | 0 |
-| **Average** | **–** | **–** |
-| Lowest | – | – |
-| Highest | – | – |
+| People | 1 | 0 |
+| **Average** | **40.0** | **–** |
+| Lowest | 40.0 | – |
+| Highest | 40.0 | – |
+
+## By role
+
+| Role | Online: people | Average | Face to face: people | Average |
+| --- | ---: | ---: | ---: | ---: |
+| Founder or owner | 1 | 40.0 | 0 | – |
+
+## Online answers
+
+Could they do all three things? Yes: 1, Partly: 0, No: 0
+
+| Date | Role | SUS score | Hardest part | What was missing | Would use it when | Report worth (euros) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Dec 29 | Founder or owner | 40.0 | nothing, everything works | nothing | for opening a cafe | 23 |
 
 ## Changing the file
 
