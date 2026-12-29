@@ -88,7 +88,7 @@ export function HowScreen({ types }) {
   );
 }
 
-// Planned prices for n empty shops a month: single reports, Starter, Pro.
+// Prices for n empty shops a month: single reports, Starter, Pro.
 const costs = (n) => [["single", 49 * n], ["starter", 79 + 7 * Math.max(0, n - 10)], ["pro", 149 + 5 * Math.max(0, n - 40)]];
 const PLAN_COLOR = { founders: "sky", landlords: "sun", brokers: "ink" };
 const PLAN_LINK = { founders: ["report", { type: "cafe" }], landlords: ["report", { previous_use: "none" }], brokers: ["brokers"] };
@@ -101,7 +101,7 @@ export function PricingScreen() {
   const list = costs(n);
   const best = Math.min(...list.map(([, v]) => v));
   const max = Math.max(...list.map(([, v]) => v));
-  const cell = (v) => (["yes", "no", "planned"].includes(v) ? <span className={`is-${v}`}>{T[v]}</span> : v);
+  const cell = (v) => (["yes", "no"].includes(v) ? <span className={`is-${v}`}>{T[v]}</span> : v);
   return (
     <main>
       <Hero color="white" title={T.title} lead={T.lead} />
@@ -143,7 +143,6 @@ export function PricingScreen() {
             <tbody>{T.rows.map(([name, a, b]) => <tr key={name}><th scope="row">{name}</th><td>{cell(a)}</td><td>{cell(b)}</td></tr>)}</tbody>
           </table>
         </div>
-        <p className="source">{T.tableNote}</p>
       </section>
       <section className="band two faq">
         <h2 className="huge">{T.faqTitle}</h2>

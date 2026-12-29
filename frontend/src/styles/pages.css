@@ -102,7 +102,6 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
 .includes :is(td, th) { font-size: 17px; border-color: #b4c2ba; }
 .includes .is-yes { font-weight: 750; }
 .includes .is-no { color: var(--soft); }
-.includes .is-planned { background: var(--white); padding: 3px 9px; }
 .silver .source { margin-top: 14px; }
 .faq { align-items: start; }
 .faq details { border-bottom: 2px solid var(--ink); }

@@ -57,9 +57,9 @@ const S = {
     testTitle: "We tested it on what really opened",
     testText: (c) => `We took stores in ${c.name} where one business was replaced by a different one since 2020, and asked our model which types fit best. How often was the right one in the top 3?`,
     testLink: "How it works, and where it fails",
-    priceTitle: "Everything is free while we test it",
-    priceText: "Lagecheck is a student project. We have planned prices for later, but nothing is for sale yet.",
-    priceLink: "See the planned prices",
+    priceTitle: "The score is free, reports start at €19",
+    priceText: "Landlords pay €49 per store, brokers €79 or €149 a month, without VAT. Payment isn't switched on yet.",
+    priceLink: "See all prices",
   },
   test: { us: "Lagecheck", guess: "Always naming the three most common types", chance: "Pure chance" },
 
@@ -250,8 +250,8 @@ const S = {
     csv: "Download as a table (CSV)",
     reset: "Delete my list",
     empty: "Your list is empty.",
-    plans: "What brokers would pay later",
-    plansText: "€79 a month for 10 stores or €149 a month for 40 stores. Nothing is for sale yet: use it for free while we test.",
+    plans: "What brokers pay",
+    plansText: "€79 a month for 10 stores or €149 a month for 40 stores, without VAT. Payment isn't switched on yet.",
     plansLink: "See what it would cost",
   },
 

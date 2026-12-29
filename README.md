@@ -22,7 +22,7 @@ Team:
 - **Check my address**, for business owners: an address and a business type give a score from 0 to 100, the points of each factor, the reasons, a map and better spots nearby. Two or three addresses can be compared.
 - **Match my empty store**, for landlords and brokers: the address of an empty store gives a ranking of the business types most likely to open there, with reasons and a text for the listing. Brokers can keep a list of stores, which stays in their browser.
 
-Both results can be saved as a two-page PDF report. The score is drawn as a tower on the 3D map, one floor per factor; tapping a floor shows only what it counts. Everything is free: the prices in the app are planned, nothing is for sale.
+Both results can be saved as a two-page PDF report. The score is drawn as a tower on the 3D map, one floor per factor; tapping a floor shows only what it counts. The prices in the app are set, but payment is not switched on yet.
 
 ## How it works
 

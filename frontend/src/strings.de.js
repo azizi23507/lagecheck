@@ -57,9 +57,9 @@ const S = {
     testTitle: "Geprüft an dem, was wirklich eröffnet hat",
     testText: (c) => `Wir haben Läden in ${c.name} genommen, in denen seit 2020 eine Branche eine andere abgelöst hat, und unser Modell nach den passenden Branchen gefragt. Wie oft war die richtige unter den ersten drei?`,
     testLink: "So funktioniert es, und hier liegt es falsch",
-    priceTitle: "Solange wir testen, ist alles kostenlos",
-    priceText: "Lagecheck ist ein Studienprojekt. Für später haben wir Preise geplant, aber noch steht nichts zum Verkauf.",
-    priceLink: "Geplante Preise ansehen",
+    priceTitle: "Der Score ist kostenlos, Berichte gibt es ab 19 €",
+    priceText: "Vermieter zahlen 49 € pro Laden, Makler 79 € oder 149 € im Monat, ohne MwSt. Die Bezahlung ist noch nicht eingeschaltet.",
+    priceLink: "Alle Preise ansehen",
   },
   test: { us: "Lagecheck", guess: "Immer die drei häufigsten Branchen nennen", chance: "Reiner Zufall" },
 
@@ -251,8 +251,8 @@ const S = {
     csv: "Als Tabelle herunterladen (CSV)",
     reset: "Meine Liste löschen",
     empty: "Ihre Liste ist leer.",
-    plans: "Was Makler später zahlen würden",
-    plansText: "79 € im Monat für 10 Läden oder 149 € im Monat für 40 Läden. Noch steht nichts zum Verkauf: Solange wir testen, ist es kostenlos.",
+    plans: "Was Makler zahlen",
+    plansText: "79 € im Monat für 10 Läden oder 149 € im Monat für 40 Läden, ohne MwSt. Die Bezahlung ist noch nicht eingeschaltet.",
     plansLink: "Kosten ausrechnen",
   },
 
