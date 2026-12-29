@@ -27,6 +27,9 @@ from openpyxl.worksheet.datavalidation import DataValidation
 FOLDER = Path(__file__).resolve().parent.parent / "docs" / "usability"
 XLSX = FOLDER / "Lagecheck_Usability_Results.xlsx"
 README = FOLDER / "README.md"
+# GitHub shows no Excel files; Microsoft's viewer opens public ones in the browser
+VIEWER = ("https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fazizi23507%2Flagecheck"
+          f"%2Fmain%2Fdocs%2Fusability%2F{XLSX.name}")
 
 ROLES = {"founder": "Founder or owner", "broker": "Broker", "landlord": "Landlord", "student": "Student", "other": "Other"}
 DEVICES = {"phone": "Phone", "laptop": "Laptop", "tablet": "Tablet"}
@@ -283,7 +286,8 @@ def readme(online: list[dict], paper: list[dict]) -> str:
     parts = [
         "# Usability results",
         "This page is written by a script; change the Excel file, not this page.",
-        f"**[Download the Excel file]({XLSX.name}?raw=true)** with all answers and formulas.",
+        f"**[Open the Excel file in the browser]({VIEWER})** (Microsoft's viewer, up to a few minutes behind) or "
+        f"**[download it]({XLSX.name}?raw=true)**: all answers, all ratings and the formulas.",
         "The score is the System Usability Scale (SUS): 10 statements, rated from 1 to 5, give a score from 0 to 100. It is not a percentage; "
         "the average across many products is about 68. **Online** are answers from the page [Rate Lagecheck](https://getlagecheck.duckdns.org/rate). "
         "**Face to face** are people we watched while they did five tasks. The more people, the more reliable the score.",
@@ -319,6 +323,8 @@ def main() -> None:
     wb = load_workbook(XLSX) if XLSX.exists() else new_file()
     added = add(wb, answers)
     online, paper = read(wb)
+    for row, height in ((1, 27), (12, 30)):          # some programs do not fit these rows by themselves
+        wb["Summary"].row_dimensions[row].height = height
     save(wb, results(online, paper))
     README.write_text(readme(online, paper), encoding="utf-8", newline="\n")
     print(f"{added} new, {group(online)['n']} online, {group(paper)['n']} face to face")
