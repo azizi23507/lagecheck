@@ -1,7 +1,5 @@
 # Usability results
 
-> **Contains 10 example answers to show how it works.** Real answers are being collected.
-
 **[Open the results in Google Sheets](https://docs.google.com/spreadsheets/d/1npsT4h_m-uuWCs8b1oo2XED1JDnwjzNRGXIki5Z2Ako/edit)**: every answer and all calculations.
 
 This page updates itself from our Google Sheet, usually within an hour after a new answer.
