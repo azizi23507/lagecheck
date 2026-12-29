@@ -10,6 +10,7 @@ import { FACTORS } from "../factors.js";
 import { GROW_MS } from "../grow.js";
 import S, { PLURALS } from "../strings.js";
 import { number } from "../format.js";
+import StreetLink from "../components/StreetLink.jsx";
 
 const INK = "#0d2236";
 const PHONE = "(max-width: 860px)";    // as in the styles
@@ -150,10 +151,11 @@ class AboveControl {
 // squares:  [{ lat, lon, level }] better spots nearby (level 1 to 3)
 // focus:    { lat, lon } to move the map to
 // back:     on phones, a button that leads back up to the list
+// address:  its name, for the link to Google Maps
 // still:    report mode: no interaction, gives its picture to onImage for printing
 export default function MapView({
   center, points, sign, factor = null, places, type, competitors = true, others, squares, focus,
-  legend = true, back = false, still = false, onImage, label,
+  legend = true, back = false, still = false, onImage, label, address,
 }) {
   const box = useRef(null);
   const mapRef = useRef(null);
@@ -376,7 +378,12 @@ export default function MapView({
           <span key={f.id} data-story={f.id} hidden><i className={`story-${f.id}`} />{S.factors[f.id]} <b>{points ? number(points[f.id], 0) : ""}</b></span>
         ))}
       </div>
-      {back && <button type="button" className="primary map-back" onClick={scrollBack}>{S.backUp}</button>}
+      {!still && (
+        <div className="map-links">
+          {back && <button type="button" className="primary map-back" onClick={scrollBack}>{S.backUp}</button>}
+          {address && <StreetLink className="button light" address={address} />}
+        </div>
+      )}
       {legend && !failed && (
         <Legend
           places={places}

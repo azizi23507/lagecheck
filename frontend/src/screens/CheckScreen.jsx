@@ -122,6 +122,7 @@ export default function CheckScreen({ params, types }) {
           <MapView
             label={S.legend.title}
             center={{ lat: r.lat, lon: r.lon }}
+            address={r.address}
             points={r.points}
             factor={factor}
             places={r.places}

@@ -10,6 +10,7 @@ import Link from "../components/Link.jsx";
 import PlaceIcon from "../components/PlaceIcon.jsx";
 import PlaceInput from "../components/PlaceInput.jsx";
 import Shopfront from "../components/Shopfront.jsx";
+import StreetLink from "../components/StreetLink.jsx";
 import { ErrorBlock } from "../components/StateBlock.jsx";
 
 const keyOf = (s) => `${s.city}|${s.address}|${s.point}|${s.use}`;
@@ -112,6 +113,7 @@ export default function BrokersScreen() {
                     ))}
                   </ol>
                 )}
+                {m && <p><StreetLink className="street-link" address={m.address} /></p>}
               </div>
               <Shopfront type={m?.ranking[0].type} label={m?.ranking[0].label} />
               <div className="ground">

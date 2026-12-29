@@ -10,6 +10,9 @@ export const CloseIcon = () => (
 export const PinIcon = () => (
   <svg {...base}><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.2" /></svg>
 );
+export const StreetIcon = () => (
+  <svg {...base}><circle cx="12" cy="5" r="2.5" /><path d="M8.5 15v-3.5a3.5 3.5 0 0 1 7 0V15M10 21v-6.5M14 21v-6.5M5 18c-1.3.6-2 1.2-2 1.9M19 18c1.3.6 2 1.2 2 1.9" /></svg>
+);
 export const PlusIcon = () => (
   <svg {...base}><path d="M12 5v14M5 12h14" /></svg>
 );

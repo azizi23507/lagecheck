@@ -222,6 +222,7 @@ export default function CompareScreen({ params, types }) {
               <MapView
                 label={S.legend.title}
                 center={{ lat: shown.lat, lon: shown.lon }}
+                address={shown.address}
                 points={shown.points}
                 places={shown.places}
                 type={type}

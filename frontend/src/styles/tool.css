@@ -176,7 +176,10 @@
 
 /* ---------- on the map ---------- */
 /* phones only: back to where someone tapped "on the map" */
-.map-back { display: none; position: absolute; left: 8px; top: 8px; z-index: 2; }
+.map-links { position: absolute; left: 16px; top: 16px; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.map-links .button { gap: 8px; }
+.map-back { display: none; }
+.street-link { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; }
 /* haze towards the horizon, above the map and below its buttons */
 .map-wrap.tilted .maplibregl-canvas-container::after, .report-map::after {
   content: ""; position: absolute; inset: 0 0 auto; height: 34%; pointer-events: none; background: linear-gradient(#c8e6f4, #c8e6f400);
@@ -308,6 +311,7 @@ th { font-weight: 600; }
   .no-map, .sun .no-map { display: none; }
   .legend { left: 8px; bottom: 42px; }
   .map-back { display: inline-flex; }
+  .map-links { left: 8px; top: 8px; }
   .start { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: calc(var(--top) + 22px); }
   .start > div { padding-bottom: 20px; }
   .start .search { --city: 112px; }

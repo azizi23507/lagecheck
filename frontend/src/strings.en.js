@@ -234,6 +234,8 @@ const S = {
     copied: "Copied",
   },
 
+  street: { link: "See the street (Google)", title: "Photos and Street View of this address in Google Maps, opens in a new tab" },
+
   brokers: {
     title: "Every empty store, with its best tenants",
     example: "This is an example with our demo addresses. Add your first store to start your own list.",

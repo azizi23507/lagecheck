@@ -235,6 +235,8 @@ const S = {
     copied: "Kopiert",
   },
 
+  street: { link: "Straße ansehen (Google)", title: "Fotos und Street View dieser Adresse in Google Maps, öffnet einen neuen Tab" },
+
   brokers: {
     title: "Jeder leere Laden mit seinen besten Mietern",
     example: "Das ist ein Beispiel mit unseren Demo-Adressen. Fügen Sie Ihren ersten Laden hinzu, um Ihre eigene Liste zu beginnen.",

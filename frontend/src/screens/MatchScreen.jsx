@@ -16,6 +16,7 @@ import PlaceIcon from "../components/PlaceIcon.jsx";
 import PlaceInput from "../components/PlaceInput.jsx";
 import Shopfront from "../components/Shopfront.jsx";
 import Sources from "../components/Sources.jsx";
+import StreetLink from "../components/StreetLink.jsx";
 import { ErrorBlock, Skeleton } from "../components/StateBlock.jsx";
 
 function CopyButton({ text }) {
@@ -96,6 +97,7 @@ function Result({ id, m, useLabel, params }) {
 
         <h2>{S.match.building}</h2>
         <p>{keepUnits(S.match.buildingText(m.building))}. {S.match.previousUse(useLabel)}.</p>
+        <p><StreetLink className="street-link" address={m.address} /></p>
 
         <h2>{S.match.listingTitle}</h2>
         <p className="listing">{listing}</p>
@@ -184,7 +186,7 @@ export default function MatchScreen({ params }) {
       </aside>
       <div className={m ? "map-area" : "map-area no-map"}>
         {match.error && <Shopfront floors={3} />}
-        {m && <MapView label={S.legend.title} center={{ lat: m.lat, lon: m.lon }} sign={S.match.forRent} places={m.places} competitors={false} />}
+        {m && <MapView label={S.legend.title} center={{ lat: m.lat, lon: m.lon }} address={m.address} sign={S.match.forRent} places={m.places} competitors={false} />}
       </div>
     </main>
   );
