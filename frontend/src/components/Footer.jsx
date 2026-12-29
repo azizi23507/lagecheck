@@ -2,6 +2,7 @@ import S from "../strings.js";
 import { useCity } from "../cities.js";
 import Link from "./Link.jsx";
 import Logo from "./Logo.jsx";
+import RateLink from "./RateLink.jsx";
 
 const links = (names) => names.map((m) => <Link key={m} to={m}>{S.modes[m]}</Link>);
 
@@ -16,7 +17,8 @@ export default function Footer() {
       <div><strong>{S.footer.use}</strong>{links(["check", "match", "compare", "brokers"])}</div>
       <div>
         <strong>{S.footer.more}</strong>
-        {links(["how", "pricing", "about", "rate", "legal"])}
+        {links(["how", "pricing", "about", "legal"])}
+        <RateLink />
         <a href="https://github.com/azizi23507/lagecheck">{S.footer.code}</a>
       </div>
       <div>

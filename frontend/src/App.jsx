@@ -18,7 +18,6 @@ const SCREENS = {
   compare: CompareScreen,
   brokers: lazy(() => import("./screens/BrokersScreen.jsx")),
   report: lazy(() => import("./screens/ReportView.jsx")),
-  rate: lazy(() => import("./screens/RateScreen.jsx")),
   how: info("HowScreen"),
   pricing: info("PricingScreen"),
   about: info("AboutScreen"),

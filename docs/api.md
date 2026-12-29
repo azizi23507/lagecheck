@@ -43,8 +43,6 @@ Every error from our code has the same shape, with a fixed `code` the frontend c
 | 422 | `unknown_type` | `type` is not one of the 22 business types |
 | 422 | `unknown_previous_use` | `previous_use` is not one of `/previous-uses` |
 | 422 | `invalid_point` | only one of `lat` and `lon` was sent |
-| 429 | `too_many_ratings` | `/rating`: more than 10 answers an hour from one connection, or 200 a day from everyone |
-| 503 | `rating_not_saved` | `/rating`: neither the database nor GitHub could take the answer |
 | 503 | `model_not_built` | `/match` or `/previous-uses` without the trained service 2 model (see `README.md`) |
 
 A request with a missing or malformed parameter gets FastAPI's own 422, where `detail` is a list.
@@ -306,14 +304,6 @@ If an address fails, the 404 `not_found` or `outside` names it in `address`, exa
   ]
 }
 ```
-
-## POST /rating
-An answer from the page "Rate Lagecheck": the System Usability Scale and a few questions. `sus` has the 10 statements in order, each 1 to 5. The four texts are optional, up to 500 characters each. The answer becomes public in [`docs/usability/`](usability/) (see [deployment](deploy.md#usability-answers)). No mock file: the demo without a server always answers `ok`.
-```json
-{"lang": "en", "role": "founder", "device": "phone", "done": "yes", "sus": [4, 2, 5, 1, 4, 2, 5, 2, 4, 2],
- "hardest": "Finding Compare", "missing": "", "when": "", "worth": "20"}
-```
-`role`: `founder`, `broker`, `landlord`, `student` or `other`. `device`: `phone`, `laptop` or `tablet`. `done`: `yes`, `partly` or `no`. Answer: `{"status": "ok"}`. Errors: 429 `too_many_ratings`, 503 `rating_not_saved`, 422 for anything else.
 
 ## GET /heatmap?address=...&type=...&radius_m=600&city=...&lat=...&lon=...
 Area scores of the reference squares (200 m) around the address, to show better spots nearby, rounded the same way as `/score`. `step_m` is always 200; `radius_m` from 200 to 1000, default 600. `dx` and `dy` are meters from the address. `better` is set if a square scores at least 3 points higher than the address, else `null`. Mock: `heatmap_example.json`.

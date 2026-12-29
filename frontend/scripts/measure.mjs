@@ -38,7 +38,7 @@ const PAGES = {
   match: "/match" + q({ address: LEO.address, point: point(LEO), previous_use: "none" }),
   report: "/report" + q({ address: LEO.address, point: point(LEO), type: "cafe" }),
   "shop-report": "/report" + q({ address: LEO.address, point: point(LEO), previous_use: "none" }),
-  brokers: "/brokers", how: "/how", pricing: "/pricing", about: "/about", legal: "/legal", rate: "/rate",
+  brokers: "/brokers", how: "/how", pricing: "/pricing", about: "/about", legal: "/legal",
 };
 const withLang = (path, lang) => `${BASE}${path}${path.includes("?") ? "&" : "?"}lang=${lang}`;
 

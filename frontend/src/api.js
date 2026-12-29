@@ -31,7 +31,7 @@ export class ApiError extends Error {
 
 // The backend's fixed error codes -> what the UI shows.
 const KINDS = {
-  too_many_ratings: "tooMany", not_found: "notFound", outside: "outside", different_cities: "differentCities", model_not_built: "unavailable",
+  not_found: "notFound", outside: "outside", different_cities: "differentCities", model_not_built: "unavailable",
   unknown_type: "invalid", unknown_previous_use: "invalid",
 };
 
@@ -56,7 +56,6 @@ function mockFits(data, params = {}, body) {
 
 async function request(path, { params, body, signal } = {}) {
   if (USE_MOCKS) {
-    if (path === "/rating") return { status: "ok" };
     const german = LANG === "de" && WITH_TEXTS.includes(path);
     const file = german ? MOCK_FILES[path].replace(".json", ".de.json") : MOCK_FILES[path];
     const res = await fetch(`/mock/${file}`, { signal });
@@ -91,7 +90,7 @@ async function request(path, { params, body, signal } = {}) {
   } catch {
     // no JSON body
   }
-  if (detail.code === "model_not_built") {
+  if (res.status === 503) {
     console.error(`Lagecheck backend: ${path} returned 503 (${detail.code}). The service 2 model is missing: run backend/scripts/train_landlord.py.`);
   }
   const kind = KINDS[detail.code] || (res.status === 422 ? "invalid" : res.status === 503 ? "unavailable" : "server");
@@ -112,7 +111,6 @@ export const api = {
   }),
   match: (address, previousUse, city, point) =>
     request("/match", { params: { address, previous_use: previousUse, city, ...at(point) } }),
-  rate: (answer) => request("/rating", { body: answer }),
   businessTypes: () => request("/business-types"),
   city: (type, city) => request("/city", { params: { type, city } }),
   // the same list for every city
