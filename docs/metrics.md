@@ -206,3 +206,5 @@ Automatic tests find only part of all problems. We have not tested with a real s
 For each task we note: done alone, done with problems or not done, the time, and where the person got stuck. Afterwards everyone fills in the **System Usability Scale** (SUS): 10 statements, rated from 1 to 5, which give a score from 0 to 100. The average across many products is about 68. With 5 people the test finds the biggest problems, but the SUS score is only a rough indication.
 
 The app also links to an online questionnaire ("Rate Lagecheck", in English and German) with three short tasks, the same 10 statements and four open questions. Its SUS score is reported separately, because nobody watches these people.
+
+**Current results: [usability results](usability/README.md).**

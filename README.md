@@ -123,11 +123,11 @@ New screens follow the same flow: requirement (from interviews, written as a use
 | `frontend/` | React app |
 | `analysis/` | the tests behind the score and the model |
 | `deploy/` | deploy script and Caddy config of the live server |
-| `docs/` | API, deployment and metrics |
+| `docs/` | API, deployment, metrics and usability results |
 | `.devcontainer/` | the stage environment (Codespaces) |
-| `.github/` | CI and automatic deploy |
+| `.github/` | CI, automatic deploy and the update of the usability results |
 
-More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Metrics](docs/metrics.md)
+More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Metrics](docs/metrics.md) · [Usability results](docs/usability/README.md)
 
 ## Credits
 

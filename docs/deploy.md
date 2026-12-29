@@ -45,6 +45,10 @@ flowchart TD
 
 One deploy runs at a time. If `main` already has a newer commit when CI finishes, that deploy is skipped, because the server always takes the newest `main`: the newer commit is deployed after its own CI run.
 
+## Usability results
+
+`.github/workflows/usability.yml` reads our Google Sheet twice an hour and writes [`docs/usability/README.md`](usability/README.md) with `analysis/usability_results.py`. The Sheet's ID is in the repository secret `USABILITY_SHEET_ID`. These commits start no CI and no deploy. By hand: `gh workflow run usability.yml`.
+
 ## CI
 
 GitHub Actions (`.github/workflows/ci.yml`) runs three jobs on every push and pull request. When they pass on `main`, the deploy starts.
