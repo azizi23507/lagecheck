@@ -96,6 +96,7 @@ export default {
         "We keep the addresses that were found, with their position and the date, so we don't have to ask again. We don't store who looked them up."]],
       ["What your browser loads from others", ["The street map comes from OpenFreeMap (tiles.openfreemap.org). Your browser loads it there directly, so that service sees your IP address. Everything else, the font included, comes from our own server."]],
       ["What stays in your browser", ["Your language, your city and the store list on the page for brokers are saved in your browser. The list is not sent to us as a whole; each store is only looked up to rank it. We use no cookies and no tracking, and there are no accounts."]],
+      ["What happens if you rate Lagecheck", ["The link “Rate Lagecheck” opens a questionnaire at Google Forms. Google stores your answers and sees your IP address. We ask for no name and no email, and we use the answers only for this student project. If you don't open the link, nothing goes to Google."]],
       ["Where it runs", ["The server is rented from Amazon Web Services and stands in Frankfurt. Its technical log lists requests, including the address that was looked up. We use it only to find errors."]],
       ["Sources", ["Map data: © OpenStreetMap contributors, Open Database License. Residents: Zensus 2022, Statistisches Bundesamt (Destatis). Map: OpenFreeMap, OpenMapTiles. Icons: Maki and Temaki. Font: Archivo."]],
     ],

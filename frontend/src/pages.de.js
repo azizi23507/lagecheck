@@ -96,6 +96,7 @@ export default {
         "Gefundene Adressen speichern wir mit Position und Datum, damit wir nicht noch einmal fragen müssen. Wer sie gesucht hat, speichern wir nicht."]],
       ["Was Ihr Browser von anderen lädt", ["Die Straßenkarte kommt von OpenFreeMap (tiles.openfreemap.org). Ihr Browser lädt sie dort direkt, deshalb sieht dieser Dienst Ihre IP-Adresse. Alles andere, auch die Schrift, kommt von unserem eigenen Server."]],
       ["Was in Ihrem Browser bleibt", ["Ihre Sprache, Ihre Stadt und die Ladenliste auf der Seite für Makler werden in Ihrem Browser gespeichert. Die Liste wird nicht als Ganzes an uns geschickt; jeder Laden wird nur für seine Rangliste abgefragt. Wir nutzen keine Cookies und kein Tracking, und es gibt keine Konten."]],
+      ["Was passiert, wenn Sie Lagecheck bewerten", ["Der Link „Lagecheck bewerten“ öffnet einen Fragebogen bei Google Forms. Google speichert Ihre Antworten und sieht Ihre IP-Adresse. Wir fragen nicht nach Name oder E-Mail und nutzen die Antworten nur für dieses Studienprojekt. Wenn Sie den Link nicht öffnen, geht nichts an Google."]],
       ["Wo es läuft", ["Der Server ist bei Amazon Web Services gemietet und steht in Frankfurt. Sein technisches Protokoll enthält die Anfragen, auch die gesuchte Adresse. Wir nutzen es nur, um Fehler zu finden."]],
       ["Quellen", ["Kartendaten: © OpenStreetMap-Mitwirkende, Open Database License. Einwohner: Zensus 2022, Statistisches Bundesamt (Destatis). Karte: OpenFreeMap, OpenMapTiles. Symbole: Maki und Temaki. Schrift: Archivo."]],
     ],

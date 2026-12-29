@@ -80,6 +80,7 @@
 .sources { padding: 20px 28px 28px; font-size: var(--text-s); color: var(--soft); }
 .sources p + p { margin-top: 8px; }
 .sources a { margin-right: 16px; }
+.sources .rate { color: var(--ink); font-size: 15px; }
 
 /* waiting and errors */
 /* as high as the panel, so nothing below it jumps when the result arrives */

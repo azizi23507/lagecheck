@@ -278,6 +278,12 @@ const S = {
     needTwo: "Enter at least two addresses.",
   },
 
+  rate: {
+    ask: "How was it for you?",
+    link: "Rate Lagecheck (Google form)",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScknBedVVcGoA6v5H3I9UL99Dkz8hT3EvxRy4_KODFa7eWwqA/viewform",
+  },
+
   sources: {
     osm: "© OpenStreetMap contributors",
     zensus: "Zensus 2022: Destatis",

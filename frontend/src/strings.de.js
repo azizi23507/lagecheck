@@ -279,6 +279,12 @@ const S = {
     needTwo: "Geben Sie mindestens zwei Adressen ein.",
   },
 
+  rate: {
+    ask: "Wie war es für Sie?",
+    link: "Lagecheck bewerten (Google-Formular)",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLScVNAjb2bjlA1JJjOWXQlLDtdtA88_e_dWO5JRXOZG-50vs3A/viewform",
+  },
+
   sources: {
     osm: "© OpenStreetMap contributors",
     zensus: "Zensus 2022: Destatis",
