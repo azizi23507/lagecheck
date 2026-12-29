@@ -1,5 +1,7 @@
 # Usability results
 
+**[Open the results in Google Sheets](https://docs.google.com/spreadsheets/d/1npsT4h_m-uuWCs8b1oo2XED1JDnwjzNRGXIki5Z2Ako/edit)**: every answer and all calculations.
+
 This page updates itself from our Google Sheet, usually within an hour after a new answer.
 
 **Online** are answers from our questionnaire in [English](https://docs.google.com/forms/d/e/1FAIpQLScknBedVVcGoA6v5H3I9UL99Dkz8hT3EvxRy4_KODFa7eWwqA/viewform) and [German](https://docs.google.com/forms/d/e/1FAIpQLScVNAjb2bjlA1JJjOWXQlLDtdtA88_e_dWO5JRXOZG-50vs3A/viewform). **Face to face** are people we watched while they did five tasks. The two groups stay apart, because one was watched and the other was not. No names are asked or saved.

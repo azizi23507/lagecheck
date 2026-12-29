@@ -25,8 +25,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -q openpyxl==3.1.5
       - name: Read the Sheet, push only if something changed
-        env:
-          USABILITY_SHEET_ID: ${{ secrets.USABILITY_SHEET_ID }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

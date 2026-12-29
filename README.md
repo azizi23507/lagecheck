@@ -127,7 +127,7 @@ New screens follow the same flow: requirement (from interviews, written as a use
 | `.devcontainer/` | the stage environment (Codespaces) |
 | `.github/` | CI, automatic deploy and the update of the usability results |
 
-More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Metrics](docs/metrics.md) · [Usability results](docs/usability/README.md)
+More: [API](docs/api.md) · [Deployment](docs/deploy.md) · [Metrics](docs/metrics.md) · [Usability results](docs/usability/README.md) ([Google Sheet](https://docs.google.com/spreadsheets/d/1npsT4h_m-uuWCs8b1oo2XED1JDnwjzNRGXIki5Z2Ako/edit))
 
 ## Credits
 

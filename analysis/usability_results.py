@@ -1,16 +1,15 @@
 """Writes docs/usability/README.md: the usability results, read from our Google Sheet.
 
-    python analysis/usability_results.py             reads the Sheet; its ID is in the variable USABILITY_SHEET_ID
+    python analysis/usability_results.py             reads the Sheet
     python analysis/usability_results.py file.xlsx   reads a downloaded copy instead
 
 Started by .github/workflows/usability.yml. Needs openpyxl.
-The ID never goes into the repository: who has it can open the Sheet itself.
+The Sheet must stay shared by link, or GitHub can't read it.
 SUS = System Usability Scale (Brooke 1996): 10 statements from 1 to 5, a score from 0 to 100.
 """
 from __future__ import annotations
 
 import io
-import os
 import re
 import sys
 import urllib.error
@@ -20,7 +19,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 README = Path(__file__).resolve().parent.parent / "docs" / "usability" / "README.md"
-RESULTS_LINK = ""          # the view-only link of the Sheet (File > Share > Publish to web), never the normal one
+SHEET = "https://docs.google.com/spreadsheets/d/1npsT4h_m-uuWCs8b1oo2XED1JDnwjzNRGXIki5Z2Ako"
 WRITTEN_ANSWERS = False    # only True when both forms tell people that their answers are public
 FORMS = {"English": "https://docs.google.com/forms/d/e/1FAIpQLScknBedVVcGoA6v5H3I9UL99Dkz8hT3EvxRy4_KODFa7eWwqA/viewform",
          "German": "https://docs.google.com/forms/d/e/1FAIpQLScVNAjb2bjlA1JJjOWXQlLDtdtA88_e_dWO5JRXOZG-50vs3A/viewform"}
@@ -47,8 +46,7 @@ def sus(answers: list, allow_empty: int = 0) -> float | None:
 def read_sheet() -> bytes:
     if len(sys.argv) > 1:
         return Path(sys.argv[1]).read_bytes()
-    url = f"https://docs.google.com/spreadsheets/d/{os.environ['USABILITY_SHEET_ID']}/export?format=xlsx"
-    with urllib.request.urlopen(url, timeout=60) as res:
+    with urllib.request.urlopen(f"{SHEET}/export?format=xlsx", timeout=60) as res:
         data = res.read()
     if not data.startswith(b"PK"):
         raise ValueError("no Excel file")          # the login page: the Sheet is not shared
@@ -95,7 +93,7 @@ def readme(online: list[dict], paper: list[dict]) -> str:
     forms = " and ".join(f"[{name}]({url})" for name, url in FORMS.items())
     parts = [
         "# Usability results",
-        *([f"**[Open the results Sheet]({RESULTS_LINK})** (view only): every answer and all calculations."] if RESULTS_LINK else []),
+        f"**[Open the results in Google Sheets]({SHEET}/edit)**: every answer and all calculations.",
         "This page updates itself from our Google Sheet, usually within an hour after a new answer.",
         f"**Online** are answers from our questionnaire in {forms}. **Face to face** are people we watched while they did five tasks. "
         "The two groups stay apart, because one was watched and the other was not. No names are asked or saved.",
