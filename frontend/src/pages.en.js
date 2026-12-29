@@ -30,12 +30,12 @@ export default {
   },
   pricing: {
     title: "What Lagecheck costs",
-    lead: "Prices without VAT. Payment isn't switched on yet, so until then you can use everything without paying.",
+    lead: "Prices without VAT. Payment isn't switched on yet. The free limits start together with payment. Until then you can use everything without paying.",
     plans: [
       { id: "founders", name: "Founders", text: "You open a business once, so there is no subscription.", button: "See an example report",
-        prices: [["€0", "Score, map and the main reasons, for all 22 types"], ["€19", "Report for one address"], ["€39", "Compare up to three addresses, reports side by side"]] },
+        prices: [["€0", "5 addresses a day: score, map and the main reasons, for all 22 types"], ["€19", "Report for one address"], ["€39", "Compare up to three addresses, reports side by side"]] },
       { id: "landlords", name: "Landlords", text: "Know who fits before you write the listing.", button: "See an example report",
-        prices: [["€0", "The top 3 types for your store"], ["€49", "Report for one store: all types ranked, with reasons and a text for your listing"]] },
+        prices: [["€0", "3 stores a month: the top 3 types for your store"], ["€49", "Report for one store: all types ranked, with reasons and a text for your listing"]] },
       { id: "brokers", name: "Brokers", text: "A 14-day trial first, without a credit card.", button: "Try the store list",
         prices: [["€79", "Starter, a month: 10 stores, each extra store €7"], ["€149", "Pro, a month: 40 stores, each extra store €5"]] },
     ],
@@ -49,7 +49,7 @@ export default {
     free: "Free", paid: "Report, €19",
     yes: "yes", no: "no",
     rows: [
-      ["Score from 0 to 100", "yes", "yes"],
+      ["Score from 0 to 100", "5 addresses a day", "yes"],
       ["Reasons", "the top 3, one line each", "all 5 factors with numbers"],
       ["Competitors", "how many", "names, distance and map"],
       ["Better spots nearby", "no", "the best 3"],

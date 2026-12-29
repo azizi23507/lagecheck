@@ -30,12 +30,12 @@ export default {
   },
   pricing: {
     title: "Was Lagecheck kostet",
-    lead: "Preise ohne MwSt. Die Bezahlung ist noch nicht eingeschaltet. Bis dahin können Sie alles nutzen, ohne zu zahlen.",
+    lead: "Preise ohne MwSt. Die Bezahlung ist noch nicht eingeschaltet. Die Grenzen für die kostenlose Nutzung starten zusammen mit der Bezahlung. Bis dahin können Sie alles nutzen, ohne zu zahlen.",
     plans: [
       { id: "founders", name: "Gründer", text: "Ein Geschäft eröffnet man einmal, deshalb gibt es kein Abo.", button: "Beispielbericht ansehen",
-        prices: [["0 €", "Score, Karte und die wichtigsten Gründe, für alle 22 Branchen"], ["19 €", "Bericht für eine Adresse"], ["39 €", "Bis zu drei Adressen vergleichen, Berichte nebeneinander"]] },
+        prices: [["0 €", "5 Adressen am Tag: Score, Karte und die wichtigsten Gründe, für alle 22 Branchen"], ["19 €", "Bericht für eine Adresse"], ["39 €", "Bis zu drei Adressen vergleichen, Berichte nebeneinander"]] },
       { id: "landlords", name: "Vermieter", text: "Wissen, wer passt, bevor Sie das Inserat schreiben.", button: "Beispielbericht ansehen",
-        prices: [["0 €", "Die drei besten Branchen für Ihren Laden"], ["49 €", "Bericht für einen Laden: alle Branchen geordnet, mit Gründen und einem Text für Ihr Inserat"]] },
+        prices: [["0 €", "3 Läden im Monat: die drei besten Branchen für Ihren Laden"], ["49 €", "Bericht für einen Laden: alle Branchen geordnet, mit Gründen und einem Text für Ihr Inserat"]] },
       { id: "brokers", name: "Makler", text: "Zuerst 14 Tage zur Probe, ohne Kreditkarte.", button: "Ladenliste ausprobieren",
         prices: [["79 €", "Starter, im Monat: 10 Läden, jeder weitere 7 €"], ["149 €", "Pro, im Monat: 40 Läden, jeder weitere 5 €"]] },
     ],
@@ -49,7 +49,7 @@ export default {
     free: "Kostenlos", paid: "Bericht, 19 €",
     yes: "ja", no: "nein",
     rows: [
-      ["Score von 0 bis 100", "yes", "yes"],
+      ["Score von 0 bis 100", "5 Adressen am Tag", "yes"],
       ["Gründe", "die ersten 3, je eine Zeile", "alle 5 Faktoren mit Zahlen"],
       ["Konkurrenten", "wie viele", "Namen, Entfernung und Karte"],
       ["Bessere Lagen in der Nähe", "no", "die besten 3"],
