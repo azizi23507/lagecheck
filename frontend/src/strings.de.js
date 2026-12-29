@@ -51,7 +51,7 @@ const S = {
     shopExample: (address) => `Beispiel: ${address}`,
     shopButton: "Passende Branchen ansehen",
     hundredTitle: "Von 100 neuen Restaurants, Cafés und Bars gibt es nach fünf Jahren noch 36",
-    hundredText: "Dafür gibt es viele Gründe. Die Lage ist der eine, den Sie nach dem Mietvertrag nicht mehr ändern können. Und die meisten wählen sie nach Bauchgefühl.",
+    hundredText: "Dafür gibt es viele Gründe. Die Lage ist der eine, den Sie nach dem Mietvertrag nicht mehr ändern können.",
     hundredSource: "Destatis, November 2025: neue Unternehmen der Gastronomie in Deutschland",
     hundredAlt: "100 kleine Läden, 36 davon sind geöffnet",
     testTitle: "Geprüft an dem, was wirklich eröffnet hat",

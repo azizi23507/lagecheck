@@ -51,7 +51,7 @@ const S = {
     shopExample: (address) => `Example: ${address}`,
     shopButton: "See who fits",
     hundredTitle: "Of 100 new restaurants, cafés and bars, 36 are still open after five years",
-    hundredText: "Many things decide that. The location is the one you can't change once the lease is signed, and most people choose it by gut feeling.",
+    hundredText: "Many things decide that. The location is the one you can't change once the lease is signed.",
     hundredSource: "Destatis, November 2025: new food service companies in Germany",
     hundredAlt: "100 small stores, 36 of them open",
     testTitle: "We tested it on what really opened",
