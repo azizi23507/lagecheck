@@ -19,6 +19,7 @@ const S = {
     pricing: "Pricing",
     about: "About",
     legal: "Legal notice and privacy",
+    rate: "Rate Lagecheck",
     report: "Report",
   },
   // the same tabs on a phone
@@ -280,8 +281,6 @@ const S = {
 
   rate: {
     ask: "How was it for you?",
-    link: "Rate Lagecheck (Google form)",
-    url: "https://docs.google.com/forms/d/e/1FAIpQLScknBedVVcGoA6v5H3I9UL99Dkz8hT3EvxRy4_KODFa7eWwqA/viewform",
   },
 
   sources: {

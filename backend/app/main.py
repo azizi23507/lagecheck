@@ -10,12 +10,12 @@ from math import atan2, degrees
 from threading import Thread
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from . import data_source as ds
-from . import db, scoring, texts
+from . import db, rating, scoring, texts
 from .cities import CITIES, DEFAULT
 from .geocode import geocode, suggest
 from .weights import BUSINESS_TYPES, FACTORS
@@ -53,6 +53,7 @@ def _warm() -> None:
     db.status()           # creates the cache table if it is missing
     # in the background, so the app answers at once; a /match that comes too early waits for it
     Thread(target=ds.warm_up_match, daemon=True).start()
+    Thread(target=rating.send_waiting, daemon=True).start()
 
 
 # ---------- helpers ----------
@@ -246,6 +247,20 @@ def compare(body: CompareIn, lang: Lang = "en") -> dict:
     results = [_result(loc, body.type, lang) for loc in locs]
     best = max(results, key=lambda r: r["score"])
     return {"type": body.type, "city": locs[0]["city"], "results": results, "best": best["address"]}
+
+
+@app.post("/rating")
+def rate(body: rating.Rating, request: Request) -> dict:
+    """An answer from the page "Rate Lagecheck" (rating.py)."""
+    # behind Caddy and nginx the first address is the visitor's: Caddy replaces what a visitor sends in this header
+    connection = request.headers.get("x-forwarded-for", request.client.host if request.client else "").split(",")[0].strip()
+    try:
+        saved = rating.save(body, connection)
+    except rating.Full:
+        raise _error(429, "too_many_ratings", "Too many answers from here. Please try again later.")
+    if not saved:
+        raise _error(503, "rating_not_saved", "The answer could not be saved. Please try again later.")
+    return {"status": "ok"}
 
 
 @app.get("/heatmap")

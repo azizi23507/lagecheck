@@ -17,14 +17,14 @@ flowchart TD
         C -->|"127.0.0.1:5173"| F["frontend: nginx<br/>serves the React app"]
         subgraph D[Docker Compose]
             F -->|"/api/"| A["backend: FastAPI"]
-            A --> P[("db: PostGIS<br/>geocoding cache")]
+            A --> P[("db: PostGIS<br/>geocoding cache,<br/>waiting answers")]
         end
     end
 ```
 
 - Caddy runs directly on the server and renews the HTTPS certificate by itself. Its config is `deploy/Caddyfile`.
 - frontend and backend only listen on 127.0.0.1, and db only inside Docker. The app can only be reached through Caddy.
-- The database only holds the geocoding cache, so there is nothing to back up. Without it the app still works, and `/api/health` shows `"db": "off"`.
+- The database holds the geocoding cache, and answers from "Rate Lagecheck" only until GitHub has taken them, so there is nothing to back up. Without it the app still works, and `/api/health` shows `"db": "off"`.
 
 ## The server
 
@@ -45,16 +45,26 @@ flowchart TD
 
 One deploy runs at a time. If `main` already has a newer commit when CI finishes, that deploy is skipped, because the server always takes the newest `main`: the newer commit is deployed after its own CI run.
 
+## Usability answers
+
+An answer from the page "Rate Lagecheck" goes: browser → `/api/rating` → database → GitHub workflow `.github/workflows/usability.yml` → [`docs/usability/`](usability/). The workflow adds a row to the Excel file with `analysis/usability_results.py`, writes the page next to it and commits both to `main`, about a minute after the answer. These commits start no CI and no deploy.
+
+- The server needs `RATING_GITHUB_KEY` in its `.env`: a fine-grained GitHub token for this repository only, with the single permission "Actions: read and write". It can start workflows but not change files. Without it (dev, stage) answers stay in the database.
+- If GitHub does not answer, the answer waits in the table `rating_waiting` and goes along with the next one, or with the next start of the backend.
+- If the workflow itself fails, "Re-run jobs" on GitHub adds the same answers again; each answer is only added once.
+
 ## CI
 
 GitHub Actions (`.github/workflows/ci.yml`) runs three jobs on every push and pull request. When they pass on `main`, the deploy starts.
 
 - `backend-tests`: the backend tests with pytest
 - `frontend-build`: all texts exist in German and English, and the React app builds
-- `docker-map-check`: starts the whole app with Docker Compose, checks the database connection, and checks in a real browser that the map draws without errors
+- `docker-map-check`: starts the whole app with Docker Compose, checks the database connection, saves a test answer of the rating page in it, and checks in a real browser that the map draws without errors
 
 ## Secrets
 
 `.env`, the SSH keys and the DuckDNS token never go into git, and not into this file either.
+
+`RATING_GITHUB_KEY` is only in the server's `.env`. When it expires, create a new token and change the line there, then `docker compose up -d`.
 
 The deploy workflow uses four GitHub Actions secrets: `LIGHTSAIL_HOST`, `LIGHTSAIL_USER`, `LIGHTSAIL_SSH_KEY` (the private half of the restricted key, stored only there) and `LIGHTSAIL_KNOWN_HOSTS` (the server's host key, so the workflow only connects to the right server). To replace the key, make a new pair, update the secret and exchange the line in `authorized_keys`.

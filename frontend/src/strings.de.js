@@ -19,6 +19,7 @@ const S = {
     pricing: "Preise",
     about: "Über uns",
     legal: "Impressum und Datenschutz",
+    rate: "Lagecheck bewerten",
     report: "Bericht",
   },
   modesShort: { check: "Lage", match: "Leerstand", compare: "Vergleich", brokers: "Makler" },
@@ -281,8 +282,6 @@ const S = {
 
   rate: {
     ask: "Wie war es für Sie?",
-    link: "Lagecheck bewerten (Google-Formular)",
-    url: "https://docs.google.com/forms/d/e/1FAIpQLScVNAjb2bjlA1JJjOWXQlLDtdtA88_e_dWO5JRXOZG-50vs3A/viewform",
   },
 
   sources: {

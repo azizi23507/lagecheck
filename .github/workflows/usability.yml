@@ -1,0 +1,46 @@
+name: Usability results
+# Keeps docs/usability/ up to date: the server starts it for every new answer from the page
+# "Rate Lagecheck" (backend/app/rating.py), and it runs when someone uploads a changed Excel file.
+on:
+  workflow_dispatch:
+    inputs:
+      answers:
+        description: New answers as a JSON list
+        default: "[]"
+  push:
+    branches: [main]
+    paths: ["docs/usability/*.xlsx"]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      # No "concurrency": GitHub would drop waiting runs, and with them their answers.
+      # Two runs at the same time: the second push is refused, and that run starts again from the new file.
+      - name: Add the answers and push
+        run: |
+          jq -r '.inputs.answers // "[]"' "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/answers.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            result=$(python analysis/usability_results.py "$RUNNER_TEMP/answers.json")
+            echo "$result"
+            git add docs/usability
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Usability results: $result"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 6 + 2))
+          done
+          exit 1

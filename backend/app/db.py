@@ -1,4 +1,5 @@
-"""PostGIS database (DATABASE_URL): the lasting cache of geocoded addresses.
+"""PostGIS database (DATABASE_URL): the lasting cache of geocoded addresses, and the answers
+from "Rate Lagecheck" until they are in the repository (rating.py).
 
 The app also works without it. If DATABASE_URL is missing or the database cannot be
 reached, one warning is logged, get() finds nothing and put() does nothing, so only the
@@ -29,6 +30,11 @@ CREATE TABLE IF NOT EXISTS geocode_cache (
     created_at timestamptz DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS geocode_cache_geom ON geocode_cache USING gist (geom);
+CREATE TABLE IF NOT EXISTS rating_waiting (
+    id text PRIMARY KEY,
+    answer text NOT NULL,
+    created_at timestamptz DEFAULT now()
+);
 """
 
 _schema_ready = False
@@ -52,6 +58,19 @@ def put(key: str, query: str, result: dict) -> None:
     _run("INSERT INTO geocode_cache (key, query, label, lat, lon, geom) "
          "VALUES (%s, %s, %s, %s, %s, ST_SetSRID(ST_MakePoint(%s, %s), 4326)) ON CONFLICT (key) DO NOTHING",
          (key, query.replace("\x00", ""), result["address"], lat, lon, lon, lat))
+
+
+def add_rating(key: str, answer: str) -> bool:
+    """False if the database is off."""
+    return _run("INSERT INTO rating_waiting (id, answer) VALUES (%s, %s)", (key, answer)) is not None
+
+
+def waiting_ratings(limit: int) -> list[tuple[str, str]]:
+    return _run("SELECT id, answer FROM rating_waiting ORDER BY created_at LIMIT %s", (limit,)) or []
+
+
+def delete_ratings(keys: list[str]) -> bool:
+    return _run("DELETE FROM rating_waiting WHERE id = ANY(%s)", (keys,)) is not None
 
 
 def _run(sql: str, params: tuple = ()) -> list[tuple] | None:

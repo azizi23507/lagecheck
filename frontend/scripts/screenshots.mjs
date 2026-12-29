@@ -60,6 +60,7 @@ const SHOTS = [
   ["pricing", "/pricing"],
   ["about", "/about"],
   ["legal", "/legal"],
+  ["rate", "/rate"],
 ];
 
 const WIDTHS = [[1440, 900], [375, 812]];

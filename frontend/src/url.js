@@ -5,7 +5,7 @@
 //   /compare?a=...&b=...&c=...&type=cafe    (without addresses: only the form)
 //   /report?address=...&type=cafe           report for founders
 //   /report?address=...&previous_use=none   report for landlords
-//   /brokers /how /pricing /about /legal
+//   /brokers /how /pricing /about /legal /rate
 // A picked suggestion adds its point, "lat,lon": point=... (compare: pa, pb, pc), so the
 // backend does not look the address up again, also when the link is shared.
 // city=munich or city=berlin is the chosen city, on every page; a city in the address comes first.
@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { CITIES, DEFAULT_CITY, cityIn, lastCity } from "./cities.js";
 import { LANG } from "./lang.js";
 
-const SCREENS = ["home", "check", "match", "compare", "brokers", "how", "pricing", "about", "legal", "report"];
+const SCREENS = ["home", "check", "match", "compare", "brokers", "how", "pricing", "about", "legal", "rate", "report"];
 
 function readRoute() {
   const name = window.location.pathname.replace(/^\/+|\/+$/g, "");

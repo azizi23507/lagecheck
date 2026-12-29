@@ -28,8 +28,9 @@ jobs:
         env:
           TESTED: ${{ github.event.workflow_run.head_sha }}
         run: |
-          newest=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
-          if [ "$newest" != "$TESTED" ]; then
+          # New usability answers (usability.yml) are commits without a CI run, so they do not count.
+          git clone -q --bare --filter=blob:none "https://github.com/$GITHUB_REPOSITORY" main.git
+          if ! git -C main.git diff --quiet --no-renames "$TESTED" main -- . ':(exclude)docs/usability'; then
             echo "::notice::main has a newer commit, its own CI run will deploy it"
             echo "skip=yes" >> "$GITHUB_OUTPUT"
           fi
