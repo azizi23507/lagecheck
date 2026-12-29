@@ -70,6 +70,15 @@ function squareFeatures(squares) {
   })));
 }
 
+// The score above the chosen better spot. The list next to the map says the same in words.
+function signElement(score) {
+  const el = document.createElement("span");
+  el.className = "spot-sign";
+  el.textContent = score;
+  el.setAttribute("aria-hidden", "true");
+  return el;
+}
+
 // How the camera looks at the address: from the side, with room above it for the tower.
 function camera(box, center, { factor, above, still, tower }) {
   const f = FACTORS.find((x) => x.id === factor);
@@ -149,7 +158,7 @@ class AboveControl {
 // competitors: false where there is no single business type (Match), so the legend leaves them out
 // others:   [{ lat, lon, text, title, onClick }] the other addresses in Compare
 // squares:  [{ lat, lon, level }] better spots nearby (level 1 to 3)
-// focus:    { lat, lon } to move the map to
+// focus:    the better spot someone chose: { lat, lon, score }
 // back:     on phones, a button that leads back up to the list
 // address:  its name, for the link to Google Maps
 // still:    report mode: no interaction, gives its picture to onImage for printing
@@ -357,9 +366,15 @@ export default function MapView({
     return () => flags.forEach((f) => f.remove());
   }, [ready, othersKey]);
 
-  // focus on a point (better spot)
+  // the chosen better spot: its own color, a sign with its score, and the map moves there
   useEffect(() => {
-    if (ready && focus) mapRef.current.easeTo({ center: [focus.lon, focus.lat], duration: calm() ? 0 : 900 });
+    if (!ready) return undefined;
+    const map = mapRef.current;
+    map.getSource("picked").setData(squareFeatures(focus && [focus]));
+    if (!focus) return undefined;
+    map.easeTo({ center: [focus.lon, focus.lat], duration: calm() ? 0 : 900 });
+    const sign = new libRef.current.Marker({ element: signElement(focus.score), anchor: "bottom" }).setLngLat([focus.lon, focus.lat]).addTo(map);
+    return () => sign.remove();
   }, [ready, focus]);
 
   // legend toggles and the chosen factor
@@ -392,6 +407,7 @@ export default function MapView({
           competitors={competitors}
           ring={factor ? FACTORS.find((f) => f.id === factor).radius : 200}
           squares={squares && squares.length > 0}
+          picked={Boolean(focus)}
           visible={visible}
           onToggle={(id) => setVisible((v) => ({ ...v, [id]: !v[id] }))}
         />

@@ -101,7 +101,7 @@ export default function CheckScreen({ params, types }) {
               <p className="muted">{S.score.tapHint}</p>
               <Stories result={r} max={max} picked={factor} onPick={(f) => { setFactor(f); if (f) scrollToMap(); }} />
               <Reasons reasons={r.reasons} />
-              <BetterSpots heat={heat.data} onShow={(s) => { setFocus(s); scrollToMap(); }} />
+              <BetterSpots heat={heat.data} picked={focus} onShow={(s) => { setFocus(s); scrollToMap(); }} />
             </div>
             <section className="offer">
               <Tower points={r.points} score={r.score} />

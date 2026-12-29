@@ -20,19 +20,20 @@ export function betterSquares(heat) {
     .sort((a, b) => b.score - a.score || a.distance - b.distance);
 }
 
-export default function BetterSpots({ heat, onShow }) {
+export default function BetterSpots({ heat, picked, onShow }) {
   if (!heat) return null;
   const squares = betterSquares(heat).slice(0, 3);
+  const isPicked = (s) => Boolean(picked) && s.lat === picked.lat && s.lon === picked.lon;
   return (
     <section>
       <h3>{S.better.title}</h3>
       {squares.length === 0 ? <p>{keepUnits(S.better.none(CLOSE))}</p> : (
         <ol className="better">
           {squares.map((s) => (
-            <li key={`${s.lat},${s.lon}`}>
+            <li key={`${s.lat},${s.lon}`} className={isPicked(s) ? "picked" : undefined}>
               <strong>{s.score}</strong>
               <span>{keepUnits(S.better.row(s.score - heat.score_here, s.distance, S.directions[s.direction]))}</span>
-              {onShow && <button type="button" className="link" onClick={() => onShow(s)}>{S.better.show}</button>}
+              {onShow && <button type="button" className="link" aria-pressed={isPicked(s)} onClick={() => onShow(s)}>{S.better.show}</button>}
             </li>
           ))}
         </ol>

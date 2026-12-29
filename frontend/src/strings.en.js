@@ -153,6 +153,7 @@ const S = {
     magnets: "Schools, universities, supermarkets, offices",
     ring: (m) => `${m} m around the address`,
     better: "Areas that score higher",
+    picked: "The area you chose",
     dots: "Dots: zoom in for icons",
   },
   backUp: "Back to the list",

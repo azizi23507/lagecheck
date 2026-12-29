@@ -15,7 +15,7 @@ function Marker({ id, icon }) {
   );
 }
 
-export default function Legend({ places, competitorType, competitorPlural, competitors = true, ring, squares, visible, onToggle }) {
+export default function Legend({ places, competitorType, competitorPlural, competitors = true, ring, squares, picked, visible, onToggle }) {
   const box = useRef(null);
   const empty = !places;
   // When it first appears: open where the map has room for it next to the address, else closed
@@ -44,6 +44,7 @@ export default function Legend({ places, competitorType, competitorPlural, compe
         ))}
         <li><span className="ring-sample" aria-hidden="true" />{S.legend.ring(ring)}</li>
         {squares && <li><span className="square-sample" aria-hidden="true" />{S.legend.better}</li>}
+        {picked && <li><span className="square-sample picked" aria-hidden="true" />{S.legend.picked}</li>}
         <li className="legend-dots"><span className="dot-sample" aria-hidden="true" />{S.legend.dots}</li>
       </ul>
     </details>

@@ -24,7 +24,7 @@ export function mapStyle() {
     light: { anchor: "map", color: "#ffffff", intensity: 0.22, position: [1.2, 215, 35] },
     sources: {
       tiles: { type: "vector", url: "https://tiles.openfreemap.org/planet" },
-      squares: geojson(), rings: geojson(), own: geojson(), points: geojson(),
+      squares: geojson(), picked: geojson(), rings: geojson(), own: geojson(), points: geojson(),
     },
     layers: [
       { id: "ground", type: "background", paint: { "background-color": "#e4ece6" } },
@@ -48,6 +48,9 @@ export function mapStyle() {
           "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13.5, 0, 15, ["coalesce", ["get", "render_height"], 8]],
           "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
         } },
+      // the better spot someone chose: over the houses, so that they don't cover it
+      { id: "picked", type: "fill", source: "picked", paint: { "fill-color": "#58b7e3", "fill-opacity": 0.5 } },
+      { id: "picked-edge", type: "line", source: "picked", layout: round, paint: { "line-color": "#0d2236", "line-width": 5 } },
       // the house at the address
       { id: "own", type: "fill-extrusion", source: "own", paint: { "fill-extrusion-color": ["get", "color"], "fill-extrusion-height": ["get", "height"] } },
     ],
