@@ -8,7 +8,7 @@ Lagecheck scores street addresses in Munich and Berlin for small businesses such
 
 > Estimate based on public data, no guarantee of business success.
 
-University project, Digital Product Development, TH Deggendorf, winter semester 2026/27.
+University project, Practice of Programming, TH Deggendorf, winter semester 2026/27.
 
 Team:
 

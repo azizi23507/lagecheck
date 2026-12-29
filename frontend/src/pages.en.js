@@ -87,7 +87,7 @@ export default {
     title: "Legal notice and privacy",
     lead: "Lagecheck is a student project without a company behind it. Nothing is sold here.",
     sections: [
-      ["Who is behind it", ["Abdul Aziz Azizi, Derrick Emmanuel Otieno, Samuel Safari Onyango and Isabel Willy, students at Technische Hochschule Deggendorf, course Digital Product Development, winter semester 2026/27.",
+      ["Who is behind it", ["Abdul Aziz Azizi, Derrick Emmanuel Otieno, Samuel Safari Onyango and Isabel Willy, students at Technische Hochschule Deggendorf, course Practice of Programming, winter semester 2026/27.",
         "You reach us through the issues of our project on GitHub:"]],
       ["What the numbers are", ["The score and the ranking are estimates from public data. They are no advice and no guarantee of business success. Please check a location yourself before you sign a contract."]],
       ["What happens to an address you enter", ["The address goes to our server. If we don't know it yet, the server asks two free services based on OpenStreetMap: Photon for the suggestions while you type, and Nominatim for the position. They get the text you typed, and the request comes from our server, not from your device.",

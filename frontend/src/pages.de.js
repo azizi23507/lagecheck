@@ -87,7 +87,7 @@ export default {
     title: "Impressum und Datenschutz",
     lead: "Lagecheck ist ein Studienprojekt ohne Firma dahinter. Hier wird nichts verkauft.",
     sections: [
-      ["Wer dahintersteht", ["Abdul Aziz Azizi, Derrick Emmanuel Otieno, Samuel Safari Onyango und Isabel Willy, Studierende der Technischen Hochschule Deggendorf, Kurs Digital Product Development, Wintersemester 2026/27.",
+      ["Wer dahintersteht", ["Abdul Aziz Azizi, Derrick Emmanuel Otieno, Samuel Safari Onyango und Isabel Willy, Studierende der Technischen Hochschule Deggendorf, Kurs Practice of Programming, Wintersemester 2026/27.",
         "Sie erreichen uns über die Issues unseres Projekts auf GitHub:"]],
       ["Was die Zahlen sind", ["Score und Rangliste sind Schätzungen aus öffentlichen Daten. Sie sind keine Beratung und keine Garantie für geschäftlichen Erfolg. Bitte prüfen Sie einen Standort selbst, bevor Sie einen Vertrag unterschreiben."]],
       ["Was mit einer eingegebenen Adresse passiert", ["Die Adresse geht an unseren Server. Kennen wir sie noch nicht, fragt der Server zwei kostenlose Dienste auf Basis von OpenStreetMap: Photon für die Vorschläge beim Tippen und Nominatim für die Position. Sie erhalten den eingegebenen Text, und die Anfrage kommt von unserem Server, nicht von Ihrem Gerät.",
