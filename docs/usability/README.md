@@ -1,5 +1,7 @@
 # Usability results
 
+> **Contains 10 example answers to show how it works.** Real answers are being collected.
+
 **[Open the results in Google Sheets](https://docs.google.com/spreadsheets/d/1npsT4h_m-uuWCs8b1oo2XED1JDnwjzNRGXIki5Z2Ako/edit)**: every answer and all calculations.
 
 This page updates itself from our Google Sheet, usually within an hour after a new answer.
@@ -10,10 +12,10 @@ This page updates itself from our Google Sheet, usually within an hour after a n
 
 |  | Online | Face to face |
 | --- | ---: | ---: |
-| People | 1 | 0 |
-| **Average** | **12.5** | **–** |
+| People | 11 | 0 |
+| **Average** | **64.8** | **–** |
 | Lowest | 12.5 | – |
-| Highest | 12.5 | – |
+| Highest | 87.5 | – |
 
 ## How the score is calculated
 
@@ -29,12 +31,26 @@ The result is between 0 and 100. It is not a percentage: the average across many
 
 | Role | Online: people | Average | Face to face: people | Average |
 | --- | ---: | ---: | ---: | ---: |
-| Founder or owner | 1 | 12.5 | 0 | – |
+| Founder or owner | 3 | 60.0 | 0 | – |
+| Broker | 1 | 77.5 | 0 | – |
+| Landlord | 1 | 72.5 | 0 | – |
+| Student | 4 | 73.8 | 0 | – |
+| Other | 2 | 43.8 | 0 | – |
 
 ## Online answers
 
-Could they do all three things? Yes: 1, Partly: 0, No: 0
+Could they do all three things? Yes: 7, Partly: 3, No: 1
 
 | Date | Role | SUS score |
 | --- | --- | --- |
+| Dec 29 | Other | 37.5 |
+| Dec 29 | Student | 65.0 |
+| Dec 29 | Founder or owner | 85.0 |
+| Dec 29 | Landlord | 72.5 |
+| Dec 29 | Student | 87.5 |
+| Dec 29 | Other | 50.0 |
+| Dec 29 | Broker | 77.5 |
+| Dec 29 | Student | 62.5 |
+| Dec 29 | Founder or owner | 82.5 |
+| Dec 29 | Student | 80.0 |
 | Dec 29 | Founder or owner | 12.5 |
