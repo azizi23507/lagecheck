@@ -91,8 +91,11 @@ def readme(online: list[dict], paper: list[dict]) -> str:
     o, p = group(online), group(paper)
     own = OWN if WRITTEN_ANSWERS else []
     forms = " and ".join(f"[{name}]({url})" for name, url in FORMS.items())
+    # answers with this word in a text show how it works; the note goes away with the last of them
+    examples = sum(any("EXAMPLE" in str(text) for text in x["own"]) for x in online + paper)
     parts = [
         "# Usability results",
+        *([f"> **Contains {examples} example answers to show how it works.** Real answers are being collected."] if examples else []),
         f"**[Open the results in Google Sheets]({SHEET}/edit)**: every answer and all calculations.",
         "This page updates itself from our Google Sheet, usually within an hour after a new answer.",
         f"**Online** are answers from our questionnaire in {forms}. **Face to face** are people we watched while they did five tasks. "
