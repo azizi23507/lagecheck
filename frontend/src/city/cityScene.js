@@ -15,10 +15,8 @@ export const STEPS = [[0, "#4aa9d8"], [20, "#69bfe6"], [40, "#93d2ee"], [60, "#c
 const COLORS = STEPS.map(([from, hex]) => [from, rgb(hex)]);
 const colorOf = (score) => COLORS.findLast(([from]) => score >= from)[1];
 
-// Camera: looks at the center from "distance" meters (times "far"), turned by "turn", "tilt" above the ground.
-function camera(turn, narrow, far) {
-  const tilt = narrow ? 0.85 : 0.56;
-  const distance = far * (narrow ? 36500 : 25500);
+// Camera: looks at the middle of the city, turned by "turn", "tilt" above the ground.
+function camera(turn, tilt, distance) {
   const eye = [Math.sin(turn) * Math.cos(tilt) * distance, -Math.cos(turn) * Math.cos(tilt) * distance, Math.sin(tilt) * distance];
   const back = eye.map((v) => v / distance);
   const right = [Math.cos(turn), Math.sin(turn), 0];
@@ -29,24 +27,23 @@ function camera(turn, narrow, far) {
   return multiply(lens, view);
 }
 
-// Zooms and moves the picture so that the whole city fits into it, standing on the lower edge. Every square counts
-// as 100 points high: another type of business does not change the size.
-function fit(matrix, xy, width, height) {
-  let [left, right, top, bottom] = [Infinity, -Infinity, Infinity, -Infinity];
-  for (const [x, y] of xy) {
-    const base = project(matrix, x, y, 0, 2, 2);
-    const roof = project(matrix, x, y, 100 * METERS_PER_POINT, 2, 2);
-    left = Math.min(left, base[0], roof[0]);
-    right = Math.max(right, base[0], roof[0]);
+// Zoom and place of the picture, for one window size. The city is fitted as a round plate, which looks the same from
+// every side: nothing is cut off while it turns, and it never grows, shrinks or slides. room: free space in pixels.
+function fit(tilt, distance, radius, width, height, room) {
+  const plate = camera(0, tilt, distance);
+  let [side, top, bottom] = [0, Infinity, -Infinity];
+  for (let a = 0; a < 2 * Math.PI; a += 0.1) {
+    const [x, y] = [Math.cos(a) * radius, Math.sin(a) * radius];
+    const base = project(plate, x, y, 0, 2, 2);
+    const roof = project(plate, x, y, 60 * METERS_PER_POINT, 2, 2);
+    side = Math.max(side, base[0] - 1, roof[0] - 1);
     top = Math.min(top, roof[1]);
     bottom = Math.max(bottom, base[1]);
   }
-  const edge = 6;            // half a box and a little air, in pixels
-  const zoom = Math.min((width - 2 * edge) / (right - left), (height - 2 * edge) / (bottom - top));
-  const [sx, sy] = [(2 * zoom) / width, (2 * zoom) / height];
-  const dx = -sx * ((left + right) / 2 - 1);
-  const dy = -1 + (2 * edge) / height + sy * (bottom - 1);
-  return multiply([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, dx, dy, 0, 1], matrix);
+  const zoom = Math.min((room.right - room.left) / (2 * side), (room.bottom - room.top) / (bottom - top));
+  const middle = (room.top + room.bottom) / 2 - zoom * ((top + bottom) / 2 - 1);
+  return [(2 * zoom) / width, 0, 0, 0, 0, (2 * zoom) / height, 0, 0, 0, 0, 1, 0,
+    (room.left + room.right) / width - 1, 1 - (2 * middle) / height, 0, 1];
 }
 
 // Returns null without WebGL2. onDraw(id, place): called after each drawing of a city; place(lat, lon) -> [x, y]
@@ -64,7 +61,8 @@ export function createCity(canvas, { onDraw, onCity }) {
   let t = 1;
   let turn = -0.3;
   let matrix = null;
-  let fitted = "";           // what the matrix was made for
+  let frameOfCity = null;    // zoom and place, the same for every turn
+  let fitted = "";           // the city and window size it was made for
   let frame = 0;
   let stop = () => {};
   let gone = false;
@@ -100,9 +98,19 @@ export function createCity(canvas, { onDraw, onCity }) {
       canvas.width = w;
       canvas.height = h;
     }
-    const now = `${id}|${turn}|${width}|${height}`;
-    if (now !== fitted) matrix = fit(camera(turn, width < 760, CITIES[id].view.far), xy, width, height);
-    fitted = now;
+    const { radius } = CITIES[id].view;
+    const narrow = width < 760;
+    const tilt = narrow ? 0.8 : 0.5;
+    const distance = (narrow ? 3.2 : 2.4) * radius;
+    const now = `${id}|${width}|${height}`;
+    if (now !== fitted) {
+      // the padding in the CSS keeps the text and the legend free
+      const pad = getComputedStyle(canvas.parentElement);
+      const room = { left: parseFloat(pad.paddingLeft), top: parseFloat(pad.paddingTop), right: width - parseFloat(pad.paddingRight), bottom: height - parseFloat(pad.paddingBottom) };
+      frameOfCity = fit(tilt, distance, radius, width, height, room);
+      fitted = now;
+    }
+    matrix = multiply(frameOfCity, camera(turn, tilt, distance));
     gl.viewport(0, 0, w, h);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);

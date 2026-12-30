@@ -10,8 +10,14 @@ export default function CityView({ c, city, type, good }) {
   const canvas = useRef(null);
   const labels = useRef(null);
   const scene = useRef(null);
+  const widths = useRef(new Map());                    // of the place names; measuring them in every frame is slow
   const [tip, setTip] = useState(null);
   const [standing, setStanding] = useState(null);      // the city that stands there now, for its place names
+
+  function widthOf(flag) {
+    if (!widths.current.has(flag)) widths.current.set(flag, flag.firstChild.offsetWidth);
+    return widths.current.get(flag);
+  }
 
   // another city was chosen: the old one goes at once, the new one comes with its scores
   useEffect(() => {
@@ -28,7 +34,7 @@ export default function CityView({ c, city, type, good }) {
       onDraw(id, place) {
         const flags = [...(labels.current?.children || [])].map((el, i) => {
           const at = place(...CITIES[id].landmarks[i].slice(1));
-          return { el, x: at?.[0] ?? -999, y: at?.[1] ?? 0, width: el.firstChild.offsetWidth };
+          return { el, x: at?.[0] ?? -999, y: at?.[1] ?? 0, width: widthOf(el) };
         });
         // the names in front stay low, a name behind them gets a longer pole until it is free
         const placed = [];
@@ -39,8 +45,8 @@ export default function CityView({ c, city, type, good }) {
           }
           if (flag.width) placed.push({ ...flag, y });
           placed.sort((p, q) => q.y - p.y);
-          flag.el.style.transform = `translate(${flag.x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-          flag.el.style.setProperty("--pole", `${(26 + flag.y - y).toFixed(1)}px`);
+          flag.el.style.transform = `translate(${flag.x.toFixed(1)}px, ${flag.y.toFixed(1)}px)`;
+          flag.el.style.setProperty("--lift", `${Math.round(flag.y - y)}px`);
           flag.el.style.zIndex = flags.length - i;      // the pole goes behind the names in front
         });
       },
@@ -51,7 +57,10 @@ export default function CityView({ c, city, type, good }) {
 
   useEffect(() => {
     const el = canvas.current;
-    const size = new ResizeObserver(() => scene.current?.redraw());
+    const size = new ResizeObserver(() => {
+      widths.current.clear();
+      scene.current?.redraw();
+    });
     size.observe(el);
     let last = null;
     const down = (e) => { last = e.clientX; el.setPointerCapture(e.pointerId); };
