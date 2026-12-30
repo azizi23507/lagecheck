@@ -1,9 +1,9 @@
 /* ---------- home: the city ---------- */
-.hero-city { position: relative; height: calc(100vh - 70px); height: calc(100svh - 70px); min-height: 640px; background: var(--sky); overflow: hidden; }
+.hero-city { position: relative; height: calc(100vh - 36px); height: calc(100svh - 36px); min-height: 640px; background: var(--sky); overflow: hidden; }
 .city-view { padding: 14px; }
 .city-view, .city-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the padding is the free space for the city: in the middle on wide screens, beside the legend on others */
-.hero-city .city-view { padding: clamp(128px, 215px - 4.6vw, 156px) 24px 4px clamp(24px, 463px - 20.6vw, 257px); }
+/* the padding is the free space for the city: below the form, and on smaller screens beside the legend */
+.hero-city .city-view { padding: 168px 24px 4px clamp(40px, 345px - 15vw, 215px); }
 .city-view canvas { cursor: grab; touch-action: pan-y; }
 .city-view canvas:active { cursor: grabbing; }
 .city-labels { position: absolute; inset: 0; z-index: 0; pointer-events: none; }

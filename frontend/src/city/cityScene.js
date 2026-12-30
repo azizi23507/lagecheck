@@ -59,10 +59,12 @@ export function createCity(canvas, { onDraw, onCity }) {
   let sinking = false;
   let next = null;           // the answer of /city that waits until the old city is gone
   let t = 1;
-  let turn = -0.3;
+  let turn = -0.5;
   let matrix = null;
-  let frameOfCity = null;    // zoom and place, the same for every turn
-  let fitted = "";           // the city and window size it was made for
+  let tilt = 0;
+  let distance = 0;
+  let frameOfCity = null;    // zoom and place, like tilt and distance the same for every turn
+  let fitted = "";           // the city and window size they were made for
   let frame = 0;
   let stop = () => {};
   let gone = false;
@@ -98,15 +100,17 @@ export function createCity(canvas, { onDraw, onCity }) {
       canvas.width = w;
       canvas.height = h;
     }
-    const { radius } = CITIES[id].view;
-    const narrow = width < 760;
-    const tilt = narrow ? 0.8 : 0.5;
-    const distance = (narrow ? 3.2 : 2.4) * radius;
     const now = `${id}|${width}|${height}`;
     if (now !== fitted) {
       // the padding in the CSS keeps the text and the legend free
       const pad = getComputedStyle(canvas.parentElement);
       const room = { left: parseFloat(pad.paddingLeft), top: parseFloat(pad.paddingTop), right: width - parseFloat(pad.paddingRight), bottom: height - parseFloat(pad.paddingBottom) };
+      const { radius } = CITIES[id].view;
+      const narrow = width < 760;
+      // the taller the free space, the steeper the view, so the city fills it
+      const steep = (1.18 * (room.bottom - room.top)) / (room.right - room.left) - 0.17;
+      tilt = narrow ? 0.8 : Math.min(0.8, Math.max(0.38, steep));
+      distance = (narrow ? 3.2 : 2.4) * radius;
       frameOfCity = fit(tilt, distance, radius, width, height, room);
       fitted = now;
     }

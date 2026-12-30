@@ -4,6 +4,8 @@ import { CITIES } from "../cities.js";
 import { createCity } from "./cityScene.js";
 
 const NAME = 27;      // height of a place name with a little air, in pixels
+const POLE = 26;      // length of its pole, the same as in pages.css
+const TEXTS = ".wish > *, .city-key";      // what stands in front of the city on the home page
 
 // c: the chosen city; city: an answer of /city (null while it loads, or still that of the city before);
 // onTurn: called when someone turns the city
@@ -12,12 +14,20 @@ export default function CityView({ c, city, type, good, onTurn }) {
   const labels = useRef(null);
   const scene = useRef(null);
   const widths = useRef(new Map());                    // of the place names; measuring them in every frame is slow
+  const texts = useRef([]);                            // the boxes of the texts in front of the city
   const [tip, setTip] = useState(null);
   const [standing, setStanding] = useState(null);      // the city that stands there now, for its place names
 
   function widthOf(flag) {
     if (!widths.current.has(flag)) widths.current.set(flag, flag.firstChild.offsetWidth);
     return widths.current.get(flag);
+  }
+  function measureTexts() {
+    const { left, top } = canvas.current.getBoundingClientRect();
+    texts.current = [...canvas.current.closest(".city-view").parentElement.querySelectorAll(TEXTS)].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left - left, right: r.right - left, top: r.top - top, bottom: r.bottom - top };
+    });
   }
 
   // another city was chosen: the old one goes at once, the new one comes with its scores
@@ -41,17 +51,23 @@ export default function CityView({ c, city, type, good, onTurn }) {
         const placed = [];
         flags.sort((p, q) => q.y - p.y).forEach((flag, i) => {
           let y = flag.y;
-          for (const p of placed) {       // from the front to the back, so from low to high
-            if (flag.width && y < p.y + NAME && y > p.y - NAME && flag.x < p.x + p.width + 4 && flag.x + flag.width + 4 > p.x) y = p.y - NAME;
-          }
-          if (flag.width) placed.push({ ...flag, y });
+          const meets = (p) => flag.width && y < p.y + NAME && y > p.y - NAME && flag.x < p.x + p.width + 4 && flag.x + flag.width + 4 > p.x;
+          const behind = (t) => flag.x < t.right && flag.x + flag.width > t.left && y > t.top && y < t.bottom + NAME;
+          for (const p of placed) if (meets(p)) y = p.y - NAME;      // from the front to the back, so from low to high
+          // a name that would go behind a text stands just below it; if its pole is too short for that, it is not shown
+          const text = texts.current.find(behind);
+          if (text) y = Math.min(text.bottom + NAME, flag.y + POLE);
+          const shown = !text || !(texts.current.some(behind) || placed.some(meets));
+          if (flag.width && shown) placed.push({ ...flag, y });
           placed.sort((p, q) => q.y - p.y);
+          flag.el.style.visibility = shown ? "" : "hidden";      // no fading: that costs a slow frame while the city turns
           flag.el.style.transform = `translate(${flag.x.toFixed(1)}px, ${flag.y.toFixed(1)}px)`;
           flag.el.style.setProperty("--lift", `${Math.round(flag.y - y)}px`);
           flag.el.style.zIndex = flags.length - i;      // the pole goes behind the names in front
         });
       },
     });
+    measureTexts();
     scene.current?.show(city);
   }, [city, c.id]);
   useEffect(() => { scene.current?.redraw(); }, [standing]);      // puts the new names in their places
@@ -60,6 +76,7 @@ export default function CityView({ c, city, type, good, onTurn }) {
     const el = canvas.current;
     const size = new ResizeObserver(() => {
       widths.current.clear();
+      measureTexts();
       scene.current?.redraw();
     });
     size.observe(el);
