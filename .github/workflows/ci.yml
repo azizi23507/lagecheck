@@ -55,6 +55,13 @@ jobs:
         run: for i in $(seq 1 60); do curl -sf http://localhost:5173/api/health && exit 0; sleep 2; done; exit 1
       - name: The database is connected
         run: curl -sf http://localhost:5173/api/health | tee /dev/stderr | jq -e '.db == "ok"'
+      - name: Shared links have a picture, and only the home page has og:url
+        run: |
+          curl -sf http://localhost:5173/preview.png | file - | grep "1200 x 630"
+          curl -sf "http://localhost:5173/?city=berlin" | grep 'property="og:url"'
+          curl -sf "http://localhost:5173/check?type=cafe" > page.html
+          grep 'property="og:image"' page.html
+          ! grep 'property="og:url"' page.html
       - run: npm run check:map
         working-directory: frontend
       - if: failure()

@@ -8,35 +8,19 @@ import { markSeen, wasSeen } from "../grow.js";
 import { listingText } from "../listing.js";
 import { navigate, pointParam, readPoint, useLoad } from "../url.js";
 import MapView, { preloadMap } from "../map/MapView.jsx";
+import CopyButton from "../components/CopyButton.jsx";
 import Examples from "../components/Examples.jsx";
 import FitScale from "../components/FitScale.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
 import PlaceIcon from "../components/PlaceIcon.jsx";
 import PlaceInput from "../components/PlaceInput.jsx";
+import RateBox from "../components/RateBox.jsx";
+import ResultActions from "../components/ResultActions.jsx";
 import Shopfront from "../components/Shopfront.jsx";
 import Sources from "../components/Sources.jsx";
 import StreetLink from "../components/StreetLink.jsx";
 import { ErrorBlock, Skeleton } from "../components/StateBlock.jsx";
-
-function CopyButton({ text }) {
-  const [done, setDone] = useState(false);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setDone(true);
-      setTimeout(() => setDone(false), 2500);
-    } catch {
-      // not allowed: the text can still be selected
-    }
-  }
-  return (
-    <>
-      <button type="button" className="secondary" onClick={copy}>{done ? S.match.copied : S.match.copy}</button>
-      <span className="visually-hidden" role="status">{done ? S.match.copied : ""}</span>
-    </>
-  );
-}
 
 // id: the key of this result. The first time, the shop above starts empty.
 function Result({ id, m, useLabel, params }) {
@@ -65,6 +49,7 @@ function Result({ id, m, useLabel, params }) {
         <Shopfront key={type} type={type} label={row.label} was={was} />
         <p className="match-meaning">{S.match.ofHundred(PLURALS[type], Math.round(row.chance * 100))}</p>
         <p className="score-context">{S.match.context}</p>
+        <ResultActions />
       </header>
       <div className="panel-body">
         <h2>{S.match.rankingTitle}</h2>
@@ -101,7 +86,7 @@ function Result({ id, m, useLabel, params }) {
 
         <h2>{S.match.listingTitle}</h2>
         <p className="listing">{listing}</p>
-        <CopyButton text={listing} />
+        <CopyButton text={() => listing} label={S.match.copy} done={S.match.copied} />
       </div>
       <section className="offer">
         <Shopfront />
@@ -111,6 +96,7 @@ function Result({ id, m, useLabel, params }) {
           <Link className="button" to="report" params={{ address: params.address, point: params.point, previous_use: m.previous_use }}>{S.report.open}</Link>
         </div>
       </section>
+      <RateBox />
     </div>
   );
 }
@@ -186,7 +172,7 @@ export default function MatchScreen({ params }) {
       </aside>
       <div className={m ? "map-area" : "map-area no-map"}>
         {match.error && <Shopfront floors={3} />}
-        {m && <MapView label={S.legend.title} center={{ lat: m.lat, lon: m.lon }} address={m.address} sign={S.match.forRent} places={m.places} competitors={false} />}
+        {m && <MapView label={S.legend.title} center={{ lat: m.lat, lon: m.lon }} address={m.address} sign={S.match.forRent} places={m.places} competitors={false} back />}
       </div>
     </main>
   );

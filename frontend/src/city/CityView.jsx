@@ -5,8 +5,9 @@ import { createCity } from "./cityScene.js";
 
 const NAME = 27;      // height of a place name with a little air, in pixels
 
-// c: the chosen city; city: an answer of /city (null while it loads, or still that of the city before)
-export default function CityView({ c, city, type, good }) {
+// c: the chosen city; city: an answer of /city (null while it loads, or still that of the city before);
+// onTurn: called when someone turns the city
+export default function CityView({ c, city, type, good, onTurn }) {
   const canvas = useRef(null);
   const labels = useRef(null);
   const scene = useRef(null);
@@ -67,6 +68,7 @@ export default function CityView({ c, city, type, good }) {
     const move = (e) => {
       if (last !== null) {
         scene.current?.turn((last - e.clientX) * 0.005);
+        if (e.clientX !== last) onTurn();
         last = e.clientX;
         setTip(null);
       } else if (e.pointerType === "mouse") {

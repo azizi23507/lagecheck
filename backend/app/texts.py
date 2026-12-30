@@ -84,7 +84,7 @@ TEXTS = {
         "near": {"uni": "university buildings", "school": "schools", "office": "offices", "station": "rail stations"},
         "kind": {"residential": "Residential building", "commercial": "Commercial building",
                  "industrial": "Industrial building", "public": "Public building"},
-        "previous_use": {"none": "No known previous use", "vacant shop": "Vacant store", "other shop": "Other store",
+        "previous_use": {"none": "Not known", "vacant shop": "Vacant store", "other shop": "Other store",
                          "other gastro": "Other food and drink"},
     },
     "de": {
@@ -117,7 +117,7 @@ TEXTS = {
         "near": {"uni": "Universitätsgebäude", "school": "Schulen", "office": "Büros", "station": "Bahnstationen"},
         "kind": {"residential": "Wohngebäude", "commercial": "Gewerbegebäude",
                  "industrial": "Industriegebäude", "public": "Öffentliches Gebäude"},
-        "previous_use": {"none": "Nicht bekannt", "vacant shop": "Leer stehender Laden",
+        "previous_use": {"none": "Nicht bekannt", "vacant shop": "Leerer Laden",
                          "other shop": "Anderes Geschäft", "other gastro": "Andere Gastronomie"},
     },
 }

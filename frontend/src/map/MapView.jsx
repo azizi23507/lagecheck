@@ -33,12 +33,13 @@ export function preloadMap() {
   if (!window.matchMedia(PHONE).matches) import("./maplibre.js").catch(() => {});     // MapView tries again
 }
 
-// For "Show on map" and the story buttons: on phones the map is further down the page.
+// For every button that shows something on the map: on phones the map is further down the page.
 let tappedAt = null;        // where the page was, for the way back
 export function scrollToMap() {
   if (window.matchMedia(PHONE).matches) {
-    tappedAt = window.scrollY;
-    document.querySelector(".map-area").scrollIntoView({ behavior: calm() ? "auto" : "smooth" });
+    const area = document.querySelector(".map-area");
+    if (area.getBoundingClientRect().top > window.innerHeight / 2) tappedAt = window.scrollY;     // not from the map itself
+    area.scrollIntoView({ behavior: calm() ? "auto" : "smooth" });
   }
 }
 

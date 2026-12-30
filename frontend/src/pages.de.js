@@ -68,14 +68,14 @@ export default {
   about: {
     title: "Vier Studierende, eine Frage: Was sollte hier eröffnen?",
     lead: "Lagecheck begann als Studienprojekt an der Technischen Hochschule Deggendorf im Wintersemester 2026/27.",
-    // [name on the sign, full name, title, shop, floors]
+    // [name on the sign, full name, title, shop]
     team: [
-      ["Aziz", "Abdul Aziz Azizi", "Co-Founder & Chief Technology Officer", "cafe", 3],
-      ["Derrick", "Derrick Emmanuel Otieno", "Co-Founder & Head of Frontend Engineering", "books", 1],
-      ["Samuel", "Samuel Safari Onyango", "Co-Founder & Head of Business Development", "bakery", 2],
-      ["Isabel", "Isabel Willy", "Co-Founder & Head of Market Strategy", "florist", 4],
+      ["Aziz", "Abdul Aziz Azizi", "Co-Founder & Chief Technology Officer", "cafe"],
+      ["Derrick", "Derrick Emmanuel Otieno", "Co-Founder & Head of Frontend Engineering", "books"],
+      ["Samuel", "Samuel Safari Onyango", "Co-Founder & Head of Business Development", "bakery"],
+      ["Isabel", "Isabel Willy", "Co-Founder & Head of Market Strategy", "florist"],
     ],
-    whyTitle: "Große Ketten haben Standortexperten. Die Bäckerei an der Ecke hat ein Gefühl.",
+    whyTitle: "Große Ketten haben Standortexperten. Kleine Läden sollten dieselben Fakten haben.",
     why: ["Werkzeuge für Standortanalysen sind meist für Ketten, Investoren und Leute mit GIS-Ausbildung gemacht. Wer einen einzigen leeren Laden besitzt oder sein erstes Café eröffnet, hat wenig davon.",
       "Wir finden: Auch sie sollten dieselben Fakten sehen, in verständlichen Worten und zu einem Preis, den sie zahlen können."],
     promiseTitle: "Was wir versprechen",

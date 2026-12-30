@@ -283,7 +283,7 @@ The 25 allowed values for `previous_use` in `/match`, the same for every city, f
 ```json
 [
   {"value": "bakery", "label": "Bakery"},
-  {"value": "none", "label": "No known previous use"},
+  {"value": "none", "label": "Not known"},
   {"value": "other_shop", "label": "Other store"},
   {"value": "vacant_shop", "label": "Vacant store"},
   "... the 22 business types that occur as previous use, plus none, other_shop, vacant_shop"

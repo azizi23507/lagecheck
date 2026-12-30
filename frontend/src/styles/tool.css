@@ -25,6 +25,9 @@
 .score p b { display: block; font-weight: 500; }
 .score-context { font-size: var(--text-s); margin-top: 8px; }
 .score-note { background: var(--white); padding: 8px 12px; margin-top: 10px; font-weight: 600; }
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin-top: 6px; }
+.result-actions .link { min-height: 32px; }
+.result-actions .to-map { display: none; }
 .histogram { margin-top: 16px; }
 .bins { display: flex; align-items: flex-end; height: 64px; gap: 2px; }
 .bins i { flex: 1; background: #2f8fc1; }
@@ -78,10 +81,11 @@
 .offer > div:last-child { padding-bottom: 26px; }
 .offer .button { margin-top: 14px; }
 .tool.sun .offer { background: var(--sky); grid-template-columns: 130px 1fr; }
+.rate { padding: 24px 28px 28px; }
+.rate .button { margin-top: 14px; white-space: normal; text-align: center; text-wrap: balance; }
 .sources { padding: 20px 28px 28px; font-size: var(--text-s); color: var(--soft); }
 .sources p + p { margin-top: 8px; }
 .sources a { margin-right: 16px; }
-.sources .rate { color: var(--ink); font-size: 15px; }
 
 /* waiting and errors */
 /* as high as the panel, so nothing below it jumps when the result arrives */
@@ -121,7 +125,7 @@
 .match-head > div { align-self: end; }
 .match-head h2 { font-size: 24px; line-height: 1.1; font-stretch: 92%; letter-spacing: -0.01em; }
 .chance-number { display: block; margin: 12px 0 2px -3px; font-size: 76px; line-height: 0.95; font-weight: 800; font-stretch: 76%; letter-spacing: -0.03em; white-space: nowrap; }
-.match-head p { grid-column: 1 / -1; }
+.match-head :is(p, .result-actions) { grid-column: 1 / -1; }
 .match-meaning { margin-top: 16px; font-weight: 650; font-size: 18px; line-height: 1.3; }
 .match-head .score-context { margin-top: 4px; }
 .fit { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; }
@@ -168,6 +172,7 @@
 .example-towers .rise { width: 58%; max-width: 132px; height: calc(var(--s) * var(--point)); }
 .example-towers .tower { height: calc(100 * var(--point)); flex: none; }
 .example-towers .ground { display: grid; place-items: center; width: 100%; height: 64px; padding: 0 6px; color: var(--white); font-weight: 600; line-height: 1.2; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 420px) { .example-towers .ground { padding: 0 3px; font-size: clamp(14px, 4.3vw, 16px); font-stretch: 85%; } }     /* "Geißblattstraße" in one line */
 .example-towers a:hover .ground { background: var(--ink-hover); }
 .example-towers a:focus-visible { outline-offset: -4px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -176,7 +181,7 @@
 .start .shopfront { max-width: 620px; justify-self: center; }
 
 /* ---------- on the map ---------- */
-/* phones only: back to where someone tapped "on the map" */
+/* .map-back, phones only: back to where someone tapped a button for the map */
 .map-links { position: absolute; left: 16px; top: 16px; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .map-links .button { gap: 8px; }
 .map-back { display: none; }
@@ -306,7 +311,11 @@ th { font-weight: 600; }
   .panel-body { padding: 0 16px 28px; }
   .offer { padding: 24px 16px 0; }
   .tool.sun .offer { grid-template-columns: 32% 1fr; gap: 16px; }
+  .rate { padding: 22px 16px 24px; }
   .sources { padding: 20px 16px 24px; }
+  .result-actions { margin-top: 14px; }
+  .result-actions .to-map { display: inline-flex; }
+  .result-actions .link { min-height: 48px; }
   .match-head { grid-template-columns: 1fr 45%; padding: 4px 16px 16px; }
   .chance-number { font-size: min(64px, 16.5vw); }
   .rank button { grid-template-columns: 20px 118px 1fr 54px; gap: 8px; }
@@ -317,13 +326,14 @@ th { font-weight: 600; }
   .map-links { left: 8px; top: 8px; }
   .start { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: calc(var(--top) + 22px); }
   .start > div { padding-bottom: 20px; }
-  .start .search { --city: 112px; }
+  .start .search { --city: 122px; }
   .start .shopfront { max-width: 340px; }
   .skeleton { min-height: 100vh; }
   .compare-top { min-height: 0; padding-top: calc(var(--top) + 18px); }
   .compare-top h1 { min-height: 2lh; }
   .skyline .lot { min-height: calc(36vh + 76px); }
   .compare-form .search { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .compare-what { grid-template-columns: var(--city) minmax(0, 1fr); gap: 10px; }
   .skyline { --point: 0.36vh; padding: 0 6px; }
   .skyline .ground { flex-direction: column; gap: 3px; justify-content: center; font-size: 14px; line-height: 1.15; font-stretch: 85%; height: 76px; }
   .skyline { background: linear-gradient(transparent calc(100% - 76px), var(--ink) calc(100% - 76px)); }
@@ -341,3 +351,4 @@ th { font-weight: 600; }
   .brokers > .search > .address-field + .field { grid-column: 1 / 3; }
   .street { grid-auto-columns: 82%; }
 }
+@media (max-width: 350px) { .compare-what { grid-template-columns: minmax(0, 1fr); } }

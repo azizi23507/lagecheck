@@ -5,8 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Find out what a location in Munich or Berlin is worth to your business, or who fits your empty store. From open data." />
     <meta name="theme-color" content="#58b7e3" />
+    <!-- the picture and text of a shared link. nginx.conf leaves og:url out on every page but the home page -->
+    <meta property="og:url" content="https://getlagecheck.duckdns.org/" />
     <meta property="og:title" content="Lagecheck" />
     <meta property="og:description" content="Find out what a location in Munich or Berlin is worth to your business, or who fits your empty store." />
+    <meta property="og:image" content="https://getlagecheck.duckdns.org/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Munich in 3D: every area is a bar, as high as its score for a café" />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- the font early: otherwise the headline is laid out twice and the page jumps -->
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2" />
     <!-- browsers keep a tab icon for a long time: raise the number when the icon changes -->

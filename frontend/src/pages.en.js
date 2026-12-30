@@ -68,14 +68,14 @@ export default {
   about: {
     title: "Four students, one question: what should open here?",
     lead: "Lagecheck started as a student project at Technische Hochschule Deggendorf in the winter semester 2026/27.",
-    // [name on the sign, full name, title, store, floors]
+    // [name on the sign, full name, title, store]
     team: [
-      ["Aziz", "Abdul Aziz Azizi", "Co-Founder & Chief Technology Officer", "cafe", 3],
-      ["Derrick", "Derrick Emmanuel Otieno", "Co-Founder & Head of Frontend Engineering", "books", 1],
-      ["Samuel", "Samuel Safari Onyango", "Co-Founder & Head of Business Development", "bakery", 2],
-      ["Isabel", "Isabel Willy", "Co-Founder & Head of Market Strategy", "florist", 4],
+      ["Aziz", "Abdul Aziz Azizi", "Co-Founder & Chief Technology Officer", "cafe"],
+      ["Derrick", "Derrick Emmanuel Otieno", "Co-Founder & Head of Frontend Engineering", "books"],
+      ["Samuel", "Samuel Safari Onyango", "Co-Founder & Head of Business Development", "bakery"],
+      ["Isabel", "Isabel Willy", "Co-Founder & Head of Market Strategy", "florist"],
     ],
-    whyTitle: "Big chains have location experts. The bakery on the corner has a feeling.",
+    whyTitle: "Big chains have location experts. Small stores should have the same facts.",
     why: ["Tools that analyze locations are mostly made for chains, investors and people with GIS training. A small landlord with one empty store, or someone opening their first café, gets little of that.",
       "We think they should see the same facts, in words they understand, at a price they can pay."],
     promiseTitle: "What we promise",

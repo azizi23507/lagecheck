@@ -10,7 +10,8 @@ const DELAY_MS = 300;
 // Address field with suggestions in one city while typing (an ARIA combobox).
 // onChange(text, point): point is {lat, lon} of a picked suggestion, else null.
 // Picking a street (no house number yet) fills in the street and keeps suggesting.
-export default function AddressInput({ id, label, city, value, onChange }) {
+// bare: the label is only for screen readers.
+export default function AddressInput({ id, label, city, value, onChange, bare = false }) {
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -78,7 +79,7 @@ export default function AddressInput({ id, label, city, value, onChange }) {
 
   return (
     <div className="field address-field">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id} className={bare ? "visually-hidden" : undefined}>{label}</label>
       <div className="address-input">
         <SearchIcon />
         <input

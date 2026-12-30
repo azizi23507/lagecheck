@@ -11,6 +11,7 @@ import AddressInput from "../components/AddressInput.jsx";
 import CitySelect from "../components/CitySelect.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
+import ResultActions from "../components/ResultActions.jsx";
 import Sources from "../components/Sources.jsx";
 import Tower from "../components/Tower.jsx";
 import TypeSelect from "../components/TypeSelect.jsx";
@@ -178,6 +179,7 @@ export default function CompareScreen({ params, types }) {
         <section className="compare-more">
           <aside id="result" className="compare-text" aria-label={S.result}>
             {differences(results).map((text) => <p className="difference" key={text}>{text}</p>)}
+            <ResultActions />
             <div className="table-scroll" tabIndex={0} role="region" aria-label={S.compare.factorColumn}>
               <table className="compare-table">
                 <thead>
@@ -226,6 +228,7 @@ export default function CompareScreen({ params, types }) {
                 points={shown.points}
                 places={shown.places}
                 type={type}
+                back
                 others={results.map((r, i) => ({ lat: r.lat, lon: r.lon, text: LETTERS[i], title: S.compare.showOnMap(LETTERS[i], r.address), i }))
                   .filter((o) => results[o.i] !== shown).map((o) => ({ ...o, onClick: () => show(o.i) }))}
               />

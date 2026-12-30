@@ -3,12 +3,14 @@ import S from "../strings.js";
 import { api } from "../api.js";
 import { short, useCity } from "../cities.js";
 import { TOP_DOWN, maxPoints } from "../factors.js";
-import { euro, number } from "../format.js";
-import { navigate, switchCity, useLoad } from "../url.js";
+import { number } from "../format.js";
+import { navigate, pointParam, switchCity, useLoad } from "../url.js";
 import CityView from "../city/CityView.jsx";
 import { STEPS } from "../city/cityScene.js";
+import AddressInput from "../components/AddressInput.jsx";
 import CitySelect from "../components/CitySelect.jsx";
 import Footer from "../components/Footer.jsx";
+import HundredStores from "../components/HundredStores.jsx";
 import Link from "../components/Link.jsx";
 import PlaceIcon from "../components/PlaceIcon.jsx";
 import Shopfront from "../components/Shopfront.jsx";
@@ -18,19 +20,13 @@ import TypeSelect from "../components/TypeSelect.jsx";
 
 const GOOD = 75;      // "of 6,108 areas score 75 or more"
 
-// The "100 shops" picture: one path per color, because 100 small drawings are slow on a phone.
-const SHOPS = Array.from({ length: 100 }, (_, i) => ({ open: (i * 37) % 100 < 36, at: `M${(i % 10) * 30} ${Math.floor(i / 10) * 30}` }));
-const draw = (open, shape) => SHOPS.filter((s) => s.open === open).map((s) => s.at + shape).join("");
-const WALL = "m3 10h18v13h-18z";
-const AWNING = "m2 3h20l1 6a2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.4 0 2.2 2.2 0 0 1-4.4 0a2.2 2.2 0 0 1-4.4 0z";
-const HUNDRED = [
-  ["#dfe5e2", draw(false, WALL)], ["#c6cfcb", draw(false, "m5 13h14v10h-14z")], ["#b4bfba", draw(false, AWNING)],
-  ["#0d2236", draw(true, WALL)], ["#bfe3f4", draw(true, "m5 13h8v6h-8zm10 0h4v10h-4z")], ["#e0503c", draw(true, AWNING)],
-];
+const EMPTY = { text: "", point: null };      // the address field, as in PlaceInput
 
 export default function HomeScreen({ params, types }) {
   const c = useCity();
   const [type, setType] = useState(params.type || "cafe");
+  const [place, setPlace] = useState(EMPTY);
+  const [turned, setTurned] = useState(false);
   const max = maxPoints(types, type);
 
   // the form first, then the city
@@ -50,9 +46,13 @@ export default function HomeScreen({ params, types }) {
   const city = last.current;
   const good = city?.city === c.id ? city.scores.filter((s) => s >= GOOD).length : null;
 
+  useEffect(() => setPlace(EMPTY), [c.id]);      // another city empties the address
+
   function submit(e) {
     e.preventDefault();
-    navigate("check", { type, city: c.id });
+    const address = place.text.trim();
+    navigate("check", { address, point: pointParam(place.point), type, city: c.id });
+    if (address) return;
     // with a mouse and keyboard, go on typing right away; on a phone the keyboard would hide the page
     if (matchMedia("(pointer: fine)").matches) setTimeout(() => document.getElementById("address")?.focus());
   }
@@ -60,7 +60,7 @@ export default function HomeScreen({ params, types }) {
   return (
     <main className="home">
       <section className="hero-city">
-        <CityView c={c} city={city} type={type} good={good} />
+        <CityView c={c} city={city} type={type} good={good} onTurn={() => setTurned(true)} />
         <h1 className="visually-hidden">{S.appName}: {S.slogan}</h1>
         <form className="wish" onSubmit={submit}>
           <div className="wish-line">
@@ -72,12 +72,17 @@ export default function HomeScreen({ params, types }) {
           </div>
           <p className="wish-promise">{S.home.promise}</p>
           <div className="wish-go">
-            <button type="submit" className="primary big">{S.home.button}</button>
-            <Link to="match">{S.home.instead}</Link>
+            <AddressInput id="address" label={S.form.address} bare city={c.id} value={place.text}
+              onChange={(text, point) => setPlace({ text, point })} />
+            <button type="submit" className="primary big">{S.form.checkButton}</button>
           </div>
+          <p className="wish-else"><Link to="match">{S.home.instead}</Link></p>
         </form>
         <div className="city-key" hidden={!city}>
-          <p>{good !== null && <><strong>{number(good)}</strong> {S.home.good(S.aType[type], c)}</>}</p>
+          {/* once someone has turned the city, the hint goes but its line stays, so nothing jumps */}
+          <p aria-hidden="true" style={turned ? { visibility: "hidden" } : undefined}>{S.home.turn}</p>
+          <p className="city-bars">{S.home.bars(S.aType[type])}</p>
+          <p className="city-good">{good !== null && <><strong>{number(good)}</strong> {S.home.good(c)}</>}</p>
           <div className="city-steps" aria-hidden="true">
             {STEPS.map(([from, color]) => <span key={from}><i style={{ background: color }} />{from}</span>)}
           </div>
@@ -120,9 +125,7 @@ export default function HomeScreen({ params, types }) {
           <p>{S.home.hundredText}</p>
           <p className="source">{S.home.hundredSource}</p>
         </div>
-        <svg className="hundred" viewBox="0 0 294 294" role="img" aria-label={S.home.hundredAlt}>
-          {HUNDRED.map(([color, d]) => <path key={color} fill={color} d={d} />)}
-        </svg>
+        <HundredStores />
       </section>
 
       <section className="band two orange">
@@ -135,12 +138,11 @@ export default function HomeScreen({ params, types }) {
       </section>
 
       <section className="band two">
+        <h2 className="huge">{S.home.priceTitle}</h2>
         <div>
-          <h2 className="huge">{S.home.priceTitle}</h2>
           <p>{S.home.priceText}</p>
           <p><Link to="pricing">{S.home.priceLink}</Link></p>
         </div>
-        <strong className="zero" aria-hidden="true">{euro(0)}</strong>
       </section>
       <Footer />
     </main>

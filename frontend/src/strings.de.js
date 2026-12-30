@@ -39,7 +39,8 @@ const S = {
     after: "eröffnen.",
     button: "Adresse prüfen",
     instead: "Ich habe einen leeren Laden",
-    good: (type, c) => `von ${num(c.squares)} Lagen in ${c.name} erreichen 75 Punkte oder mehr für ${type}.`,
+    bars: (type) => `Jeder Balken ist eine Fläche von 200\u00a0×\u00a0200\u00a0m. Je höher und weißer, desto besser für ${type}.`,
+    good: (c) => `von ${num(c.squares)} Lagen in ${c.name} erreichen 75 Punkte oder mehr.`,
     cityAlt: (n, type, c) => `3D-Bild von ${c.name}: ${num(c.squares)} Lagen, jede so hoch wie ihr Score für ${type}. ${n} Lagen erreichen 75 Punkte oder mehr.`,
     hover: (score, type) => `${score} Punkte für ${type}`,
     turn: "Ziehen, um die Stadt zu drehen",
@@ -68,7 +69,7 @@ const S = {
     address: "Adresse",
     addressPlaceholder: (example) => `z. B. ${example}`,
     type: "Branche",
-    lessReliable: "weniger zuverlässig",
+    lessReliable: "ungenau",
     previousUse: "Vorherige Nutzung",
     noPreviousUse: "Nicht bekannt",
     checkButton: "Prüfen",
@@ -155,7 +156,9 @@ const S = {
     picked: "Ihre gewählte Lage",
     dots: "Punkte: Symbole beim Zoomen",
   },
-  backUp: "Zurück zur Liste",
+  toMap: "Zur Karte",
+  backUp: "Zurück zum Ergebnis",
+  link: { copy: "Link kopieren", copied: "Link kopiert" },
 
   report: {
     offerTitle: "Für Ihre nächste Besichtigung",
@@ -284,6 +287,7 @@ const S = {
 
   rate: {
     ask: "Wie war es für Sie?",
+    text: "Vier Studierende haben Lagecheck gebaut. Ein paar Antworten helfen uns, es besser zu machen, ganz ohne Ihren Namen.",
     link: "Lagecheck bewerten (Google-Formular)",
     url: "https://docs.google.com/forms/d/e/1FAIpQLScVNAjb2bjlA1JJjOWXQlLDtdtA88_e_dWO5JRXOZG-50vs3A/viewform",
   },
@@ -309,7 +313,7 @@ const S = {
   otherPlaceTypes: {
     jewelry: "Schmuckgeschäft", car: "Autohaus", shoes: "Schuhgeschäft", beverages: "Getränkemarkt",
     interior_decoration: "Einrichtungsgeschäft", tailor: "Schneiderei", furniture: "Möbelgeschäft",
-    vacant: "Leer stehender Laden", greengrocer: "Obst- und Gemüseladen", massage: "Massagestudio",
+    vacant: "Leerer Laden", greengrocer: "Obst- und Gemüseladen", massage: "Massagestudio",
     travel_agency: "Reisebüro", deli: "Feinkostladen", cosmetics: "Kosmetikgeschäft", stationery: "Schreibwarenladen",
     laundry: "Waschsalon", art: "Kunsthandlung", wine: "Weinhandlung", tattoo: "Tattoostudio", dry_cleaning: "Reinigung",
     bookmaker: "Wettbüro", gift: "Geschenkeladen", medical_supply: "Sanitätshaus", hearing_aids: "Hörgeräteakustiker",

@@ -68,6 +68,7 @@ option { font: 400 var(--text-m)/1.4 var(--font); letter-spacing: 0; }
 .address-input { position: relative; display: flex; align-items: center; }
 .address-input > svg { position: absolute; left: 12px; pointer-events: none; }
 .address-input > svg + input { padding-left: 40px; padding-right: 40px; }
+.address-input > input:placeholder-shown { padding-right: 12px; }      /* no button to clear it yet */
 .address-input .icon-button { position: absolute; right: 2px; }
 .suggestions {
   position: absolute; top: 100%; left: 0; right: 0; z-index: 9; margin-top: 3px; max-height: 300px; overflow-y: auto;
@@ -129,9 +130,12 @@ option { font: 400 var(--text-m)/1.4 var(--font); letter-spacing: 0; }
 }
 /* little room: more of it for the address, and its suggestions as wide as the form */
 @media (max-width: 860px) {
-  .search { --city: 112px; }
   .search > .address-field .address-input > svg { display: none; }
   .search > .address-field .address-input > svg + input { padding-left: 12px; }
   .search > .address-field .suggestions { left: calc(-10px - var(--city)); }
 }
 @media (max-width: 420px) { .topbar nav a { font-stretch: 90%; padding: 0 7px; } }
+/* very small phones: the whole example address fits into the field */
+@media (max-width: 350px) { input::placeholder { font-size: 14px; font-stretch: 85%; } }
+/* and the type (or the previous use) gets a row of its own, with the button below it */
+@media (max-width: 350px) { .search > .address-field ~ :is(.field, .primary) { grid-column: 1 / -1; } }

@@ -39,7 +39,8 @@ const S = {
     middle: "in",
     button: "Check an address",
     instead: "I have an empty store instead",
-    good: (type, c) => `of ${num(c.squares)} areas in ${c.name} score 75 or more for ${type}.`,
+    bars: (type) => `Each bar is an area of 200\u00a0×\u00a0200\u00a0m. The higher and whiter it is, the better for ${type}.`,
+    good: (c) => `of ${num(c.squares)} areas in ${c.name} score 75 or more.`,
     cityAlt: (n, type, c) => `3D picture of ${c.name}: ${num(c.squares)} areas, each as high as its score for ${type}. ${n} areas score 75 or more.`,
     hover: (score, type) => `${score} points for ${type}`,
     turn: "Drag to turn the city",
@@ -70,7 +71,7 @@ const S = {
     type: "Business type",
     lessReliable: "less reliable",
     previousUse: "Previous use",
-    noPreviousUse: "No known previous use",
+    noPreviousUse: "Not known",
     checkButton: "Check",
     compareButton: "Compare addresses",
     matchButton: "See who fits",
@@ -156,7 +157,10 @@ const S = {
     picked: "The area you chose",
     dots: "Dots: zoom in for icons",
   },
-  backUp: "Back to the list",
+  // under the score and, on phones, on the map
+  toMap: "See the map",
+  backUp: "Back to the result",
+  link: { copy: "Copy link", copied: "Link copied" },
 
   report: {
     offerTitle: "Take it to your next viewing",
@@ -283,6 +287,7 @@ const S = {
 
   rate: {
     ask: "How was it for you?",
+    text: "Four students built this. A few answers help us make it better, without your name.",
     link: "Rate Lagecheck (Google form)",
     url: "https://docs.google.com/forms/d/e/1FAIpQLScknBedVVcGoA6v5H3I9UL99Dkz8hT3EvxRy4_KODFa7eWwqA/viewform",
   },

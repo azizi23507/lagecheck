@@ -14,7 +14,9 @@ import Footer from "../components/Footer.jsx";
 import Histogram from "../components/Histogram.jsx";
 import Link from "../components/Link.jsx";
 import PlaceInput from "../components/PlaceInput.jsx";
+import RateBox from "../components/RateBox.jsx";
 import Reasons from "../components/Reasons.jsx";
+import ResultActions from "../components/ResultActions.jsx";
 import Sources from "../components/Sources.jsx";
 import Stories, { MissingPoints } from "../components/Stories.jsx";
 import Tower from "../components/Tower.jsx";
@@ -94,6 +96,7 @@ export default function CheckScreen({ params, types }) {
               <Histogram bins={r.distribution} score={r.score} c={CITIES[r.city]} />
               <p className="score-context">{S.score.context(CITIES[r.city])}</p>
               {r.reliability_note && <p className="score-note">{S.score.reliabilityNote(r.reliability_note)}</p>}
+              <ResultActions />
             </header>
             <div className="panel-body">
               <h2>{S.score.builtFrom}</h2>
@@ -111,6 +114,7 @@ export default function CheckScreen({ params, types }) {
                 <Link className="button" to="report" params={{ address: params.address, point: params.point, type }}>{S.report.open}</Link>
               </div>
             </section>
+            <RateBox />
           </div>
         )}
         <Sources disclaimer={r?.disclaimer} />
