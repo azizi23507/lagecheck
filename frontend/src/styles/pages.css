@@ -18,12 +18,13 @@
 .wish-line { font-size: var(--text-hero); line-height: 1.32; font-weight: 750; font-stretch: 92%; letter-spacing: -0.022em; }
 .wish-line select, .huge select { font-weight: inherit; letter-spacing: inherit; line-height: 1.14; padding: 0 1.1em 0.04em 0.2em; background-position: right 0.32em center; background-size: 0.42em; field-sizing: content; max-width: 100%; text-overflow: ellipsis; }
 .wish-line select:hover, .huge select:hover { background-color: var(--silver); }
-.wish-go { display: grid; grid-template-columns: clamp(290px, 24vw, 400px) auto; gap: 10px; margin-top: 16px; }
-.wish-go input { height: 56px; font-size: 18px; }
+.wish-go { display: grid; grid-template-columns: clamp(330px, 23vw, 390px) auto; gap: 10px; margin-top: 20px; }
+.wish-go input { height: 56px; }
+.wish-go .primary.big { padding: 8px 22px; }
 .wish-else a { display: inline-block; padding: 12px 0; font-weight: 600; }
 .wish-promise { margin-top: 12px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.4; text-wrap: pretty; }
-.wish-promise, .wish-else { background: var(--sky); padding: 0 10px 4px 0; }
-.city-key { position: absolute; left: 0; bottom: 0; z-index: 2; pointer-events: none; background: var(--sky); padding: 18px 24px 20px var(--edge-space); }
+.wish-promise, .wish-else { background: var(--sky); padding: 0 10px 0 0; }
+.city-key { position: absolute; left: 0; bottom: 0; z-index: 2; pointer-events: none; background: var(--sky); padding: 18px 6px 20px var(--edge-space); }
 .city-key p { max-width: 250px; line-height: 1.35; margin-bottom: 10px; }
 .city-bars { font-weight: 650; }
 .city-key .city-good { min-height: calc(32px + 2.7em); }
@@ -145,7 +146,7 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 44px; border: 0; bo
   .door.sun .ground { min-height: 16px; }
   .wish { padding-top: calc(var(--top) + 12px); }
   .wish > .wish-go { width: 100%; }
-  .wish-go { grid-template-columns: minmax(0, 1fr) auto; margin-top: 14px; }
+  .wish-go { grid-template-columns: minmax(0, 1fr) auto; margin-top: 18px; }
   .wish-go .address-input > svg { display: none; }
   .wish-go .address-input > svg + input { padding-left: 12px; font-size: 16px; }
   .wish-go .primary.big { padding: 8px 18px; }
