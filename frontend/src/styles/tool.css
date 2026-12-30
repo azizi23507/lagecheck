@@ -82,6 +82,7 @@
 .offer .button { margin-top: 14px; }
 .tool.sun .offer { background: var(--sky); grid-template-columns: 130px 1fr; }
 .rate { padding: 24px 28px 28px; }
+.compare .rate { padding-inline: var(--edge-space); }
 .rate .button { margin-top: 14px; white-space: normal; text-align: center; text-wrap: balance; }
 .sources { padding: 20px 28px 28px; font-size: var(--text-s); color: var(--soft); }
 .sources p + p { margin-top: 8px; }

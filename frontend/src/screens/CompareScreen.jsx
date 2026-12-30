@@ -11,6 +11,7 @@ import AddressInput from "../components/AddressInput.jsx";
 import CitySelect from "../components/CitySelect.jsx";
 import Footer from "../components/Footer.jsx";
 import Link from "../components/Link.jsx";
+import RateBox from "../components/RateBox.jsx";
 import ResultActions from "../components/ResultActions.jsx";
 import Sources from "../components/Sources.jsx";
 import Tower from "../components/Tower.jsx";
@@ -236,6 +237,7 @@ export default function CompareScreen({ params, types }) {
           </div>
         </section>
       )}
+      {results && <RateBox />}
       <Footer />
     </main>
   );
