@@ -15,23 +15,38 @@ export const STEPS = [[0, "#4aa9d8"], [20, "#69bfe6"], [40, "#93d2ee"], [60, "#c
 const COLORS = STEPS.map(([from, hex]) => [from, rgb(hex)]);
 const colorOf = (score) => COLORS.findLast(([from]) => score >= from)[1];
 
-// Camera: looks at a point near the center from "distance" meters (times "far"), turned by "turn", "tilt" above the ground.
-function camera(width, height, turn, narrow, far) {
-  const tilt = narrow ? 0.72 : 0.56;
-  const distance = far * (narrow ? 36500 : 25500 * Math.max(1, 1.72 / (width / height)));
+// Camera: looks at the center from "distance" meters (times "far"), turned by "turn", "tilt" above the ground.
+function camera(turn, narrow, far) {
+  const tilt = narrow ? 0.85 : 0.56;
+  const distance = far * (narrow ? 36500 : 25500);
   const eye = [Math.sin(turn) * Math.cos(tilt) * distance, -Math.cos(turn) * Math.cos(tilt) * distance, Math.sin(tilt) * distance];
   const back = eye.map((v) => v / distance);
   const right = [Math.cos(turn), Math.sin(turn), 0];
   const up = [back[1] * right[2] - back[2] * right[1], back[2] * right[0] - back[0] * right[2], back[0] * right[1] - back[1] * right[0]];
   const view = [right[0], up[0], back[0], 0, right[1], up[1], back[1], 0, right[2], up[2], back[2], 0, 0, 0, -distance, 1];
-  const f = 1 / Math.tan(narrow ? 0.3 : 0.28);
   const [front, end] = [distance / 4, distance * 3];
-  const wide = width / height;
-  const [sx, sy] = narrow ? [f * 1.0, f * wide] : [f / wide, f];
-  // moves the picture down and to the right, away from the headline (the numbers are negative depths)
-  const [right0, down] = narrow ? [0, 0.4] : [-0.13, 0.42];
-  const lens = [sx, 0, 0, 0, 0, sy, 0, 0, right0, down, -(end + front) / (end - front), -1, 0, 0, (-2 * end * front) / (end - front), 0];
+  const lens = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -(end + front) / (end - front), -1, 0, 0, (-2 * end * front) / (end - front), 0];
   return multiply(lens, view);
+}
+
+// Zooms and moves the picture so that the whole city fits into it, standing on the lower edge. Every square counts
+// as 100 points high: another type of business does not change the size.
+function fit(matrix, xy, width, height) {
+  let [left, right, top, bottom] = [Infinity, -Infinity, Infinity, -Infinity];
+  for (const [x, y] of xy) {
+    const base = project(matrix, x, y, 0, 2, 2);
+    const roof = project(matrix, x, y, 100 * METERS_PER_POINT, 2, 2);
+    left = Math.min(left, base[0], roof[0]);
+    right = Math.max(right, base[0], roof[0]);
+    top = Math.min(top, roof[1]);
+    bottom = Math.max(bottom, base[1]);
+  }
+  const edge = 6;            // half a box and a little air, in pixels
+  const zoom = Math.min((width - 2 * edge) / (right - left), (height - 2 * edge) / (bottom - top));
+  const [sx, sy] = [(2 * zoom) / width, (2 * zoom) / height];
+  const dx = -sx * ((left + right) / 2 - 1);
+  const dy = -1 + (2 * edge) / height + sy * (bottom - 1);
+  return multiply([sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, 1, 0, dx, dy, 0, 1], matrix);
 }
 
 // Returns null without WebGL2. onDraw(id, place): called after each drawing of a city; place(lat, lon) -> [x, y]
@@ -49,6 +64,7 @@ export function createCity(canvas, { onDraw, onCity }) {
   let t = 1;
   let turn = -0.3;
   let matrix = null;
+  let fitted = "";           // what the matrix was made for
   let frame = 0;
   let stop = () => {};
   let gone = false;
@@ -84,7 +100,9 @@ export function createCity(canvas, { onDraw, onCity }) {
       canvas.width = w;
       canvas.height = h;
     }
-    matrix = camera(width, height, turn, width < 760, CITIES[id].view.far);
+    const now = `${id}|${turn}|${width}|${height}`;
+    if (now !== fitted) matrix = fit(camera(turn, width < 760, CITIES[id].view.far), xy, width, height);
+    fitted = now;
     gl.viewport(0, 0, w, h);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);

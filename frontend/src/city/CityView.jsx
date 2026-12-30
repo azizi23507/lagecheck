@@ -3,6 +3,8 @@ import S from "../strings.js";
 import { CITIES } from "../cities.js";
 import { createCity } from "./cityScene.js";
 
+const NAME = 27;      // height of a place name with a little air, in pixels
+
 // c: the chosen city; city: an answer of /city (null while it loads, or still that of the city before)
 export default function CityView({ c, city, type, good }) {
   const canvas = useRef(null);
@@ -24,10 +26,22 @@ export default function CityView({ c, city, type, good }) {
         if (id) canvas.current.dataset.drawn = id;     // for the checks in scripts/
       },
       onDraw(id, place) {
-        CITIES[id].landmarks.forEach(([, lat, lon], i) => {
-          const q = place(lat, lon);
-          const flag = labels.current?.children[i];
-          if (flag) flag.style.transform = q ? `translate(${q[0].toFixed(1)}px, ${q[1].toFixed(1)}px)` : "translate(-999px, 0)";
+        const flags = [...(labels.current?.children || [])].map((el, i) => {
+          const at = place(...CITIES[id].landmarks[i].slice(1));
+          return { el, x: at?.[0] ?? -999, y: at?.[1] ?? 0, width: el.firstChild.offsetWidth };
+        });
+        // the names in front stay low, a name behind them gets a longer pole until it is free
+        const placed = [];
+        flags.sort((p, q) => q.y - p.y).forEach((flag, i) => {
+          let y = flag.y;
+          for (const p of placed) {       // from the front to the back, so from low to high
+            if (flag.width && y < p.y + NAME && y > p.y - NAME && flag.x < p.x + p.width + 4 && flag.x + flag.width + 4 > p.x) y = p.y - NAME;
+          }
+          if (flag.width) placed.push({ ...flag, y });
+          placed.sort((p, q) => q.y - p.y);
+          flag.el.style.transform = `translate(${flag.x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          flag.el.style.setProperty("--pole", `${(26 + flag.y - y).toFixed(1)}px`);
+          flag.el.style.zIndex = flags.length - i;      // the pole goes behind the names in front
         });
       },
     });
