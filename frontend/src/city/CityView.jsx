@@ -4,7 +4,6 @@ import { CITIES } from "../cities.js";
 import { createCity } from "./cityScene.js";
 
 const NAME = 27;      // height of a place name with a little air, in pixels
-const POLE = 26;      // length of its pole, the same as in pages.css
 const TEXTS = ".wish > *, .city-key";      // what stands in front of the city on the home page
 
 // c: the chosen city; city: an answer of /city (null while it loads, or still that of the city before);
@@ -43,28 +42,22 @@ export default function CityView({ c, city, type, good, onTurn }) {
         if (id) canvas.current.dataset.drawn = id;     // for the checks in scripts/
       },
       onDraw(id, place) {
-        const flags = [...(labels.current?.children || [])].map((el, i) => {
-          const at = place(...CITIES[id].landmarks[i].slice(1));
-          return { el, x: at?.[0] ?? -999, y: at?.[1] ?? 0, width: widthOf(el) };
+        // A pole never changes its length while the city turns: a name stands still on its place. While two names cross,
+        // only the first one of the list is shown; a name behind a text is not shown either.
+        const shown = [];
+        [...(labels.current?.children || [])].forEach((el, i) => {
+          const [, lat, lon, higher = 0] = CITIES[id].landmarks[i];
+          const [x, ground] = place(lat, lon) || [-999, 0];
+          const [y, width] = [ground - higher, widthOf(el)];
+          const meets = (p) => Math.abs(y - p.y) < NAME && x < p.x + p.width + 4 && x + width + 4 > p.x;
+          const behind = (t) => x < t.right && x + width > t.left && y > t.top && y < t.bottom + NAME;
+          const free = width > 0 && !shown.some(meets) && !texts.current.some(behind);
+          if (free) shown.push({ el, x, y, width });
+          el.style.visibility = free ? "" : "hidden";      // no fading: that costs a slow frame while the city turns
+          el.style.transform = `translate(${x.toFixed(1)}px, ${ground.toFixed(1)}px)`;
         });
-        // the names in front stay low, a name behind them gets a longer pole until it is free
-        const placed = [];
-        flags.sort((p, q) => q.y - p.y).forEach((flag, i) => {
-          let y = flag.y;
-          const meets = (p) => flag.width && y < p.y + NAME && y > p.y - NAME && flag.x < p.x + p.width + 4 && flag.x + flag.width + 4 > p.x;
-          const behind = (t) => flag.x < t.right && flag.x + flag.width > t.left && y > t.top && y < t.bottom + NAME;
-          for (const p of placed) if (meets(p)) y = p.y - NAME;      // from the front to the back, so from low to high
-          // a name that would go behind a text stands just below it; if its pole is too short for that, it is not shown
-          const text = texts.current.find(behind);
-          if (text) y = Math.min(text.bottom + NAME, flag.y + POLE);
-          const shown = !text || !(texts.current.some(behind) || placed.some(meets));
-          if (flag.width && shown) placed.push({ ...flag, y });
-          placed.sort((p, q) => q.y - p.y);
-          flag.el.style.visibility = shown ? "" : "hidden";      // no fading: that costs a slow frame while the city turns
-          flag.el.style.transform = `translate(${flag.x.toFixed(1)}px, ${flag.y.toFixed(1)}px)`;
-          flag.el.style.setProperty("--lift", `${Math.round(flag.y - y)}px`);
-          flag.el.style.zIndex = flags.length - i;      // the pole goes behind the names in front
-        });
+        // the pole goes behind the names in front
+        shown.sort((p, q) => p.y - q.y).forEach(({ el }, i) => { el.style.zIndex = i; });
       },
     });
     measureTexts();
@@ -116,7 +109,7 @@ export default function CityView({ c, city, type, good, onTurn }) {
     <div className="city-view">
       <canvas ref={canvas} role="img" aria-label={S.home.cityAlt(good ?? "", S.aType[type], c)} />
       <div className="city-labels" ref={labels} aria-hidden="true" key={standing}>
-        {standing && CITIES[standing].landmarks.map(([name]) => <span className="flag" key={name}><b>{name}</b></span>)}
+        {standing && CITIES[standing].landmarks.map(([name, , , higher = 0]) => <span className="flag" key={name} style={{ "--higher": `${higher}px` }}><b>{name}</b></span>)}
       </div>
       {tip && <div className="city-tip" aria-hidden="true" style={{ transform: `translate(${tip.x}px, ${tip.y}px) translate(-50%, -130%)` }}>{S.home.hover(tip.score, S.aType[type])}</div>}
     </div>

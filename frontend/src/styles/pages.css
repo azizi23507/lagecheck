@@ -7,11 +7,10 @@
 .city-view canvas { cursor: grab; touch-action: pan-y; }
 .city-view canvas:active { cursor: grabbing; }
 .city-labels { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-/* --lift: how much longer the pole is, so that two names do not cover each other */
-@property --lift { syntax: "<length>"; inherits: true; initial-value: 0px; }
-.flag { position: absolute; left: 0; top: 0; transition: --lift 0.3s ease-out; }
-.flag b { position: absolute; left: 0; bottom: var(--lift); background: var(--white); font-weight: 560; font-size: 14px; line-height: 1; padding: 5px 8px; white-space: nowrap; }
-.flag::after { content: ""; position: absolute; left: 0; bottom: -26px; height: calc(26px + var(--lift)); border-left: 2px solid var(--white); }
+/* --higher: how much longer the pole of this name is (cities.js) */
+.flag { position: absolute; left: 0; top: 0; }
+.flag b { position: absolute; left: 0; bottom: var(--higher); background: var(--white); font-weight: 560; font-size: 14px; line-height: 1; padding: 5px 8px; white-space: nowrap; }
+.flag::after { content: ""; position: absolute; left: 0; bottom: -26px; height: calc(26px + var(--higher)); border-left: 2px solid var(--white); }
 .city-tip { position: absolute; left: 0; top: 0; pointer-events: none; background: var(--ink); color: var(--white); padding: 5px 11px; white-space: nowrap; }
 .wish { position: relative; z-index: 2; padding: calc(var(--top) + 1.7vh) var(--edge-space) 0; pointer-events: none; }
 .wish > * { pointer-events: auto; width: fit-content; max-width: 100%; }
